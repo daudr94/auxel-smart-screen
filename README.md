@@ -20,6 +20,8 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Motion and style.** Every element has its own settings: smooth values, rolling or flip digits, pulsing warnings, running light, glint, breathing, typewriter and decrypt text, gradients, shadow, outline, colours from the album cover, theme entrance and conditions for when it is visible. There is also a gauge with a needle, charts with up to three lines and an audio spectrum. Settings let you limit or turn off animations, dim the screen at night, blank it when you are away, add your own readings from a file or URL, save history to CSV and make a backup.
 
+**Screen care.** Match the screen colours to your monitor step by step, for example when red looks pink. A panel refresh and a slow pixel shift help against traces of earlier images. Both work with the factory firmware.
+
 **Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 72 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
 
 **Install:** download `Auxel-….exe` from the [aktualizacja](aktualizacja) folder (`Ekranik-….exe` is only a bridge from older versions), close the vendor's app, and run the file. Windows may warn about an unknown publisher because the app has no paid signature. Later versions are found by the app, which asks before installing them.

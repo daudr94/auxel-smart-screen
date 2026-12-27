@@ -38,6 +38,7 @@ namespace Auxel
         public void Apply()
         {
             Motion.Level = Cfg.Motion; Motion.Fps = Math.Max(2, Math.Min(30, Cfg.MotionFps)); if (!Cfg.MotionGame) Motion.Saving = false; Units.F = Cfg.Fahrenheit; Units.Mph = Cfg.Mph;
+            if (Cfg.Colors == null) Cfg.Colors = new ColorFix(); bool dye = ScreenLink.SetColors(Cfg.Colors); if (Link != null) { Link.ShiftMin = Cfg.ShiftMin; if (dye) Link.Nudge(); }
             Sources.SetOwn(Cfg.Own); if (Feeds != null) { Feeds.Own = Cfg.Own.Select(o => o.Copy()).ToList(); Feeds.Host = Cfg.PingHost; Feeds.HistOn = Cfg.HistOn; Feeds.HistEvery = Cfg.HistEvery; Feeds.HistDays = Cfg.HistDays; Feeds.HistIds = Cfg.HistIds.ToArray(); Feeds.Hurry(); }
         }
         public void ApplyAll() { Apply(); Store.Save(Cfg); Edited(); Shine(); if (win != null) win.SetsChanged(); }

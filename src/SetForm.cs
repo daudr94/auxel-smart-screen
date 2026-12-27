@@ -37,6 +37,8 @@ namespace Auxel
             switch (icon)
             {
                 case "ekran": g.DrawRectangle(p, 1, 3, 16, 10); g.DrawLine(p, 6, 16.5f, 12, 16.5f); break;
+                case "kolory": g.DrawEllipse(p, 5, 1, 8, 8); g.DrawEllipse(p, 1, 8, 8, 8); g.DrawEllipse(p, 9, 8, 8, 8); break;
+                case "slady": g.DrawRectangle(p, 1, 1, 11, 11); g.DrawLines(p, new[] { new PointF(15, 6), new PointF(17, 6), new PointF(17, 17), new PointF(6, 17), new PointF(6, 15) }); break;
                 case "pogoda": g.DrawArc(p, 1, 7, 8, 8, 90, 180); g.DrawArc(p, 4, 2, 9, 9, 190, 170); g.DrawArc(p, 10, 7, 7, 8, 270, 180); g.DrawLine(p, 5, 15, 13.5f, 15); break;
                 case "muzyka": g.DrawEllipse(p, 2, 12, 5, 4); g.DrawEllipse(p, 11, 10, 5, 4); g.DrawLines(p, new[] { new PointF(7, 14), new PointF(7, 4), new PointF(16, 2), new PointF(16, 12) }); break;
                 case "powitanie": g.DrawEllipse(p, 1, 1, 16, 16); g.DrawArc(p, 5, 5, 8, 8, 20, 140); g.DrawLine(p, 6.5f, 6.5f, 6.5f, 7); g.DrawLine(p, 11.5f, 6.5f, 11.5f, 7); break;
@@ -78,7 +80,7 @@ namespace Auxel
         }
     }
 
-    public class SettingsForm : Form
+    public partial class SettingsForm : Form
     {
         class Page { public string Id, Name; public bool Deep; public Action Fill; }
         const int Nav = 236, Wide = 800, Tall = 620, Inner = 500; const string Repo = "https://github.com/daudr94/auxel-smart-screen";
@@ -91,11 +93,11 @@ namespace Auxel
             nav = new Panel { BackColor = Ui.Bg, Bounds = new Rectangle(0, 0, U(Nav), ClientSize.Height) }; body = new Panel { BackColor = Ui.Side, AutoScroll = true, Bounds = new Rectangle(U(Nav), 0, ClientSize.Width - U(Nav), ClientSize.Height) }; Ui.DarkScroll(body); Controls.Add(body); Controls.Add(nav);
             pages = new List<Page>
             {
-                new Page { Id = "ekran", Name = L.T("Ekran"), Fill = ScreenPage }, new Page { Id = "ruch", Name = L.T("Animacje"), Fill = MotionPage }, new Page { Id = "noc", Name = L.T("Noc i bezczynność"), Fill = NightPage }, new Page { Id = "pogoda", Name = L.T("Pogoda"), Fill = WeatherPage }, new Page { Id = "muzyka", Name = L.T("Muzyka"), Fill = MusicPage }, new Page { Id = "powitanie", Name = L.T("Powitanie i pożegnanie"), Fill = HelloPage }, new Page { Id = "odczyty", Name = L.T("Odczyty i jednostki"), Fill = SensorPage },
+                new Page { Id = "ekran", Name = L.T("Ekran"), Fill = ScreenPage }, new Page { Id = "kolory", Name = L.T("Kolory ekranu"), Fill = ColorPage }, new Page { Id = "slady", Name = L.T("Ślady na ekranie"), Fill = TracePage }, new Page { Id = "ruch", Name = L.T("Animacje"), Fill = MotionPage }, new Page { Id = "noc", Name = L.T("Noc i bezczynność"), Fill = NightPage }, new Page { Id = "pogoda", Name = L.T("Pogoda"), Fill = WeatherPage }, new Page { Id = "muzyka", Name = L.T("Muzyka"), Fill = MusicPage }, new Page { Id = "powitanie", Name = L.T("Powitanie i pożegnanie"), Fill = HelloPage }, new Page { Id = "odczyty", Name = L.T("Odczyty i jednostki"), Fill = SensorPage },
                 new Page { Id = "uklad", Name = L.T("Program ekranu"), Deep = true, Fill = ChipPage }, new Page { Id = "dane", Name = L.T("Dodatkowe dane"), Deep = true, Fill = DataPage }, new Page { Id = "skroty", Name = L.T("Skróty klawiszowe"), Deep = true, Fill = KeysPage }, new Page { Id = "diagnostyka", Name = L.T("Diagnostyka"), Deep = true, Fill = DiagPage }, new Page { Id = "auxel", Name = L.T("O aplikacji"), Fill = AboutPage }
             };
             at = open ?? app.Cfg.SettingsPage; BuildNav(); Go(at); BuildNav(); Shown += (s, e) => nav.Controls.OfType<NavBtn>().First(b => b.Selected).Focus();
-            clock.Tick += (s, e) => { foreach (var x in live.ToArray()) x(); }; clock.Start(); FormClosed += (s, e) => { clock.Dispose(); Store.Save(app.Cfg); }; KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); };
+            clock.Tick += (s, e) => { foreach (var x in live.ToArray()) x(); }; clock.Start(); FormClosed += (s, e) => { app.Link.Chart = null; clock.Dispose(); Store.Save(app.Cfg); }; KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); };
         }
 
         // ---------- budowa ----------
@@ -104,12 +106,12 @@ namespace Auxel
         void BuildNav()
         {
             Clean(nav); int top = U(14); bool deep = app.Cfg.Advanced;
-            foreach (var p in pages) { if (p.Deep && !deep) continue; var q = p; var b = new NavBtn(p.Name, p.Id, () => { if (at != q.Id) Go(q.Id); }) { Selected = p.Id == at, Tag = p.Id }; b.SetBounds(U(10), top, U(Nav - 20), U(38)); nav.Controls.Add(b); top += U(42); }
+            foreach (var p in pages) { if (p.Deep && !deep) continue; var q = p; var b = new NavBtn(p.Name, p.Id, () => { if (at != q.Id) Go(q.Id); }) { Selected = p.Id == at, Tag = p.Id }; b.SetBounds(U(10), top, U(Nav - 20), U(36)); nav.Controls.Add(b); top += U(39); }
             var m = new ModeSwitch(deep, v => { app.Cfg.Advanced = v; BeginInvoke((Action)(() => { bool lost = pages.First(x => x.Id == at).Deep && !v; if (lost) at = "ekran"; BuildNav(); Go(at); var sw = nav.Controls.OfType<ModeSwitch>().First(); sw.Focus(); })); }); m.SetBounds(U(6), nav.Height - U(48), U(Nav - 12), U(34)); nav.Controls.Add(m);
         }
         void Go(string id)
         {
-            var p = pages.FirstOrDefault(x => x.Id == id && (!x.Deep || app.Cfg.Advanced)) ?? pages[0]; at = app.Cfg.SettingsPage = p.Id; foreach (var b in nav.Controls.OfType<NavBtn>()) { b.Selected = (string)b.Tag == at; b.Invalidate(); }
+            var p = pages.FirstOrDefault(x => x.Id == id && (!x.Deep || app.Cfg.Advanced)) ?? pages[0]; if (at != p.Id) app.Link.Chart = null; at = app.Cfg.SettingsPage = p.Id; foreach (var b in nav.Controls.OfType<NavBtn>()) { b.Selected = (string)b.Tag == at; b.Invalidate(); }
             live.Clear(); body.SuspendLayout(); body.AutoScrollPosition = Point.Empty; Clean(body); y = U(20); Put(new Lbl(p.Name, 22, true) { Tint = Ui.Ink }, U(30)); y += U(40); p.Fill(); body.AutoScrollMinSize = new Size(0, y + U(14)); body.ResumeLayout(); foreach (var x in live.ToArray()) x();
         }
         void Again() { if (IsHandleCreated && !IsDisposed) BeginInvoke((Action)(() => { if (!IsDisposed) Go(at); })); }
@@ -163,8 +165,8 @@ namespace Auxel
         /// Wiersz z suwakiem: nazwa, suwak, wartość.
         void Slide(string name, int min, int max, int v, Func<int, string> say, Action<int> set)
         {
-            var num = new Lbl(say(v), 15) { Tint = Ui.Ink, Al = StringAlignment.Far }; Put(new Lbl(name, 15) { Tint = Ui.Ink }, U(34), 0, U(210)); Put(num, U(34), U(Inner - 90), U(90));
-            Put(new Slider(min, max, Math.Max(min, Math.Min(max, v)), x => { set(x); num.Text = say(x); app.Apply(); }) { Done = x => { Store.Save(app.Cfg); app.Shine(); } }, U(34), U(216), U(Inner - 312)); y += U(38);
+            var num = new Lbl(say(v), 15) { Tint = Ui.Ink, Al = StringAlignment.Far }; Put(new Lbl(name, 15) { Tint = Ui.Ink }, U(34), 0, U(210)); Put(num, U(34), U(Inner - 112), U(112));
+            Put(new Slider(min, max, Math.Max(min, Math.Min(max, v)), x => { set(x); num.Text = say(x); app.Apply(); }) { Done = x => { Store.Save(app.Cfg); app.Shine(); } }, U(34), U(216), U(Inner - 334)); y += U(38);
         }
         void Choice(string[] names, int now, Action<int> set)
         {
@@ -335,12 +337,7 @@ namespace Auxel
                 Note(L.T("Chroni matrycę przed śladami, gdy Windows się zawiesi albo zamkniesz Auxela, a ekran dalej ma prąd."));
                 Switch(L.T("Logo zaraz po włączeniu prądu"), c.ChipLogo, v => { c.ChipLogo = v; keep(); }); Slide(L.T("Płynna zmiana jasności"), 0, 8, c.ChipFade, v => v == 0 ? L.T("od razu") : Num(v * .255, "0.0") + L.T(" s"), v => { c.ChipFade = v; keep(); });
             }
-            Head(L.T("Kolory i obraz")); Note(L.T("Zmień tylko wtedy, gdy obraz ma złe barwy albo jest odbity. Ekran zapamięta wybór."));
-            if (k.Tone > 0)
-            {
-                var row = new List<Btn>(); for (int i = 1; i <= ScreenLink.Tones; i++) { int n = i; var b = new Btn(i.ToString(), () => { }) { Primary = k.Tone == i }; b.Click += (s, e) => { k.SetTone(n); foreach (var o in row) { o.Primary = o == b; o.Invalidate(); } }; row.Add(b); }
-                Put(new Lbl(L.T("Zestaw barw"), 15) { Tint = Ui.Ink }, U(34), 0, U(190)); int x = U(Inner) - 5 * U(44) + U(6); foreach (var b in row) { Put(b, U(34), x, U(38)); x += U(44); } y += U(42);
-            }
+            Head(L.T("Ułożenie obrazu i barw")); Note(L.T("Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Kolory ekranu."));
             Switch(L.T("Odwrócone kolory"), k.Look(0), v => k.SetLook(0)); Switch(L.T("Zamiana czerwonego z niebieskim"), k.Look(1), v => k.SetLook(1)); Switch(L.T("Odbicie lustrzane"), k.Look(2), v => k.SetLook(2));
         }
 

@@ -1,9 +1,9 @@
 {
-  "wersja": "3.5.0.0",
-  "plik": "Auxel-3.5.0.0.exe",
-  "sha256": "55a9a9a840e9d7a69b5fc5a6a3460b87f617bde6210c553ebbaec3af0f9d5ca7",
-  "rozmiar": 13443072,
-  "zmiany": "Nowy domyślny zestaw Auxel: trzy ścieżki z logo pokazują procesor, kartę i pamięć. Sześć motywów, cztery kolory, własny start i koniec. Pasek i linię możesz teraz zagiąć w ścieżkę także we własnym motywie.",
-  "zmiany_en": "New default Auxel set: three paths from the logo show processor, graphics card and memory. Six themes, four colours, own start and exit screens. You can now bend bars and lines into paths in your own themes too.",
-  "zmiany_zh": "全新默认 Auxel 套装：标志中的三条路径显示处理器、显卡和内存。六个主题、四种配色、专属启动与退出画面。您也可以在自己的主题中把进度条和线条折成路径。"
+  "wersja": "3.6.0.0",
+  "plik": "Auxel-3.6.0.0.exe",
+  "sha256": "738f46d3d5865a23735e206dfb51dfcc79cff0fbbcc35cacf208ffd44feddd17",
+  "rozmiar": 13473280,
+  "zmiany": "Kolory ekranu: dopasujesz je krok po kroku do monitora, na przykład gdy czerwony wygląda na różowy. Ślady na ekranie: odświeżanie matrycy, przesuwanie obrazu o piksel i regulacja napięcia. Działa też z fabrycznym programem (poza napięciem).",
+  "zmiany_en": "Screen colours: match them to your monitor step by step, for example when red looks pink. Screen traces: panel refresh, pixel shift and voltage adjustment. Works with the factory firmware too (except voltage).",
+  "zmiany_zh": "屏幕颜色：可逐步匹配显示器，例如红色偏粉时。屏幕残影：面板刷新、像素移动和电压调节。出厂程序也可使用（电压调节除外）。"
 }

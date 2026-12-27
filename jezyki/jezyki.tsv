@@ -1216,3 +1216,59 @@ Kolor główny	Main colour	主色
 Kolor jasny	Light colour	浅色
 Bez zagięcia	No bend	无折弯
 Kierunek	Direction	方向
+Dopasowanie kolorów	Colour matching	颜色匹配
+Patrz na ekran na wprost i ustaw mu zwykłą jasność. Wzorem jest Twój monitor, więc wynik będzie do niego podobny.	Look at the screen straight on and set its usual brightness. Your monitor is the reference, so the result will resemble it.	请正视屏幕并使用平时的亮度。参照物是您的显示器，因此结果会与它相近。
+Wstecz	Back	返回
+Pomiń ten kolor	Skip this colour	跳过此颜色
+Poniżej jest wzór. Które pole na ekranie jest do niego najbardziej podobne?	Below is the reference. Which field on the screen looks most like it?	下方是参照色。屏幕上哪个色块与它最相似？
+Teraz różnice są mniejsze. Które pole jest najbliżej wzoru?	Now the differences are smaller. Which field is closest to the reference?	现在差异更小了。哪个色块最接近参照色？
+Gdy kolory na ekranie różnią się od tych na monitorze, na przykład czerwony wygląda na różowy. Działa z każdym programem ekranu i nie zmienia motywów.	For when colours on the screen differ from your monitor, for example red looks pink. Works with any screen firmware and does not change themes.	当屏幕颜色与显示器不同（例如红色偏粉）时使用。适用于任何屏幕程序，且不会更改主题。
+Dopasuj krok po kroku…	Match step by step…	逐步匹配…
+Przywróć zwykłe kolory	Restore normal colours	恢复正常颜色
+Używaj korekcji	Use the correction	使用校正
+Wyłącz na chwilę, żeby porównać obraz przed zmianą i po niej.	Turn it off for a moment to compare before and after.	暂时关闭以比较校正前后的画面。
+Wzór do porównania	Comparison chart	对比图
+Pokaż ten wzór na ekranie	Show this chart on the screen	在屏幕上显示此图
+bez zmian	no change	不变
+Odcienie	Hues	色相
+Jasny czerwony	Bright red	亮红色
+Ciemny czerwony	Dark red	暗红色
+róż	pink	粉
+pomarańcz	orange	橙
+żółty	yellow	黄
+turkus	turquoise	青绿
+fiolet	violet	紫
+Jasność i nasycenie	Brightness and saturation	亮度与饱和度
+Ciemne odcienie	Dark tones	暗部
+ciemniej	darker	更暗
+jaśniej	lighter	更亮
+Nasycenie	Saturation	饱和度
+Siła czerwonego	Red strength	红色强度
+Siła zielonego	Green strength	绿色强度
+Siła niebieskiego	Blue strength	蓝色强度
+Gdy szarości są niebieskie, zmniejsz siłę niebieskiego. Gdy żółte, zmniejsz czerwony i zielony.	If greys look blue, lower the blue strength. If they look yellow, lower red and green.	灰色偏蓝时降低蓝色强度；偏黄时降低红色和绿色强度。
+Zestaw barw matrycy	Panel colour preset	面板颜色预设
+Pięć gotowych ustawień samej matrycy. Wybierz najładniejsze, zanim zaczniesz dopasowywać kolory.	Five presets of the panel itself. Pick the nicest one before you start matching colours.	面板自身的五种预设。请在匹配颜色之前选择最好看的一种。
+Gdy na czarnym tle widać cienie poprzednich motywów. Zwykle to pamięć obrazu matrycy: część śladów znika po odświeżeniu, część może zostać na stałe.	For when shadows of earlier themes show on black. This is usually image retention of the panel: some traces fade after a refresh, some may stay for good.	当黑色背景上出现以前主题的残影时使用。这通常是面板残像：部分痕迹刷新后会消失，部分可能永久保留。
+Odświeżanie matrycy	Panel refresh	面板刷新
+Zostało	Time left	剩余时间
+Przerwij	Stop	停止
+Ekran zmienia kolory co 2 do 5 sekund. Możesz zamknąć to okno i odejść.	The screen changes colour every 2 to 5 seconds. You can close this window and leave.	屏幕每 2 到 5 秒变换一次颜色。您可以关闭此窗口并离开。
+Ekran przez wybrany czas pokazuje na zmianę biel, czerń i czyste barwy, przygaszony. Zacznij od 15 minut, najlepiej gdy odchodzisz od komputera.	For the chosen time the dimmed screen alternates white, black and pure colours. Start with 15 minutes, best when you leave the computer.	在所选时间内，屏幕以较低亮度交替显示白色、黑色和纯色。建议先从 15 分钟开始，最好在离开电脑时进行。
+ godz.	 h	 小时
+Zapobieganie	Prevention	预防
+Przesuwaj obraz o piksel co	Shift the image by a pixel every	每隔多久移动画面一像素
+Przesunięcia prawie nie widać, a krawędzie napisów nie stoją wciąż w tym samym miejscu. Pomaga też zmiana motywów w zestawie i niższa jasność.	The shift is barely visible, and text edges no longer stay in one place. Rotating themes in a set and lower brightness help too.	移动几乎看不出来，文字边缘也不会一直停在同一位置。在套装中轮换主题和降低亮度也有帮助。
+Napięcie matrycy (VCOM)	Panel voltage (VCOM)	面板电压 (VCOM)
+Źle dobrane napięcie zostawia ślady i miganie. Włącz wzór i znajdź położenie suwaka, przy którym zielone pasy migoczą najmniej. Zmiana działa od razu, a dopóki jej nie zapamiętasz, znika po odłączeniu ekranu.	A badly chosen voltage causes traces and flicker. Turn on the pattern and find the slider position where the green bands flicker least. The change works at once and, until you save it, is gone after unplugging the screen.	电压不合适会造成残影和闪烁。打开图案，找到绿色条带闪烁最小的滑块位置。更改立即生效；保存之前，拔下屏幕后即失效。
+Pokaż migoczący wzór na ekranie	Show the flicker pattern on the screen	在屏幕上显示闪烁图案
+Napięcie	Voltage	电压
+W ekranie zapisane	Saved in the screen	屏幕中已保存
+fabryczne	factory	出厂值
+Zapamiętaj w ekranie	Save in the screen	保存到屏幕
+Wróć do fabrycznego	Back to factory	恢复出厂值
+Kolory ekranu	Screen colours	屏幕颜色
+Ślady na ekranie	Screen traces	屏幕残影
+Ułożenie obrazu i barw	Image and colour order	画面与颜色顺序
+Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Kolory ekranu.	Change this only if the image is mirrored or colours are swapped. The screen remembers the choice. Hues are adjusted on the Screen colours page.	仅在画面镜像或颜色互换时更改。屏幕会记住选择。色相请在“屏幕颜色”页面调整。
+Szary	Grey	灰色

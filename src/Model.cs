@@ -140,6 +140,7 @@ namespace Auxel
         public List<string> Recent = new List<string>(); // ostatnio wybrane kolory
         public bool FillOn = true, FillBlack, FillWhite, PureBlack = true; // szybkie zamalowywanie ekranu, potwierdzone przez użytkownika
         public int ChipDim = 6, ChipFade = 2; public bool ChipLogo = true; // co robi sam program ekranu od wersji 5: gaśnie po dziesiątkach sekund ciszy, zmienia jasność, pokazuje logo
+        public ColorFix Colors = new ColorFix(); public int ShiftMin; // korekcja kolorów ekranu; przesuwanie obrazu o piksel co tyle minut
         public int PackSize; public double PackMs; // to samo dla programu Auxel w ekranie
         public double CmdMs; public int LinkChunk, LinkBaud; public bool LinkRts = true; // wynik testu łącza
         public string ChipOwn = "", ChipFactory = ""; // ekran, który odpowiedział jak nasz program, i ekran z programem fabrycznym

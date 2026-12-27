@@ -64,7 +64,8 @@ namespace Auxel
             Fast = v[1] != 0; ChipText = L.T("Program ekranu: Auxel ") + v[0] + (Fast ? "." : L.T(", nie rozpoznał wyświetlacza."));
             if (!Fast && chipJob != null) { var j = chipJob; chipJob = null; j(); if (port == null) return; } // polecenia działają także bez wyświetlacza, np. przejście w tryb wgrywania
             if (!Fast) throw new System.IO.IOException(L.T("Ekran ma program Auxel, ale nie rozpoznał wyświetlacza. Otwórz Ustawienia i wybierz „Rozpoznaj wyświetlacz”."));
-            Swap(); Streams = ChipVer >= 5 && losses < 5; pack = Math.Min(pack, 15360); habitAt = -1; if (cfg[126] == 0 && Kind(Ask(8, 0xD3, 4)) == "ILI9488") Tint(2); Rate = Math.Max(Rate, 900000); RectMs = Streams ? Math.Min(packMs, .1) : packMs;
+            Swap(); Streams = ChipVer >= 5 && losses < 5; pack = Math.Min(pack, 15360); habitAt = -1; Panel9488 = Kind(Ask(8, 0xD3, 4)) == "ILI9488"; if (cfg[126] == 0 && Panel9488) Tint(2); Rate = Math.Max(Rate, 900000); RectMs = Streams ? Math.Min(packMs, .1) : packMs;
+            VcomNow = -1; if (CanVcom && meets == 1) Log.Add("Napięcie VCOM: odczyt " + BitConverter.ToString(Ask(8, 0xC5, 5)) + ", " + (VcomSaved < 0 ? "fabryczne" : "zapisane " + VcomSaved));
         }
         void Swap() { for (int v = 0; v < 256; v++) { int r = 0; for (int b = 0; b < 8; b++) if ((v >> b & 1) != 0) r |= 1 << cfg[7 + b]; swap[v] = (byte)r; } flow = null; }
 
@@ -141,7 +142,7 @@ namespace Auxel
         string Regs() { return string.Join(" ", new[] { 0x0A, 0x0B, 0x0C, 0x0D, 0x0E }.Select(x => x.ToString("X2") + "=" + BitConverter.ToString(Ask(8, x, 2)))); }
         void Tint(int tone)
         {
-            Log.Add("Rejestry wyświetlacza przed: " + Regs()); var c = (byte[])cfg.Clone(); var q = Script(tone); for (int i = 20; i < CFG - 1; i++) if (i < 112 || i > 117) c[i] = 0;
+            Log.Add("Rejestry wyświetlacza przed: " + Regs()); var c = (byte[])cfg.Clone(); var q = WithVcom(Script(tone), Vcom(cfg)); for (int i = 20; i < CFG - 1; i++) if (i < 112 || i > 117) c[i] = 0;
             c[20] = (byte)q.Length; Array.Copy(q, 0, c, 21, q.Length); c[126] = (byte)tone; Seal(c); Upload(cfg, c); cfg = c;
             bool on = Ask(6)[0] != 0, kept = Ask(5)[0] != 0; Log.Add("Barwy: zestaw " + tone + (on ? "" : ", wyświetlacz nie ruszył") + (kept ? "" : ", nie zapamiętane") + ", rejestry " + Regs());
         }

@@ -154,7 +154,7 @@ namespace Auxel
         {
             Renderer rend = null; Bitmap bmp = null; Graphics g = null;
             int sentBright = -1, sentOri = -1; bool sentAsleep = false; ushort[] frame = null; Theme t = null; bool animated = false;
-            var sw = Stopwatch.StartNew(); long nextTry = 0, beat = 0; string lastId = null; bool jump = true, wipe = false; long wipeFrom = -1, actFrom = 0, actEnd = 0; int actMs = 0;
+            var sw = Stopwatch.StartNew(); long nextTry = 0, beat = 0; string lastId = null; bool jump = true, wipe = false; int lastPhase = 0; long wipeFrom = -1, actFrom = 0, actEnd = 0; int actMs = 0;
             while (!stop)
             {
                 bool fresh, doReset, deep, fl; int br; string cfg; long clock = sw.ElapsedMilliseconds;
@@ -165,7 +165,7 @@ namespace Auxel
                     fresh = playNew || themeNew && act == null; if (playNew) { act = t = play; actMs = playMs; actFrom = clock; actEnd = 0; GreetClock.Run(1 << 30); playNew = false; } else if (fresh) { t = theme; themeNew = false; }
                 }
                 if (leaving && (over || Late || port == null || asleep || dark)) break;
-                lock (gate) { doReset = deep = reset; reset = false; fl = flip; br = bright; cfg = portCfg; }
+                lock (gate) { doReset = deep = reset; reset = false; fl = flip; br = CureLeft > 0 ? Math.Min(bright, CureLight) : bright; cfg = portCfg; }
                 try
                 {
                     if (fresh)
@@ -190,7 +190,7 @@ namespace Auxel
                     }
                     var job = chipJob; if (job != null && port != null) { chipJob = null; job(); if (port == null || drop) continue; if (again) { again = false; sentOri = -1; sentBright = -1; } }
                     if (doReset) { State = LinkState.Searching; string n = Detail; Detail = L.T("Ekran się restartuje…"); Restart(sim != null ? n : port.PortName, deep); nextTry = sw.ElapsedMilliseconds + 3000; continue; }
-                    if (asleep || dark)
+                    if (asleep || dark && CureLeft == 0)
                     {
                         if (!sentAsleep) { Cmd(OFF, 0); sentAsleep = true; }
                         wake.WaitOne(1000); continue;
@@ -202,7 +202,7 @@ namespace Auxel
                     if (br != sentBright || sw.ElapsedMilliseconds > beat) { Cmd(BRIGHT, 255 - br * 255 / 100); sentBright = br; beat = sw.ElapsedMilliseconds + 5000; }
 
                     long t0 = sw.ElapsedMilliseconds;
-                    lock (Renderer.Gdi) { rend.Draw(g, t, Sample ?? data); g.Flush(); To565(bmp, frame); }
+                    lock (Renderer.Gdi) { rend.Draw(g, t, Sample ?? data); g.Flush(); To565(bmp, frame); } int phase = Overlay(frame, t.Width, t.Height) ? CureLeft > 0 ? CureStep + 1 : -1 : 0; if (phase != lastPhase) { lastPhase = phase; jump = true; }
                     bool moving = animated || rend.NextMs <= 170; int cost = Cost;
                     var rects = Diff.Find(frame, shown, t.Width, t.Height, cost, animated);
                     if (animated && rects.Count == 0) rects = Diff.Find(frame, shown, t.Width, t.Height, cost);
@@ -250,11 +250,11 @@ namespace Auxel
                     }
                     if (testWanted) { testWanted = false; RunTest(frame, t.Width, t.Height, sw); shown = null; continue; }
                     if (left) continue; if (act != null && actEnd == 0) { actEnd = sw.ElapsedMilliseconds + actMs; GreetClock.Run(actMs); }
-                    if (total < Rate * .3) Glitch(rend, bmp, g, t, frame, sw);
+                    if (total < Rate * .3 && phase == 0) Glitch(rend, bmp, g, t, frame, sw);
                     int used = (int)(sw.ElapsedMilliseconds - t0);
                     // animacja tak szybko, jak pozwala łącze (do 20 klatek/s), reszta raz na sekundę tuż po zmianie sekundy
                     int wait = animated ? Math.Max(5, 50 - used) : Math.Min(1010 - DateTime.Now.Millisecond, Math.Max(5, rend.NextMs - (rend.NextMs <= 100 ? used : 0)));
-                    if (act != null) wait = Math.Min(wait, Math.Max(5, (int)Math.Min(120, actEnd - sw.ElapsedMilliseconds)));
+                    if (phase > 0) wait = 200; if (act != null) wait = Math.Min(wait, Math.Max(5, (int)Math.Min(120, actEnd - sw.ElapsedMilliseconds)));
                     wake.WaitOne(wait);
                 }
                 catch (Exception e)
@@ -494,15 +494,17 @@ namespace Auxel
             for (int o = 0; o < n; o += chunk) Write(buf, o, Math.Min(chunk, n - o));
         }
 
-        static int[] line = new int[0];
+        [ThreadStatic] static int[] line; // wzory liczy też okno ustawień
         public static void To565(Bitmap b, ushort[] f)
         {
             int w = b.Width, h = b.Height;
             var d = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb);
-            if (line.Length < w) line = new int[w];
+            if (line == null || line.Length < w) line = new int[w];
+            var map = dye;
             for (int y = 0; y < h; y++)
             {
                 Marshal.Copy(new IntPtr(d.Scan0.ToInt64() + (long)y * d.Stride), line, 0, w);
+                if (map != null) { for (int x = 0, o = y * w; x < w; x++) { int c = line[x]; f[o + x] = map[c >> 6 & 0x3F000 | c >> 4 & 0xFC0 | c >> 2 & 0x3F]; } continue; }
                 for (int x = 0, o = y * w; x < w; x++) { int c = line[x]; f[o + x] = (ushort)(((c >> 8) & 0xF800) | ((c >> 5) & 0x7E0) | ((c >> 3) & 0x1F)); }
             }
             b.UnlockBits(d);
