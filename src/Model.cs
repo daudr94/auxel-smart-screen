@@ -283,7 +283,7 @@ namespace Auxel
         /// Obrazki z dysku idą do pliku razem z motywem. Foldery ze zdjęciami nie, bo mogą być ogromne.
         public static void PackPics(Theme t)
         {
-            t.Pics = new List<Blob>(); Func<string, string> add = p => { if (string.IsNullOrEmpty(p) || p == Builtin.Logo || !System.IO.File.Exists(p) || new FileInfo(p).Length > 20 << 20) return p; string n = "plik:" + System.IO.Path.GetFileName(p); if (!t.Pics.Any(x => x.Name == n)) t.Pics.Add(new Blob { Name = n, Data = System.IO.File.ReadAllBytes(p) }); return n; };
+            t.Pics = new List<Blob>(); Func<string, string> add = p => { if (string.IsNullOrEmpty(p) || Builtin.Inner(p) || !System.IO.File.Exists(p) || new FileInfo(p).Length > 20 << 20) return p; string n = "plik:" + System.IO.Path.GetFileName(p); if (!t.Pics.Any(x => x.Name == n)) t.Pics.Add(new Blob { Name = n, Data = System.IO.File.ReadAllBytes(p) }); return n; };
             t.BackImage = add(t.BackImage); foreach (var e in t.Items) e.Path = add(e.Path);
         }
         public static void UnpackPics(Theme t)

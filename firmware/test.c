@@ -42,7 +42,7 @@ int main(int c,char**v){
     probe=0;printf("krotkie zderzenia w czasie prob: %ld\n",clash);if(!found||cf[2]!=sW||cf[3]!=sR||cf[4]!=sC||cf[5]!=sD||cf[6]!=sT)fault("zla mapa");
     c6(6,0,0,0,0,211);a=rd(d);if(d[4]!=1)fault("start wyswietlacza");printf("wyswietlacz: wlaczony=%d format=%02X inwersja=%d\n",on,colmod,inv);
     c6(5,0,0,0,0,211);a=rd(d);if(d[4]!=1||memcmp(DF,cf,124))fault("zapis ustawien");
-    norst=1;idle8=1;c6(6,0,0,0,0,211);a=rd(d);if(d[4]!=1||idle8||!on)fault("zostal tryb 8 kolorow");norst=0;c6(69,69,69,69,69,69);a=rd(d);if(a!=6||d[2]!=69||d[4]!=5||d[5]!=1)fault("powitanie");
+    norst=1;idle8=1;c6(6,0,0,0,0,211);a=rd(d);if(d[4]!=1||idle8||!on)fault("zostal tryb 8 kolorow");norst=0;c6(69,69,69,69,69,69);a=rd(d);if(a!=6||d[2]!=69||d[4]!=6||d[5]!=1)fault("powitanie");
     // restart: teraz ma wstac sam
     hdr(0,0,0,0,101);runto(cy+24000*600);if(!restarts||!on)fault("po restarcie nie wstal");busreset();ctrl(0,5,9,0,0,0);ctrl(0,9,1,0,0,0);
     u8 o[16]={0,0,0,0,0,121,102,480>>8,480&255,320>>8,320&255};wr(o,16);if(madctl!=0x28)runto(cy+48000);
@@ -63,6 +63,6 @@ int main(int c,char**v){
     for(int i=0;i<300;i++){u8 z[64];for(int k=0;k<64;k++){do z[k]=rand();while(z[k]==101||z[k]==211||z[k]==121||z[k]==108);}wr(z,1+rand()%64);}runto(cy+24000*400);wr(o,16);runto(cy+48000);img(0,5,5,10,10,px,0);if(cmp(px,5,5,10,10)){puts("nie wstal po smieciach");faults++;}
     wr(o,16);runto(cy+48000);c6(0,0,0,0,0,103);runto(cy+24000*200);int nz=0;for(int j=0;j<320;j++)for(int i=0;i<480;i++)nz+=fb[j][i]!=0;if(nz){printf("czarny: %d\n",nz);faults++;}
     c6(110>>2,(110&3)<<6,0,0,0,110);runto(cy+24000);printf("podswietlenie: %d\n",S[0x9B]);
-    runto(cy+24000ull*11000);printf("potwierdzona wersja %d, licznik %d\n",DF[125],DF[124]);if(DF[125]!=5||DF[124])fault("brak potwierdzenia");
+    runto(cy+24000ull*11000);printf("potwierdzona wersja %d, licznik %d\n",DF[125],DF[124]);if(DF[125]!=6||DF[124])fault("brak potwierdzenia");
     c6(7,'B','O','O',0,211);runto(cy+24000*200);printf("tryb wgrywania z programu: %s\n",boot==1?"tak":"NIE");if(boot!=1)faults++;
     printf("niebezpieczne chwile: %ld, zgubione przelaczenia: %ld\n",hazards,lost);printf("BLEDOW: %ld, stos do %02X\n",faults,0);return faults!=0;}

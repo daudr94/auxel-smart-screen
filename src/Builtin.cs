@@ -68,7 +68,8 @@ namespace Auxel
         static Element Blocks(int x, int y, int w, int h, string src, string col, int n, int warn, string bad) { var e = B(x, y, w, h, src, col, NT, warn); e.WarnColor = bad; e.Segments = n; e.Cut = true; return e; }
         static Element Glitch(Element e) { e.Fx = 3; e.Seconds = 8; return e; }
 
-        public const string Logo = "auxel:logo.png"; // obrazek wbudowany w program
+        public const string Logo = "auxel:logo.png", Word = "auxel:napis.png"; // obrazki wbudowane w program
+        public static bool Inner(string p) { return p == Logo || p == Word; }
         public const string Hello = "powitanie", Bye = "pozegnanie";
         static Theme Kokpit()
         {

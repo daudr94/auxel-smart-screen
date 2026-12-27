@@ -71,9 +71,9 @@ namespace Auxel
 
     class Logo : Ctl
     {
-        static Image img; protected override void OnPaint(PaintEventArgs e)
+        readonly string file; Image img; public Logo(string f) { file = f; } protected override void Dispose(bool d) { if (d && img != null) img.Dispose(); img = null; base.Dispose(d); } protected override void OnPaint(PaintEventArgs e)
         {
-            Ui.Quality(e.Graphics); if (img == null) using (var s = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png")) using (var t = Image.FromStream(s)) img = new Bitmap(t);
+            Ui.Quality(e.Graphics); if (img == null) using (var s = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(file)) using (var t = Image.FromStream(s)) img = new Bitmap(t);
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic; e.Graphics.DrawImage(img, new Rectangle(0, 0, Width, Height));
         }
     }
@@ -309,7 +309,7 @@ namespace Auxel
 
         void AboutPage()
         {
-            int top = y; Put(new Logo(), U(52), 0, U(52)); y = top + U(2); Put(new Lbl("Auxel " + Updater.Short(Updater.Mine), 18, true) { Tint = Ui.Ink }, U(24), U(68), U(Inner - 68)); y += U(26); Put(new Lbl(L.T("Motywy, odczyty i powiadomienia na małym ekranie USB."), 14), U(22), U(68), U(Inner - 68)); y = top + U(62);
+            int top = y; Put(new Logo("logo.png"), U(54), 0, U(54)); y = top + U(6); Put(new Logo("napis.png"), U(18), U(72), U(119)); y = top + U(3); Put(new Lbl(Updater.Short(Updater.Mine), 18, true) { Tint = Ui.Ink }, U(24), U(204), U(Inner - 204)); y += U(27); Put(new Lbl(L.T("Motywy, odczyty i powiadomienia na małym ekranie USB."), 14), U(22), U(72), U(Inner - 72)); y = top + U(64);
             Head(L.T("Aktualizacje")); var ver = new Lbl("", 14); Btn chk = null; chk = new Btn(L.T("Sprawdź teraz"), () => { ver.Text = L.T("Sprawdzam…"); app.CheckUpdate(true, m => { if (!ver.IsDisposed) ver.Text = m == "" ? L.T("Jest nowa wersja.") : m; }); });
             Switch(L.T("Sprawdzaj nowe wersje automatycznie"), app.Cfg.AutoUpdate, v => { app.Cfg.AutoUpdate = v; Store.Save(app.Cfg); }); Put(chk, U(34), 0, U(150)); Put(ver, U(34), U(162), U(Inner - 162)); y += U(42);
             Head(L.T("Uruchamianie")); Toggle t = null; t = new Toggle(L.T("Uruchamiaj razem z Windows"), App.AutoStart, v => { if (!App.SetAutoStart(v)) { MessageBox.Show(this, L.T("Nie udało się zmienić tego ustawienia. Uruchom program jako administrator i spróbuj ponownie."), "Auxel"); t.On = App.AutoStart; t.Invalidate(); } }); Put(t, U(32)); y += U(38);
@@ -326,7 +326,8 @@ namespace Auxel
             if (!k.Own) Note(L.T("Fabryczny program możesz zastąpić naszym. Jest dużo szybszy, ale zmiana jest nieodwracalna i robisz ją na własne ryzyko. Najpierw przeczytaj opis."));
             Btns(new Btn(L.T("Własny program ekranu…"), Firmware) { Primary = Older }, k.Own ? new Btn(L.T("Rozpoznaj wyświetlacz"), () => k.Relearn()) : new Btn(L.T("Sprawdź program"), () => k.Check()));
             if (!k.Own || !k.Fast) return;
-            if (k.ChipVer < 5) Note(L.T("Program numer 5 dodaje: szybszą zmianę obrazu, gaśnięcie bez komputera, logo zaraz po włączeniu prądu i płynną jasność."));
+            if (k.ChipVer == 5) Note(L.T("Program numer 6 ma tylko nowe logo po włączeniu prądu. Poza tym działa tak samo."));
+            if (k.ChipVer < 5) Note(L.T("Nowy program dodaje: szybszą zmianę obrazu, gaśnięcie bez komputera, logo zaraz po włączeniu prądu i płynną jasność."));
             else
             {
                 var c = app.Cfg; Action keep = () => { k.Habits(c.ChipDim, c.ChipLogo, c.ChipFade); Store.Save(c); }; Head(L.T("Co ekran robi sam")); Btn dim = null; Func<int, string> say = v => v == 0 ? L.T("Nigdy") : v < 6 ? v * 10 + L.T(" s") : v / 6 + L.T(" min");

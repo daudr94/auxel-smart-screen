@@ -1,7 +1,7 @@
 #!/bin/bash
 # Kompilacja: Linux z Monem (apt install mono-complete). Biblioteki w lib/, czcionki w fonts/.
 cd "$(dirname "$0")"; OUT="${1:-Auxel}" # nazwa pliku i programu; "Ekranik" tylko dla wersji przejściowej
-R=""; for f in fonts/*.ttf lib/*.dll sterownik/*.exe emoji/emoji.bin jezyki/jezyki.tsv fps/PresentMon.exe logo/logo.png auxel.ico; do R="$R -res:$f,$(basename $f)"; done
+R=""; for f in fonts/*.ttf lib/*.dll sterownik/*.exe emoji/emoji.bin jezyki/jezyki.tsv fps/PresentMon.exe logo/logo.png logo/napis.png auxel.ico; do R="$R -res:$f,$(basename $f)"; done
 # Biblioteki wzorcowe .NET Framework 4.7.2: te same miejsca typów co w Windows (zwykłe biblioteki Mono różnią się).
 R="$R -res:firmware/auxel-ekran.hex,auxel-ekran.hex -res:firmware/auxel-ekran-awaryjny.hex,auxel-ekran-awaryjny.hex"
 A=/usr/lib/mono/4.7.2-api

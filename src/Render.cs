@@ -206,7 +206,7 @@ namespace Auxel
             if (pics.Count > 6) { foreach (var o in pics.Values) if (o != null) o.Free(); pics.Clear(); }
             try
             {
-                var raw = file == Builtin.Logo ? Inside("logo.png") : File.ReadAllBytes(file); // plik na dysku nie zostaje zablokowany
+                var raw = Builtin.Inner(file) ? Inside(file.Substring(6)) : File.ReadAllBytes(file); // plik na dysku nie zostaje zablokowany
                 if (IsAnimated(file)) { var gif = new Gif(raw); p = new Pic { Anim = gif, Img = gif.Image }; }
                 else
                 {
@@ -242,7 +242,7 @@ namespace Auxel
 
         string Pick(string path, int seconds)
         {
-            if (path == Builtin.Logo) return path;
+            if (Builtin.Inner(path)) return path;
             if (!Directory.Exists(path)) return path;
             Dir d;
             if (!dirs.TryGetValue(path, out d) || (DateTime.UtcNow - d.Read).TotalSeconds > 60)

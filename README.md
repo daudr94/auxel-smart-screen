@@ -1,4 +1,4 @@
-<img src="logo/auxel.png" width="112" alt="Auxel logo">
+<img src="logo/auxel.png" width="96" alt="Auxel logo">
 
 # Auxel
 

@@ -18,7 +18,7 @@ __xdata __at(0x0040) uint8_t e1[64];
 __xdata __at(0x0100) uint8_t out[128];   // dwie paczki od komputera na zmiane
 __xdata __at(0x0180) uint8_t in[128];    // odpowiedz, dwa razy ta sama tresc
 __xdata __at(0x0200) uint8_t pk[64];
-#define VER 5
+#define VER 6
 // Komorki poza suma kontrolna ustawien: ile razy nowy program probowal ruszyc i ktora wersja potwierdzila, ze dziala.
 #define TRY 124
 #define GOOD 125

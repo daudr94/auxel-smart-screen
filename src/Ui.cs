@@ -13,8 +13,8 @@ namespace Auxel
     {
         public static float S = 1;
         public static int U(int v) { return (int)Math.Round(v * S); }
-        public static readonly Color Bg = Hex(0x1A1C1F), Side = Hex(0x212428), Field = Hex(0x2C3035), Hover = Hex(0x383D44), Line = Hex(0x33383E),
-            Ink = Hex(0xECEEF0), Dim = Hex(0xA3ABB4), Acc = Hex(0xFF8A5C), AccInk = Hex(0x25120A), Good = Hex(0x7BD3A0), Bad = Hex(0xFFB45E);
+        public static readonly Color Bg = Hex(0x161922), Side = Hex(0x1B1F2A), Field = Hex(0x272C3A), Hover = Hex(0x343A4B), Line = Hex(0x2D3342),
+            Ink = Hex(0xF6F1EA), Dim = Hex(0xA6ABBA), Acc = Hex(0xFFB994), AccInk = Hex(0x11131A), Good = Hex(0x7BD3A0), Bad = Hex(0xFF7D73);
         static Color Hex(int c) { return Color.FromArgb(255, Color.FromArgb(c)); }
         public static Font F(float px, bool strong = false) { return Fonts.Get(L.Chinese ? strong ? Fonts.Cjk + "|b" : Fonts.Cjk : strong ? "Barlow Bold" : "Barlow", (float)Math.Round(px * S)); }
         public static void Quality(Graphics g) { Auxel.Renderer.NeedLock(); g.SmoothingMode = SmoothingMode.AntiAlias; g.TextRenderingHint = TextRenderingHint.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.Half; }
