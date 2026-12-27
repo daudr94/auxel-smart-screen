@@ -8,7 +8,7 @@ using System.Xml.Serialization;
 
 namespace Auxel
 {
-    public enum Kind { Text, Value, Bar, Ring, Chart, Clock, WeatherIcon, Calendar, Cover, Picture, Panel, Notify, Gauge, Spectrum, Pet }
+    public enum Kind { Text, Value, Bar, Ring, Chart, Clock, WeatherIcon, Calendar, Cover, Picture, Panel, Notify, Gauge, Spectrum, Pet, City }
 
     public class Element
     {

@@ -36,7 +36,7 @@ namespace Auxel
 
         public LiveData(Settings s)
         {
-            lat = s.Lat; lon = s.Lon; city = s.City;
+            lat = Renderer.Lat = s.Lat; lon = Renderer.Lon = s.Lon; city = s.City;
             fast = new Thread(Fast) { IsBackground = true, Name = "czujniki", Priority = ThreadPriority.BelowNormal };
             slow = new Thread(Slow) { IsBackground = true, Name = "muzyka i pogoda", Priority = ThreadPriority.BelowNormal };
         }
@@ -64,6 +64,7 @@ namespace Auxel
                 {
                     case Kind.Value: case Kind.Bar: case Kind.Ring: case Kind.Gauge: n.Add(e.Source ?? ""); break;
                     case Kind.Chart: n.Add(e.Source ?? ""); if (!string.IsNullOrEmpty(e.Source2)) n.Add(e.Source2); if (!string.IsNullOrEmpty(e.Source3)) n.Add(e.Source3); break;
+                    case Kind.City: foreach (var q in Renderer.CityNeeds(e)) if (q != "") n.Add(q); break;
                     case Kind.Pet: foreach (var q in Renderer.PetNeeds(e)) n.Add(q); break;
                     case Kind.WeatherIcon: n.Add("weather.temp"); break;
                     case Kind.Spectrum: if (string.IsNullOrEmpty(e.Hear)) n.Add("music.title"); break; // trzeba wiedzieć, który program gra

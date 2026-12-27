@@ -11,7 +11,7 @@ namespace Auxel
     /// Klocek: kilka elementów, które razem coś pokazują. Po wstawieniu to zwykłe elementy w jednej grupie.
     public class Part
     {
-        public string Name, Cat, File, From; public bool Scenery; Kind? just; Rectangle area; int row; Theme own; string font;
+        public string Name, Cat, File, From; public bool Scenery; Kind? just; int look = -1; Rectangle area; int row; Theme own; string font;
         public static readonly string[] Cats = { "Czas i pogoda", "Podzespoły", "Gry", "Muzyka", "Wiadomości", "Tła i ozdoby", "Moje klocki" };
         public string Title { get { return own != null ? Name : L.T(Name) + (From == null ? "" : " · " + L.T(From)); } }
 
@@ -20,13 +20,14 @@ namespace Auxel
         static Part L3(string cat, string name, string theme, int row) { return new Part { Cat = cat, Name = name, From = "Auxel", File = theme, row = row, area = new Rectangle(0, 0, 480, 320) }; }
         static Part S(string name, string from, string theme) { return new Part { Cat = Cats[5], Name = name, From = from, File = theme, Scenery = true }; }
         static Part Pet(string name, string theme) { return new Part { Cat = Cats[5], Name = name, From = "Piksele", File = theme, just = Kind.Pet, area = new Rectangle(0, 0, 480, 320) }; }
+        static Part View(string cat, string name, string theme, int look) { return new Part { Cat = cat, Name = name, From = "Miasto", File = theme, just = Kind.City, look = look, Scenery = cat == Cats[5], area = new Rectangle(0, 0, 480, 320) }; }
         static List<Part> stock;
         /// Klocki wycięte z gotowych motywów, więc zawsze wyglądają dokładnie tak jak tam.
         public static List<Part> Stock
         {
             get
             {
-                if (stock != null) return stock; const string O = "Piksele", X = "Auxel", N = "Neon", G = "Szkło", T = "Terminal", F = "Synthwave", Z = "Zegary", M = "Prosty"; string a = Cats[0], b = Cats[1], c = Cats[2], d = Cats[3], e = Cats[4];
+                if (stock != null) return stock; const string Mi = "Miasto", O = "Piksele", X = "Auxel", N = "Neon", G = "Szkło", T = "Terminal", F = "Synthwave", Z = "Zegary", M = "Prosty"; string a = Cats[0], b = Cats[1], c = Cats[2], d = Cats[3], e = Cats[4];
                 return stock = new List<Part>
                 {
                     P(a, "Zegar z datą", X, "auxel", 88, 0, 304, 132), P(a, "Pogoda teraz", X, "auxel-pogoda", 116, 0, 282, 140), P(a, "Prognoza na 3 dni", X, "auxel-pogoda", 58, 176, 362, 130), L3(b, "Procesor", "auxel-gra", 2), L3(b, "Karta graficzna", "auxel-gra", 1), L3(b, "RAM", "auxel-gra", 3), P(e, "Trzy aplikacje", X, "auxel-wiadomosc", 64, 142, 352, 166), P(b, "Procesor i karta obok siebie", X, "auxel", 10, 116, 460, 194), P(b, "Pobieranie i wysyłanie", X, "auxel", 120, 260, 242, 48), P(c, "FPS", X, "auxel-gra", 8, 0, 460, 110), P(d, "Teraz gra", X, "auxel-muzyka", 12, 10, 456, 172), P(d, "Widmo dźwięku", X, "auxel-muzyka", 114, 226, 354, 84),
@@ -41,14 +42,16 @@ namespace Auxel
                     P(d, "Teraz gra", N, "neon-muzyka", 12, 12, 456, 166), P(d, "Teraz gra", G, "szklo-muzyka", 14, 14, 452, 204), P(d, "Teraz gra", T, "terminal-muzyka", 18, 50, 446, 72), P(d, "Teraz gra", F, "fala-muzyka", 14, 14, 454, 184), P(d, "Teraz gra", Z, "zegary-muzyka", 6, 6, 466, 224), P(d, "Teraz gra", M, "plyta", 22, 22, 438, 200),
                     P(d, "Widmo dźwięku", N, "neon-muzyka", 12, 222, 456, 88), P(d, "Widmo dźwięku", G, "szklo-muzyka", 14, 228, 316, 78), P(d, "Widmo dźwięku", T, "terminal-muzyka", 18, 128, 444, 120), P(d, "Widmo dźwięku", F, "fala-muzyka", 14, 212, 452, 100), P(d, "Widmo dźwięku", Z, "zegary-muzyka", 8, 238, 464, 74),
                     P(e, "Trzy aplikacje", N, "neon-wiadomosc", 12, 72, 456, 190), P(e, "Trzy aplikacje", G, "szklo-wiadomosc", 14, 62, 452, 242), P(e, "Trzy aplikacje", T, "terminal-wiadomosc", 18, 52, 444, 224), P(e, "Trzy aplikacje", F, "fala-wiadomosc", 14, 62, 452, 218), P(e, "Trzy aplikacje", Z, "zegary-wiadomosc", 12, 82, 456, 224),
+                    P(a, "Zegar z datą", Mi, "miasto", 10, 0, 240, 108), P(a, "Pogoda teraz", Mi, "miasto", 334, 6, 146, 62), P(a, "Prognoza na 3 dni", Mi, "miasto-pogoda", 268, 10, 204, 304), P(b, "Procesor", Mi, "miasto", 12, 240, 146, 76), P(b, "Karta graficzna", Mi, "miasto", 170, 240, 146, 76), P(b, "RAM", Mi, "miasto", 328, 240, 146, 76), P(c, "FPS", Mi, "miasto-gra", 10, -8, 226, 112), P(d, "Teraz gra", Mi, "miasto-muzyka", 12, 8, 460, 170), View(d, "Wieżowce grające z muzyką", "miasto-muzyka", 2), P(e, "Trzy aplikacje", Mi, "miasto-wiadomosc", 4, 84, 474, 232),
+                    View(Cats[5], "Panorama miasta", "miasto", 0), View(Cats[5], "Autostrada", "miasto-gra", 1), View(Cats[5], "Miasto z lotu ptaka", "miasto-pogoda", 3), View(Cats[5], "Ściana budynku", "miasto-wiadomosc", 5),
                     P(a, "Zegar z datą", O, "piksele", 10, 2, 274, 120), P(a, "Pogoda teraz", O, "piksele-pogoda", 10, 0, 290, 160), P(a, "Prognoza na 3 dni", O, "piksele-pogoda", 10, 208, 462, 106), P(b, "Procesor", O, "piksele", 14, 216, 456, 34), P(b, "Karta graficzna", O, "piksele", 14, 250, 456, 34), P(b, "RAM", O, "piksele", 14, 284, 456, 34), P(c, "FPS", O, "piksele-gra", 10, -4, 260, 140), P(d, "Teraz gra", O, "piksele-muzyka", 10, 10, 462, 184), P(d, "Widmo dźwięku", O, "piksele-muzyka", 10, 208, 460, 104), P(e, "Trzy aplikacje", O, "piksele-wiadomosc", 10, 136, 460, 178), Pet("Stworek w krajobrazie", "piksele"), Pet("Stworek na drodze", "piksele-wiadomosc"), Pet("Stworek", "piksele-muzyka"),
                     S("Zachód słońca i siatka", F, "fala"), S("Płynąca siatka", F, "fala-gra"), S("Ramka i linie kineskopu", T, "terminal"), S("Kolorowe światła", G, "szklo"), P(Cats[5], "Szklana karta", G, "szklo-wiadomosc", 12, 62, 456, 78), P(Cats[5], "Pasy ostrzegawcze", N, "neon", 12, 148, 456, 8), P(Cats[5], "Kontrolka przegrzania", N, "neon", 328, 4, 142, 22)
                 };
             }
         }
         /// Style kreatora i czcionka, której używają, gdy klocek pochodzi z innego stylu.
-        public static readonly string[] Styles = { "Auxel", "Neon", "Szkło", "Terminal", "Synthwave", "Zegary", "Prosty", "Piksele" }; public static readonly string[] StyleTheme = { "auxel", "neon", "szklo", "terminal", "fala", "zegary", "noc", "piksele" };
-        static readonly string[] fonts = { "Saira", "Chakra Petch", "Barlow", "Plex Mono", "Chakra Petch", "Barlow Condensed", "Barlow", "Pixel" };
+        public static readonly string[] Styles = { "Auxel", "Neon", "Szkło", "Terminal", "Synthwave", "Zegary", "Prosty", "Piksele", "Miasto" }; public static readonly string[] StyleTheme = { "auxel", "neon", "szklo", "terminal", "fala", "zegary", "noc", "piksele", "miasto" };
+        static readonly string[] fonts = { "Saira", "Chakra Petch", "Barlow", "Plex Mono", "Chakra Petch", "Barlow Condensed", "Barlow", "Pixel", "Barlow Condensed" };
         public static Part For(int style, string name) { var l = Stock.Where(p => p.Name == name).ToList(); var hit = l.FirstOrDefault(p => p.From == Styles[style]) ?? (name == "Zegar z datą" ? l.FirstOrDefault(p => p.From == "Zegary") ?? Stock.FirstOrDefault(p => p.Name == "Zegar klapkowy" && style == 5) : null); if (hit != null) return hit; hit = l.FirstOrDefault(); return hit == null ? null : new Part { Cat = hit.Cat, Name = hit.Name, From = hit.From, File = hit.File, area = hit.area, row = hit.row, font = fonts[style] }; }
 
         public static Part Mine(Theme t) { return new Part { Cat = Cats[6], Name = t.Name, File = t.Id, own = t }; }
@@ -56,13 +59,14 @@ namespace Auxel
         /// Świeże elementy klocka, od lewego górnego rogu. Ozdoby tła zostają na swoim miejscu.
         public List<Element> Make()
         {
-            var t = own ?? Builtin.Find(File); if (t == null) return new List<Element>(); var r = Rectangle.Inflate(area, 2, 2); var l = (own != null ? t.Items : t.Items.Where(e => Scenery ? e.Locked : !e.Locked && r.Contains(e.Rect) && (just == null || e.Kind == just) && (row == 0 || e.Group == row))).Select(e => e.Copy()).ToList();
+            var t = own ?? Builtin.Find(File); if (t == null) return new List<Element>(); var r = Rectangle.Inflate(area, 2, 2); var l = (own != null ? t.Items : t.Items.Where(e => Scenery && just == null ? e.Locked : !e.Locked && r.Contains(e.Rect) && (just == null || e.Kind == just && (look < 0 || e.Style == look)) && (row == 0 || e.Group == row))).Select(e => e.Copy()).ToList();
             if (row > 0 && Name == "RAM") foreach (var e in l) { if (e.Text == "VRAM") e.Text = "RAM"; if (e.Source == "gpu.vram") e.Source = "ram.load"; if (e.Source == "gpu.vramgb") e.Source = "ram.used"; }
             var road = row > 0 ? l.FirstOrDefault(e => e.Bent) : null; if (road != null)
             {   // sam wiersz: krótsza noga i jedna szerokość, żeby trzy takie klocki pasowały do siebie
                 const int H = 60, Wide = 330; int dx = (road.H - H) * road.Bend / 100, cut = road.W - Wide; foreach (var e in l) if (e != road) e.X -= e.Align == 0 ? dx : cut; road.H = H; road.W = Wide;
             }
             if (From == "Piksele" && Cat == Cats[1] && l.Count > 0) { var q = Rectangle.Inflate(Arrange.Around(l), 8, 6); l.Insert(0, new Element { Kind = Kind.Panel, X = q.X, Y = q.Y, W = q.Width, H = q.Height, Color = Builtin.Families[6][0][0], Radius = 8, Stair = true, Link = "Color:3" }); } // jasne napisy potrzebują ciemnej tablicy
+            if (just == Kind.City && Scenery) foreach (var e in l) e.Locked = true;
             if (just == Kind.Pet) foreach (var e in l) if (e.Mood == 4) { e.Mood = 0; e.Source = "cpu.load"; e.W = 240; }
             if (!Scenery && l.Count > 0) { var b = Arrange.Around(l); foreach (var e in l) { e.X -= b.X; e.Y -= b.Y; e.Locked = false; } }
             if (font != null) foreach (var e in l) if (e.Kind == Kind.Text || e.Kind == Kind.Value) { bool bold = e.Font.Contains("Bold") || e.Font.Contains("Strong"); e.Font = font == "Plex Mono" || font == "DM Serif" ? font : bold ? font + " Bold" : font; } return l;

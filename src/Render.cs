@@ -127,7 +127,7 @@ namespace Auxel
         {
             lock (Gdi)
             {
-                foreach (var p in pics.Values) if (p != null) p.Free();
+                CityForget(); foreach (var p in pics.Values) if (p != null) p.Free();
                 pics.Clear();
                 if (back != null) back.Dispose();
                 if (layer != null) layer.Dispose();
@@ -630,7 +630,7 @@ namespace Auxel
                 case Kind.Ring: case Kind.Gauge: RingOrGauge(g, e, d); break;
                 case Kind.Spectrum: Spectrum(g, e, d, c, c2); break;
 
-                case Kind.Pet: Pet(g, e, d); break;
+                case Kind.Pet: Pet(g, e, d); break; case Kind.City: City(g, e, d); break;
 
                 case Kind.Chart: Chart(g, e, d, c, c2); break;
                 case Kind.Clock: Clock(g, e, d.Now, c, c2); break;
@@ -682,8 +682,8 @@ namespace Auxel
             bool tile = e.Sender && e.Style == 1, room = !tile && e.Sender && e.W > e.H * 1.5f, wide = tile || room && (count > 0 || Editing); float s = Math.Min(e.W, e.H), pad = room ? s * .14f : s * .1f; Func<Color, Color> F = q => Col.Alpha(q, (int)(q.A * dim));
             var ic = room ? new RectangleF(e.X + pad, e.Y + (e.H - s) / 2 + pad, s - 2 * pad, s - 2 * pad) : new RectangleF(e.X + (e.W - s) / 2f, e.Y + (e.H - s) / 2f + pad, s - pad, s - pad);
             if (tile) { s = Math.Min(e.W, e.H * .62f); pad = s * .12f; ic = new RectangleF(e.X + (e.W - s) / 2 + pad, e.Y + pad * 1.3f, s - 2 * pad, s - 2 * pad); }
+            Image img = null; if (!string.IsNullOrEmpty(e.Path)) { var q = Load(e.Path); if (q != null) img = q.Img; } if (img == null && Builtin.AppIcon(e.Source) != null) { var q = Load(Builtin.AppIcon(e.Source)); if (q != null) img = q.Img; } if (img == null) img = a.Icon; if (e.Style == 2 && e.Sender) { NeonSign(g, e, a, count, from, img, visible ? 1 : .35f, d is DemoData); return; }
             if (wide) using (var p = Shape(e.Rect, e)) using (var b = new SolidBrush(F(card))) g.FillPath(b, p);
-            Image img = null; if (!string.IsNullOrEmpty(e.Path)) { var q = Load(e.Path); if (q != null) img = q.Img; } if (img == null && Builtin.AppIcon(e.Source) != null) { var q = Load(Builtin.AppIcon(e.Source)); if (q != null) img = q.Img; } if (img == null) img = a.Icon;
             if (img != null)
                 using (var at = new ImageAttributes())
                 {

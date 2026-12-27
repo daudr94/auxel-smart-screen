@@ -52,6 +52,10 @@ The same six in the Neon style:
 
 ![Pixels set](obrazy/piksele.png)
 
+**City** turns your computer into a town. Three districts light their windows with the processor, graphics card and memory load, and turn red under heavy load. The sky follows the time of day and your local weather. In a game you drive a motorway that gets busier with the graphics card, music lights up the towers floor by floor, and messages arrive as neon signs:
+
+![City set](obrazy/miasto.png)
+
 Four more ready-made sets, each with six themes and four colour variants: Glass, Terminal, Synthwave and Gauges:
 
 ![Glass, Terminal, Synthwave and Gauges](obrazy/zestawy.png)
@@ -62,7 +66,7 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Music, not videos.** YouTube Music and other players show up on the screen, while YouTube videos, Shorts and Twitch in the browser are ignored. You can change this in Settings and correct a wrong guess with one click. YouTube Music can report the wrong song time; Auxel corrects the position by itself. Looking up the song length in Apple's catalogue is optional and off by default, because it sends the title and artist.
 
-**Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 99 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
+**Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 113 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
 
 **Install:** download `Auxel-….exe` from the [aktualizacja](aktualizacja) folder (`Ekranik-….exe` is only a bridge from older versions), close the vendor's app, and run the file. Windows may warn about an unknown publisher because the app has no paid signature. Later versions are found by the app, which asks before installing them.
 
@@ -97,6 +101,10 @@ Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Z
 **Piksele** wyglądają jak stara konsola w czterech odcieniach jednego koloru, a na ekranie mieszka stworek. Biegnie tym szybciej, im większe obciążenie, poci się, gdy karta graficzna jest gorąca, tańczy do muzyki, macha przy nowej wiadomości i śpi w nocy. Krajobraz zmienia się z pogodą. Stworka wstawisz też do własnego motywu i wybierzesz, na co reaguje.
 
 ![Piksele](obrazy/piksele.png)
+
+**Miasto** pokazuje komputer jako żywą panoramę. Trzy dzielnice zapalają okna wraz z obciążeniem procesora, karty graficznej i pamięci, a przy przeciążeniu świecą na czerwono. Niebo idzie za porą dnia i pogodą. W grze widać autostradę, na której ruch gęstnieje z obciążeniem karty, muzyka zapala wieżowce piętro po piętrze, a wiadomości to neonowe szyldy.
+
+![Miasto](obrazy/miasto.png)
 
 ## Instalacja
 

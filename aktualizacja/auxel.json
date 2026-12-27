@@ -1,9 +1,9 @@
 {
-  "wersja": "3.9.1.0",
-  "plik": "Auxel-3.9.1.0.exe",
-  "sha256": "e5a5fa8d3d5962de197da79f5270ff06ac528ca078c0f178e4d26b9a0914c640",
-  "rozmiar": 14011904,
-  "zmiany": "Piksele: nutki przy stworku nie ucinają się i unoszą się po obu stronach. Litery Z nad śpiącym stworkiem też mieszczą się na ekranie.",
-  "zmiany_en": "Pixels: the notes next to the creature are no longer cut off and rise on both sides. The Z letters above the sleeping creature fit on the screen too.",
-  "zmiany_zh": "像素：小家伙旁边的音符不再被截断，并在两侧上升。睡觉时的 Z 字母也能完整显示。"
+  "wersja": "3.10.0.0",
+  "plik": "Auxel-3.10.0.0.exe",
+  "sha256": "44c79a0b6350794aa5a24f532e9e8ff957b8744e2b33fbe9eb5e979845a839ed",
+  "rozmiar": 14062592,
+  "zmiany": "Nowy zestaw motywów Miasto: okna zapalają się z obciążeniem, niebo idzie za porą dnia i pogodą, w grze autostrada gęstnieje z obciążeniem karty, muzyka zapala wieżowce, a wiadomości to neonowe szyldy. Widoki miasta i szyldy wstawisz też do własnego motywu.",
+  "zmiany_en": "New City theme set: windows light up with the load, the sky follows the time of day and weather, a motorway gets busier with the graphics card in games, music lights up the towers and messages are neon signs. City views and signs also work in your own themes.",
+  "zmiany_zh": "新增“城市”主题组：窗户随负载亮起，天空随时间和天气变化，游戏时高速公路随显卡负载变拥挤，音乐点亮大楼，消息变成霓虹招牌。城市视图和招牌也可用于您自己的主题。"
 }
