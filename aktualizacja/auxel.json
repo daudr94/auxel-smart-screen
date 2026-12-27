@@ -1,9 +1,9 @@
 {
-  "wersja": "3.9.0.0",
-  "plik": "Auxel-3.9.0.0.exe",
-  "sha256": "167b2b2ecffb23dff5ab5621bc68b73d8009abcb9b538777b6e12bc3184f1089",
-  "rozmiar": 14011392,
-  "zmiany": "Nowy zestaw motywów Piksele: stara konsola i stworek, który biegnie z obciążeniem, poci się z gorąca, tańczy do muzyki, macha przy wiadomościach i śpi w nocy. Stworka wstawisz też do własnego motywu. Okładki, zdjęcia i ikony można zamienić na duże piksele.",
-  "zmiany_en": "New Pixels theme set: an old console and a creature that runs with the load, sweats in the heat, dances to music, waves at messages and sleeps at night. You can add it to your own theme too. Covers, photos and icons can turn into big pixels.",
-  "zmiany_zh": "新增“像素”主题组：老游戏机风格，小家伙会随负载奔跑、过热流汗、随音乐跳舞、收到消息时挥手、夜间睡觉。也可以放进您自己的主题。封面、照片和图标可变成大像素。"
+  "wersja": "3.9.1.0",
+  "plik": "Auxel-3.9.1.0.exe",
+  "sha256": "e5a5fa8d3d5962de197da79f5270ff06ac528ca078c0f178e4d26b9a0914c640",
+  "rozmiar": 14011904,
+  "zmiany": "Piksele: nutki przy stworku nie ucinają się i unoszą się po obu stronach. Litery Z nad śpiącym stworkiem też mieszczą się na ekranie.",
+  "zmiany_en": "Pixels: the notes next to the creature are no longer cut off and rise on both sides. The Z letters above the sleeping creature fit on the screen too.",
+  "zmiany_zh": "像素：小家伙旁边的音符不再被截断，并在两侧上升。睡觉时的 Z 字母也能完整显示。"
 }

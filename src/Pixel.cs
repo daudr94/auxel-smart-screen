@@ -79,7 +79,7 @@ namespace Auxel
             int go = decor || quiet ? (int)s.Way : 0; if (e.Style == 2) Land(px, w, h, feet, go, now, code, night, rain, snow, storm, decor); if (e.Style > 0) Ground(px, w, h, feet, go);
 
             // stworek
-            int room = Math.Max(0, w - 21), x = e.Align == 0 ? Math.Min(room, Math.Max(1, w / 12)) : e.Align == 1 ? room / 2 : e.Align == 2 ? Math.Max(0, room - w / 12) : (int)Math.Round(room * part), y = feet - 18; bool left = e.MoveBack; int jump = 0;
+            int room = Math.Max(0, w - (mood == 3 ? 20 : 21)), x = e.Align == 0 ? Math.Min(room, Math.Max(1, w / 12)) : e.Align == 1 ? room / 2 : e.Align == 2 ? Math.Max(0, room - w / 12) : (int)Math.Round(room * part), y = feet - 18; bool left = e.MoveBack; int jump = 0;
             if (mood == 2 && e.Style > 0 && (decor || quiet)) { int n = Ahead(go, x, w); if (n > -14 && n < 16) { double q = (n + 14) / 30.0; jump = (int)Math.Round(Math.Sin(q * Math.PI) * 9); } }
             int bob = mood == 2 && jump == 0 ? step % 2 : mood == 3 ? -(int)Math.Round(beat * 4) : mood == 5 || mood == 1 ? (quiet || now / 1100 % 2 == 0 ? 0 : 1) : 0; y += bob - jump; int[] sw = null; if (c[1].GetBrightness() > c[4].GetBrightness()) sw = new[] { 0, 4, 2, 3, 1, 5 };
             Action<string[], int, int> P = (art, ax, ay) => { int fw = art[0].Length; px.Art(art, left ? x + 20 - ax - fw : x + ax, y + ay, left, sw); };
@@ -92,8 +92,17 @@ namespace Auxel
             P(mood == 3 || mood == 4 ? Smile : heat ? Oh : Flat, mood == 3 || mood == 4 ? 8 : 9, down + 11);
             if (mood == 4) { int up = quiet || now / 180 % 2 == 0 ? 0 : 1; P(ArmUp, 18 + up, 6); } else if (mood == 3) { if (s.Pose % 2 == 0) P(ArmUp, 18, 7); else P(ArmUp, -1, 7); }
             if (heat && mood != 5) { long q = quiet ? 300 : now % 900; int fall = (int)(q / 180); px.Art(Drip, x + (left ? 21 : -1), y + 6 + fall, false, sw); px.Art(Drip, x + (left ? -1 : 20), y + 4 + (fall + 2) % 5, false, sw); wait = Math.Min(wait, 180); }
-            if (mood == 5) { int q = quiet ? 1 : (int)(now / 900 % 3); px.Art(Zed, x + 20, y + 3 - q); if (q > 0) px.Art(ZedBig, x + 24, y - 4 - q); }
-            if (mood == 3) { int q = quiet ? 1 : s.Pose % 3; px.Art(NoteArt, x + (q == 0 ? -7 : 22), y - (q == 1 ? 2 : 0)); if (q == 2) px.Art(NoteArt, x - 7, y - 4); }
+            if (mood == 5) { int q = quiet ? 1 : (int)(now / 900 % 3); int zx = Math.Min(x + 24, w - 4); px.Art(Zed, zx - 4, y + 3 - q); if (q > 0) px.Art(ZedBig, zx, y - 4 - q); }
+            if (mood == 3)
+            {
+                // nutki wznoszą się na zmianę po obu stronach i zawsze mieszczą się w ramce; gdy z boku nie ma miejsca, lecą po drugiej stronie
+                int lx = Math.Max(0, x - 7), rx = Math.Min(w - 5, x + 22), foot = feet - 18; bool canL = lx + 5 <= x - 1, canR = rx >= x + 20;
+                for (int i = 0; i < 2; i++)
+                {
+                    double q = quiet ? (i == 0 ? .45 : .8) : (now / 1800.0 + i * .5) % 1; bool l = i == 0; if (l && !canL) l = false; else if (!l && !canR) l = true; if (l ? !canL : !canR) continue;
+                    int up = Math.Max(0, foot + 8 - (int)(q * 15)), sway = (int)Math.Round(Math.Sin(q * 9 + i)); px.Art(NoteArt, Math.Max(0, Math.Min(w - 5, l ? Math.Min(x - 6, lx + Math.Max(0, sway)) : Math.Max(x + 21, rx - Math.Max(0, sway)))), up, false, sw);
+                }
+            }
             if (e.Style == 2 && mood != 5 && jump == 0) { if (snow) P(Scarf, 4, 14); if (rain) { for (int i = 0; i < 16; i++) px.Dot(left ? x : x + 20, y - 4 + i, 1); P(Shade, 5, -9); P(ArmDown, 18, 9); } }
             if (!quiet) { if (mood == 5 || mood == 1) wait = Math.Min(wait, blink ? 140 : 300); Next(Math.Max(Motion.Slow ? 250 : Motion.Frame, wait)); }
             px.Show(g, e.Rect, cell);

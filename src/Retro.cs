@@ -59,10 +59,10 @@ namespace Auxel
         static Theme ToyMusic(bool tall)
         {
             var t = Toy("piksele-muzyka", "Piksele: muzyka", tall); var i = t.Items;
-            i.Add(At(tall, Box(X1), 12, 12, 176, 176, 0, 12, 12, 176, 176, 0)); i.Add(At(tall, new Element { Kind = Kind.Cover, Pix = 4, Shades = true, Color = X1, Color2 = X2, Color3 = X3, Color4 = X4 }, 20, 20, 160, 160, 0, 20, 20, 160, 160, 0));
+            i.Add(At(tall, Box(X1), 12, 12, 176, 176, 0, 12, 12, 168, 168, 0)); i.Add(At(tall, new Element { Kind = Kind.Cover, Pix = 4, Shades = true, Color = X1, Color2 = X2, Color3 = X3, Color4 = X4 }, 20, 20, 160, 160, 0, 20, 20, 152, 152, 0));
             i.Add(At(tall, Xv("music.title", XB, X1), 204, 8, 264, 66, 32, 12, 196, 296, 66, 32)); i.Add(At(tall, Xv("music.artist", XN, X2), 204, 78, 264, 26, 24, 12, 264, 296, 26, 24));
             i.Add(At(tall, Xv("music.time", XN, X2), 204, 106, 130, 26, 24, 12, 298, 150, 26, 24)); i.Add(With(At(tall, new Element { Kind = Kind.Bar, Source = "music.progress", Color = X1, Color2 = X3, Segments = 12, Smooth = 300 }, 204, 136, 132, 16, 0, 12, 330, 296, 16, 0), e => { }));
-            i.Add(At(tall, Xv("time", XB, X1, tall ? 2 : 0), 204, 158, 132, 32, 32, 220, 294, 88, 32, 32)); i.Add(At(tall, Pal("", 0, 1, 4), 344, 104, 128, 96, 0, 188, 76, 132, 112, 0));
+            i.Add(At(tall, Xv("time", XB, X1, tall ? 2 : 0), 204, 158, 132, 32, 32, 220, 294, 88, 32, 32)); i.Add(At(tall, Pal("", 0, 1, 4), 342, 104, 138, 96, 0, 188, 76, 132, 112, 0));
             i.Add(At(tall, Box(X1, 0), 0, 200, 480, 120, 0, 0, 356, 320, 124, 0)); i.Add(With(Spec(0, 0, 9, 9, tall ? 20 : 30, 3, X3, "#00" + X1.Substring(1)), e => { e.MoveColor = X4; At(tall, e, 12, 210, 456, 100, 0, 10, 366, 300, 104, 0); })); return t;
         }
 
