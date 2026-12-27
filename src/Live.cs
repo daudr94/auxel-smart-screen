@@ -483,17 +483,21 @@ int coverPrint;
             catch (Exception e) { if (!listLog) Log.Add("Lista odtwarzaczy: " + (e.InnerException ?? e).Message); listLog = true; all.Clear(); apps.Clear(); plays.Clear(); if (cur != null) add(cur); }
             string now = null; try { if (cur != null) now = Get(cur, ts, "SourceAppUserModelId") as string; } catch { }
             lock (Seen) { foreach (var a in apps) if (a != "" && !Seen.ContainsKey(a)) Seen[a] = MusicText.App(a, h => { int p = Players.Find(h); return p > 0 ? Players.NameOf(p) : ""; }); }
+            Track spare = null; object spareProps = null; long tick = Renderer.Millis();
             foreach (int i in choice.Order(apps, plays, now, First, Skip, Renderer.Millis()))
                 try
                 {
                     var s = all[i]; var pr = Await(ts.GetMethod("TryGetMediaPropertiesAsync").Invoke(s, null), tp); var t = new Track { Title = Get(pr, tp, "Title") as string, Artist = MusicText.Artist(Get(pr, tp, "Artist") as string), App = apps[i], Playing = plays[i] }; if (string.IsNullOrEmpty(t.Title)) continue;
+                    var sort = Films.Mode == 2 ? Films.Sort.Music : gate.Look(t, Get(pr, tp, "Artist") as string, Get(pr, tp, "AlbumTitle") as string, () => Shape(Get(pr, tp, "Thumbnail")), tick);
+                    if (sort != Films.Sort.Music) { if (plays[i]) { var held = gate.Held(t.App, tick); if (held != null) { choice.Shown = held.App; return held; } } else gate.Drop(); if (sort == Films.Sort.Unknown || Films.Mode == 0) continue; if (spare != null) continue; }
                     var line = ts.GetMethod("GetTimelineProperties").Invoke(s, null); t.Len = ((TimeSpan)Get(line, tl, "EndTime")).TotalSeconds;
-                    t.Pos = where.Where(t.App + "|" + t.Title + "|" + t.Artist, ((TimeSpan)Get(line, tl, "Position")).TotalSeconds, ((DateTimeOffset)Get(line, tl, "LastUpdatedTime")).UtcDateTime, t.Playing, DateTime.UtcNow); props = pr; choice.Shown = t.App; return t;
+                    t.Pos = where.Where(t.App + "|" + t.Title + "|" + t.Artist, ((TimeSpan)Get(line, tl, "Position")).TotalSeconds, ((DateTimeOffset)Get(line, tl, "LastUpdatedTime")).UtcDateTime, t.Playing, DateTime.UtcNow); if (sort != Films.Sort.Music) { spare = t; spareProps = pr; continue; } if (spare != null && !t.Playing && spare.Playing) break; props = pr; choice.Shown = t.App; gate.Shown(t, tick); return t;
                 }
                 catch (Exception e) { if (i == 0 && all.Count == 1) throw; Log.Add("Odtwarzacz " + apps[i] + ": " + (e.InnerException ?? e).Message); }
+            if (spare != null) { props = spareProps; choice.Shown = spare.App; return spare; }
             props = null; return Skip.Contains(SpotifyApp) || all.Count > 0 ? null : FromSpotifyTitle(); // Spotify z wyłączonymi klawiszami multimedialnymi nie zgłasza się w Windows
         }
-        const string SpotifyApp = "Spotify.exe"; readonly MusicChoice choice = new MusicChoice(); readonly MusicClock where = new MusicClock(); bool listLog;
+        const string SpotifyApp = "Spotify.exe"; readonly MusicChoice choice = new MusicChoice(); readonly MusicClock where = new MusicClock(); readonly FilmGate gate = new FilmGate(); bool listLog;
         /// Wybór użytkownika: program z pierwszeństwem i programy pomijane. Seen: identyfikator i nazwa programów, które się zgłosiły.
         public static volatile string First = ""; public static volatile HashSet<string> Skip = new HashSet<string>(); public static readonly Dictionary<string, string> Seen = new Dictionary<string, string>();
 
@@ -504,17 +508,19 @@ int coverPrint;
             var thumb = Get(props, tp, "Thumbnail");
             return Picture(thumb);
         }
+        /// Wymiary okładki tak, jak przysłał ją odtwarzacz.
+        static Size Shape(object thumb) { if (thumb == null) return Size.Empty; try { using (var ms = Bytes(thumb)) using (var i = Image.FromStream(ms)) return i.Size; } catch (Exception e) { Log.Add("Okładka: " + (e.InnerException ?? e).Message); return Size.Empty; } }
         public static Bitmap Picture(object thumb)
         {
             if (thumb == null) return null;
+            using (var ms = Bytes(thumb)) using (var i = Image.FromStream(ms)) { var b = new Bitmap(300, 300); using (var g = Graphics.FromImage(b)) { g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic; float k = Math.Min(i.Width, i.Height); g.DrawImage(i, new Rectangle(0, 0, 300, 300), (i.Width - k) / 2, (i.Height - k) / 2, k, k, GraphicsUnit.Pixel); } return b; }
+        }
+        static MemoryStream Bytes(object thumb)
+        {
             var tr = WinRt("Windows.Storage.Streams.IRandomAccessStreamReference", "Windows.Storage.Streams"); var ts = WinRt("Windows.Storage.Streams.IRandomAccessStreamWithContentType", "Windows.Storage.Streams");
             var stream = Await(tr.GetMethod("OpenReadAsync").Invoke(thumb, null), ts);
             var ext = wrt.GetType("System.IO.WindowsRuntimeStreamExtensions", true).GetMethods().First(x => x.Name == "AsStreamForRead" && x.GetParameters().Length == 1);
-            using (var s = (Stream)ext.Invoke(null, new[] { stream }))
-            {
-                var ms = new MemoryStream(); s.CopyTo(ms); ms.Position = 0;
-                using (var i = Image.FromStream(ms)) { var b = new Bitmap(300, 300); using (var g = Graphics.FromImage(b)) { g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic; float k = Math.Min(i.Width, i.Height); g.DrawImage(i, new Rectangle(0, 0, 300, 300), (i.Width - k) / 2, (i.Height - k) / 2, k, k, GraphicsUnit.Pixel); } return b; }
-            }
+            using (var s = (Stream)ext.Invoke(null, new[] { stream })) { var ms = new MemoryStream(); s.CopyTo(ms); ms.Position = 0; return ms; }
         }
 
         static Track FromSpotifyTitle()

@@ -22,6 +22,8 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Screen care.** Match the screen colours to your monitor step by step, for example when red looks pink. A panel refresh and a slow pixel shift help against traces of earlier images. Both work with the factory firmware.
 
+**Music, not videos.** YouTube Music and other players show up on the screen, while YouTube videos, Shorts and Twitch in the browser are ignored. You can change this in Settings and correct a wrong guess with one click.
+
 **Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 72 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
 
 **Install:** download `Auxel-….exe` from the [aktualizacja](aktualizacja) folder (`Ekranik-….exe` is only a bridge from older versions), close the vendor's app, and run the file. Windows may warn about an unknown publisher because the app has no paid signature. Later versions are found by the app, which asks before installing them.

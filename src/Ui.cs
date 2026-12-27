@@ -107,10 +107,11 @@ namespace Auxel
 
     public class Slider : Ctl
     {
-        public int Min, Max, Value; public Action<int> Changed, Done;
+        public int Min, Max, Value; public bool Middle; public Action<int> Changed, Done; // Middle: wypełnienie idzie od środka
         public Slider(int min, int max, int v, Action<int> a) { Min = min; Max = max; Value = v; Changed = a; Height = Ui.U(26); SetStyle(ControlStyles.Selectable, true); TabStop = true; Cursor = Cursors.Hand; }
         float R { get { return Ui.U(8); } }
         void From(int x) { Put((int)Math.Round(Min + (Max - Min) * Math.Max(0, Math.Min(1, (x - R) / (Width - 2 * R))))); }
+        public void Show(int v) { Value = Math.Max(Min, Math.Min(Max, v)); Invalidate(); }
         void Put(int v) { v = Math.Max(Min, Math.Min(Max, v)); if (v == Value) return; Value = v; Invalidate(); Changed(v); }
         protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); Focus(); From(e.X); }
         protected override void OnMouseMove(MouseEventArgs e) { base.OnMouseMove(e); if (Down) From(e.X); }
@@ -121,7 +122,8 @@ namespace Auxel
         {
             var g = e.Graphics; Ui.Quality(g); float k = Max > Min ? (Value - Min) / (float)(Max - Min) : 0, x = R + (Width - 2 * R) * k, t = Ui.U(4), y = Height / 2f;
             Ui.Box(g, new RectangleF(R, y - t / 2, Width - 2 * R, t), t / 2, Ui.Hover);
-            if (x > R + 1) Ui.Box(g, new RectangleF(R, y - t / 2, x - R, t), t / 2, Ui.Acc);
+            if (Middle) { float m = Width / 2f; if (Math.Abs(x - m) > 1) Ui.Box(g, new RectangleF(Math.Min(x, m), y - t / 2, Math.Abs(x - m), t), t / 2, Ui.Acc); using (var b = new SolidBrush(Ui.Dim)) g.FillRectangle(b, m - 1, y - t * 1.5f, 2, t * 3); }
+            else if (x > R + 1) Ui.Box(g, new RectangleF(R, y - t / 2, x - R, t), t / 2, Ui.Acc);
             using (var b = new SolidBrush(Ui.Ink)) g.FillEllipse(b, x - R + 1, y - R + 1, 2 * R - 2, 2 * R - 2);
             if (Focused) using (var p = new Pen(Ui.Acc, 2)) g.DrawEllipse(p, x - R + 1, y - R + 1, 2 * R - 2, 2 * R - 2);
         }

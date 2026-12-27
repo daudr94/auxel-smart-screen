@@ -1,9 +1,9 @@
 {
-  "wersja": "3.6.0.0",
-  "plik": "Auxel-3.6.0.0.exe",
-  "sha256": "738f46d3d5865a23735e206dfb51dfcc79cff0fbbcc35cacf208ffd44feddd17",
-  "rozmiar": 13473280,
-  "zmiany": "Kolory ekranu: dopasujesz je krok po kroku do monitora, na przykład gdy czerwony wygląda na różowy. Ślady na ekranie: odświeżanie matrycy, przesuwanie obrazu o piksel i regulacja napięcia. Działa też z fabrycznym programem (poza napięciem).",
-  "zmiany_en": "Screen colours: match them to your monitor step by step, for example when red looks pink. Screen traces: panel refresh, pixel shift and voltage adjustment. Works with the factory firmware too (except voltage).",
-  "zmiany_zh": "屏幕颜色：可逐步匹配显示器，例如红色偏粉时。屏幕残影：面板刷新、像素移动和电压调节。出厂程序也可使用（电压调节除外）。"
+  "wersja": "3.7.0.0",
+  "plik": "Auxel-3.7.0.0.exe",
+  "sha256": "1a9d16345f497b8a189c1d120dee12d9aaf4e0d7792dd9462e51068ffdcfd519",
+  "rozmiar": 13493248,
+  "zmiany": "Prostsze dopasowanie kolorów: jeden suwak na krok i przyciski Dalej oraz Wstecz. Kolory i ślady są teraz zakładkami na stronie Ekran. Filmy z YouTube nie zasłaniają już muzyki, a YouTube Music działa jak dotąd.",
+  "zmiany_en": "Simpler colour matching: one slider per step with Next and Back buttons. Colours and traces are now tabs on the Screen page. YouTube videos no longer cover your music, and YouTube Music works as before.",
+  "zmiany_zh": "颜色匹配更简单：每步一个滑块，带有下一步和返回按钮。颜色和残影现在是“屏幕”页面中的选项卡。YouTube 视频不再遮挡音乐，YouTube Music 照常工作。"
 }

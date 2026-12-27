@@ -54,6 +54,26 @@ namespace Auxel
         }
     }
 
+    /// Zakładki wewnątrz strony: napisy z podkreśleniem, strzałki przełączają.
+    class TabStrip : Ctl
+    {
+        readonly string[] names; readonly int at; readonly Action<int> go; int over = -1;
+        public TabStrip(string[] n, int now, Action<int> a) { names = n; at = now; go = a; SetStyle(ControlStyles.Selectable, true); TabStop = true; Cursor = Cursors.Hand; }
+        int[] Edges() { var e = new int[names.Length + 1]; for (int i = 0; i < names.Length; i++) e[i + 1] = e[i] + TextRenderer.MeasureText(names[i], Ui.F(15)).Width + Ui.U(26); return e; }
+        int Hit(int x) { var e = Edges(); for (int i = 0; i < names.Length; i++) if (x >= e[i] && x < e[i + 1]) return i; return -1; }
+        protected override bool IsInputKey(Keys k) { return k == Keys.Left || k == Keys.Right || base.IsInputKey(k); }
+        protected override void OnKeyDown(KeyEventArgs e) { int n = at + (e.KeyCode == Keys.Left ? -1 : e.KeyCode == Keys.Right ? 1 : 0); if (n != at && n >= 0 && n < names.Length) BeginInvoke((Action)(() => go(n))); base.OnKeyDown(e); }
+        protected override void OnMouseMove(MouseEventArgs e) { base.OnMouseMove(e); int h = Hit(e.X); if (h != over) { over = h; Invalidate(); } }
+        protected override void OnMouseLeave(EventArgs e) { over = -1; base.OnMouseLeave(e); }
+        protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); int h = Hit(e.X); if (h >= 0 && h != at) BeginInvoke((Action)(() => go(h))); }
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var g = e.Graphics; Ui.Quality(g); var x = Edges(); using (var p = new Pen(Ui.Line)) g.DrawLine(p, 0, Height - 1, Width, Height - 1);
+            for (int i = 0; i < names.Length; i++) { Ui.Text(g, names[i], Ui.F(15, i == at), i == at || i == over ? Ui.Ink : Ui.Dim, new RectangleF(x[i], 0, x[i + 1] - x[i], Height - Ui.U(4)), StringAlignment.Center); if (i == at) Ui.Box(g, new RectangleF(x[i] + Ui.U(6), Height - Ui.U(3), x[i + 1] - x[i] - Ui.U(12), Ui.U(3)), Ui.U(1), Ui.Acc); }
+            FocusRing(g, Ui.U(4));
+        }
+    }
+
     /// Podstawowe [przełącznik] Zaawansowane.
     class ModeSwitch : Ctl
     {
@@ -82,7 +102,7 @@ namespace Auxel
 
     public partial class SettingsForm : Form
     {
-        class Page { public string Id, Name; public bool Deep; public Action Fill; }
+        class Page { public string In; public string Id, Name; public bool Deep; public Action Fill; }
         const int Nav = 236, Wide = 800, Tall = 620, Inner = 500; const string Repo = "https://github.com/daudr94/auxel-smart-screen";
         readonly App app; readonly Panel nav, body; readonly List<Page> pages; readonly System.Windows.Forms.Timer clock = new System.Windows.Forms.Timer { Interval = 400 }; readonly List<Action> live = new List<Action>(); int y; string at; static int U(int v) { return Ui.U(v); }
 
@@ -93,7 +113,7 @@ namespace Auxel
             nav = new Panel { BackColor = Ui.Bg, Bounds = new Rectangle(0, 0, U(Nav), ClientSize.Height) }; body = new Panel { BackColor = Ui.Side, AutoScroll = true, Bounds = new Rectangle(U(Nav), 0, ClientSize.Width - U(Nav), ClientSize.Height) }; Ui.DarkScroll(body); Controls.Add(body); Controls.Add(nav);
             pages = new List<Page>
             {
-                new Page { Id = "ekran", Name = L.T("Ekran"), Fill = ScreenPage }, new Page { Id = "kolory", Name = L.T("Kolory ekranu"), Fill = ColorPage }, new Page { Id = "slady", Name = L.T("Ślady na ekranie"), Fill = TracePage }, new Page { Id = "ruch", Name = L.T("Animacje"), Fill = MotionPage }, new Page { Id = "noc", Name = L.T("Noc i bezczynność"), Fill = NightPage }, new Page { Id = "pogoda", Name = L.T("Pogoda"), Fill = WeatherPage }, new Page { Id = "muzyka", Name = L.T("Muzyka"), Fill = MusicPage }, new Page { Id = "powitanie", Name = L.T("Powitanie i pożegnanie"), Fill = HelloPage }, new Page { Id = "odczyty", Name = L.T("Odczyty i jednostki"), Fill = SensorPage },
+                new Page { Id = "ekran", Name = L.T("Ekran"), Fill = ScreenPage }, new Page { Id = "kolory", In = "ekran", Name = L.T("Kolory"), Fill = ColorPage }, new Page { Id = "slady", In = "ekran", Name = L.T("Ślady"), Fill = TracePage }, new Page { Id = "ruch", Name = L.T("Animacje"), Fill = MotionPage }, new Page { Id = "noc", Name = L.T("Noc i bezczynność"), Fill = NightPage }, new Page { Id = "pogoda", Name = L.T("Pogoda"), Fill = WeatherPage }, new Page { Id = "muzyka", Name = L.T("Muzyka"), Fill = MusicPage }, new Page { Id = "powitanie", Name = L.T("Powitanie i pożegnanie"), Fill = HelloPage }, new Page { Id = "odczyty", Name = L.T("Odczyty i jednostki"), Fill = SensorPage },
                 new Page { Id = "uklad", Name = L.T("Program ekranu"), Deep = true, Fill = ChipPage }, new Page { Id = "dane", Name = L.T("Dodatkowe dane"), Deep = true, Fill = DataPage }, new Page { Id = "skroty", Name = L.T("Skróty klawiszowe"), Deep = true, Fill = KeysPage }, new Page { Id = "diagnostyka", Name = L.T("Diagnostyka"), Deep = true, Fill = DiagPage }, new Page { Id = "auxel", Name = L.T("O aplikacji"), Fill = AboutPage }
             };
             at = open ?? app.Cfg.SettingsPage; BuildNav(); Go(at); BuildNav(); Shown += (s, e) => nav.Controls.OfType<NavBtn>().First(b => b.Selected).Focus();
@@ -106,13 +126,15 @@ namespace Auxel
         void BuildNav()
         {
             Clean(nav); int top = U(14); bool deep = app.Cfg.Advanced;
-            foreach (var p in pages) { if (p.Deep && !deep) continue; var q = p; var b = new NavBtn(p.Name, p.Id, () => { if (at != q.Id) Go(q.Id); }) { Selected = p.Id == at, Tag = p.Id }; b.SetBounds(U(10), top, U(Nav - 20), U(36)); nav.Controls.Add(b); top += U(39); }
+            foreach (var p in pages) { if (p.Deep && !deep || p.In != null) continue; var q = p; var b = new NavBtn(p.Name, p.Id, () => { if (at != q.Id) Go(q.Id); }) { Selected = p.Id == Top(at), Tag = p.Id }; b.SetBounds(U(10), top, U(Nav - 20), U(38)); nav.Controls.Add(b); top += U(42); }
             var m = new ModeSwitch(deep, v => { app.Cfg.Advanced = v; BeginInvoke((Action)(() => { bool lost = pages.First(x => x.Id == at).Deep && !v; if (lost) at = "ekran"; BuildNav(); Go(at); var sw = nav.Controls.OfType<ModeSwitch>().First(); sw.Focus(); })); }); m.SetBounds(U(6), nav.Height - U(48), U(Nav - 12), U(34)); nav.Controls.Add(m);
         }
+        string Top(string id) { var p = pages.FirstOrDefault(x => x.Id == id); return p == null ? "ekran" : p.In ?? p.Id; }
         void Go(string id)
         {
-            var p = pages.FirstOrDefault(x => x.Id == id && (!x.Deep || app.Cfg.Advanced)) ?? pages[0]; if (at != p.Id) app.Link.Chart = null; at = app.Cfg.SettingsPage = p.Id; foreach (var b in nav.Controls.OfType<NavBtn>()) { b.Selected = (string)b.Tag == at; b.Invalidate(); }
-            live.Clear(); body.SuspendLayout(); body.AutoScrollPosition = Point.Empty; Clean(body); y = U(20); Put(new Lbl(p.Name, 22, true) { Tint = Ui.Ink }, U(30)); y += U(40); p.Fill(); body.AutoScrollMinSize = new Size(0, y + U(14)); body.ResumeLayout(); foreach (var x in live.ToArray()) x();
+            var p = pages.FirstOrDefault(x => x.Id == id && (!x.Deep || app.Cfg.Advanced)) ?? pages[0]; if (at != p.Id) app.Link.Chart = null; at = app.Cfg.SettingsPage = p.Id; foreach (var b in nav.Controls.OfType<NavBtn>()) { b.Selected = (string)b.Tag == Top(at); b.Invalidate(); }
+            live.Clear(); body.SuspendLayout(); body.AutoScrollPosition = Point.Empty; Clean(body); y = U(20); var family = pages.Where(x => x.Id == Top(p.Id) || x.In == Top(p.Id)).ToList(); Put(new Lbl(family[0].Name, 22, true) { Tint = Ui.Ink }, U(30)); y += U(40);
+            if (family.Count > 1) { var tabs = new TabStrip(family.Select(x => x == family[0] ? L.T("Ogólne") : x.Name).ToArray(), family.IndexOf(p), n => { bool keys = body.ContainsFocus; Go(family[n].Id); if (keys) body.Controls.OfType<TabStrip>().First().Focus(); }); Put(tabs, U(36)); y += U(50); } p.Fill(); body.AutoScrollMinSize = new Size(0, y + U(14)); body.ResumeLayout(); foreach (var x in live.ToArray()) x();
         }
         void Again() { if (IsHandleCreated && !IsDisposed) BeginInvoke((Action)(() => { if (!IsDisposed) Go(at); })); }
         void Put(Control c, int h, int x = 0, int w = 0) { c.SetBounds(U(32) + x, y, w > 0 ? w : U(Inner), h); body.Controls.Add(c); }
@@ -166,7 +188,7 @@ namespace Auxel
         void Slide(string name, int min, int max, int v, Func<int, string> say, Action<int> set)
         {
             var num = new Lbl(say(v), 15) { Tint = Ui.Ink, Al = StringAlignment.Far }; Put(new Lbl(name, 15) { Tint = Ui.Ink }, U(34), 0, U(210)); Put(num, U(34), U(Inner - 112), U(112));
-            Put(new Slider(min, max, Math.Max(min, Math.Min(max, v)), x => { set(x); num.Text = say(x); app.Apply(); }) { Done = x => { Store.Save(app.Cfg); app.Shine(); } }, U(34), U(216), U(Inner - 334)); y += U(38);
+            Put(new Slider(min, max, Math.Max(min, Math.Min(max, v)), x => { set(x); num.Text = say(x); app.Apply(); }) { Middle = min == -max && max > 0, Done = x => { Store.Save(app.Cfg); app.Shine(); } }, U(34), U(216), U(Inner - 334)); y += U(38);
         }
         void Choice(string[] names, int now, Action<int> set)
         {
@@ -257,6 +279,15 @@ namespace Auxel
         {
             var c = app.Cfg; var d = app.Data; d.AskMusic(); app.MeetPlayers(); int known = c.MusicApps.Count; live.Add(() => { d.AskMusic(); app.MeetPlayers(); if (c.MusicApps.Count != known) { known = c.MusicApps.Count; Again(); } });
             y -= U(14); Head(L.T("Teraz gra")); Fact(L.T("Tytuł"), () => d.MusicFrom == "" ? L.T("Nic nie gra") : d.Str("music.title")); Fact(L.T("Wykonawca"), () => d.MusicFrom == "" ? "" : d.Str("music.artist")); Fact(L.T("Program"), () => d.MusicFrom); Fact(L.T("Czas utworu"), () => d.MusicFrom == "" ? "" : d.Str("music.time") == "" ? L.T("program go nie podaje") : d.Str("music.time")); Fact(L.T("Okładka"), () => d.MusicFrom == "" ? "" : d.Cover != null ? L.T("jest") : L.T("program jej nie podaje"));
+            Head(L.T("Filmy w przeglądarce (YouTube, Twitch i inne)")); Choice(new[] { L.T("Pomijaj"), L.T("Gdy nie gra muzyka"), L.T("Traktuj jak muzykę") }, c.FilmMode, v => { c.FilmMode = v; app.TellPlayers(); });
+            Note(c.FilmMode == 0 ? L.T("Na ekranie jest tylko muzyka, także YouTube Music. Filmy i Shorts jej nie zasłaniają.") : c.FilmMode == 1 ? L.T("Film pojawi się na ekranie tylko wtedy, gdy nic innego nie gra.") : L.T("Auxel nie odróżnia filmów od muzyki."));
+            if (c.FilmMode < 2)
+            {
+                string seen = Films.LastTitle + Films.LastFilm; live.Add(() => { if (seen == Films.LastTitle + Films.LastFilm) return; seen = Films.LastTitle + Films.LastFilm; Again(); });
+                if (Films.Any) { Fact(L.T("Ostatnio w przeglądarce"), () => Films.LastTitle); Fact(L.T("Rozpoznane jako"), () => (Films.LastFilm ? L.T("film") : L.T("muzyka")) + " (" + L.T(Films.LastWhy) + ")"); y += U(6); }
+                var fix = new List<Btn>(); if (Films.Any && Films.LastArtist != "") { string who = Films.LastArtist; bool film = Films.LastFilm; fix.Add(new Btn(film ? L.T("To jednak muzyka") : L.T("To jednak film"), () => { c.FilmFixes.RemoveAll(q => q.Length > 0 && q.Substring(1) == who); c.FilmFixes.Add((film ? "+" : "-") + who); app.TellPlayers(); d.AskMusic(); Again(); })); }
+                if (c.FilmFixes.Count > 0) fix.Add(new Btn(L.T("Zapomnij poprawki") + " (" + c.FilmFixes.Count + ")", () => { c.FilmFixes.Clear(); app.TellPlayers(); Again(); })); if (fix.Count > 0) { Btns(fix.ToArray()); Note(L.T("Poprawka dotyczy wszystkiego, co ma tego samego wykonawcę albo kanał.")); }
+            }
             Head(L.T("Gdy gra kilka programów naraz")); string auto = L.T("Pokazuj ten, który ruszył ostatnio"); var one = c.MusicApps.FirstOrDefault(a => a.Id == c.MusicFirst); Btn b = null;
             b = new Btn(one == null ? auto : L.T("Pierwszeństwo: ") + one.Name, () => { var m = new DarkMenu(); m.Item(auto, () => { c.MusicFirst = ""; app.TellPlayers(); Again(); }, one == null); foreach (var a in c.MusicApps.Where(q => !q.Off)) { var x = a; m.Item(L.T("Pierwszeństwo: ") + a.Name, () => { c.MusicFirst = x.Id; app.TellPlayers(); Again(); }, one == a); } m.Under(b); }) { Left = true, Arrow = true }; Put(b, U(34)); y += U(42);
             Head(L.T("Z których programów brać muzykę")); foreach (var a in c.MusicApps) { var x = a; Switch(a.Name, !a.Off, v => { x.Off = !v; if (x.Off && c.MusicFirst == x.Id) c.MusicFirst = ""; app.TellPlayers(); Again(); }); }
@@ -337,7 +368,7 @@ namespace Auxel
                 Note(L.T("Chroni matrycę przed śladami, gdy Windows się zawiesi albo zamkniesz Auxela, a ekran dalej ma prąd."));
                 Switch(L.T("Logo zaraz po włączeniu prądu"), c.ChipLogo, v => { c.ChipLogo = v; keep(); }); Slide(L.T("Płynna zmiana jasności"), 0, 8, c.ChipFade, v => v == 0 ? L.T("od razu") : Num(v * .255, "0.0") + L.T(" s"), v => { c.ChipFade = v; keep(); });
             }
-            Head(L.T("Ułożenie obrazu i barw")); Note(L.T("Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Kolory ekranu."));
+            Head(L.T("Ułożenie obrazu i barw")); Note(L.T("Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Ekran, w zakładce Kolory."));
             Switch(L.T("Odwrócone kolory"), k.Look(0), v => k.SetLook(0)); Switch(L.T("Zamiana czerwonego z niebieskim"), k.Look(1), v => k.SetLook(1)); Switch(L.T("Odbicie lustrzane"), k.Look(2), v => k.SetLook(2));
         }
 

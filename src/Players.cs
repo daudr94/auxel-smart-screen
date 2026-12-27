@@ -16,6 +16,8 @@ namespace Auxel
 
         static readonly string[] Web = { "msedge", "chrome", "brave", "vivaldi", "opera" };
 
+        public static readonly string[] Browsers = Gecko.Concat(Web).ToArray();
+
         // ---------- dopasowanie nazw (bez pytania Windows, więc łatwe do sprawdzenia) ----------
 
         static string Letters(string s) { return new string(s.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray()); }

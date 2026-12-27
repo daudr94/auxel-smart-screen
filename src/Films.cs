@@ -1,0 +1,80 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Auxel
+{
+    /// Muzyka czy film. Przeglądarki zgłaszają Windows wszystko jako muzykę, więc decyduje strona w tytule okna, album i kształt okładki.
+    public static class Films
+    {
+        public enum Sort { Unknown, Music, Film }
+        public class Verdict { public Sort Is; public string Why = ""; public bool Sure; }
+        static readonly string[] MusicSites = { "youtube music", "spotify", "soundcloud", "tidal", "deezer", "apple music", "amazon music", "bandcamp", "qobuz", "last.fm" };
+        static readonly string[] FilmSites = { "youtube", "twitch", "netflix", "vimeo", "dailymotion", "cda", "prime video", "disney+", "hbo max", "tiktok", "facebook", "instagram", "kick" };
+        /// Czy to przeglądarka albo strona z niej zainstalowana. Zwykłe odtwarzacze zawsze liczą się jako muzyka.
+        public static bool Browser(string app) { string a = (app ?? "").ToLowerInvariant(); return Players.IsHash(a) || a.Contains("_crx_") || a.Contains(".com-") || Players.Browsers.Any(b => Players.Score(a, b) >= 60); }
+
+        /// own: poprawka użytkownika dla wykonawcy; w, h: wymiary okładki, 0 = jeszcze jej nie ma.
+        public static Verdict Judge(string app, string title, string artist, string album, int w, int h, IEnumerable<string> windows, Sort own)
+        {
+            if (own != Sort.Unknown) return Say(own, "Twoja poprawka", true); if (!Browser(app)) return Say(Sort.Music, "odtwarzacz muzyki", true);
+            string id = app.ToLowerInvariant(); if (id.StartsWith("music.youtube.com") || id.StartsWith("open.spotify.com")) return Say(Sort.Music, "strona z muzyką", true); if (id.StartsWith("www.youtube.com")) return Say(Sort.Film, "strona z filmami", true);
+            if ((artist ?? "").EndsWith(" - Topic")) return Say(Sort.Music, "kanał z muzyką", true);
+            string t = (title ?? "").Trim().ToLowerInvariant();
+            if (t.Length > 1) foreach (var win in windows)
+            {
+                string x = win.ToLowerInvariant(); int at = x.IndexOf(t, StringComparison.Ordinal); if (at < 0) continue; string rest = x.Substring(at + t.Length);
+                if (MusicSites.Any(rest.Contains)) return Say(Sort.Music, "strona z muzyką", true); if (FilmSites.Any(s => Tail(rest, s))) return Say(Sort.Film, "strona z filmami", true);
+            }
+            if (!string.IsNullOrEmpty(album)) return Say(Sort.Music, "ma album", false);
+            if (w > 0 && h > 0) { double k = w / (double)h; return k > .87 && k < 1.15 ? Say(Sort.Music, "kwadratowa okładka", false) : Say(Sort.Film, "okładka w kształcie filmu", false); }
+            return Say(Sort.Unknown, "za mało danych", false);
+        }
+        /// Nazwa strony stoi po kresce: „Tytuł - YouTube — Zen Browser”.
+        static bool Tail(string rest, string site) { return rest.Split(new[] { " - ", " | ", " — ", " – ", " • " }, StringSplitOptions.RemoveEmptyEntries).Any(p => p.Trim(' ', '-', '|', '—', '–', '•') == site); }
+        static Verdict Say(Sort s, string why, bool sure) { return new Verdict { Is = s, Why = why, Sure = sure }; }
+
+        // ---------- pamięć i ustawienia ----------
+
+        /// Co robić z filmami: 0 pomijać, 1 pokazywać, gdy nie gra muzyka, 2 traktować jak muzykę.
+        public static volatile int Mode; public static volatile string[] Fixes = new string[0]; // "+wykonawca" muzyka, "-wykonawca" film
+        public static volatile string LastArtist = "", LastTitle = "", LastWhy = ""; public static volatile bool LastFilm, Any;
+        public static Sort Own(string artist) { if (string.IsNullOrEmpty(artist)) return Sort.Unknown; var f = Fixes; return f.Contains("+" + artist) ? Sort.Music : f.Contains("-" + artist) ? Sort.Film : Sort.Unknown; }
+        public static Func<List<string>> Windows = Titles;
+        static List<string> Titles()
+        {
+            var l = new List<string>(); try { EnumProc f = (h, p) => { if (IsWindowVisible(h)) { var s = new StringBuilder(400); GetWindowText(h, s, 400); if (s.Length > 0) l.Add(s.ToString()); } return true; }; EnumWindows(f, IntPtr.Zero); GC.KeepAlive(f); } catch { } return l;
+        }
+        delegate bool EnumProc(IntPtr h, IntPtr p);
+        [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc f, IntPtr p);
+        [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+    }
+
+    /// Pamięta ocenę każdego utworu i ostatnią muzykę, żeby film z tej samej przeglądarki jej nie zasłonił.
+    public class FilmGate
+    {
+        class Note { public Films.Verdict V; public long At; }
+        readonly Dictionary<string, Note> notes = new Dictionary<string, Note>(); Track song; long songAt; double left; const int Wait = 3000;
+        /// size: wymiary okładki, pytane tylko wtedy, gdy są potrzebne. Zwraca ocenę; Unknown = jeszcze poczekaj.
+        public Films.Sort Look(Track t, string rawArtist, string album, Func<Size> size, long now)
+        {
+            string key = t.App + "|" + t.Title + "|" + rawArtist; Note n; bool known = notes.TryGetValue(key, out n); var own = Films.Own(t.Artist);
+            if (!known) { if (notes.Count > 80) notes.Clear(); notes[key] = n = new Note { At = now }; }
+            if (n.V == null || !n.V.Sure || own != Films.Sort.Unknown || n.V.Why == "Twoja poprawka")
+            {
+                var s = Size.Empty; bool web = Films.Browser(t.App); if (web && own == Films.Sort.Unknown && (n.V == null || n.V.Is == Films.Sort.Unknown)) s = size(); var v = Films.Judge(t.App, t.Title, rawArtist, album, s.Width, s.Height, web ? Films.Windows() : new List<string>(), own);
+                if (v.Is != Films.Sort.Unknown || n.V == null || n.V.Why == "Twoja poprawka") { if (web && (n.V == null || n.V.Is != v.Is) && v.Is != Films.Sort.Unknown) Log.Add("Przeglądarka: " + (v.Is == Films.Sort.Film ? "film" : "muzyka") + ", " + v.Why + (s.Width > 0 ? " " + s.Width + "x" + s.Height : "")); n.V = v; }
+            }
+            if (Films.Browser(t.App)) { Films.LastArtist = t.Artist ?? ""; Films.LastTitle = t.Title; Films.LastWhy = n.V.Why; Films.LastFilm = n.V.Is == Films.Sort.Film; Films.Any = true; }
+            return n.V.Is == Films.Sort.Unknown && now - n.At > Wait ? Films.Sort.Music : n.V.Is;
+        }
+        public void Shown(Track t, long now) { song = t; songAt = now; left = t.Len > 0 ? t.Len - t.Pos : 600; }
+        /// Muzyka grała w tej samej przeglądarce do chwili, gdy ruszył film, więc zapewne gra dalej, tylko Windows jej już nie widzi. Trzymamy ją do końca utworu.
+        public Track Held(string app, long now) { if (song == null || song.App != app || !song.Playing) return null; double gone = (now - songAt) / 1000.0; if (gone > left + 2) { song = null; return null; } return new Track { App = song.App, Title = song.Title, Artist = song.Artist, Len = song.Len, Playing = true, Pos = song.Pos + gone }; }
+        public void Drop() { song = null; }
+    }
+}

@@ -61,16 +61,11 @@ namespace Auxel
             return b;
         }
         public static ushort[] Pixels(Bitmap b) { var f = new ushort[b.Width * b.Height]; ScreenLink.To565(b, f); return f; }
-        /// Pięć ponumerowanych pól: ten sam kolor po pięciu różnych poprawkach. Idą na ekran wprost, z pominięciem bieżącej korekcji.
-        public static ushort[] Five(int w, int h, ColorFix[] fix, Color[] target)
+        /// Jedno pole w badanych kolorach, już po poprawce. Idzie na ekran wprost, z pominięciem bieżącej korekcji. Mniejsze jest szybsze na fabrycznym programie.
+        public static ushort[] Field(int w, int h, ColorFix fix, Color[] target, bool full)
         {
-            var f = new ushort[w * h]; using (var b = new Bitmap(w, h, PixelFormat.Format32bppPArgb))
-            {
-                int foot = 44, n = fix.Length, t = target.Length; using (var g = Graphics.FromImage(b)) { Ui.Quality(g); g.Clear(Color.Black); for (int i = 0; i < n; i++) Ui.Text(g, (i + 1).ToString(), Fonts.Get("Saira Bold", 28), Color.FromArgb(200, 200, 200), new RectangleF(i * w / n, h - foot, w / n, foot), StringAlignment.Center); }
-                var d = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb); var line = new int[w]; for (int y = 0; y < h; y++) { Marshal.Copy(new IntPtr(d.Scan0.ToInt64() + (long)y * d.Stride), line, 0, w); for (int x = 0; x < w; x++) f[y * w + x] = ColorFix.Raw(Color.FromArgb(line[x])); } b.UnlockBits(d);
-                for (int i = 0; i < n; i++) for (int k = 0; k < t; k++) { ushort v = ColorFix.Raw(fix[i].Map(target[k])); int y0 = k * (h - foot) / t, y1 = (k + 1) * (h - foot) / t, x0 = i * w / n + 2, x1 = (i + 1) * w / n - 2; for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) f[y * w + x] = v; }
-            }
-            return f;
+            var f = new ushort[w * h]; int fw = full ? w : w / 2, fh = full ? h : h / 2, x0 = (w - fw) / 2, y0 = (h - fh) / 2;
+            for (int y = 0; y < fh; y++) { ushort v = ColorFix.Raw(fix.Map(target[y * target.Length / fh])); for (int x = 0; x < fw; x++) f[(y0 + y) * w + x0 + x] = v; } return f;
         }
         /// Trzy pasy zielonych punktów, które przy złym napięciu VCOM migoczą. Każdy pasuje do innego sposobu odświeżania matrycy, więc nie trzeba wiedzieć, którego używa ta.
         public static ushort[] Flicker(int w, int h)
@@ -125,44 +120,69 @@ namespace Auxel
         }
     }
 
-    /// Dopasowanie kolorów na oko: na ekranie pięć pól, w oknie wzór, użytkownik klika numer najbardziej podobnego.
+    /// Dopasowanie kolorów na oko: w oknie wzór, na ekranie ten sam kolor, a suwak zmienia go od razu. Następny krok dopiero po „Dalej”.
     public class ColorForm : Form
     {
-        class Step { public string Name, Ask; public Color[] Target; public int Wide, Fine, Min = -100, Max = 100; public Func<ColorFix, int> Get; public Action<ColorFix, int> Set; }
-        readonly App app; public ColorFix Result; ColorFix now; readonly List<Step> steps; readonly Stack<ColorFix> past = new Stack<ColorFix>(); readonly Stack<int[]> where = new Stack<int[]>(); int at, round; readonly Panel swatch; readonly Lbl head, ask, note; readonly Btn back, skip; readonly List<Btn> nums = new List<Btn>(); static int U(int v) { return Ui.U(v); }
+        class Knob { public string Less, More; public int Reach; public Func<ColorFix, int> Get; public Action<ColorFix, int> Set; }
+        class Step { public string Name, Ask; public Color[] Target; public Knob[] Knobs = new Knob[0]; }
+        /// Kwadraty kroków na górze: zrobione, bieżący i następne. Klik przenosi.
+        class Trail : Ctl
+        {
+            readonly ColorForm f; public Trail(ColorForm f) { this.f = f; Cursor = Cursors.Hand; } float Each { get { return Width / (float)f.steps.Count; } }
+            protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); int n = (int)(e.X / Each); if (n >= 0 && n < f.steps.Count) f.Go(n); }
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g = e.Graphics; Ui.Quality(g); float gap = U(6); for (int i = 0; i < f.steps.Count; i++) { var r = new RectangleF(i * Each, 0, Each - gap, U(20)); var t = f.steps[i].Target; if (t == null) Ui.Box(g, r, U(4), Ui.Field); else for (int k = 0; k < t.Length; k++) using (var b = new SolidBrush(t[k])) g.FillRectangle(b, r.X + k * r.Width / t.Length, r.Y, r.Width / t.Length, r.Height); if (f.done.Contains(i)) Tick(g, r); if (i == f.at) Ui.Box(g, new RectangleF(r.X, U(25), r.Width, U(4)), U(2), Ui.Acc); }
+            }
+            static void Tick(Graphics g, RectangleF r) { float x = r.X + r.Width / 2, y = r.Y + r.Height / 2, k = Ui.S; using (var b = new SolidBrush(Color.FromArgb(190, 0, 0, 0))) g.FillEllipse(b, x - 8 * k, y - 8 * k, 16 * k, 16 * k); using (var p = new Pen(Color.White, 2 * k)) g.DrawLines(p, new[] { new PointF(x - 4 * k, y), new PointF(x - 1 * k, y + 3 * k), new PointF(x + 4 * k, y - 3 * k) }); }
+        }
+        readonly App app; public ColorFix Result; ColorFix now; readonly ColorFix first; readonly int tone; readonly List<Step> steps = new List<Step>(); readonly HashSet<int> done = new HashSet<int>(); int at = -1; bool before; readonly Panel work; readonly Lbl head, ask; readonly Btn back, next; readonly Trail trail; static int U(int v) { return Ui.U(v); }
         static Color C(int r, int g, int b) { return Color.FromArgb(r, g, b); }
+        static Knob K(string less, string more, int reach, Func<ColorFix, int> get, Action<ColorFix, int> set) { return new Knob { Less = less, More = more, Reach = reach, Get = get, Set = set }; }
+        /// Biel z dwóch pokręteł: ciepło (czerwony przeciw niebieskiemu) i róż przeciw zieleni. Najsilniejsza barwa zawsze ma 100%, żeby nie tracić jasności.
+        static int Warm(ColorFix f) { return (f.Red - f.Blue) / 2; } static int Rose(ColorFix f) { return ((f.Red + f.Blue) / 2 - f.Green) / 2; }
+        static void White(ColorFix f, int w, int m) { int r = w + m, g = -m, b = m - w, top = Math.Max(r, Math.Max(g, b)); f.Red = Math.Max(40, 100 + r - top); f.Green = Math.Max(40, 100 + g - top); f.Blue = Math.Max(40, 100 + b - top); }
         public ColorForm(App a)
         {
-            app = a; now = app.Cfg.Colors.Copy(); now.On = true; Text = L.T("Dopasowanie kolorów"); Icon = App.AppIcon(); BackColor = Ui.Side; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; StartPosition = FormStartPosition.CenterParent; ShowInTaskbar = false; AutoScaleMode = AutoScaleMode.None; ClientSize = new Size(U(520), U(470)); Ui.DarkTitle(this);
-            steps = new List<Step>
-            {
-                new Step { Name = "Szary", Target = new[] { C(190, 190, 190), C(110, 110, 110) }, Wide = 10, Fine = 4, Min = -50, Max = 50, Get = f => f.Red < 100 ? f.Red - 100 : 100 - f.Blue, Set = (f, v) => { f.Blue = v > 0 ? 100 - v : 100; f.Red = v < 0 ? 100 + v : 100; } },
-                new Step { Name = "Ciemne odcienie", Target = new[] { C(64, 64, 64), C(44, 44, 44), C(28, 28, 28), C(16, 16, 16) }, Wide = 16, Fine = 6, Min = -50, Max = 50, Get = f => f.Dark, Set = (f, v) => f.Dark = v },
-                new Step { Name = "Jasny czerwony", Target = new[] { C(228, 30, 30) }, Wide = 34, Fine = 12, Get = f => f.HueR, Set = (f, v) => f.HueR = v },
-                new Step { Name = "Ciemny czerwony", Target = new[] { C(140, 16, 22), C(100, 10, 16) }, Wide = 34, Fine = 12, Get = f => f.HueRd, Set = (f, v) => f.HueRd = v },
-                new Step { Name = "Zielony", Target = new[] { C(40, 180, 60) }, Wide = 30, Fine = 12, Get = f => f.HueG, Set = (f, v) => f.HueG = v },
-                new Step { Name = "Niebieski", Target = new[] { C(36, 84, 220) }, Wide = 30, Fine = 12, Get = f => f.HueB, Set = (f, v) => f.HueB = v },
-                new Step { Name = "Nasycenie", Target = new[] { C(236, 188, 160), C(120, 160, 90), C(120, 165, 215) }, Wide = 24, Fine = 10, Min = 0, Max = 200, Get = f => f.Sat, Set = (f, v) => f.Sat = v }
-            };
+            app = a; now = app.Cfg.Colors.Copy(); now.On = true; first = now.Copy(); tone = app.Link.Own && app.Link.Fast ? app.Link.Tone : 0; Text = L.T("Dopasowanie kolorów"); Icon = App.AppIcon(); BackColor = Ui.Side; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; StartPosition = FormStartPosition.CenterParent; ShowInTaskbar = false; AutoScaleMode = AutoScaleMode.None; ClientSize = new Size(U(560), U(560)); Ui.DarkTitle(this);
+            if (tone > 0) steps.Add(new Step { Name = "Punkt wyjścia", Ask = "Wybierz numer, przy którym ekran jest najbardziej podobny do obrazka. Drobne różnice poprawisz w następnych krokach." });
+            steps.Add(new Step { Name = "Szary", Ask = "Szary na ekranie ma nie wpadać w żaden kolor.", Target = new[] { C(190, 190, 190), C(110, 110, 110) }, Knobs = new[] { K("chłodniejszy", "cieplejszy", 25, Warm, (f, v) => White(f, v, Rose(f))), K("zieleńszy", "bardziej różowy", 20, Rose, (f, v) => White(f, Warm(f), v)) } });
+            steps.Add(new Step { Name = "Ciemne odcienie", Ask = "Wszystkie cztery pasy mają być widoczne, najniższy ledwo.", Target = new[] { C(64, 64, 64), C(44, 44, 44), C(28, 28, 28), C(16, 16, 16) }, Knobs = new[] { K("ciemniejsze", "jaśniejsze", 50, f => f.Dark, (f, v) => f.Dark = v) } });
+            steps.Add(new Step { Name = "Jasny czerwony", Target = new[] { C(228, 30, 30) }, Knobs = new[] { K("bardziej różowy", "bardziej pomarańczowy", 100, f => f.HueR, (f, v) => f.HueR = v) } });
+            steps.Add(new Step { Name = "Ciemny czerwony", Target = new[] { C(140, 16, 22), C(100, 10, 16) }, Knobs = new[] { K("bardziej różowy", "bardziej pomarańczowy", 100, f => f.HueRd, (f, v) => f.HueRd = v) } });
+            steps.Add(new Step { Name = "Zielony", Target = new[] { C(40, 180, 60) }, Knobs = new[] { K("bardziej żółty", "bardziej turkusowy", 100, f => f.HueG, (f, v) => f.HueG = v) } });
+            steps.Add(new Step { Name = "Niebieski", Target = new[] { C(36, 84, 220) }, Knobs = new[] { K("bardziej turkusowy", "bardziej fioletowy", 100, f => f.HueB, (f, v) => f.HueB = v) } });
+            steps.Add(new Step { Name = "Pastele", Ask = "Górny pas to morela z logo Auxela. Ustaw, jak mocne mają być kolory.", Target = new[] { C(255, 185, 148), C(150, 190, 120), C(130, 170, 220) }, Knobs = new[] { K("bledsze", "żywsze", 100, f => f.Sat - 100, (f, v) => f.Sat = 100 + v) } });
+            steps.Add(new Step { Name = "Porównaj i zapisz", Ask = "Ten sam obrazek jest teraz na ekranie. Przełączaj i sprawdź, czy jest lepiej." });
             Func<Control, int, int, int, int, Control> put = (c, x, y, w, h) => { c.SetBounds(U(x), U(y), U(w), U(h)); Controls.Add(c); return c; };
-            head = (Lbl)put(new Lbl("", 20, true) { Tint = Ui.Ink }, 26, 18, 468, 28); ask = (Lbl)put(new Lbl("", 15) { Wrap = true, Tint = Ui.Ink }, 26, 52, 468, 46); swatch = new Panel(); put(swatch, 26, 106, 468, 190); swatch.Paint += (s, e) => { var t = steps[at].Target; for (int i = 0; i < t.Length; i++) using (var b = new SolidBrush(t[i])) e.Graphics.FillRectangle(b, 0, i * swatch.Height / t.Length, swatch.Width, swatch.Height); };
-            for (int i = 0; i < 5; i++) { int n = i; var b = new Btn((i + 1).ToString(), () => Choose(n)); nums.Add(b); put(b, 26 + i * 95, 310, 88, 44); } note = (Lbl)put(new Lbl(L.T("Patrz na ekran na wprost i ustaw mu zwykłą jasność. Wzorem jest Twój monitor, więc wynik będzie do niego podobny."), 14) { Wrap = true }, 26, 366, 468, 40);
-            back = new Btn(L.T("Wstecz"), Back); skip = new Btn(L.T("Pomiń ten kolor"), () => { Keep(); at++; round = 0; Next(); }); put(back, 26, 420, 100, 34); put(skip, 134, 420, 150, 34); put(new Btn(L.T("Anuluj"), () => DialogResult = DialogResult.Cancel), 394, 420, 100, 34);
-            FormClosed += (s, e) => app.Link.Chart = null; Next();
+            trail = (Trail)put(new Trail(this), 26, 20, 514, 32); head = (Lbl)put(new Lbl("", 20, true) { Tint = Ui.Ink }, 26, 62, 508, 28); ask = (Lbl)put(new Lbl("", 15) { Wrap = true, Tint = Ui.Ink }, 26, 94, 508, 44); work = new Panel(); put(work, 26, 144, 508, 340);
+            back = new Btn(L.T("Wstecz"), () => Go(at - 1)); next = new Btn(L.T("Dalej"), () => { done.Add(at); if (at == steps.Count - 1) { Result = now; DialogResult = DialogResult.OK; } else Go(at + 1); }) { Primary = true }; put(back, 26, 506, 100, 36); put(new Btn(L.T("Zacznij od zera"), () => { now = new ColorFix(); done.Clear(); if (tone > 0) app.Link.SetTone(1); Go(0); }), 134, 506, 150, 36); put(new Btn(L.T("Anuluj"), () => DialogResult = DialogResult.Cancel), 300, 506, 100, 36); put(next, 408, 506, 126, 36);
+            FormClosed += (s, e) => { app.Link.Chart = null; ScreenLink.SetColors(app.Cfg.Colors); if (Result == null && tone > 0 && app.Link.Tone != tone) app.Link.SetTone(tone); app.Link.Nudge(); }; Go(0);
         }
-        void Keep() { past.Push(now.Copy()); where.Push(new[] { at, round }); }
-        int Off(int n) { var s = steps[at]; return Math.Max(s.Min, Math.Min(s.Max, s.Get(now) + (n - 2) * (round == 0 ? s.Wide : s.Fine))); }
-        void Back() { if (past.Count == 0) return; now = past.Pop(); var w = where.Pop(); at = w[0]; round = w[1]; Next(); }
-        void Choose(int n)
+        /// Wysyła na ekran to, co wynika z bieżących ustawień.
+        void Send()
         {
-            Keep(); steps[at].Set(now, Off(n)); // skrajny numer: właściwy może być jeszcze dalej, więc ten sam krok od nowa
-            if (round == 0 && (n == 0 || n == 4) && Off(0) != Off(4) && where.Count(x => x[0] == at) < 4) { Next(); return; } if (++round > 1) { round = 0; at++; } Next();
+            var s = steps[at]; var f = now.Copy(); bool full = app.Link.Fast; if (s.Target != null) { app.Link.Chart = (w, h) => Charts.Field(w, h, f, s.Target, full); return; }
+            ScreenLink.SetColors(at == 0 && tone > 0 || before ? new ColorFix() : f); app.Link.Chart = (w, h) => { using (var b = Charts.Compare(w, h)) return Charts.Pixels(b); };
         }
-        void Next()
+        void Go(int n)
         {
-            if (at >= steps.Count) { Result = now; DialogResult = DialogResult.OK; at = steps.Count - 1; return; }
-            var s = steps[at]; head.Text = L.T(s.Name) + "   " + (at + 1) + "/" + steps.Count; ask.Text = round == 0 ? L.T("Poniżej jest wzór. Które pole na ekranie jest do niego najbardziej podobne?") : L.T("Teraz różnice są mniejsze. Które pole jest najbliżej wzoru?"); back.Enabled = past.Count > 0; swatch.Invalidate();
-            var five = Enumerable.Range(0, 5).Select(i => { var f = now.Copy(); s.Set(f, Off(i)); return f; }).ToArray(); app.Link.Chart = (w, h) => Charts.Five(w, h, five, s.Target);
+            if (n < 0 || n >= steps.Count) return; if (at >= 0 && n > at) done.Add(at); at = n; before = false; var s = steps[at]; head.Text = L.T("Krok") + " " + (at + 1) + " " + L.T("z") + " " + steps.Count + ": " + L.T(s.Name); ask.Text = L.T(s.Ask ?? "Przesuwaj suwak, aż kolor na ekranie będzie taki sam jak wzór poniżej."); back.Enabled = at > 0; next.Text = at == steps.Count - 1 ? L.T("Zapisz") : L.T("Dalej"); trail.Invalidate();
+            foreach (var c in work.Controls.Cast<Control>().ToArray()) c.Dispose(); work.Controls.Clear(); int W = work.Width, tall = s.Target == null ? U(270) : s.Knobs.Length > 1 ? U(196) : U(256);
+            Control show; if (s.Target != null) { var p = new Panel(); p.Paint += (o, e) => { for (int i = 0; i < s.Target.Length; i++) using (var b = new SolidBrush(s.Target[i])) e.Graphics.FillRectangle(b, 0, i * p.Height / s.Target.Length, p.Width, p.Height); }; show = p; } else { var pic = new PictureBox { Image = Charts.Compare(W, tall) }; pic.Disposed += (o, e) => { if (pic.Image != null) pic.Image.Dispose(); }; show = pic; }
+            show.SetBounds(0, 0, W, tall); work.Controls.Add(show); int y = tall + U(14);
+            if (s.Target == null)
+            {
+                bool tones = at == 0 && tone > 0; var names = tones ? new[] { "1", "2", "3", "4", "5" } : new[] { L.T("Przed zmianą"), L.T("Po zmianie") }; var row = new List<Btn>(); int gap = U(8), bw = (W - gap * (names.Length - 1)) / names.Length, pick = tones ? app.Link.Tone - 1 : 1;
+                for (int i = 0; i < names.Length; i++) { int k = i; var b = new Btn(names[i], () => { foreach (var o in row) { o.Primary = o == row[k]; o.Invalidate(); } if (tones) app.Link.SetTone(k + 1); else { before = k == 0; Send(); } }) { Primary = i == pick }; b.SetBounds(i * (bw + gap), y, bw, U(40)); row.Add(b); work.Controls.Add(b); }
+            }
+            foreach (var q in s.Knobs)
+            {
+                var k = q; Btn zero = null; Action tell = () => { bool any = k.Get(now) != 0; zero.Text = any ? L.T("Cofnij") : L.T("bez zmian"); zero.Enabled = any; zero.Invalidate(); }; var sl = new Slider(-k.Reach, k.Reach, Math.Max(-k.Reach, Math.Min(k.Reach, k.Get(now))), v => { k.Set(now, v); tell(); Send(); }) { Middle = true }; sl.SetBounds(0, y, W, U(28)); work.Controls.Add(sl);
+                var l = new Lbl("‹  " + L.T(k.Less), 14); l.SetBounds(0, y + U(28), W / 3, U(22)); work.Controls.Add(l); var r = new Lbl(L.T(k.More) + "  ›", 14) { Al = StringAlignment.Far }; r.SetBounds(W * 2 / 3, y + U(28), W / 3, U(22)); work.Controls.Add(r);
+                zero = new Btn("", () => { sl.Show(0); k.Set(now, 0); tell(); Send(); }) { Quiet = true }; tell(); zero.SetBounds((W - U(110)) / 2, y + U(27), U(110), U(26)); work.Controls.Add(zero); y += U(62);
+            }
+            Send(); if (Visible) next.Focus();
         }
     }
 

@@ -1272,3 +1272,57 @@ Kolory ekranu	Screen colours	屏幕颜色
 Ułożenie obrazu i barw	Image and colour order	画面与颜色顺序
 Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Kolory ekranu.	Change this only if the image is mirrored or colours are swapped. The screen remembers the choice. Hues are adjusted on the Screen colours page.	仅在画面镜像或颜色互换时更改。屏幕会记住选择。色相请在“屏幕颜色”页面调整。
 Szary	Grey	灰色
+Dalej	Next	下一步
+Zacznij od zera	Start over	重新开始
+Krok	Step	步骤
+z	of	/
+Przed zmianą	Before	更改前
+Po zmianie	After	更改后
+Ślady	Traces	残影
+Ogólne	General	常规
+Punkt wyjścia	Starting point	起点
+Wybierz numer, przy którym ekran jest najbardziej podobny do obrazka. Drobne różnice poprawisz w następnych krokach.	Choose the number that makes the screen look most like the picture. You will fix small differences in the next steps.	选择使屏幕最接近图片的编号。细微差别将在后续步骤中调整。
+Szary na ekranie ma nie wpadać w żaden kolor.	Grey on the screen should have no colour tint.	屏幕上的灰色不应偏向任何颜色。
+chłodniejszy	cooler	更冷
+cieplejszy	warmer	更暖
+zieleńszy	greener	更绿
+bardziej różowy	pinker	更粉
+Wszystkie cztery pasy mają być widoczne, najniższy ledwo.	All four bands should be visible, the lowest one barely.	四条色带都应可见，最下面一条勉强可见。
+ciemniejsze	darker	更暗
+jaśniejsze	lighter	更亮
+bardziej pomarańczowy	more orange	更橙
+bardziej żółty	yellower	更黄
+bardziej turkusowy	more turquoise	更青
+bardziej fioletowy	more violet	更紫
+Pastele	Pastels	柔和色
+Górny pas to morela z logo Auxela. Ustaw, jak mocne mają być kolory.	The top band is the apricot from the Auxel logo. Set how strong colours should be.	最上面的色带是 Auxel 标志的杏色。设置颜色的浓度。
+bledsze	paler	更淡
+żywsze	more vivid	更鲜艳
+Porównaj i zapisz	Compare and save	比较并保存
+Ten sam obrazek jest teraz na ekranie. Przełączaj i sprawdź, czy jest lepiej.	The same picture is now on the screen. Switch between the two and see if it is better.	屏幕上现在显示同一张图片。切换并查看是否更好。
+Przesuwaj suwak, aż kolor na ekranie będzie taki sam jak wzór poniżej.	Move the slider until the colour on the screen matches the sample below.	移动滑块，直到屏幕上的颜色与下方样本一致。
+Filmy w przeglądarce (YouTube, Twitch i inne)	Videos in the browser (YouTube, Twitch and others)	浏览器中的视频（YouTube、Twitch 等）
+Pomijaj	Ignore	忽略
+Gdy nie gra muzyka	When no music plays	没有音乐时
+Traktuj jak muzykę	Treat as music	视为音乐
+Na ekranie jest tylko muzyka, także YouTube Music. Filmy i Shorts jej nie zasłaniają.	Only music is on the screen, YouTube Music included. Videos and Shorts do not cover it.	屏幕只显示音乐，包括 YouTube Music。视频和 Shorts 不会遮挡它。
+Film pojawi się na ekranie tylko wtedy, gdy nic innego nie gra.	A video appears on the screen only when nothing else is playing.	只有没有其他内容播放时，屏幕才会显示视频。
+Auxel nie odróżnia filmów od muzyki.	Auxel does not tell videos from music.	Auxel 不区分视频和音乐。
+Ostatnio w przeglądarce	Last in the browser	浏览器最近播放
+Rozpoznane jako	Recognised as	识别为
+film	video	视频
+muzyka	music	音乐
+To jednak muzyka	This is music	这是音乐
+To jednak film	This is a video	这是视频
+Zapomnij poprawki	Forget corrections	清除更正
+Poprawka dotyczy wszystkiego, co ma tego samego wykonawcę albo kanał.	A correction applies to everything by the same artist or channel.	更正适用于同一艺人或频道的所有内容。
+Twoja poprawka	your correction	您的更正
+odtwarzacz muzyki	music player	音乐播放器
+strona z muzyką	music site	音乐网站
+strona z filmami	video site	视频网站
+kanał z muzyką	music channel	音乐频道
+ma album	has an album	有专辑信息
+kwadratowa okładka	square cover	方形封面
+okładka w kształcie filmu	video-shaped cover	视频比例封面
+za mało danych	not enough data	信息不足
+Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Ekran, w zakładce Kolory.	Change this only if the image is mirrored or colours are swapped. The screen remembers the choice. Hues are adjusted on the Screen page, in the Colours tab.	仅在画面镜像或颜色互换时更改。屏幕会记住选择。色相请在“屏幕”页面的“颜色”选项卡中调整。
