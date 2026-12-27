@@ -11,7 +11,7 @@ namespace Auxel
     public class ChipForm : Form
     {
         /// Numer programu w firmware/auxel-ekran.hex. Musi zgadzać się z VER w firmware/fw.c.
-        public const int Newest = 4, Safe = 2; // Safe: firmware/auxel-ekran-awaryjny.hex, wersja sprawdzona na prawdziwym ekranie
+        public const int Newest = 5, Safe = 4; // Safe: firmware/auxel-ekran-awaryjny.hex, wersja sprawdzona na prawdziwym ekranie
         const string Tool = "https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html", Guide = "https://github.com/daudr94/auxel-smart-screen/blob/main/firmware/";
         readonly App app; int y; static int U(int v) { return Ui.U(v); }
         public ChipForm(App a)

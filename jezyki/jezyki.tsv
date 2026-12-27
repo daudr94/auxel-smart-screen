@@ -1179,3 +1179,12 @@ Cały obraz motywu wchodzi w 	The whole theme image takes 	整个主题画面耗
 Zapisałem najszybsze ustawienie.	The fastest setting has been saved.	已保存最快的设置。
 Zacięcia w środku obrazu	Stalls while sending an image	发送画面时的卡顿
 naprawione: 	repaired: 	已修复：
+Program numer 5 dodaje: szybszą zmianę obrazu, gaśnięcie bez komputera, logo zaraz po włączeniu prądu i płynną jasność.	Firmware number 5 adds: faster image updates, turning off without the computer, a logo right after power-on and smooth brightness.	5 号程序新增：更快的画面更新、无电脑时自动熄屏、通电后立即显示标志以及平滑亮度。
+Co ekran robi sam	What the screen does by itself	屏幕自动行为
+Nigdy	Never	从不
+ min	 min	 分钟
+Gaśnij, gdy komputer zamilknie na	Turn off when the computer is silent for	电脑无响应多久后熄屏
+Chroni matrycę przed śladami, gdy Windows się zawiesi albo zamkniesz Auxela, a ekran dalej ma prąd.	Protects the panel from image traces when Windows freezes or Auxel is closed while the screen still has power.	当 Windows 卡死或 Auxel 已关闭而屏幕仍通电时，防止面板留下残影。
+Logo zaraz po włączeniu prądu	Logo right after power-on	通电后立即显示标志
+Płynna zmiana jasności	Smooth brightness change	平滑调节亮度
+od razu	instant	立即

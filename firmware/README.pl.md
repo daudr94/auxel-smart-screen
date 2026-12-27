@@ -2,7 +2,7 @@
 
 [English](README.md) · [中文](README.zh.md)
 
-**To nieobowiązkowe.** Auxel w pełni obsługuje fabryczny program. Nasz przyjmuje skompresowany obraz, więc zmiana motywu trwa ułamek sekundy zamiast około dwóch sekund.
+**To nieobowiązkowe.** Auxel w pełni obsługuje fabryczny program. Nasz przyjmuje skompresowany obraz, więc zmiana motywu trwa ułamek sekundy zamiast około dwóch sekund. Od wersji 5 ekran sam gaśnie, gdy komputer zamilknie, pokazuje logo zaraz po włączeniu prądu i płynnie zmienia jasność. Wszystko to ustawisz w Auxelu.
 
 ## Robisz to na własne ryzyko
 
@@ -64,7 +64,7 @@ Zapisz plik programu z tego samego okna (to [auxel-ekran.hex](auxel-ekran.hex)),
 
 Auxel sprawdza układ, zanim cokolwiek skasuje, porównuje zapis z plikiem i zapisuje raport w `%AppData%\Auxel` (`wgrywanie-….txt`).
 
-**Jeśli nowa wersja zawiedzie, Auxel sam wraca** do wersji 2 ([auxel-ekran-awaryjny.hex](auxel-ekran-awaryjny.hex)), sprawdzonej na prawdziwym ekranie. Od wersji 4 pomaga w tym sam program: jeśli cztery razy z rzędu się zawiesi albo nie połączy przez USB, przechodzi w tryb wgrywania. W każdej chwili możesz też kliknąć **Przywróć pewną wersję**. Fabrycznego programu przywrócić się nie da.
+**Jeśli nowa wersja zawiedzie, Auxel sam wraca** do wersji 4 ([auxel-ekran-awaryjny.hex](auxel-ekran-awaryjny.hex)), sprawdzonej na prawdziwym ekranie. Od wersji 4 pomaga w tym sam program: jeśli cztery razy z rzędu się zawiesi albo nie połączy przez USB, przechodzi w tryb wgrywania. W każdej chwili możesz też kliknąć **Przywróć pewną wersję**. Fabrycznego programu przywrócić się nie da.
 
 Jeśli to się nie uda, zapisz plik programu, przygotuj WCHISPStudio z automatycznym wgrywaniem i kliknij w Auxelu **Przejdź w tryb wgrywania**. Czerwony komunikat „configuration bits cannot be modified” jest wtedy normalny. Gdyby program w ogóle nie wstał, sposób z przewodem nadal działa.
 

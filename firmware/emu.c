@@ -46,12 +46,13 @@ u8 p1pin(void){u8 v=S[0x90];if(!lRD&&!P3b(nCS)&&P3b(nRST)&&rst_ok)v&=unbus(rdval
 // ---- USB, strona komputera ----
 typedef struct{int ep,pid,n;u8 d[64];int res;}Tx; // pid 0=OUT 2=IN 3=SETUP; res 0 czeka 1 ACK 2 STALL
 u8 usbfg;int uisst,rxlen;u64 naks;
+int force;                                // paczka przyjeta juz na poczatku transmisji (odpowiedz ustalona przed danymi)
 static int trans(Tx*t,int*tog){ // jedna proba; zwraca 1 ACK, 0 NAK, 2 STALL, -1 brak odpowiedzi
     if(!(S[0xE2]&0x20)||!(S[0xD1]&1)){return -1;}
-    if(usbfg&2)return 0;
+    if((usbfg&2)&&(S[0xE2]&8)&&!force)return 0;
     u8 ct=t->ep==0?S[0xDC]:t->ep==1?S[0xD2]:S[0xD4];
     if(t->pid==3){memcpy(X,t->d,8);S[0xDC]&=~0;rxlen=8;uisst=0x30|0x40;usbfg|=2;return 1;}
-    if(t->pid==0){int r=ct>>2&3;if(r==2)return 0;if(r==3)return 2;
+    if(t->pid==0){int r=ct>>2&3;if(r==2&&!force)return 0;if(r==3)return 2;
         int rt=ct>>7;int ok=rt==*tog;int base=t->ep==0?0:0x100+(rt&&S[0xEB]&1?64:0);
         if(t->ep==0)base=0;for(int i=0;i<t->n;i++)X[base+i]=t->d[i];rxlen=t->n;uisst=t->ep|(ok||t->ep==0?0x40:0);usbfg|=2;
         if(t->ep&&ok&&(ct&0x10))S[0xD4]^=0x80;*tog^=1;return 1;}

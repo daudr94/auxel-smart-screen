@@ -326,6 +326,14 @@ namespace Auxel
             if (!k.Own) Note(L.T("Fabryczny program możesz zastąpić naszym. Jest dużo szybszy, ale zmiana jest nieodwracalna i robisz ją na własne ryzyko. Najpierw przeczytaj opis."));
             Btns(new Btn(L.T("Własny program ekranu…"), Firmware) { Primary = Older }, k.Own ? new Btn(L.T("Rozpoznaj wyświetlacz"), () => k.Relearn()) : new Btn(L.T("Sprawdź program"), () => k.Check()));
             if (!k.Own || !k.Fast) return;
+            if (k.ChipVer < 5) Note(L.T("Program numer 5 dodaje: szybszą zmianę obrazu, gaśnięcie bez komputera, logo zaraz po włączeniu prądu i płynną jasność."));
+            else
+            {
+                var c = app.Cfg; Action keep = () => { k.Habits(c.ChipDim, c.ChipLogo, c.ChipFade); Store.Save(c); }; Head(L.T("Co ekran robi sam")); Btn dim = null; Func<int, string> say = v => v == 0 ? L.T("Nigdy") : v < 6 ? v * 10 + L.T(" s") : v / 6 + L.T(" min");
+                Put(new Lbl(L.T("Gaśnij, gdy komputer zamilknie na"), 15) { Tint = Ui.Ink }, U(34), 0, U(300)); dim = new Btn(say(c.ChipDim), () => { var m = new DarkMenu(); foreach (int n in new[] { 0, 2, 6, 30, 60, 180 }) { int v = n; m.Item(say(v), () => { c.ChipDim = v; keep(); dim.Text = say(v); dim.Invalidate(); }, c.ChipDim == v); } m.Under(dim); }) { Left = true, Arrow = true }; Put(dim, U(34), U(Inner - 190), U(190)); y += U(40);
+                Note(L.T("Chroni matrycę przed śladami, gdy Windows się zawiesi albo zamkniesz Auxela, a ekran dalej ma prąd."));
+                Switch(L.T("Logo zaraz po włączeniu prądu"), c.ChipLogo, v => { c.ChipLogo = v; keep(); }); Slide(L.T("Płynna zmiana jasności"), 0, 8, c.ChipFade, v => v == 0 ? L.T("od razu") : Num(v * .255, "0.0") + L.T(" s"), v => { c.ChipFade = v; keep(); });
+            }
             Head(L.T("Kolory i obraz")); Note(L.T("Zmień tylko wtedy, gdy obraz ma złe barwy albo jest odbity. Ekran zapamięta wybór."));
             if (k.Tone > 0)
             {

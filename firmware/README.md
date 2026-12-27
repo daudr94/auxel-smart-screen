@@ -2,7 +2,7 @@
 
 [Polski](README.pl.md) · [中文](README.zh.md)
 
-**Optional.** Auxel fully supports the factory firmware. This firmware accepts compressed images, so changing a theme takes a fraction of a second instead of about two seconds.
+**Optional.** Auxel fully supports the factory firmware. This firmware accepts compressed images, so changing a theme takes a fraction of a second instead of about two seconds. Since version 5 the screen also turns off by itself when the computer goes silent, shows a logo right after power-on and changes brightness smoothly. All of this can be set in Auxel.
 
 ## You do this at your own risk
 
@@ -64,7 +64,7 @@ Save the firmware file from the same window (it is [auxel-ekran.hex](auxel-ekran
 
 Auxel checks the chip before erasing anything, compares the result with the file and saves a report in `%AppData%\Auxel` (`wgrywanie-….txt`).
 
-**If the new version fails, Auxel goes back by itself** to version 2 ([auxel-ekran-awaryjny.hex](auxel-ekran-awaryjny.hex)), which has been proven on a real screen. Since version 4 the firmware helps with this: if it hangs or cannot connect over USB four times in a row, it enters update mode on its own. You can also press **Go back to the proven version** at any time. The factory firmware cannot be restored.
+**If the new version fails, Auxel goes back by itself** to version 4 ([auxel-ekran-awaryjny.hex](auxel-ekran-awaryjny.hex)), which has been proven on a real screen. Since version 4 the firmware helps with this: if it hangs or cannot connect over USB four times in a row, it enters update mode on its own. You can also press **Go back to the proven version** at any time. The factory firmware cannot be restored.
 
 If that fails, save the firmware file, get WCHISPStudio ready with automatic download and press **Enter update mode** in Auxel. The red message "configuration bits cannot be modified" is normal here. If the firmware does not start at all, the wire method still works.
 

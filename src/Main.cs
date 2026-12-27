@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.2.7.0")]
+[assembly: AssemblyVersion("3.3.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -149,7 +149,7 @@ namespace Auxel
             Cfg = Store.LoadSettings(); Themes = Store.LoadThemes(); Current = Themes.FirstOrDefault(t => t.Id == Cfg.ThemeId) ?? Themes[0];
             Apply(); Alerts.Rules = Cfg.AlertRules.ToList(); Sets = Store.LoadSets(); Adopt(); Current = Themes.FirstOrDefault(t => t.Id == Cfg.ThemeId) ?? Current; /* motywy zestawów dochodzą dopiero teraz */ Data = new LiveData(Cfg); Media.First = Cfg.MusicFirst ?? ""; Media.Skip = new HashSet<string>(Cfg.MusicApps.Where(p => p.Off).Select(p => p.Id)); Feeds = new Feeds(Data); Apply(); Eyes = new Watch(Data); Needs(); View = Environment.GetEnvironmentVariable("AUXEL_DEMO") != null ? (DataView)Auxel.MainForm.Demo : Data; Link = new ScreenLink(View, Current, Cfg); SetFill(); Link.Tune(Cfg.LinkChunk, Cfg.LinkBaud, Cfg.LinkRts, Cfg.CmdMs);
             Link.IdSaved = () => { Cfg.ChipOwn = Link.OwnId; Cfg.ChipFactory = Link.FactoryId; Store.Save(Cfg); };
-            Link.TunePack(Cfg.PackSize, Cfg.PackMs); Link.PackSaved = (size, cost) => { Cfg.PackSize = size; Cfg.PackMs = cost; Store.Save(Cfg); };
+            Link.Habits(Cfg.ChipDim, Cfg.ChipLogo, Cfg.ChipFade); Link.TunePack(Cfg.PackSize, Cfg.PackMs); Link.PackSaved = (size, cost) => { Cfg.PackSize = size; Cfg.PackMs = cost; Store.Save(Cfg); };
             Link.TestSaved = (c, b, r, ms) => { Cfg.CmdMs = ms; Cfg.LinkChunk = c; Cfg.LinkBaud = b; Cfg.LinkRts = r; Store.Save(Cfg); };
             tray = new NotifyIcon { Icon = AppIcon(), Text = "Auxel", Visible = true };
             tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) Open(); };

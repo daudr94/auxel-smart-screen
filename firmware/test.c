@@ -1,5 +1,9 @@
 static int tg[3][2],setupT;u64 Q=3000;/* co ile komputer ponawia po odmowie */ u64 SLOT=1320; // 55 us na paczke 64 B
-static int xfer(Tx*t,int*tog,int lim){for(;;){int r=trans(t,tog);if(r>0){if(pendTog)pendOn=1;runto(cy+(t->n*8+13+70)*2+60);return r;}naks++;runto(cy+Q);if(!--lim)return r;}}
+int REAL,LATE; /* REAL: jak na prawdziwym komputerze: nastepna paczka rusza 2,5 us po poprzedniej, po odmowie ponowienie na granicy Q. LATE: uklad decyduje dopiero po danych */
+static int gate(Tx*t){if((usbfg&2)&&(S[0xE2]&8))return 0;u8 ct=t->ep==0?S[0xDC]:t->ep==1?S[0xD2]:S[0xD4];int r=t->pid==0?ct>>2&3:t->pid==2?ct&3:0;return r==2?0:1;}
+static int xfer(Tx*t,int*tog,int lim){for(;;){int r;
+    if(REAL&&t->ep==2&&t->pid==0){ if(gate(t)){runto(cy+(t->n*8+13+70)*2);force=!LATE;r=trans(t,tog);force=0;if(r>0){runto(cy+60);return r;}}else r=0;naks++;runto((cy/Q+1)*Q);if(!--lim)return r;continue;}
+    r=trans(t,tog);if(r>0){if(pendTog)pendOn=1;runto(cy+(t->n*8+13+70)*2+60);return r;}naks++;runto(cy+Q);if(!--lim)return r;}}
 static int ctrl(u8 ty,u8 rq,u16 v,u16 ix,u16 n,u8*d){Tx t={0,3,8};u8 s[8]={ty,rq,v,v>>8,ix,ix>>8,n,n>>8};memcpy(t.d,s,8);int tog=0;if(xfer(&t,&tog,50)!=1)return -1;runto(cy+2400);tog=1;int got=0;
     if(ty&0x80){while(got<n){Tx q={0,2};int r=xfer(&q,&tog,100);if(r!=1)return -r-1;memcpy(d+got,q.d,q.n);got+=q.n;runto(cy+2400);if(q.n<64)break;}Tx z={0,0,0};tog=1;if(xfer(&z,&tog,100)!=1)return -1;}
     else{if(n){Tx q={0,0,n};memcpy(q.d,d,n);if(xfer(&q,&tog,100)!=1)return -1;runto(cy+2400);}Tx z={0,2};tog=1;int r=xfer(&z,&tog,100);if(r!=1)return -r-1;if(z.n)fault("status nie jest pusty");}
@@ -20,8 +24,9 @@ int main(int c,char**v){
     if(c>2&&!strcmp(v[2],"proba")){ // zepsuty program: po ilu startach uklad oddaje sie do ponownego wgrania
         memset(DF,0xFF,128);DF[125]=2;DF[124]=0;reset();int n=0,z=restarts;u64 t0=cy;while(boot!=1&&cy-t0<24000000ull*90){long f0=faults;runto(cy+240000);}
         printf("tryb wgrywania: %s po %.1f s, licznik %d, potwierdzona %d\n",boot==1?"tak":"NIE",(cy-t0)/24e6,DF[124],DF[125]);return boot!=1;}
-    srand(atoi(v[2]));if(getenv("RACE"))RACE=atoi(getenv("RACE"));if(c>3)Q=atoi(v[3])*24;lcdid=rand()&1;memset(DF,0xFF,128);
+    srand(atoi(v[2]));REAL=getenv("REAL")!=0;LATE=getenv("LATE")!=0;if(getenv("RACE"))RACE=atoi(getenv("RACE"));if(c>3)Q=atoi(v[3])*24;lcdid=rand()&1;memset(DF,0xFF,128);
     int p[5]={0,1,2,3,5};for(int i=4;i>0;i--){int j=rand()%(i+1),t=p[i];p[i]=p[j];p[j]=t;}nWR=p[0];nRS=p[1];nCS=p[2];nRD=p[3];nRST=p[4];for(int i=7;i>0;i--){int j=rand()%(i+1),t=bitpin[i];bitpin[i]=bitpin[j];bitpin[j]=t;}
+    if(getenv("IDENT"))for(int i=0;i<8;i++)bitpin[i]=i;
     printf("plytka: WR=3.%d RS=3.%d CS=3.%d RD=3.%d RST=3.%d, sterownik %s, ponawianie co %d us\n",nWR,nRS,nCS,nRD,nRST,lcdid?"ST7796":"ILI9488",(int)(Q/24));
     u8 d[256];reset();runto(cy+2400000);busreset();
     int a=ctrl(0x80,6,0x100,0,64,d);printf("opis urzadzenia: %d B, %02X%02X:%02X%02X\n",a,d[9],d[8],d[11],d[10]);busreset();
@@ -37,15 +42,18 @@ int main(int c,char**v){
     probe=0;printf("krotkie zderzenia w czasie prob: %ld\n",clash);if(!found||cf[2]!=sW||cf[3]!=sR||cf[4]!=sC||cf[5]!=sD||cf[6]!=sT)fault("zla mapa");
     c6(6,0,0,0,0,211);a=rd(d);if(d[4]!=1)fault("start wyswietlacza");printf("wyswietlacz: wlaczony=%d format=%02X inwersja=%d\n",on,colmod,inv);
     c6(5,0,0,0,0,211);a=rd(d);if(d[4]!=1||memcmp(DF,cf,124))fault("zapis ustawien");
-    norst=1;idle8=1;c6(6,0,0,0,0,211);a=rd(d);if(d[4]!=1||idle8||!on)fault("zostal tryb 8 kolorow");norst=0;c6(69,69,69,69,69,69);a=rd(d);if(a!=6||d[2]!=69||d[4]!=4||d[5]!=1)fault("powitanie");
+    norst=1;idle8=1;c6(6,0,0,0,0,211);a=rd(d);if(d[4]!=1||idle8||!on)fault("zostal tryb 8 kolorow");norst=0;c6(69,69,69,69,69,69);a=rd(d);if(a!=6||d[2]!=69||d[4]!=5||d[5]!=1)fault("powitanie");
     // restart: teraz ma wstac sam
     hdr(0,0,0,0,101);runto(cy+24000*600);if(!restarts||!on)fault("po restarcie nie wstal");busreset();ctrl(0,5,9,0,0,0);ctrl(0,9,1,0,0,0);
     u8 o[16]={0,0,0,0,0,121,102,480>>8,480&255,320>>8,320&255};wr(o,16);if(madctl!=0x28)runto(cy+48000);
     static u16 px[153600];double tr=0,tf=0,mx=0;int n=0;
-    for(int i=4;i<c;i++){char nm[300];sprintf(nm,"%s.565",v[i]);f=fopen(nm,"rb");fread(px,2,153600,f);fclose(f);sprintf(nm,"%s.rle",v[i]);
+    for(int i=4;i<c;i++){char nm[300];sprintf(nm,"%s.565",v[i]);f=fopen(nm,"rb");if(!f)continue;fread(px,2,153600,f);fclose(f);sprintf(nm,"%s.rle",v[i]);if(!(f=fopen(nm,"rb")))continue;fclose(f);
         memset(fb,0x11,sizeof fb);double t=img(nm,0,0,480,320,px,1);int b=cmp(px,0,0,480,320);if(b){printf("%s: %d zlych pikseli (kompresja)\n",v[i],b);faults++;}tf+=t;if(t>mx)mx=t;n++;
         if(i<6){memset(fb,0x11,sizeof fb);t=img(0,0,0,480,320,px,0);b=cmp(px,0,0,480,320);if(b){printf("%s: %d zlych pikseli (stary)\n",v[i],b);faults++;}tr=t;}}
     printf("pelny obraz: z kompresja srednio %.0f ms, najdluzej %.0f ms; stary sposob %.0f ms\n",tf/n,mx,tr);
+    for(int i=4;i<c;i++){char nm[300];sprintf(nm,"%s.v5",v[i]);f=fopen(nm,"rb");if(!f)continue;static u8 b[700000];n=fread(b,1,sizeof b,f);fclose(f);sprintf(nm,"%s.565",v[i]);f=fopen(nm,"rb");fread(px,2,153600,f);fclose(f);
+        memset(fb,0x11,sizeof fb);u64 z=naks,t0=cy;hdr(0,0,0,0,201);wr(b,n);while(1){u64 p=pixels;runto(cy+8000);if(pixels==p)break;}int e=cmp(px,0,0,480,320);printf("strumien %-28s %4d paczek %4.0f ms, zle %d, odmowy %lld\n",v[i],n/64,(cy-t0-8000)/24000.,e,naks-z);c6(13,0,0,0,0,211);a=rd(d);if(e||d[4]){printf("blad strumienia %d\n",d[4]);faults++;}
+        if(i==4){hdr(0,0,0,0,201);wr(b,64*20);b[64*21+0]^=1;wr(b+64*21,64*20);c6(13,0,0,0,0,211);a=rd(d);if(a!=8||!d[4]){puts("zgubiona paczka niezauwazona");faults++;}c6(13,0,0,0,0,211);a=rd(d);if(d[4]){puts("blad nie zgasl");faults++;}}}
     static u16 raw[153600];for(int i=0;i<153600;i++)raw[i]=rand();FILE*g=fopen("/tmp/raw.rle","wb");for(int i=0;i<153600;){u8 b[64]={0};int m=153600-i>31?31:153600-i;b[0]=m;for(int k=0;k<m;k++){b[1+2*k]=raw[i+k]>>8;b[2+2*k]=raw[i+k];}fwrite(b,1,64,g);i+=m;}{u8 e[1]={0};fwrite(e,1,1,g);}fclose(g);
     double t=img("/tmp/raw.rle",0,0,480,320,raw,1);printf("szum (najgorszy mozliwy obraz): %.0f ms, zle piksele %d\n",t,cmp(raw,0,0,480,320));
     // male prostokaty starym sposobem
@@ -55,6 +63,6 @@ int main(int c,char**v){
     for(int i=0;i<300;i++){u8 z[64];for(int k=0;k<64;k++){do z[k]=rand();while(z[k]==101||z[k]==211||z[k]==121||z[k]==108);}wr(z,1+rand()%64);}runto(cy+24000*400);wr(o,16);runto(cy+48000);img(0,5,5,10,10,px,0);if(cmp(px,5,5,10,10)){puts("nie wstal po smieciach");faults++;}
     wr(o,16);runto(cy+48000);c6(0,0,0,0,0,103);runto(cy+24000*200);int nz=0;for(int j=0;j<320;j++)for(int i=0;i<480;i++)nz+=fb[j][i]!=0;if(nz){printf("czarny: %d\n",nz);faults++;}
     c6(110>>2,(110&3)<<6,0,0,0,110);runto(cy+24000);printf("podswietlenie: %d\n",S[0x9B]);
-    runto(cy+24000ull*11000);printf("potwierdzona wersja %d, licznik %d\n",DF[125],DF[124]);if(DF[125]!=4||DF[124])fault("brak potwierdzenia");
+    runto(cy+24000ull*11000);printf("potwierdzona wersja %d, licznik %d\n",DF[125],DF[124]);if(DF[125]!=5||DF[124])fault("brak potwierdzenia");
     c6(7,'B','O','O',0,211);runto(cy+24000*200);printf("tryb wgrywania z programu: %s\n",boot==1?"tak":"NIE");if(boot!=1)faults++;
     printf("niebezpieczne chwile: %ld, zgubione przelaczenia: %ld\n",hazards,lost);printf("BLEDOW: %ld, stos do %02X\n",faults,0);return faults!=0;}

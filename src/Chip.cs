@@ -9,7 +9,7 @@ namespace Auxel
     /// Obsługa własnego programu w ekranie (folder fw). Fabryczny program przedstawia się inaczej i nigdy nie dostaje tych poleceń.
     public partial class ScreenLink
     {
-        const byte PACKED = 200, AUX = 211, HELLO = 69; const int CFG = 128;
+        const byte PACKED = 200, STREAM = 201, AUX = 211, HELLO = 69; const int CFG = 128;
         /// Fast: w ekranie jest program Auxel i wyświetlacz działa.
         public volatile bool Fast, Own; public volatile string ChipText = "";
         byte[] cfg; readonly byte[] swap = new byte[256]; string rev = ""; volatile Action chipJob; bool searched;
@@ -64,9 +64,9 @@ namespace Auxel
             Fast = v[1] != 0; ChipText = L.T("Program ekranu: Auxel ") + v[0] + (Fast ? "." : L.T(", nie rozpoznał wyświetlacza."));
             if (!Fast && chipJob != null) { var j = chipJob; chipJob = null; j(); if (port == null) return; } // polecenia działają także bez wyświetlacza, np. przejście w tryb wgrywania
             if (!Fast) throw new System.IO.IOException(L.T("Ekran ma program Auxel, ale nie rozpoznał wyświetlacza. Otwórz Ustawienia i wybierz „Rozpoznaj wyświetlacz”."));
-            Swap(); if (cfg[126] == 0 && Kind(Ask(8, 0xD3, 4)) == "ILI9488") Tint(2); Rate = Math.Max(Rate, 900000); RectMs = packMs;
+            Swap(); Streams = ChipVer >= 5 && losses < 5; pack = Math.Min(pack, 15360); habitAt = -1; if (cfg[126] == 0 && Kind(Ask(8, 0xD3, 4)) == "ILI9488") Tint(2); Rate = Math.Max(Rate, 900000); RectMs = Streams ? Math.Min(packMs, .1) : packMs;
         }
-        void Swap() { for (int v = 0; v < 256; v++) { int r = 0; for (int b = 0; b < 8; b++) if ((v >> b & 1) != 0) r |= 1 << cfg[7 + b]; swap[v] = (byte)r; } }
+        void Swap() { for (int v = 0; v < 256; v++) { int r = 0; for (int b = 0; b < 8; b++) if ((v >> b & 1) != 0) r |= 1 << cfg[7 + b]; swap[v] = (byte)r; } flow = null; }
 
         // ---------- rozpoznawanie płytki ----------
 
@@ -141,7 +141,7 @@ namespace Auxel
         string Regs() { return string.Join(" ", new[] { 0x0A, 0x0B, 0x0C, 0x0D, 0x0E }.Select(x => x.ToString("X2") + "=" + BitConverter.ToString(Ask(8, x, 2)))); }
         void Tint(int tone)
         {
-            Log.Add("Rejestry wyświetlacza przed: " + Regs()); var c = (byte[])cfg.Clone(); var q = Script(tone); for (int i = 20; i < CFG - 1; i++) c[i] = 0;
+            Log.Add("Rejestry wyświetlacza przed: " + Regs()); var c = (byte[])cfg.Clone(); var q = Script(tone); for (int i = 20; i < CFG - 1; i++) if (i < 112 || i > 117) c[i] = 0;
             c[20] = (byte)q.Length; Array.Copy(q, 0, c, 21, q.Length); c[126] = (byte)tone; Seal(c); Upload(cfg, c); cfg = c;
             bool on = Ask(6)[0] != 0, kept = Ask(5)[0] != 0; Log.Add("Barwy: zestaw " + tone + (on ? "" : ", wyświetlacz nie ruszył") + (kept ? "" : ", nie zapamiętane") + ", rejestry " + Regs());
         }
@@ -182,6 +182,42 @@ namespace Auxel
         public void Forget() { FactoryId = ""; probed = false; if (IdSaved != null) IdSaved(); }
         public void Check() { force = true; searched = false; Job(() => { drop = true; }); }
 
+        // ---------- strumień i ustawienia w układzie (program od wersji 5) ----------
+
+        /// Streams: ekran przyjmuje wiele prostokątów w jednej wysyłce i pilnuje numerów paczek.
+        public volatile bool Streams; int losses; long healthAt; PixelStream flow;
+        void SendAll(ushort[] f, int w, List<Rectangle> rs, Stopwatch sw)
+        {
+            if (rs.Count == 0) return; if (flow == null) flow = new PixelStream(swap); flow.Start(); long area = 0; foreach (var r in rs) { flow.Add(f, w, r); area += 2L * r.Width * r.Height; }
+            int n = flow.Finish(); double t0 = sw.Elapsed.TotalSeconds; Pump(Head(STREAM, 0, 0, 0, 0), flow.Data, n); double dt = sw.Elapsed.TotalSeconds - t0;
+            foreach (var r in rs) for (int y = r.Y; y < r.Bottom; y++) Array.Copy(f, y * w + r.X, shown, y * w + r.X, r.Width);
+            if (area > 20000 && dt > .005) Rate = Math.Max(30000, Math.Min(6000000, Rate * .7 + area / dt * .3));
+        }
+        /// Obraz w kilku mniejszych strumieniach, żeby dało się go przerwać. false: przerwany.
+        bool SendParts(ushort[] f, int w, IEnumerable<Rectangle> rs, Stopwatch sw, long until)
+        {
+            var part = new List<Rectangle>(); int area = 0;
+            foreach (var r in rs) { part.Add(r); area += r.Width * r.Height; if (area < 24000) continue; SendAll(f, w, part, sw); part.Clear(); area = 0; if (sw.ElapsedMilliseconds > until || Newer || stop) return false; }
+            SendAll(f, w, part, sw); return true;
+        }
+        /// Co sekundę pytanie, czy wszystko doszło. Gdyby coś zginęło, cały obraz idzie jeszcze raz, a po kilku takich razach wraca stary sposób.
+        void Healthy(Stopwatch sw)
+        {
+            if (!Streams || sw.ElapsedMilliseconds < healthAt) return; healthAt = sw.ElapsedMilliseconds + 1000; if (Ask(13)[0] == 0) return;
+            losses++; shown = null; Log.Add("Ekran zgłosił zgubioną paczkę (" + losses + "), wysyłam obraz od nowa"); if (losses >= 5) { Streams = false; Log.Add("Za dużo zgubionych paczek, wracam do starego sposobu wysyłania"); }
+        }
+        public int Losses { get { return losses; } }
+
+        /// Co układ robi sam: po ilu dziesiątkach sekund ciszy gaśnie (0 nigdy), czy pokazuje logo po włączeniu prądu, co ile ms zmienia jasność o stopień.
+        volatile int dimAfter = 6, fade = 2; volatile bool bootLogo = true; long habitAt = -1; public void Habits(int dim, bool logo, int ms) { dimAfter = dim; bootLogo = logo; fade = ms; }
+        void KeepHabits(int ori, int light, Stopwatch sw)
+        {
+            var c = cfg; if (!Fast || ChipVer < 5 || c == null) return; var want = new byte[] { 0x5E, (byte)dimAfter, (byte)(bootLogo ? 1 : 0), (byte)fade, (byte)ori, (byte)light }; bool same = true; for (int i = 0; i < 6; i++) same &= c[112 + i] == want[i];
+            // pamięć układu zużywa się od zapisów, więc czekamy, aż ustawienie się ustoi
+            if (same) { habitAt = -1; return; } if (habitAt < 0) { habitAt = sw.ElapsedMilliseconds + (c[112] == 0x5E ? 8000 : 0); } if (sw.ElapsedMilliseconds < habitAt) return; habitAt = -1;
+            var n = (byte[])c.Clone(); Array.Copy(want, 0, n, 112, 6); Seal(n); Upload(c, n); cfg = n; if (Ask(5)[0] == 0) Log.Add("Ekran nie zapamiętał ustawień");
+        }
+
         // ---------- kompresja ----------
 
         /// Paczki po 64 B, każda sama w sobie kompletna: 1..127 pikseli wprost, 128+n powtórzeń jednego, 0 kończy. Paczka od zera kończy obraz.
@@ -203,12 +239,16 @@ namespace Auxel
         }
         void SendPacked(ushort[] f, int w, Rectangle r)
         {
-            int n = Pack(f, w, r, swap, ref buf);
+            if (Streams) { if (flow == null) flow = new PixelStream(swap); flow.Start(); flow.Add(f, w, r); int k = flow.Finish(); Pump(Head(STREAM, 0, 0, 0, 0), flow.Data, k); return; }
+            int n = Pack(f, w, r, swap, ref buf); Pump(Head(PACKED, r.X, r.Y, r.Right - 1, r.Bottom - 1), buf, n);
+        }
+        void Pump(byte[] head, byte[] b, int n)
+        {
             for (int go = 0; go < 4; go++)
             {
-                // Układ po 0,25 s ciszy uznaje obraz za urwany i resztę odrzuca. Gdy komputer się zatnie, np. w grze, prostokąt idzie więc jeszcze raz.
-                long last = Stopwatch.GetTimestamp(); bool gap = false; Write(Head(PACKED, r.X, r.Y, r.Right - 1, r.Bottom - 1), 0, 6);
-                for (int o = 0; o < n; o += pack) { if (Hiccup != null) Hiccup(o); long now = Stopwatch.GetTimestamp(); gap |= (now - last) * 1000 / Stopwatch.Frequency > 200; last = now; Write(buf, o, Math.Min(pack, n - o)); }
+                // Układ po 0,25 s ciszy uznaje obraz za urwany i resztę odrzuca. Gdy komputer się zatnie, np. w grze, wysyłka idzie więc jeszcze raz.
+                long last = Stopwatch.GetTimestamp(); bool gap = false; Write(head, 0, 6);
+                for (int o = 0; o < n; o += pack) { if (Hiccup != null) Hiccup(o); long now = Stopwatch.GetTimestamp(); gap |= (now - last) * 1000 / Stopwatch.Frequency > 200; last = now; Write(b, o, Math.Min(pack, n - o)); }
                 if (!gap) return; Stalls++; Log.Add("Komputer zaciął się w środku obrazu, wysyłam fragment jeszcze raz");
             }
         }
@@ -218,19 +258,20 @@ namespace Auxel
         void RunFast(ushort[] f, int w, int h, Stopwatch sw)
         {
             var all = new Rectangle(0, 0, w, h); var rnd = new Random(1); var noise = new ushort[f.Length]; for (int i = 0; i < noise.Length; i++) noise[i] = (ushort)rnd.Next(65536); var flat = new ushort[f.Length]; var log = new List<string>(); var tmp = new byte[0];
-            int size = Pack(f, w, all, swap, ref tmp), keep = pack, best = pack; double top = double.MaxValue, motif = 0;
+            int size = Pack(f, w, all, swap, ref tmp), flowSize = 0; if (Streams) { var x = new PixelStream(swap); x.Add(f, w, all); flowSize = x.Finish(); } int keep = pack, best = pack; double top = double.MaxValue, motif = 0;
+            int patience = askMs; askMs = 9000;
             Func<ushort[], double> run = q => { Send(q, w, all); Ask(1); double t = sw.Elapsed.TotalMilliseconds; for (int i = 0; i < 3; i++) Send(q, w, all); Ask(1); return (sw.Elapsed.TotalMilliseconds - t) / 3; }; // pytanie na końcu: czas liczy się do chwili, gdy układ naprawdę skończył
             try
             {
-                foreach (int p in new[] { 3840, 15360, 61440 })
+                foreach (int p in new[] { 3840, 15360 })
                 {
                     TestText = L.T("Mierzę: porcje po ") + (p / 1024.0).ToString("0.#") + " KB…"; pack = p; double a = run(noise), b = run(flat), c = run(f); log.Add("porcje " + p + ": szum " + a.ToString("0") + ", jednolity " + b.ToString("0") + ", motyw " + c.ToString("0") + " ms"); if (a + c < top * .97) { top = a + c; best = p; motif = c; }
                 }
-                pack = best; double t0 = sw.Elapsed.TotalMilliseconds; for (int i = 0; i < 300; i++) Send(f, w, new Rectangle(i % 40 * 8, i / 40 * 8, 8, 8)); Ask(1); double one = (sw.Elapsed.TotalMilliseconds - t0) / 300; t0 = sw.Elapsed.TotalMilliseconds; for (int i = 0; i < 50; i++) Ask(1); double ask = (sw.Elapsed.TotalMilliseconds - t0) / 50;
-                RectMs = packMs = Math.Max(.05, Math.Min(5, one)); Rate = w * h * 2 / motif * 1000; log.Add("mały prostokąt " + one.ToString("0.00") + " ms"); log.Add("pytanie i odpowiedź " + ask.ToString("0.0") + " ms"); log.Add("motyw po kompresji " + size / 1024 + " KB"); keep = best;
+                pack = best; double t0 = sw.Elapsed.TotalMilliseconds; for (int i = 0; i < 300; i++) Send(f, w, new Rectangle(i % 40 * 8, i / 40 * 8, 8, 8)); Ask(1); double one = (sw.Elapsed.TotalMilliseconds - t0) / 300; if (Streams) { t0 = sw.Elapsed.TotalMilliseconds; for (int k = 0; k < 10; k++) SendAll(f, w, Enumerable.Range(k * 30, 30).Select(i => new Rectangle(i % 40 * 8, i / 40 * 8, 8, 8)).ToList(), sw); Ask(1); double many = (sw.Elapsed.TotalMilliseconds - t0) / 300; log.Add("w grupie po 30: " + many.ToString("0.00") + " ms"); one = many; } t0 = sw.Elapsed.TotalMilliseconds; for (int i = 0; i < 50; i++) Ask(1); double ask = (sw.Elapsed.TotalMilliseconds - t0) / 50;
+                RectMs = packMs = Math.Max(.05, Math.Min(5, one)); Rate = w * h * 2 / motif * 1000; log.Add("mały prostokąt " + one.ToString("0.00") + " ms"); log.Add("pytanie i odpowiedź " + ask.ToString("0.0") + " ms"); log.Add("motyw po kompresji " + (Streams ? flowSize : size) / 64 + " paczek"); if (Streams && Ask(13)[0] != 0) { losses++; log.Add("ZGUBIONE PACZKI"); } keep = best;
                 TestText = L.T("Cały obraz motywu wchodzi w ") + (motif / 1000).ToString("0.00") + " s. " + L.T("Zapisałem najszybsze ustawienie."); if (PackSaved != null) PackSaved(best, packMs);
             }
-            finally { pack = keep; shown = null; Log.Add("Pomiar łącza, program Auxel " + ChipVer + ", " + DateTime.Now.ToString("HH:mm:ss") + ": " + string.Join("; ", log.ToArray())); }
+            finally { askMs = patience; pack = keep; shown = null; Log.Add("Pomiar łącza, program Auxel " + ChipVer + ", " + DateTime.Now.ToString("HH:mm:ss") + ": " + string.Join("; ", log.ToArray())); }
         }
     }
 }

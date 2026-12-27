@@ -1,9 +1,9 @@
 {
-  "wersja": "3.2.7.0",
-  "plik": "Auxel-3.2.7.0.exe",
-  "sha256": "dcf8918b3bfacc48866857457c4d120475d18b38944b3f031b567ecdad1cc4ee",
-  "rozmiar": 13236224,
-  "zmiany": "Stabilność: gdy komputer zatnie się w trakcie wysyłania obrazu, np. w grze, Auxel wysyła przerwany fragment jeszcze raz, więc na ekranie nie zostają resztki. Dokładniejszy pomiar łącza dla programu Auxel w ekranie. Większy bufor licznika FPS dla gier z bardzo dużą liczbą klatek. Dziennik nie przestaje zapisywać przy długiej pracy.",
-  "zmiany_en": "Stability: when the computer stalls while sending an image, for example in a game, Auxel sends the interrupted part again, so no leftovers stay on the screen. More precise connection measurement for the Auxel screen firmware. Larger FPS counter buffer for games with very high frame rates. The log keeps recording during long sessions.",
-  "zmiany_zh": "稳定性：电脑在发送画面时卡顿（例如游戏中），Auxel 会重新发送中断的部分，屏幕上不再残留旧画面。针对 Auxel 屏幕固件的连接测量更精确。为超高帧率游戏增大 FPS 计数缓冲区。长时间运行时日志不再停止记录。"
+  "wersja": "3.3.0.0",
+  "plik": "Auxel-3.3.0.0.exe",
+  "sha256": "84b3a5250466584b904f2e630b7e9751624b2d34ad5bb8602bc78d998b9b5f06",
+  "rozmiar": 13259776,
+  "zmiany": "Program ekranu numer 5 (do wgrania w Ustawieniach, dział Program ekranu): dużo szybsze przesyłanie obrazu, wykrywanie zgubionych danych, gaśnięcie, gdy komputer zamilknie, logo zaraz po włączeniu prądu i płynna jasność.",
+  "zmiany_en": "Screen firmware number 5 (flash it in Settings, Screen firmware): much faster image transfer, detection of lost data, turning off when the computer goes silent, a logo right after power-on and smooth brightness.",
+  "zmiany_zh": "5 号屏幕固件（在“设置”的“屏幕固件”中刷写）：图像传输大幅加快、可检测丢失的数据、电脑无响应时自动熄屏、通电后立即显示标志、亮度平滑变化。"
 }

@@ -232,13 +232,14 @@ namespace Auxel
                     {
                         rects = ContentFirst(frame, t.Width, rects);
                         long until = sw.ElapsedMilliseconds + 300;
-                        foreach (var q in rects)
+                        if (Streams) left = !SendParts(frame, t.Width, rects, sw, until); else foreach (var q in rects)
                         {
                             if (sw.ElapsedMilliseconds > until || Newer || stop) { left = true; break; }
                             Put(frame, t.Width, q, sw);
                         }
                     }
-                    else foreach (var q in rects) Put(frame, t.Width, q, sw);
+                    else if (Streams) SendAll(frame, t.Width, rects, sw); else foreach (var q in rects) Put(frame, t.Width, q, sw);
+                    Healthy(sw); if (shown == null) continue; KeepHabits(ori, br * 255 / 100, sw);
                     if (State != LinkState.Connected) Log.Add("Pierwszy obraz wysłany");
                     State = LinkState.Connected;
 
@@ -299,7 +300,7 @@ namespace Auxel
             foreach (var f in steps)
             {
                 if (stop || drop || asleep || Newer) break; long sent = sw.ElapsedMilliseconds;
-                foreach (var b in set) foreach (var band in b.Bands) { var q = Changed(f, w, h, band); if (q.Width > 0) Put(f, w, q, sw); }
+                var hop = new List<Rectangle>(); foreach (var b in set) foreach (var band in b.Bands) { var q = Changed(f, w, h, band); if (q.Width > 0) { if (Streams) hop.Add(q); else Put(f, w, q, sw); } } SendAll(f, w, hop, sw);
                 if (f != frame) { int rest = (int)Math.Max(stay, send + stay - (sw.ElapsedMilliseconds - sent)); Thread.Sleep(rest); }
             }
         }
@@ -307,7 +308,7 @@ namespace Auxel
         bool Wipe(ushort[] f, int w, int h, Stopwatch sw)
         {
             int strip = Fast ? 32 : 8;
-            for (int y = 0; y < h; y += strip) { if (stop || drop || asleep || reset || Newer) return false; foreach (var q in Diff.Find(f, shown, w, h, Cost, false, y, y + strip).OrderBy(q => q.X)) Put(f, w, q, sw); } // puste miejsca w pasie są pomijane
+            for (int y = 0; y < h; y += strip) { if (stop || drop || asleep || reset || Newer) return false; var part = Diff.Find(f, shown, w, h, Cost, false, y, y + strip).OrderBy(q => q.X).ToList(); if (Streams) SendAll(f, w, part, sw); else foreach (var q in part) Put(f, w, q, sw); } // puste miejsca w pasie są pomijane
             return true;
         }
         /// Najmniejszy prostokąt w tym pasie, który różni się od tego, co ekran już pokazuje.

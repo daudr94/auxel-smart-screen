@@ -18,12 +18,14 @@ __xdata __at(0x0040) uint8_t e1[64];
 __xdata __at(0x0100) uint8_t out[128];   // dwie paczki od komputera na zmiane
 __xdata __at(0x0180) uint8_t in[128];    // odpowiedz, dwa razy ta sama tresc
 __xdata __at(0x0200) uint8_t pk[64];
-#define VER 4
+#define VER 5
 // Komorki poza suma kontrolna ustawien: ile razy nowy program probowal ruszyc i ktora wersja potwierdzila, ze dziala.
 #define TRY 124
 #define GOOD 125
 #define CFG 128
 __xdata __at(0x0280) uint8_t cfg[CFG];   // 0,1 'A','X'; 2..6 nozki WR RS CS RD RST (numer w P3); 7..14 bit danych -> bit P1; 15..18 MADCTL; 19 inwersja; 20 dlugosc skryptu; 21.. skrypt; 127 suma
+// 112 = 0x5E: ustawienia z Auxela wazne; 113 po ilu dziesiatkach sekund ciszy zgasnac (0 nigdy); 114 obraz po wlaczeniu pradu; 115 zmiana jasnosci co ile ms (0 od razu); 116 uklad obrazu; 117 jasnosc
+#define OWN (cfg[112]==0x5E)
 #define CTL 0x2F                          // P3.0 1 2 3 5
 #define LED 0x10
 
@@ -38,7 +40,7 @@ __code uint8_t s3[]={30,3,'U',0,'S',0,'B',0,'3',0,'5',0,'I',0,'N',0,'C',0,'H',0,
 __xdata uint8_t line[7]={0,0xC2,1,0,0,0,8};
 
 volatile __data uint8_t full; volatile __data uint8_t len[2]; __data uint8_t wrp, rdp;   // zajete paczki
-volatile __data uint8_t txBusy, addr, req, typ, left; __code uint8_t * __data src; volatile __bit sendLine; volatile __data uint8_t gen; volatile __bit joined; static __xdata uint8_t cause;
+volatile __data uint8_t txBusy, addr, req, typ, left; __code uint8_t * __data src; volatile __bit sendLine; volatile __data uint8_t gen; volatile __bit joined; static __bit bad; static __data uint8_t want, sq; __idata uint8_t pal[32]; static __xdata uint8_t cause;
 
 static void epInit(void)
 {
@@ -47,7 +49,8 @@ static void epInit(void)
     UEP0_CTRL=0x02;UEP1_CTRL=0x12;UEP2_CTRL=0x12;UEP0_T_LEN=0;UEP1_T_LEN=0;UEP2_T_LEN=0;
     full=0;wrp=rdp=0;txBusy=0;gen++;
 }
-void usb(void) __interrupt(8) __using(1)
+extern void usbfast(void) __interrupt(8);   // hot.asm: szybka droga dla obrazu, reszta trafia tutaj
+void usbslow(void) __interrupt __using(1)
 {
     if(UIF_TRANSFER)
     {
@@ -125,6 +128,8 @@ static void window(uint16_t x,uint16_t y,uint16_t ex,uint16_t ey)
 extern void rle0(uint8_t __xdata *p); extern void rle1(uint8_t __xdata *p); extern void rle2(uint8_t __xdata *p);
 extern void rle3(uint8_t __xdata *p); extern void rle5(uint8_t __xdata *p);
 static void rle(uint8_t __xdata *p){switch(cfg[2]){case 0:rle0(p);break;case 1:rle1(p);break;case 2:rle2(p);break;case 3:rle3(p);break;case 5:rle5(p);break;}}
+extern uint16_t dec0(uint8_t __xdata *p); extern uint16_t dec1(uint8_t __xdata *p); extern uint16_t dec2(uint8_t __xdata *p); extern uint16_t dec3(uint8_t __xdata *p); extern uint16_t dec5(uint8_t __xdata *p);
+static uint16_t dec(uint8_t __xdata *p){switch(cfg[2]){case 0:return dec0(p);case 1:return dec1(p);case 2:return dec2(p);case 3:return dec3(p);case 5:return dec5(p);}return 0;}
 static void fill(uint8_t v)                // caly ekran jednym kolorem
 {
     uint8_t i;for(i=0;i<63;i+=3){pk[i]=255;pk[i+1]=pk[i+2]=v;}pk[63]=0;
@@ -132,7 +137,7 @@ static void fill(uint8_t v)                // caly ekran jednym kolorem
     pk[36]=0x80|57;pk[39]=0;rle(pk);
 }
 static void orient(uint8_t o){ori=o&3;W=ori&2?480:320;H=ori&2?320:480;if(ready){cmd(0x36);dat(cfg[15+ori]);}}
-static void light(uint8_t v){PWM_DATA2=v;}  // 0 ciemno, 255 jasno
+static void light(uint8_t v){want=v;if(!OWN||!cfg[115])PWM_DATA2=v;}  // 0 ciemno, 255 jasno; dochodzi do celu w tick()
 static uint8_t valid(void)
 {
     uint8_t i,s=0x5A,m=0,b;if(cfg[0]!='A'||cfg[1]!='X')return 0;
@@ -166,7 +171,7 @@ static void reply(uint8_t sub,uint8_t n)   // tresc jest juz w in[4..]
 }
 static void boot(void)
 { EA=0;USB_INT_EN=0;USB_CTRL=6;UDEV_CTRL=0x80;P1=0xFF;P3|=CTL;ms(100);SAFE_MOD=0x55;SAFE_MOD=0xAA;GLOBAL_CFG&=~1;SAFE_MOD=0;TCON=0;TMOD=0;PWM_CTRL=2;__asm__("mov sp,#0x30\n ljmp 0x3800"); }
-static __xdata uint8_t c[16]; static __data uint8_t have; static __data uint8_t mode; static __data uint32_t rest; static __data uint8_t low; static __bit odd,skip,trial; static __xdata uint16_t left10;
+static __xdata uint8_t c[16]; static __data uint8_t have; static __data uint8_t mode; static __data uint32_t rest; static __data uint8_t low; static __bit odd,skip,trial; static __xdata uint16_t left10; static __xdata uint8_t dark, tens; static __xdata uint16_t quiet; // dark: 1 wygaszony na polecenie, 2 z powodu ciszy
 static void aux(void)
 {
     uint8_t i,n=0;
@@ -182,11 +187,16 @@ static void aux(void)
         case 8:if(!use()){in[4]=0;n=1;break;}n=c[2];if(n>16)n=16;P3&=~mCS;cmd(c[1]);for(i=0;i<n;i++)in[4+i]=get();P3|=mCS;if(ready)P3&=~mCS;break;
         case 12:if(ready||!use()){in[4]=0;n=1;break;}P3&=~mCS;cmd(c[1]);dat(c[2]);P3|=mCS;in[4]=1;n=1;break;   // proba zapisu rejestru
         case 9:if(c[1]<=112){for(i=0;i<16;i++)in[4+i]=cfg[c[1]+i];n=16;}break;
+        case 13:in[4]=bad;in[5]=sq;in[6]=PWM_DATA2;in[7]=dark;n=4;bad=0;break;                    // czy strumien doszedl caly
+        case 14:if(c[1]<60)pk[c[1]]=c[2];return;                                             // strojenie na zywo: najpierw parametry...
+        case 15:if(!ready){in[4]=0;n=1;break;}cmd(c[1]);for(i=0;i<c[2]&&i<60;i++)dat(pk[i]);in[4]=1;n=1;break; // ...potem rejestr wyswietlacza, bez zapisywania
         case 10:if(ready){cmd(c[1]);for(i=0;i<c[3]&&i<1;i++)dat(c[2]);}return;
         default:return;
     }
     reply(c[0],n);
 }
+static void lampOff(void){cmd(0x28);PWM_CTRL&=~8;P3&=~LED;PWM_DATA2=0;}
+static void lampOn(void){dark=0;cmd(0x29);PWM_CTRL|=8;if(!OWN||!cfg[115])PWM_DATA2=want;}
 static void run(void)
 {
     uint16_t x,y,ex,ey;x=((uint16_t)c[0]<<2)|(c[1]>>6);y=((uint16_t)(c[1]&63)<<4)|(c[2]>>4);ex=((uint16_t)(c[2]&15)<<6)|(c[3]>>2);ey=((uint16_t)(c[3]&3)<<8)|c[4];
@@ -198,20 +208,41 @@ static void run(void)
         case 101:SAFE_MOD=0x55;SAFE_MOD=0xAA;GLOBAL_CFG|=0x10;while(1);
         case 102:if(ready)fill(255);break;
         case 103:if(ready)fill(0);break;
-        case 108:if(ready){cmd(0x28);PWM_CTRL&=~8;P3&=~LED;}break;
-        case 109:if(ready){cmd(0x29);PWM_CTRL|=8;}break;
+        case 108:if(ready){dark=1;if(!OWN||!cfg[115])lampOff();}break;
+        case 109:if(ready)lampOn();break;
         case 110:light(255-(uint8_t)x);break;
         case 121:orient(c[6]-100);break;
+        case 201:mode=3;sq=0;break;                                                             // strumien: wiele prostokatow naraz, paczki z numerami
         case 197:case 200:
             if(ex<x||ey<y)break;skip=!ready||ex>=W||ey>=H;                                // takiego obrazu nie rysujemy, ale jego dane tez trzeba odebrac
             if(!skip)window(x,y,ex,ey);if(c[5]==200){mode=2;break;}
             rest=(uint32_t)(ex-x+1)*(ey-y+1)*2;odd=0;mode=1;break;
     }
 }
+/// Paczka strumienia: numer (bit 7 = ostatnia), potem rozkazy. Zly numer albo zmiana paczki w trakcie czytania = blad, o ktory zapyta komputer.
+static void stream(uint8_t __xdata *p)
+{
+    uint8_t h=p[0],i,n,o; __xdata uint8_t *q=p+1; uint16_t x,y,ex,ey;
+    if((h&0x7F)!=sq)bad=1;
+    if(!bad&&ready)while(1)
+    {
+        x=dec(q);if(!x)break;q=(__xdata uint8_t *)x;o=*q++;
+        if(o==1)
+        {
+            x=((uint16_t)q[0]<<2)|(q[1]>>6);y=((uint16_t)(q[1]&63)<<4)|(q[2]>>4);ex=((uint16_t)(q[2]&15)<<6)|(q[3]>>2);ey=((uint16_t)(q[3]&3)<<8)|q[4];q+=5;
+            if(ex<x||ey<y||ex>=W||ey>=H){bad=1;break;}window(x,y,ex,ey);
+        }
+        else if(o==2){n=*q++;for(i=0;i<n&&i<32;i++)pal[i]=*q++;}                             // n bajtow palety, juz w kolejnosci nozek
+        else{bad=1;break;}
+    }
+    if(p[0]!=h)bad=1;
+    sq=(sq+1)&0x7F;if(h&0x80)mode=0;
+}
 static void packet(uint8_t __xdata *p,uint8_t n)
 {
     uint8_t i=0,v;
     if(!n)return;                          // pusta paczka to tylko znacznik konca wysylki w Windows
+    if(mode==3&&n==64){stream(p);return;}if(mode>=2&&n!=64&&n>=6)mode=0;    // krotka paczka w srodku obrazu to juz nowe polecenie
     if(mode==2){if(!p[0])mode=0;else if(!skip)rle(p);return;}
     if(mode==0&&n==64)return;              // polecenia sa krotkie, wiec pelna paczka to zgubione piksele, nigdy rozkaz
     while(i<n)
@@ -225,6 +256,21 @@ static void packet(uint8_t __xdata *p,uint8_t n)
         if(have==6&&c[5]==121)continue;
         if(have==16||have==6&&c[5]!=121){have=0;run();if(mode==2)return;}
     }
+}
+#include "logo.h"
+static void logo(void)                     // po wlaczeniu pradu, zanim odezwie sie komputer
+{
+    uint16_t i;uint8_t k=0,b,c;window((W-LOGOW)/2,(H-LOGOH)/2,(W+LOGOW)/2-1,(H+LOGOH)/2-1);
+    for(i=0;i<sizeof dLogo;i++){b=dLogo[i];c=(b>>4)<<1;pk[k++]=0x81+(b&15);pk[k++]=map(dPal[c]);pk[k++]=map(dPal[c+1]);if(k==60||i==sizeof dLogo-1){pk[k]=0;rle(pk);k=0;dog();}}
+}
+/// Co milisekunde: jasnosc dochodzi do celu, a po dlugiej ciszy ekran gasnie sam.
+static void tick(void)
+{
+    static __xdata uint8_t step; uint8_t goal=dark?0:want;
+    if(OWN&&cfg[115]&&++step>=cfg[115]){step=0;if(PWM_DATA2<goal)PWM_DATA2++;else if(PWM_DATA2>goal)PWM_DATA2--;}
+    if(!ready||mode)return;
+    if(dark&&(PWM_CTRL&8)&&!PWM_DATA2)lampOff();
+    if(!dark&&OWN&&cfg[113]&&++quiet>=10000){quiet=0;if(++tens>=cfg[113]){dark=2;if(!cfg[115])lampOff();}}
 }
 // Uruchamia sie przed czymkolwiek innym: po resecie nozki maja slabe podciaganie do 5 V, wiec wylaczamy je od razu.
 unsigned char _sdcc_external_startup(void){P1=0xFF;P1_MOD_OC=0xFF;P1_DIR_PU=0;P3_MOD_OC=0xFF;P3_DIR_PU=LED;return 0;}
@@ -247,19 +293,21 @@ void main(void)
 #ifdef BREAK_HANG
     while(1);
 #endif
-    if(use())lcdOn();
+    if(OWN)ori=cfg[116]&3;
+    if(use()){lcdOn();if(cause==0x10&&OWN&&cfg[114]){logo();want=cfg[117];if(!cfg[115])PWM_DATA2=want;}}
+    dark=tens=0;quiet=0;bad=0;
     TH0=0xF8;TL0=0x30;TF0=0;
     while(1)
     {
         dog();
         if(full)
         {
-            i=gen;packet(out+(rdp?64:0),len[rdp]);idle=0;
+            quiet=0;tens=0;if(dark==2)lampOn();i=gen;packet(out+(rdp?64:0),len[rdp]);idle=0;
             // UEP2_CTRL wolno ruszyc tylko wtedy, gdy ekran odmawia paczek (full==2). Inaczej paczka przychodzaca w trakcie
             // tej instrukcji traci przelaczenie bufora i od tej pory czytamy nie te dane.
             EA=0;if(i==gen){rdp^=1;if(--full)UEP2_CTRL&=0xF3;}else have=mode=0;EA=1;
         }
-        else if(TF0){TH0=0xF8;TL0=0x30;TF0=0;if(idle<250)idle++;if(idle==250){have=0;mode=0;}
+        if(TF0){TH0=0xF8;TL0=0x30;TF0=0;tick();if(idle<250)idle++;if(idle==250&&!full){have=0;mode=0;}
             if(trial&&!--left10){if(joined){flashPut(GOOD,VER);flashPut(TRY,0);trial=0;}else{SAFE_MOD=0x55;SAFE_MOD=0xAA;GLOBAL_CFG|=0x10;while(1);}}} // cisza przez 0,25 s konczy urwane polecenie
     }
 }
