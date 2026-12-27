@@ -237,6 +237,18 @@ namespace Auxel
             }
         }
 
+        /// Przelot: kształt rysuje się od początku, chwilę stoi i znika tą samą drogą. MoveSize to przesunięcie w cyklu, w %.
+        void Fly(Graphics g, Element e, Color c)
+        {
+            long ms = Math.Max(1000, e.MoveMs), now = ((Millis() - ms * Math.Max(0, Math.Min(100, e.MoveSize)) / 100) % ms + ms) % ms; double p = now / (double)ms; const double draw = .3, stay = .42, gone = .72;
+            if (p >= gone) { Next((long)((1 - p) * ms) + 1); return; } double a = 0, b = 1;
+            if (p < draw) { b = Soft(p / draw); Tick(); } else if (p < stay) Next((long)((stay - p) * ms) + 1); else { a = Soft((p - stay) / (gone - stay)); Tick(); }
+            if (e.MoveBack) { double t = 1 - a; a = 1 - b; b = t; } b = Math.Min(b, grown); if (b - a < .002) return; var r = (RectangleF)e.Rect;
+            using (var ink = Ink(e, c, e.Rect)) if (e.Bent) { using (var q = Slice(r, e, a, b)) if (q.PointCount > 2) g.FillPath(ink, q); }
+                else using (var q = Shape(r, e)) { var st = g.Save(); bool tall = e.H > e.W; g.SetClip(tall ? new RectangleF(r.X, r.Y + (float)a * r.Height, r.Width, (float)(b - a) * r.Height) : new RectangleF(r.X + (float)a * r.Width, r.Y, (float)(b - a) * r.Width, r.Height), CombineMode.Intersect); g.FillPath(ink, q); g.Restore(st); }
+        }
+        static double Soft(double p) { return p * p * (3 - 2 * p); }
+
         // ---------- pisanie, odszyfrowanie i zmiana cyfr ----------
 
         readonly Dictionary<Element, Run> typing = new Dictionary<Element, Run>(); int typed = int.MaxValue; bool scramble;

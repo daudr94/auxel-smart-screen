@@ -39,20 +39,37 @@ namespace Auxel
         }
         static IEnumerable<Theme> Brands() { return new[] { "auxel", "auxel-gra", "auxel-muzyka", "auxel-pogoda", "auxel-wiadomosc", "auxel-noc" }.Select(x => Brand(x, false)); }
 
+        /// Brama: te same trzy ścieżki po obu stronach, w lustrzanym odbiciu. Zbiegają się ku osi ekranu, na której stoi treść.
+        class Gate
+        {
+            public int L, R, Top, Base, P, Dx, Th, Bend; public Gate(int l, int r, int top, int bas, int p, int dx, int th, int bend) { L = l; R = r; Top = top; Base = bas; P = p; Dx = dx; Th = th; Bend = bend; }
+            public int Y(int i) { return Top + i * P; } public int H(int i) { return Base - Y(i); }
+            /// side: 0 lewa, 1 prawa; gap: połowa wolnego miejsca na osi.
+            public Element Lay(Element e, int i, int side, int gap)
+            {
+                int mid = (L + R) / 2, x = L + i * Dx; e.X = side == 0 ? x : mid + gap; e.W = mid - gap - x; e.Y = Y(i); e.H = H(i); e.Thickness = Th; e.Bend = Bend; e.BendTo = side == 0 ? 0 : 2; e.Group = 20 + i; e.Enter = 7; e.EnterDelay = i * 90; e.Move = 2; e.MoveMs = 6000; e.MoveSize = 30; e.MoveColor = i == 0 ? "#D0" + Families[Own5][0][0].Substring(1) : "#B0FFFFFF"; return e;
+            }
+        }
+        static void Arch(List<Element> l, Gate g, int gap) { for (int k = 0; k < 3; k++) for (int s = 0; s < 2; s++) l.Add(g.Lay(P(0, 0, 9, 9, Lane(k)), k, s, gap)); }
+
         static Theme OwnMain(bool tall)
         {
-            var t = Own("auxel", "Auxel", tall); var i = t.Items; string acc = Families[Own5][0][0]; var g = tall ? new Trio(12, 308, 236, 470, 60, 10, 26) : new Trio(16, 464, 148, 308, 47, 11, 50);
-            for (int k = 0; k < 3; k++) i.Add(Path3(g, k, Load3[k], 90));
+            var t = Own("auxel", "Auxel", tall); var i = t.Items; string acc = Families[Own5][0][0]; var g = tall ? new Gate(10, 310, 250, 468, 62, 17, 10, 14) : new Gate(12, 468, 148, 308, 42, 22, 11, 26); int gap = tall ? 74 : 126;
+            string[,] src = { { "cpu.load", "gpu.load" }, { "cpu.temp", "gpu.temp" }, { "ram.load", "gpu.vram" } }; string[] n = { "Obciążenie", "Temperatura", "Pamięć" }; int[] warn = { 97, 85, 92 };
+            for (int k = 0; k < 3; k++) for (int s = 0; s < 2; s++) i.Add(g.Lay(With(B(0, 0, 9, 9, src[k, s], Lane(k), Families[Own5][0][3], warn[k]), e => { e.WarnColor = AW; e.WarnFx = 1; e.Smooth = 900; }), k, s, gap));
             for (int k = 0; k < 3; k++)
             {
-                int x = g.Turn(k) + (tall ? 8 : 12), y = g.Y(k); i.Add(Tag(At(tall, T0(Name3[k], AR, AD), x, y - 30, 60, 26, 18, x, y - 42, 60, 20, 15), k)); i.Add(Tag(At(tall, V0(Sub3[k], AR, AD, tall ? 0 : 2, k < 2 ? 85 : 0), 262, y - 31, 92, 26, 18, x, y - 23, 70, 20, 14), k));
-                i.Add(Tag(With(At(tall, V0(Load3[k], AR, AI, 2, 90), 360, y - 36, 104, 34, 30, 220, y - 40, 88, 36, 28), e => e.Digits = 1), k));
+                int y = g.Y(k) + g.Th / 2; i.Add(Mid(At(tall, T0(n[k], AR, AD, 1), 180, y - 12, 120, 24, 14, 100, y - 37, 120, 22, 14), k));
+                for (int s = 0; s < 2; s++) i.Add(Mid(With(At(tall, V0(src[k, s], AR, AI, tall ? 1 : s == 0 ? 2 : 0, warn[k]), s == 0 ? 118 : 296, y - 18, 66, 36, 27, s == 0 ? 90 : 162, y - 15, 68, 34, 25), e => e.Digits = 1), k));
             }
-            i.Add(With(At(tall, V0("time", AL, AI), 12, 4, 290, 98, 88, 10, 4, 300, 100, 92), e => { e.Digits = 1; e.DigitMs = 600; }));
-            i.Add(With(At(tall, W(0, 0, 9, 0, AI, acc), 328, 14, 50, 50, 0, 14, 108, 48, 48, 0), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(At(tall, V0("weather.temp", AL, AI, 2), 378, 12, 86, 54, 42, 66, 108, 110, 48, 40)); if (tall) i[i.Count - 1].Align = 0;
-            i.Add(At(tall, V0("datelong", AR, AD, tall ? 0 : 2), 286, 72, 178, 22, 14, 14, 162, 292, 24, 16));
-            string[] n = { "Pobieranie", "Wysyłanie" }, s = { "net.down", "net.up" }; int lx = g.Turn(2) + 24; for (int k = 0; k < 2; k++) { int x = tall ? lx - 6 : lx + k * 140, y = tall ? 380 + k * 46 : 264; i.Add(At(tall, T0(n[k], AR, AD), x, y, 130, 18, 13, x, y, 130, 18, 13)); i.Add(At(tall, V0(s[k], AR, AI), x, y + 18, 130, 24, 19, x, y + 17, 130, 24, 18)); } return t;
+            for (int s = 0; s < 2; s++) i.Add(At(tall, T0(s == 0 ? "CPU" : "GPU", AB, acc, s == 0 ? 0 : 2), s == 0 ? 54 : 346, 119, 80, 26, 18, s == 0 ? 44 : 196, 220, 80, 24, 17));
+            i.Add(With(At(tall, V0("time", AL, AI, 1), 90, 0, 300, 104, 98, 6, 6, 308, 104, 96), e => { e.Digits = 1; e.DigitMs = 600; })); i.Add(At(tall, V0("datelong", AR, AD, 1), 130, 106, 220, 24, 16, 10, 112, 300, 26, 17));
+            i.Add(With(At(tall, W(0, 0, 9, 0, AI, acc, Wet), 20, 20, 66, 66, 0, 92, 146, 60, 60, 0), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(At(tall, V0("weather.temp", AL, AI, 1), 390, 24, 80, 60, 44, 160, 148, 76, 56, 44));
+            string[] m = { "Pobieranie", "Wysyłanie" }, f = { "net.down", "net.up" }; for (int k = 0; k < 2; k++) { int x = tall ? 60 + k * 104 : 122 + k * 122, w = tall ? 96 : 114; i.Add(At(tall, T0(m[k], AR, AD, 1), x, 262, w, 18, 13, x, 416, w, 18, 12)); i.Add(At(tall, V0(f[k], AR, AI, 1), x, 280, w, 26, 19, x, 434, w, 24, 17)); } return t;
         }
+        /// Napis na osi pojawia się, gdy linie do niego dobiegną.
+        static Element Mid(Element e, int i) { e.Group = 20 + i; e.EnterDelay = 260 + i * 90; return e; }
+        const string Wet = "#8FB8F0"; // deszcz, śnieg i mgła
 
         static Theme OwnGame(bool tall)
         {
@@ -78,28 +95,33 @@ namespace Auxel
 
         static Theme OwnWeather(bool tall)
         {
-            var t = Own("auxel-pogoda", "Auxel: pogoda", tall); var i = t.Items; string acc = Families[Own5][0][0]; var g = tall ? new Trio(12, 308, 236, 470, 60, 6, 26) : new Trio(16, 464, 150, 308, 48, 6, 50); for (int k = 0; k < 3; k++) i.Add(Wire(g, k));
-            for (int k = 0; k < 3; k++)
+            var t = Own("auxel-pogoda", "Auxel: pogoda", tall); var i = t.Items; string acc = Families[Own5][0][0]; var g = tall ? new Gate(8, 312, 236, 470, 9, 10, 4, 10) : new Gate(10, 470, 146, 308, 9, 11, 4, 20); Arch(i, g, tall ? 92 : 108);
+            i.Add(At(tall, V0("weather.desc", AR, AI, 1), 138, 142, 204, 30, 18, 72, 232, 176, 30, 16));
+            i.Add(With(At(tall, W(0, 0, 9, 0, AI, acc, Wet), 118, 2, 112, 112, 0, 22, 44, 124, 124, 0), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(With(At(tall, V0("weather.temp", AL, AI), 244, 4, 150, 104, 96, 156, 52, 154, 108, 96), e => e.Digits = 3));
+            i.Add(At(tall, V0("weather.city", AB, AI, 1), 130, 112, 220, 26, 19, 20, 184, 280, 30, 21)); i.Add(With(At(tall, V0("time", AL, AI), 14, 6, 100, 40, 32, 14, 8, 110, 38, 32), e => e.Digits = 1)); i.Add(At(tall, V0("weather.wind", AR, AD, 2), 396, 14, 72, 28, 17, 196, 14, 110, 28, 18));
+            for (int k = 1; k < 4; k++)
             {
-                int x = g.Turn(k) + (tall ? 6 : 12), y = g.Y(k); string d = (k + 1).ToString(); i.Add(Tag(At(tall, V0("weather.day" + d, AR, AD), x, y - 34, 90, 28, 19, x, y - 36, 52, 26, 15), k)); i.Add(Tag(At(tall, W(0, 0, 9, k + 1, AI, acc), 268, y - 40, 38, 38, 0, tall ? 226 : 0, y - 42, 36, 36, 0), k)); i.Add(Tag(At(tall, V0("weather.min" + d, AR, AD, 2), 316, y - 33, 62, 28, 20, 262, y - 20, 46, 18, 13), k)); i.Add(Tag(At(tall, V0("weather.max" + d, AR, AI, 2), 384, y - 38, 80, 34, 28, 262, y - 46, 46, 28, 21), k));
+                string d = k.ToString(); int x = 66 + (k - 1) * 120, y = 262 + (k - 1) * 70; Action<Element> add = e => { e.Group = k; e.EnterDelay = 200 + k * 90; i.Add(e); };
+                add(At(tall, V0("weather.day" + d, AR, AD, tall ? 0 : 1), x, 178, 108, 24, 17, 56, y + 16, 70, 28, 17)); add(At(tall, W(0, 0, 9, k, AI, acc, Wet), x + 25, 203, 58, 58, 0, 130, y, 60, 60, 0));
+                add(At(tall, V0("weather.max" + d, AR, AI, 2), x - 6, 264, 62, 38, 29, 182, y + 11, 46, 38, 25)); add(At(tall, V0("weather.min" + d, AR, AD), x + 62, 268, 50, 32, 20, 231, y + 15, 32, 32, 16));
             }
-            i.Add(With(At(tall, V0("weather.temp", AL, AI), 12, 0, 190, 100, 92, 10, 2, 190, 104, 92), e => e.Digits = 3)); i.Add(With(At(tall, W(0, 0, 9, 0, AI, acc), 198, 10, 88, 88, 0, 206, 10, 100, 100, 0), e => { e.Move = 5; e.MoveMs = 5000; }));
-            i.Add(At(tall, V0("weather.city", AB, AI, tall ? 0 : 2), 300, 14, 164, 26, 20, 14, 116, 180, 26, 19)); i.Add(At(tall, V0("weather.desc", AR, AD, tall ? 0 : 2), 290, 42, 174, 24, 16, 14, 146, 292, 24, 17)); i.Add(At(tall, V0("weather.wind", AR, AD, 2), 300, 70, 164, 24, 16, 196, 118, 112, 24, 16));
-            int lx = g.Turn(2) + 22; i.Add(At(tall, V0("time", AL, AI, 2), 356, 262, 108, 42, 33, lx - 4, 400, 312 - lx, 44, 34)); i.Add(At(tall, V0("date", AR, AD, tall ? 2 : 0), lx, 272, 344 - lx, 24, 16, lx - 4, 446, 312 - lx, 22, 13)); return t;
+            return t;
         }
 
         static Theme OwnMessages(bool tall)
         {
-            var t = Own("auxel-wiadomosc", "Auxel: wiadomości", tall); var i = t.Items; string acc = Families[Own5][0][0], card = Families[Own5][0][3]; var g = tall ? new Trio(12, 308, 162, 470, 104, 5, 12, 22) : new Trio(16, 464, 116, 308, 66, 5, 36, 26); for (int k = 0; k < 3; k++) i.Add(Wire(g, k));
-            string[] s = { "messenger", "discord", "slack" }; for (int k = 0; k < 3; k++) { int x = tall ? 12 + k * 26 : g.X(k) + (k == 0 ? 0 : 60 - k * 6), y = g.Y(k); if (tall && k > 0) x = 32 + k * 24; if (!tall && k == 0) x = 70; i.Add(Tag(At(tall, Msg(s[k], 0, 0, 9, 9, AI, card, AW, 6), x, y - 60, 464 - x, 56, 0, x, y - 96, 308 - x, 90, 0), k)); }
-            i.Add(At(tall, T0("Wiadomości", AL, AI), 14, 6, 290, 42, 31, 14, 10, 200, 42, 28)); i.Add(With(At(tall, V0("time", AL, AI, 2), 330, 6, 134, 42, 34, 206, 10, 102, 42, 30), e => e.Digits = 1)); int lx = g.Turn(2) + 20; i.Add(At(tall, V0("datelong", AR, AD, 2), lx, 276, 464 - lx, 24, 16, 78, 436, 230, 24, 15)); return t;
+            var t = Own("auxel-wiadomosc", "Auxel: wiadomości", tall); var i = t.Items; string card = Families[Own5][0][3]; var g = tall ? new Gate(8, 312, 146, 470, 9, 9, 4, 8) : new Gate(10, 470, 108, 308, 9, 11, 4, 16); Arch(i, g, tall ? 78 : 88);
+            i.Add(At(tall, T0("Wiadomości", AR, AI, 1), 154, 103, 172, 32, 21, 84, 141, 152, 30, 20)); string[] s = { "messenger", "discord", "slack" };
+            for (int k = 0; k < 3; k++) i.Add(With(At(tall, Msg(s[k], 0, 0, 9, 9, AI, card, AW, 8), 66 + k * 120, 144, 108, 162, 0, 56, 182 + k * 97, 208, 88, 0), e => { e.Font = AR; e.Style = tall ? 0 : 1; e.EnterDelay = 200 + k * 90; }));
+            i.Add(With(At(tall, V0("time", AL, AI, 1), 90, 0, 300, 82, 76, 6, 8, 308, 98, 90), e => { e.Digits = 1; e.DigitMs = 600; })); i.Add(At(tall, V0("datelong", AR, AD, 1), 130, 80, 220, 24, 16, 10, 108, 300, 26, 17)); return t;
         }
 
-        /// Noc: te same linie, ale ciemne i nieruchome.
+        /// Noc: spokojny zegar na środku. Trzy ścieżki przelatują pod nim jedna za drugą i znikają.
         static Theme OwnNight(bool tall)
         {
-            var t = new Theme { Id = "auxel-noc", Name = "Auxel: noc", Portrait = tall, Back = "#060709", Enter = 1, EnterMs = 1200 }; var i = t.Items; var g = tall ? new Trio(16, 304, 372, 464, 18, 4, 40, 20) : new Trio(20, 460, 232, 304, 16, 4, 50, 18);
-            for (int k = 0; k < 3; k++) i.Add(With(Wire(g, k), e => { e.Move = 0; e.Color = "#33251E"; e.EnterDelay = 0; })); i.Add(With(At(tall, V0("time", AL, "#8A6350", 1), 16, 40, 448, 140, 132, 10, 130, 300, 110, 92), e => { e.Digits = 1; e.DigitMs = 900; })); i.Add(At(tall, V0("datelong", AR, "#5A4338", 1), 16, 184, 448, 28, 20, 10, 250, 300, 26, 17)); return t;
+            var t = new Theme { Id = "auxel-noc", Name = "Auxel: noc", Portrait = tall, Back = "#060709", Enter = 1, EnterMs = 1200 }; var i = t.Items; var g = tall ? new Trio(-20, 320, 368, 480, 18, 5, 60, 22) : new Trio(-24, 480, 246, 320, 17, 5, 70, 21);
+            for (int k = 0; k < 3; k++) i.Add(With(Wire(g, k), e => { e.Move = 6; e.MoveMs = 16000; e.MoveSize = k * 4; e.Enter = 0; e.EnterDelay = 0; e.Color = "#1C1310"; e.Grad = 1; e.Color3 = k == 0 ? "#A9A29A" : "#B07C62"; }));
+            i.Add(With(At(tall, V0("time", AL, "#A87860", 1), 10, 34, 460, 146, 138, 4, 130, 312, 116, 100), e => { e.Digits = 1; e.DigitMs = 900; })); i.Add(At(tall, V0("datelong", AR, "#6E5244", 1), 16, 184, 448, 30, 20, 10, 254, 300, 28, 18)); return t;
         }
 
         /// Start i koniec: znak rysuje się sam i jest zarazem wskaźnikiem postępu. Przy pożegnaniu linie się cofają.

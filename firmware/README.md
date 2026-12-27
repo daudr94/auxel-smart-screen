@@ -21,15 +21,15 @@ The same product is sold with different boards, and the name shown in Windows do
 - the board says "Turing Smart Screen" and has two USB-C sockets,
 - the parts are laid out the same way, with R4 to the left of U1.
 
-**If anything differs, do not flash it.** This includes CH552G, CH551, CH554, other brands, XuanFang, UsbPCMonitor, Kipye and other sizes. On a different board the wire diagram below may point at the wrong place.
+**If anything differs, do not flash it.** [Send us sharp photos](https://github.com/daudr94/auxel-smart-screen/issues/new) of the whole board, front and back, and wait for a reply. This includes CH552G, CH551, CH554, other brands, XuanFang, UsbPCMonitor, Kipye and other sizes. On a different board the wire diagram below may point at the wrong place.
 
 Auxel also looks for an ST7796 display controller, but that has only been tested in a simulator.
 
 ## First installation
 
-You need [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html) (Auxel only uses the driver it installs), two USB-C data cables (one with a USB-A plug) and a short thin wire.
+Auxel already includes the driver, so there is nothing to install. You need two USB-C data cables (one with a USB-A plug) and a short thin wire.
 
-1. Install WCHISPStudio and leave it closed.
+1. Close WCHISPStudio if you have it.
 2. Unplug the screen, open the case and **unplug the display ribbon**.
 3. In Auxel open **Settings → Screen firmware → Custom screen firmware…** (turn on **Advanced** at the bottom left), tick the consent and press **Install to the screen**. Auxel now waits for up to 5 minutes.
 4. Connect as in the picture. Hold the wire on the right end of R4 and on one of the two **middle** contacts of the loose plug, then plug the normal cable into the computer. Remove the wire after about a second.
@@ -42,7 +42,7 @@ You need [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html) 
 
 ### If Auxel cannot do it
 
-Save the firmware file from the same window (it is [auxel-ekran.hex](auxel-ekran.hex)), close Auxel and use WCHISPStudio: choose **E8051 USB MCUs**, set the options below, tick **Automatic Download When Device Connect** and repeat step 4. Wait for **Succeed!**, then untick automatic download.
+Save the firmware file from the same window (it is [auxel-ekran.hex](auxel-ekran.hex)), close Auxel and use [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html): choose **E8051 USB MCUs**, set the options below, tick **Automatic Download When Device Connect** and repeat step 4. Wait for **Succeed!**, then untick automatic download.
 
 | Option | Value |
 |---|---|
@@ -56,9 +56,9 @@ Save the firmware file from the same window (it is [auxel-ekran.hex](auxel-ekran
 
 ## Later updates
 
-**Do not uninstall WCHISPStudio.** Auxel uses its driver to install updates.
+You do not need WCHISPStudio. If the driver is missing, Auxel installs the included one and Windows asks for permission.
 
-1. Close WCHISPStudio.
+1. Close WCHISPStudio if it is open.
 2. In Auxel open **Settings → Screen firmware → Custom screen firmware…** (turn on **Advanced** at the bottom left) and press **Install firmware version …**. There is no need to open the case.
 3. Do not unplug the screen until Auxel reports the result.
 

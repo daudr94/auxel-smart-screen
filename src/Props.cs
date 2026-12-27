@@ -130,7 +130,7 @@ namespace Auxel
         void Colour(string label, Element e, string field) { Colour(label, new[] { new KeyValuePair<Element, string>(e, field) }); }
         void Colour(string label, KeyValuePair<Element, string>[] at)
         {
-            var e = at[0].Key; string f = at[0].Value; int role = Roles.Link(e, f); string now = Roles.Get(e, f); var c = Col.Parse(now == "" ? Col.Hex(Col.Mix(Col.Parse(e.Color), Col.Parse(e.Color3), .5)) : now); Btn b = null;
+            var e = at[0].Key; string f = at[0].Value; int role = Roles.Link(e, f); string now = Roles.Get(e, f); var c = Col.Parse(now == "" && f == "Rain" ? e.Color2 : now == "" ? Col.Hex(Col.Mix(Col.Parse(e.Color), Col.Parse(e.Color3), .5)) : now); Btn b = null;
             b = new Btn(role >= 0 ? L.T(Roles.Names[role]) : L.T("Własny"), () =>
             {
                 RoleList l = null; l = new RoleList(Roles.Of(T), role, k =>
@@ -325,7 +325,7 @@ namespace Auxel
                 if (k == Kind.Notify) { Colour(L.T("Kółko z liczbą"), e, "WarnColor"); if (e.Sender) { Colour(L.T("Napisy"), e, "Color"); Colour(L.T("Tło"), e, "Color2"); } }
                 else
                 {
-                    Colour(k == Kind.WeatherIcon ? L.T("Chmura") : num || k == Kind.Spectrum ? L.T("Wypełnienie") : L.T("Kolor"), e, "Color"); if (!text && !(k == Kind.Panel && e.Style < 2)) Colour(k == Kind.WeatherIcon ? L.T("Słońce") : k == Kind.Chart ? L.T("Siatka") : k == Kind.Panel && e.Style < 4 ? L.T("Pasy") : k == Kind.Calendar || k == Kind.Clock ? L.T("Dodatkowy") : L.T("Tło"), e, "Color2");
+                    Colour(k == Kind.WeatherIcon ? L.T("Chmura") : num || k == Kind.Spectrum ? L.T("Wypełnienie") : L.T("Kolor"), e, "Color"); if (!text && !(k == Kind.Panel && e.Style < 2)) Colour(k == Kind.WeatherIcon ? L.T("Słońce") : k == Kind.Chart ? L.T("Siatka") : k == Kind.Panel && e.Style < 4 ? L.T("Pasy") : k == Kind.Calendar || k == Kind.Clock ? L.T("Dodatkowy") : L.T("Tło"), e, "Color2"); if (k == Kind.WeatherIcon) { Colour(L.T("Deszcz i mgła"), e, "Rain"); Note(L.T("Śnieg ma kolor deszczu.")); }
                     if (k == Kind.Clock || k == Kind.Calendar) Colour(k == Kind.Clock ? L.T("Sekundnik") : L.T("Dziś i niedziele"), e, "WarnColor"); if (k == Kind.Gauge && e.Style < 2) Colour(L.T("Wskazówka"), e, "Needle"); if (k == Kind.Spectrum && e.Peaks && (e.Style == 0 || e.Style == 3)) Colour(L.T("Szczyty"), e, "MoveColor");
                     if (text || num || k == Kind.Spectrum || k == Kind.Panel && e.Style < 2) GradProps(e, num || k == Kind.Value && src != null && src.IsNumber, text || k == Kind.Panel || k == Kind.Spectrum || k == Kind.Chart);
                     if (k != Kind.Cover && k != Kind.WeatherIcon) Pick(L.T("Kolor z okładki utworu"), new[] { L.T("Nie"), L.T("Główny kolor okładki"), L.T("Drugi kolor okładki"), L.T("Ciemny kolor okładki") }, e.CoverTint, v => e.CoverTint = v);
@@ -371,10 +371,10 @@ namespace Auxel
         /// Rodzaje ruchu, które pasują do wszystkich podanych elementów.
         void MovePick(List<Element> l)
         {
-            var id = new List<int> { 0, 4 }; if (l.All(e => e.Kind == Kind.Panel && e.Style > 1)) id.Add(1); if (l.All(e => e.Kind == Kind.Panel || e.Kind == Kind.Cover || e.Kind == Kind.Picture || e.Kind == Kind.Bar)) { id.Add(2); id.Add(3); } if (l.All(e => e.Kind == Kind.WeatherIcon)) id.Add(5); var nm = new[] { L.T("Bez ruchu"), L.T("Płynący wzór"), L.T("Biegnące światło"), L.T("Błysk"), L.T("Oddychanie"), L.T("Żywa pogoda") }; var f = l[0]; int cur = id.Contains(f.Move) ? f.Move : 0;
-            Pick(null, id.ToArray(), id.Select(i => nm[i]).ToArray(), cur, v => { foreach (var e in l) { e.Move = v; if (v == 5) e.MoveMs = 4000; else if (v == 4) e.MoveSize = 60; else if (v == 2) e.MoveSize = 25; } }); if (cur == 0) return;
-            SlideRow(L.T("Czas jednego cyklu"), 300, 15000, f.MoveMs, "ms", v => { foreach (var e in l) e.MoveMs = v; }); if (cur > 1 && cur < 5) SlideRow(cur == 2 ? L.T("Długość światła") : cur == 3 ? L.T("Szerokość błysku") : L.T("Siła"), 5, 100, f.MoveSize, "%", v => { foreach (var e in l) e.MoveSize = v; });
-            if (cur < 4) Flip(L.T("W przeciwną stronę"), f.MoveBack, v => { foreach (var e in l) e.MoveBack = v; }, false); if (cur == 2 || cur == 3) Colour(L.T("Kolor światła"), l.Select(e => new KeyValuePair<Element, string>(e, "MoveColor")).ToArray());
+            var id = new List<int> { 0, 4 }; if (l.All(e => e.Kind == Kind.Panel && e.Style > 1)) id.Add(1); if (l.All(e => e.Kind == Kind.Panel || e.Kind == Kind.Cover || e.Kind == Kind.Picture || e.Kind == Kind.Bar)) { id.Add(2); id.Add(3); } if (l.All(e => e.Kind == Kind.WeatherIcon)) id.Add(5); if (l.All(e => e.Kind == Kind.Panel && (e.Style == 0))) id.Add(6); var nm = new[] { L.T("Bez ruchu"), L.T("Płynący wzór"), L.T("Biegnące światło"), L.T("Błysk"), L.T("Oddychanie"), L.T("Żywa pogoda"), L.T("Przelot") }; var f = l[0]; int cur = id.Contains(f.Move) ? f.Move : 0;
+            Pick(null, id.ToArray(), id.Select(i => nm[i]).ToArray(), cur, v => { foreach (var e in l) { e.Move = v; if (v == 5) e.MoveMs = 4000; else if (v == 4) e.MoveSize = 60; else if (v == 2) e.MoveSize = 25; else if (v == 6) { e.MoveMs = 12000; e.MoveSize = 0; } } }); if (cur == 0) return;
+            SlideRow(L.T("Czas jednego cyklu"), 300, cur == 6 ? 60000 : 15000, f.MoveMs, "ms", v => { foreach (var e in l) e.MoveMs = v; }); if (cur > 1 && cur < 5) SlideRow(cur == 2 ? L.T("Długość światła") : cur == 3 ? L.T("Szerokość błysku") : L.T("Siła"), 5, 100, f.MoveSize, "%", v => { foreach (var e in l) e.MoveSize = v; });
+            if (cur == 6) { SlideRow(L.T("Rusza później o"), 0, 100, f.MoveSize, "%", v => { foreach (var e in l) e.MoveSize = v; }); Note(L.T("Kształt rysuje się, chwilę stoi i znika tą samą drogą. Kilka kształtów z różnym opóźnieniem leci jeden za drugim.")); } if (cur < 4 || cur == 6) Flip(L.T("W przeciwną stronę"), f.MoveBack, v => { foreach (var e in l) e.MoveBack = v; }, false); if (cur == 2 || cur == 3) Colour(L.T("Kolor światła"), l.Select(e => new KeyValuePair<Element, string>(e, "MoveColor")).ToArray());
         }
         void EnterPick(List<Element> l)
         {
@@ -459,6 +459,7 @@ namespace Auxel
             Row(U(32), Drop(how[Math.Max(0, Math.Min(2, e.Show))], m => { for (int i = 0; i < 3; i++) { int v = i; m.Item(how[i], () => { Set(null, () => e.Show = v); BuildProps(); }, e.Show == v); } }));
             if (e.Show == 2) SlideRow(L.T("Znika po"), 2, 30, e.Seconds, L.T(" s"), v => e.Seconds = v);
             Row(U(30), new Toggle(L.T("Pokaż nadawcę"), e.Sender, v => { Set(null, () => { e.Sender = v; if (v && e.W < e.H * 2) { e.W = Math.Min(T.Width, e.H * 7 / 2); e.X = Math.Max(0, Math.Min(e.X, T.Width - e.W)); } else if (!v) e.W = e.H; }); BuildProps(); }));
+            if (e.Sender) { Part_(L.T("Układ")); Pick(null, new[] { L.T("Napisy obok ikony"), L.T("Napisy pod ikoną") }, e.Style, v => e.Style = v); }
             Part_(L.T("Ikona")); Row(U(32), new Btn(e.Path == "" ? L.T("Własny obrazek") : Path.GetFileName(e.Path), () => PickImage(p => { Set(null, () => e.Path = p); BuildProps(); }, false)), new Btn(L.T("Domyślna"), () => { Set(null, () => e.Path = ""); BuildProps(); }) { Enabled = e.Path != "" });
             Note(L.T("Liczy wiadomości, które przyszły, odkąd ostatnio otwierałeś aplikację."));
             Row(U(32), new Btn(L.T("Pokaż próbną wiadomość"), () => { app.Data.Alerts.Test(e.Source); app.Edited(); canvas.Invalidate(); }));

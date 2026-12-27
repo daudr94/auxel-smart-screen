@@ -22,6 +22,8 @@ EDYTOR
 - Muzyka: tytuł, wykonawca, okładka i postęp z każdego programu, który zgłasza je Windowsowi, także z przeglądarki. W Ustawieniach, na stronie Muzyka, widać, co Auxel odczytuje, i można wybrać program z pierwszeństwem albo pominąć wybrane. Filmy z YouTube i podobnych stron są pomijane, a YouTube Music działa jak zwykły odtwarzacz. Zmienisz to na tej samej stronie, tam też poprawisz pomyłkę.
 - Powitanie i pożegnanie: folder Start i koniec na liście motywów. Każdy styl ma własną, animowaną parę, a Auxel sam dobiera ją do motywu na ekranie. Możesz też przypiąć dowolną parę, gotową lub własną, do motywu (zakładka Motyw, dział Start i koniec), do zestawu (okno zestawu albo prawy przycisk na zestawie) lub do wszystkich naraz (Ustawienia). Własne dodasz przez Nowy motyw.
 - Zły odcień kolorów poprawisz w Ustawieniach, na stronie Ekran, w zakładce Kolory, a cienie poprzednich obrazów w zakładce Ślady.
+- Pogoda: ikona ma trzy kolory: chmura, słońce oraz deszcz, śnieg i mgła. Zmienisz je po kliknięciu ikony, w zakładce Wygląd.
+- Przelot: ruch dla prostokątów i ścieżek. Kształt rysuje się, chwilę stoi i znika tą samą drogą, jak w motywie Auxel: noc.
 - Auxel: wzór to gotowy, domyślny zestaw, który jest zawsze na liście. Pod nim są kolejne: Neon, Szkło, Terminal, Synthwave i Zegary. Otwórz go i kliknij Pokaz, żeby zobaczyć wszystkie motywy po kolei.
 - Foldery: Domyślne, Moje motywy i zestawy. Zestaw ma własne kopie motywów, więc zmiany w nim nie ruszają oryginałów.
 - Kopia ustawień i motywów sprzed wersji 1.21 leży w %AppData%\Auxel\kopia-1.20.

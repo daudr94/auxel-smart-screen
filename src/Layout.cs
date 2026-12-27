@@ -92,7 +92,7 @@ string stock = t.BuiltIn ? t.Id : t.Stock ?? "";
                 var p = Builtin.Brand(stock, !tall); if (p != null)
                 {
                     var a = p.Items; var b = Builtin.Brand(stock, tall).Items;
-                    if (a.Count == now.Count && b.Count == a.Count && !a.Where((e, k) => e.Rect != now[k].Rect).Any()) next = now.Select((e, k) => { var c = e.Copy(); c.X = b[k].X; c.Y = b[k].Y; c.W = b[k].W; c.H = b[k].H; if (e.Size == a[k].Size) c.Size = b[k].Size; if (e.Segments == a[k].Segments) c.Segments = b[k].Segments; if (e.Bend == a[k].Bend) c.Bend = b[k].Bend; if (e.Thickness == a[k].Thickness) c.Thickness = b[k].Thickness; if (e.Align == a[k].Align) c.Align = b[k].Align; return c; }).ToList();
+                    if (a.Count == now.Count && b.Count == a.Count && !a.Where((e, k) => e.Rect != now[k].Rect).Any()) next = now.Select((e, k) => { var c = e.Copy(); c.X = b[k].X; c.Y = b[k].Y; c.W = b[k].W; c.H = b[k].H; if (e.Size == a[k].Size) c.Size = b[k].Size; if (e.Segments == a[k].Segments) c.Segments = b[k].Segments; if (e.Bend == a[k].Bend) c.Bend = b[k].Bend; if (e.Thickness == a[k].Thickness) c.Thickness = b[k].Thickness; if (e.Align == a[k].Align) c.Align = b[k].Align; if (e.Kind == Kind.Notify && e.Style == a[k].Style) c.Style = b[k].Style; return c; }).ToList();
                 }
             }
             if (next == null)

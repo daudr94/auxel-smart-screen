@@ -23,7 +23,7 @@ namespace Auxel
             var t = City("neon", "Neonowe miasto", 1); var i = t.Items; string main = Palettes[0][0], sec = Palettes[0][1], bad = Palettes[0][2];
             i.Add(Code(14, 6, 230, "SYS//AUXEL  LINK:OK", ND)); i.Add(Lamp(330, 6, 138, bad));
             i.Add(Shine(Plate(12, 28, 300, 112, main, 20))); i.Add(Glitch(V(28, 34, 232, 78, "time", NB, 94, NK))); i.Add(V(30, 112, 234, 22, "datelong", NB, 17, NK)); i.Add(With(Plate(276, 42, 22, 84, main, 0, 2), e => { e.Move = 1; e.MoveMs = 2600; }));
-            i.Add(Edge(322, 28, 146, 112, sec, "#FFFFFF")); i.Add(With(W(330, 34, 58, 0, NI, main), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(V(386, 38, 72, 46, "weather.temp", NB, 40, NI, 2)); i.Add(With(V(334, 94, 124, 40, "weather.desc", NF, 16, sec), e => { e.Fx = 5; e.FxMs = 45; }));
+            i.Add(Edge(322, 28, 146, 112, sec, "#FFFFFF")); i.Add(With(W(330, 34, 58, 0, NI, "#FFD84D", main), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(V(386, 38, 72, 46, "weather.temp", NB, 40, NI, 2)); i.Add(With(V(334, 94, 124, 40, "weather.desc", NF, 16, sec), e => { e.Fx = 5; e.FxMs = 45; }));
             i.Add(Hazard(12, 148, 456, 8, main));
             for (int k = 0; k < 3; k++)
             {
@@ -55,8 +55,8 @@ namespace Auxel
         {
             var t = City("neon-pogoda", "Neon: pogoda", 3); var i = t.Items; string main = Palettes[2][0], sec = Palettes[2][1]; i.Add(Shine(Plate(12, 12, 292, 130, main, 20))); i.Add(Glitch(V(28, 18, 152, 84, "weather.temp", NB, 104, NK))); i.Add(V(30, 106, 160, 28, "weather.city", NB, 21, NK));
             i.Add(T(186, 24, 104, 20, "Wiatr", NF, 15, NK, 2)); i.Add(V(186, 43, 104, 26, "weather.wind", NB, 21, NK, 2)); i.Add(T(186, 76, 104, 20, "Wilgotność", NF, 15, NK, 2)); i.Add(V(186, 95, 104, 26, "weather.humidity", NB, 21, NK, 2));
-            i.Add(Edge(314, 12, 154, 130, sec, "#FFFFFF")); i.Add(With(W(336, 22, 110, 0, NI, main), e => { e.Move = 5; e.MoveMs = 4500; })); i.Add(Hazard(12, 150, 456, 8, main)); i.Add(With(V(14, 165, 310, 26, "weather.desc", NF, 20, sec), e => { e.Fx = 4; e.FxMs = 50; })); i.Add(V(340, 165, 128, 26, "time", NB, 25, NI, 2));
-            for (int k = 1; k < 4; k++) { int x = 12 + (k - 1) * 154; i.Add(Plate(x, 198, 148, 112, NC, 16)); i.Add(P(x + 24, 198, 50, 3, main)); i.Add(V(x + 16, 207, 110, 22, "weather.day" + k, NB, 17, main)); i.Add(With(W(x + 12, 236, 64, k, NI, main), e => { })); i.Add(V(x + 82, 236, 60, 32, "weather.max" + k, NB, 30, NI)); i.Add(V(x + 82, 273, 60, 26, "weather.min" + k, NF, 21, ND)); } return Cards(t);
+            i.Add(Edge(314, 12, 154, 130, sec, "#FFFFFF")); i.Add(With(W(336, 22, 110, 0, NI, "#FFD84D", main), e => { e.Move = 5; e.MoveMs = 4500; })); i.Add(Hazard(12, 150, 456, 8, main)); i.Add(With(V(14, 165, 310, 26, "weather.desc", NF, 20, sec), e => { e.Fx = 4; e.FxMs = 50; })); i.Add(V(340, 165, 128, 26, "time", NB, 25, NI, 2));
+            for (int k = 1; k < 4; k++) { int x = 12 + (k - 1) * 154; i.Add(Plate(x, 198, 148, 112, NC, 16)); i.Add(P(x + 24, 198, 50, 3, main)); i.Add(V(x + 16, 207, 110, 22, "weather.day" + k, NB, 17, main)); i.Add(With(W(x + 12, 236, 64, k, NI, "#FFD84D", main), e => { })); i.Add(V(x + 82, 236, 60, 32, "weather.max" + k, NB, 30, NI)); i.Add(V(x + 82, 273, 60, 26, "weather.min" + k, NF, 21, ND)); } return Cards(t);
         }
         static Theme NeonWiadomosc()
         {

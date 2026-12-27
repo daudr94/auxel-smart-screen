@@ -13,6 +13,12 @@ Biblioteki dołączane przez ten projekt: HidSharp, RAMSPDToolkit, DiskInfoToolk
 PawnIO 2.1.0 - https://pawnio.eu/ - oryginalny, niezmieniony instalator autora (namazso);
 jego warunki pozwalają go rozpowszechniać bez zmian.
 
+Sterownik CH372/CH375 3.5 - (c) WCH (Nanjing Qinheng Microelectronics), https://www.wch.cn/downloads/CH372DRV_ZIP.html
+Oryginalne pliki z podpisem Microsoft, bez zmian. Producent udostępnia je do dołączania do programów.
+
+Ikony Messenger, Discord i Slack: https://github.com/gilbarbara/logos (CC0 1.0).
+Nazwy i znaki należą do ich właścicieli. Auxel nie jest z nimi powiązany.
+
 Protokół ekranu opisany w projekcie https://github.com/mathoudebine/turing-smart-screen-python (tu napisany od nowa).
 Pogoda: Open-Meteo.com (CC BY 4.0)
 

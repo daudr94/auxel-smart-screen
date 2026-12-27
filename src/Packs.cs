@@ -65,7 +65,7 @@ namespace Auxel
         {
             var t = Glass("szklo", "Szkło", 0); var i = t.Items; string acc = Families[1][0][2], two = Families[1][0][3]; Pane(t, 14, 14, 296, 176); Pane(t, 320, 14, 146, 176);
             i.Add(With(V(30, 26, 264, 104, "time", GL, 104, GI), e => e.Digits = 3)); i.Add(V(34, 142, 262, 30, "datelong", GN, 22, GS));
-            i.Add(With(W(352, 22, 82, 0, GI, two), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(V(330, 104, 126, 44, "weather.temp", GL, 46, GI, 1)); i.Add(V(330, 152, 126, 26, "weather.city", GN, 18, GS, 1));
+            i.Add(With(W(352, 22, 82, 0, GI, two, acc), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(V(330, 104, 126, 44, "weather.temp", GL, 46, GI, 1)); i.Add(V(330, 152, 126, 26, "weather.city", GN, 18, GS, 1));
             for (int k = 0; k < 3; k++)
             {
                 int x = 14 + k * 155; Pane(t, x, 200, 142, 106); i.Add(Glide(With(R(x + 10, 214, 78, Load3[k], acc, "#26FFFFFF", 7, 90), e => { e.Grad = 1; e.Color3 = two; e.Smooth = 800; })));
@@ -94,8 +94,8 @@ namespace Auxel
         static Theme SzkloPogoda()
         {
             var t = Glass("szklo-pogoda", "Szkło: pogoda", 1); var i = t.Items; string acc = Families[1][0][2], two = Families[1][0][3]; Pane(t, 14, 14, 452, 160, 22);
-            i.Add(With(W(28, 22, 144, 0, GI, two), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(V(184, 24, 150, 92, "weather.temp", GL, 96, GI)); i.Add(V(186, 128, 270, 32, "weather.desc", GN, 21, GS)); i.Add(V(334, 28, 118, 26, "weather.city", GB, 19, GI, 2)); i.Add(V(334, 58, 118, 24, "time", GN, 20, GS, 2)); i.Add(V(334, 92, 118, 24, "weather.wind", GN, 18, GS, 2));
-            for (int k = 1; k < 4; k++) { int x = 14 + (k - 1) * 155; Pane(t, x, 184, 142, 122); i.Add(V(x + 14, 192, 116, 24, "weather.day" + k, GB, 18, GS, 1)); i.Add(W(x + 10, 222, 66, k, GI, two)); i.Add(V(x + 80, 224, 54, 32, "weather.max" + k, GB, 28, GI)); i.Add(V(x + 80, 260, 54, 26, "weather.min" + k, GN, 21, acc)); }
+            i.Add(With(W(28, 22, 144, 0, GI, two, acc), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(V(184, 24, 150, 92, "weather.temp", GL, 96, GI)); i.Add(V(186, 128, 270, 32, "weather.desc", GN, 21, GS)); i.Add(V(334, 28, 118, 26, "weather.city", GB, 19, GI, 2)); i.Add(V(334, 58, 118, 24, "time", GN, 20, GS, 2)); i.Add(V(334, 92, 118, 24, "weather.wind", GN, 18, GS, 2));
+            for (int k = 1; k < 4; k++) { int x = 14 + (k - 1) * 155; Pane(t, x, 184, 142, 122); i.Add(V(x + 14, 192, 116, 24, "weather.day" + k, GB, 18, GS, 1)); i.Add(W(x + 10, 222, 66, k, GI, two, acc)); i.Add(V(x + 80, 224, 54, 32, "weather.max" + k, GB, 28, GI)); i.Add(V(x + 80, 260, 54, 26, "weather.min" + k, GN, 21, acc)); }
             return t;
         }
         static Theme SzkloWiadomosc()
@@ -142,9 +142,9 @@ namespace Auxel
         }
         static Theme TermPogoda()
         {
-            var t = Tty("terminal-pogoda", "Terminal: pogoda", "weather"); var i = t.Items; string a = Families[2][0][0], b = Families[2][0][1]; i.Add(With(W(24, 54, 112, 0, a, Families[2][0][3]), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(Tv(150, 54, 150, 76, "weather.temp", 80)); i.Add(With(Tv(152, 138, 308, 28, "weather.desc", 18), e => { e.Fx = 4; e.FxMs = 60; }));
+            var t = Tty("terminal-pogoda", "Terminal: pogoda", "weather"); var i = t.Items; string a = Families[2][0][0], b = Families[2][0][1]; i.Add(With(W(24, 54, 112, 0, a, Families[2][0][3], b), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(Tv(150, 54, 150, 76, "weather.temp", 80)); i.Add(With(Tv(152, 138, 308, 28, "weather.desc", 18), e => { e.Fx = 4; e.FxMs = 60; }));
             i.Add(Tv(310, 54, 150, 24, "weather.city", 17, 2)); i.Add(Tt(310, 82, 60, 22, "wind", 15)); i.Add(Tv(360, 82, 100, 22, "weather.wind", 15, 2)); i.Add(Tt(310, 108, 60, 22, "hum", 15)); i.Add(Tv(360, 108, 100, 22, "weather.humidity", 15, 2)); i.Add(P(20, 176, 440, 1, b));
-            for (int k = 1; k < 4; k++) { int y = 186 + (k - 1) * 40; i.Add(Tv(20, y, 80, 32, "weather.day" + k, 18)); i.Add(W(104, y, 34, k, a, Families[2][0][3])); i.Add(Tv(150, y, 60, 32, "weather.min" + k, 18, 2, 0, true)); i.Add(Tt(214, y, 160, 32, "·················", 16)); i.Add(Tv(390, y, 70, 32, "weather.max" + k, 20, 2)); } return Scan(t);
+            for (int k = 1; k < 4; k++) { int y = 186 + (k - 1) * 40; i.Add(Tv(20, y, 80, 32, "weather.day" + k, 18)); i.Add(W(104, y, 34, k, a, Families[2][0][3], b)); i.Add(Tv(150, y, 60, 32, "weather.min" + k, 18, 2, 0, true)); i.Add(Tt(214, y, 160, 32, "·················", 16)); i.Add(Tv(390, y, 70, 32, "weather.max" + k, 20, 2)); } return Scan(t);
         }
         static Theme TermWiadomosc()
         {
@@ -186,8 +186,8 @@ namespace Auxel
         }
         static Theme FalaPogoda()
         {
-            var t = Wave("fala-pogoda", "Synthwave: pogoda", 176, true, 24); var i = t.Items; var p = Families[3][0]; i.Add(With(W(48, 40, 128, 0, "#FFFFFF", p[2]), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(With(Chrome(V(216, 22, 170, 96, "weather.temp", SB, 108, p[1])), e => e.Outline = 2)); i.Add(With(V(220, 126, 246, 28, "weather.desc", SB, 20, SI), e => e.Shadow = 2)); i.Add(V(370, 20, 96, 26, "time", SB, 22, SI, 2)); i.Add(V(356, 50, 110, 24, "weather.city", SF, 17, SD, 2)); i.Add(V(356, 78, 110, 24, "weather.wind", SF, 17, SD, 2));
-            for (int k = 1; k < 4; k++) { int x = 14 + (k - 1) * 155; Box2(t, x, 192, 142, 114, k == 2 ? p[1] : p[0]); i.Add(V(x + 14, 200, 114, 24, "weather.day" + k, SB, 18, k == 2 ? p[1] : p[0])); i.Add(W(x + 10, 228, 64, k, "#FFFFFF", p[2])); i.Add(V(x + 80, 226, 56, 34, "weather.max" + k, SB, 29, SI)); i.Add(V(x + 80, 264, 56, 26, "weather.min" + k, SF, 21, SD)); } return t;
+            var t = Wave("fala-pogoda", "Synthwave: pogoda", 176, true, 24); var i = t.Items; var p = Families[3][0]; i.Add(With(W(48, 40, 128, 0, "#FFFFFF", p[2], p[1]), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(With(Chrome(V(216, 22, 170, 96, "weather.temp", SB, 108, p[1])), e => e.Outline = 2)); i.Add(With(V(220, 126, 246, 28, "weather.desc", SB, 20, SI), e => e.Shadow = 2)); i.Add(V(370, 20, 96, 26, "time", SB, 22, SI, 2)); i.Add(V(356, 50, 110, 24, "weather.city", SF, 17, SD, 2)); i.Add(V(356, 78, 110, 24, "weather.wind", SF, 17, SD, 2));
+            for (int k = 1; k < 4; k++) { int x = 14 + (k - 1) * 155; Box2(t, x, 192, 142, 114, k == 2 ? p[1] : p[0]); i.Add(V(x + 14, 200, 114, 24, "weather.day" + k, SB, 18, k == 2 ? p[1] : p[0])); i.Add(W(x + 10, 228, 64, k, "#FFFFFF", p[2], p[1])); i.Add(V(x + 80, 226, 56, 34, "weather.max" + k, SB, 29, SI)); i.Add(V(x + 80, 264, 56, 26, "weather.min" + k, SF, 21, SD)); } return t;
         }
         static Theme FalaWiadomosc()
         {
@@ -227,8 +227,8 @@ namespace Auxel
         }
         static Theme ZegaryPogoda()
         {
-            var t = Dash("zegary-pogoda", "Zegary: pogoda"); var i = t.Items; var p = Families[4][0]; i.Add(new Element { Kind = Kind.Clock, X = 10, Y = 10, W = 196, H = 196, Color = ZI, Color2 = ZT, WarnColor = p[0] }); i.Add(With(W(222, 10, 110, 0, ZI, p[1]), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(V(340, 14, 132, 88, "weather.temp", ZB, 96, ZI)); i.Add(V(224, 122, 246, 30, "weather.desc", ZN, 24, p[1])); i.Add(V(224, 154, 150, 26, "weather.city", ZN, 21, ZD)); i.Add(V(360, 154, 110, 26, "weather.wind", ZN, 21, ZD, 2)); i.Add(V(224, 182, 246, 24, "datelong", ZN, 20, ZD));
-            for (int k = 1; k < 4; k++) { int x = 10 + (k - 1) * 156; i.Add(P(x, 218, 148, 94, p[3], 12)); i.Add(V(x + 12, 224, 60, 24, "weather.day" + k, ZN, 20, ZD)); i.Add(W(x + 10, 248, 58, k, ZI, p[1])); i.Add(V(x + 80, 230, 60, 38, "weather.max" + k, ZB, 36, ZI)); i.Add(V(x + 80, 274, 60, 28, "weather.min" + k, ZN, 25, p[1])); } return t;
+            var t = Dash("zegary-pogoda", "Zegary: pogoda"); var i = t.Items; var p = Families[4][0]; i.Add(new Element { Kind = Kind.Clock, X = 10, Y = 10, W = 196, H = 196, Color = ZI, Color2 = ZT, WarnColor = p[0] }); i.Add(With(W(222, 10, 110, 0, ZI, p[1], "#7FB8E8"), e => { e.Move = 5; e.MoveMs = 5000; })); i.Add(V(340, 14, 132, 88, "weather.temp", ZB, 96, ZI)); i.Add(V(224, 122, 246, 30, "weather.desc", ZN, 24, p[1])); i.Add(V(224, 154, 150, 26, "weather.city", ZN, 21, ZD)); i.Add(V(360, 154, 110, 26, "weather.wind", ZN, 21, ZD, 2)); i.Add(V(224, 182, 246, 24, "datelong", ZN, 20, ZD));
+            for (int k = 1; k < 4; k++) { int x = 10 + (k - 1) * 156; i.Add(P(x, 218, 148, 94, p[3], 12)); i.Add(V(x + 12, 224, 60, 24, "weather.day" + k, ZN, 20, ZD)); i.Add(W(x + 10, 248, 58, k, ZI, p[1], "#7FB8E8")); i.Add(V(x + 80, 230, 60, 38, "weather.max" + k, ZB, 36, ZI)); i.Add(V(x + 80, 274, 60, 28, "weather.min" + k, ZN, 25, p[1])); } return t;
         }
         static Theme ZegaryWiadomosc()
         {

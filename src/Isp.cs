@@ -22,7 +22,7 @@ namespace Auxel
     /// Połączenie z układem w trybie wgrywania. Osobny interfejs, żeby testy mogły podstawić symulator.
     public interface IIspPort { string Open(); void Close(); bool Write(byte[] b, out string err); byte[] Read(out string err); }
 
-    /// Sterownik producenta układu (CH375), ten sam, którego używa WCHISPStudio.
+    /// Sterownik producenta układu (CH375), dołączony do programu (UsbDriver).
     class Ch375 : IIspPort
     {
         const string D = "CH375DLL64.dll"; const uint Id = 0x55E04348; uint at; bool open;
@@ -158,9 +158,9 @@ namespace Auxel
                     if (root != null) foreach (var inst in root.GetSubKeyNames())
                         {
                             if (!ScreenLink.Present(@"USB\VID_4348&PID_55E0\" + inst)) continue; string srv; using (var k = root.OpenSubKey(inst)) srv = k.GetValue("Service") as string;
-                            if (string.IsNullOrEmpty(srv)) return L.T("Ekran jest w trybie wgrywania, ale Windows nie ma do niego sterownika. Zainstaluj WCHISPStudio, sterownik jest w zestawie.");
+                            if (string.IsNullOrEmpty(srv)) return L.T("Ekran jest w trybie wgrywania, ale Windows nie podłączył do niego sterownika. Kliknij „Spróbuj ponownie”.");
                             if (!srv.StartsWith("CH375", StringComparison.OrdinalIgnoreCase)) return L.T("Ekran jest w trybie wgrywania, ale używa innego sterownika: ") + srv + ".";
-                            return File.Exists(Path.Combine(Environment.SystemDirectory, "CH375DLL64.dll")) ? L.T("Ekran jest w trybie wgrywania, ale nie da się z nim połączyć. Zamknij WCHISPStudio i spróbuj ponownie.") : L.T("Brakuje biblioteki sterownika CH375DLL64.dll. Zainstaluj ponownie WCHISPStudio.");
+                            return File.Exists(Path.Combine(Environment.SystemDirectory, "CH375DLL64.dll")) ? L.T("Ekran jest w trybie wgrywania, ale nie da się z nim połączyć. Jeśli masz otwarte WCHISPStudio, zamknij je i spróbuj ponownie.") : L.T("Windows jeszcze nie skończył instalować sterownika. Poczekaj chwilę i kliknij „Spróbuj ponownie”.");
                         }
                 }
             }

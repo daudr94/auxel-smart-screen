@@ -1,9 +1,9 @@
 {
-  "wersja": "3.7.0.0",
-  "plik": "Auxel-3.7.0.0.exe",
-  "sha256": "1a9d16345f497b8a189c1d120dee12d9aaf4e0d7792dd9462e51068ffdcfd519",
-  "rozmiar": 13493248,
-  "zmiany": "Prostsze dopasowanie kolorów: jeden suwak na krok i przyciski Dalej oraz Wstecz. Kolory i ślady są teraz zakładkami na stronie Ekran. Filmy z YouTube nie zasłaniają już muzyki, a YouTube Music działa jak dotąd.",
-  "zmiany_en": "Simpler colour matching: one slider per step with Next and Back buttons. Colours and traces are now tabs on the Screen page. YouTube videos no longer cover your music, and YouTube Music works as before.",
-  "zmiany_zh": "颜色匹配更简单：每步一个滑块，带有下一步和返回按钮。颜色和残影现在是“屏幕”页面中的选项卡。YouTube 视频不再遮挡音乐，YouTube Music 照常工作。"
+  "wersja": "3.8.0.0",
+  "plik": "Auxel-3.8.0.0.exe",
+  "sha256": "1c42f62534af154b60181465303c1f1d771f807e7614eae77efc95da3cad438e",
+  "rozmiar": 13817856,
+  "zmiany": "Nowy wygląd zestawu Auxel: symetryczne motywy główny, pogoda i wiadomości, a nocą przelatujące ścieżki. Ikona pogody ma trzeci kolor: deszcz i mgła. Prawdziwe ikony Messengera, Discorda i Slacka. Sterownik do wgrywania programu ekranu jest już w Auxelu.",
+  "zmiany_en": "New look for the Auxel set: symmetrical main, weather and messages themes, and paths flying by at night. The weather icon has a third colour for rain and fog. Real Messenger, Discord and Slack icons. The driver for updating the screen firmware is now included.",
+  "zmiany_zh": "Auxel 套装焕然一新：对称的主页、天气和消息主题，夜间有线条飞过。天气图标新增雨和雾的颜色。采用真实的 Messenger、Discord 和 Slack 图标。刷写屏幕固件所需的驱动现已内置。"
 }

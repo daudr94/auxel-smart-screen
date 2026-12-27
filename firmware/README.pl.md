@@ -21,17 +21,17 @@ Ten sam produkt jest sprzedawany z różnymi płytkami, a nazwa widoczna w Windo
 - na płytce jest napis „Turing Smart Screen” i dwa gniazda USB-C,
 - elementy leżą tak samo, a R4 jest na lewo od U1.
 
-**Jeśli coś się różni, nie wgrywaj.** Dotyczy to też układów CH552G, CH551 i CH554, innych marek, ekranów XuanFang, UsbPCMonitor i Kipye oraz innych rozmiarów. Na innej płytce rysunek z przewodem może wskazywać złe miejsce.
+**Jeśli coś się różni, nie wgrywaj.** [Wyślij nam ostre zdjęcia](https://github.com/daudr94/auxel-smart-screen/issues/new) całej płytki z przodu i z tyłu i poczekaj na odpowiedź. Dotyczy to też układów CH552G, CH551 i CH554, innych marek, ekranów XuanFang, UsbPCMonitor i Kipye oraz innych rozmiarów. Na innej płytce rysunek z przewodem może wskazywać złe miejsce.
 
 Auxel rozpoznaje też sterownik ST7796, ale to sprawdziliśmy tylko w symulatorze.
 
 ## Pierwsze wgranie
 
-Potrzebujesz [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html) (Auxel korzysta tylko ze sterownika, który się z nim instaluje), dwóch kabli USB-C do danych (jeden z wtyczką USB-A) i krótkiego, cienkiego przewodu.
+Potrzebny sterownik jest w Auxelu, nie musisz niczego instalować. Przygotuj dwa kable USB-C do danych (jeden z wtyczką USB-A) i krótki, cienki przewód.
 
-1. Zainstaluj WCHISPStudio i zostaw je zamknięte.
+1. Zamknij WCHISPStudio, jeśli je masz.
 2. Odłącz ekran, otwórz obudowę i **wypnij taśmę wyświetlacza**.
-3. W Auxelu otwórz **Ustawienia → Program ekranu → Własny program ekranu…** (włącz **Zaawansowane** w lewym dolnym rogu), zaznacz zgodę i kliknij **Wgraj do ekranu**. Auxel czeka teraz do 5 minut.
+3. W Auxelu otwórz **Ustawienia → Program ekranu → Własny program ekranu…** (włącz **Zaawansowane** w lewym dolnym rogu), zaznacz zgodę i kliknij **Wgraj do ekranu**. Gdy Windows zapyta o zgodę na sterownik, wybierz **Tak**. Auxel czeka teraz do 5 minut.
 4. Połącz wszystko jak na rysunku. Trzymaj przewód na prawym końcu R4 i na jednym z dwóch **środkowych** styków luźnej wtyczki, a potem podłącz zwykły kabel do komputera. Po około sekundzie zabierz przewód.
 
 ![Gdzie dotknąć](boot-pl.jpg)
@@ -42,7 +42,7 @@ Potrzebujesz [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.ht
 
 ### Gdyby Auxel nie dał rady
 
-Zapisz plik programu z tego samego okna (to [auxel-ekran.hex](auxel-ekran.hex)), zamknij Auxel i użyj WCHISPStudio: wybierz **E8051 USB MCUs**, ustaw opcje z tabeli, zaznacz **Automatic Download When Device Connect** i powtórz krok 4. Poczekaj na **Succeed!**, a potem odznacz automatyczne wgrywanie.
+Zapisz plik programu z tego samego okna (to [auxel-ekran.hex](auxel-ekran.hex)), zamknij Auxel i użyj [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html): wybierz **E8051 USB MCUs**, ustaw opcje z tabeli, zaznacz **Automatic Download When Device Connect** i powtórz krok 4. Poczekaj na **Succeed!**, a potem odznacz automatyczne wgrywanie.
 
 | Opcja | Wartość |
 |---|---|
@@ -56,9 +56,9 @@ Zapisz plik programu z tego samego okna (to [auxel-ekran.hex](auxel-ekran.hex)),
 
 ## Kolejne wersje
 
-**Nie odinstalowuj WCHISPStudio.** Auxel korzysta z jego sterownika przy aktualizacjach.
+WCHISPStudio nie jest potrzebne. Jeśli brakuje sterownika, Auxel zainstaluje dołączony, a Windows zapyta o zgodę.
 
-1. Zamknij WCHISPStudio.
+1. Zamknij WCHISPStudio, jeśli jest otwarte.
 2. W Auxelu otwórz **Ustawienia → Program ekranu → Własny program ekranu…** (włącz **Zaawansowane** w lewym dolnym rogu) i kliknij **Wgraj program numer …**. Obudowy nie trzeba otwierać.
 3. Nie odłączaj ekranu, dopóki Auxel nie pokaże wyniku.
 

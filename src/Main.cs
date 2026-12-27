@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.7.0.0")]
+[assembly: AssemblyVersion("3.8.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -44,6 +44,7 @@ namespace Auxel
             };
             if (args.Length > 0 && args[0] == "--check") { Environment.Exit(Dev.Check() == 0 ? 0 : 1); }
             if (args.Length > 1 && args[0] == "--render") { if (args.Length > 2) L.Set(args[2]); Dev.RenderAll(args[1]); return; }
+            if (args.Length == 1 && args[0] == "--sterownik") { Environment.ExitCode = UsbDriver.Install(); return; }
             if (args.Length == 2 && args[0] == "--fps") { Environment.ExitCode = Admin.AllowTrace(args[1]); return; }
             Store.ChooseLanguage(); Store.Backup();
             bool first; var mutex = OneMutex(out first); var show = Signal("pokaz");
@@ -700,7 +701,7 @@ namespace Auxel
             {
                 Snapshot(null); var e = make(); e.X = (T.Width - e.W) / 2; e.Y = (T.Height - e.H) / 2; bool num = Num(e.Kind) || e.Kind == Kind.Spectrum;
                 bool light = Col.Parse(T.Back).GetBrightness() > .6 && string.IsNullOrEmpty(T.BackImage); if (light) e.Color2 = e.Color2.Replace("33FFFFFF", "33000000").Replace("66FFFFFF", "66000000").Replace("99FFFFFF", "99000000").Replace("22FFFFFF", "22000000");
-                Roles.Ready(T); Roles.Use(T, e, "Color", num ? Roles.Main : e.Kind == Kind.Value && (e.Source == "datelong" || e.Source == "music.artist") ? Roles.Soft : Roles.Text); if (e.Kind == Kind.WeatherIcon) Roles.Use(T, e, "Color2", Roles.Third); if (e.Kind == Kind.Calendar || e.Kind == Kind.Clock) Roles.Use(T, e, "WarnColor", Roles.Main); if (e.Kind == Kind.Gauge) Roles.Use(T, e, "Needle", Roles.Text);
+                Roles.Ready(T); Roles.Use(T, e, "Color", num ? Roles.Main : e.Kind == Kind.Value && (e.Source == "datelong" || e.Source == "music.artist") ? Roles.Soft : Roles.Text); if (e.Kind == Kind.WeatherIcon) { Roles.Use(T, e, "Color2", Roles.Third); e.Rain = light ? "#3F86B8" : "#7FB8E8"; } if (e.Kind == Kind.Calendar || e.Kind == Kind.Clock) Roles.Use(T, e, "WarnColor", Roles.Main); if (e.Kind == Kind.Gauge) Roles.Use(T, e, "Needle", Roles.Text);
                 var f = T.Items.Where(x => x.Kind == Kind.Value || x.Kind == Kind.Text).GroupBy(x => x.Font).OrderByDescending(g => g.Count()).FirstOrDefault(); if (f != null) e.Font = f.Key;
                 T.Items.Add(e); canvas.Sel = e; tabOne = 0; Changed(); BuildProps(); canvas.Focus(); if (e.Kind == Kind.Picture && e.Path == "") PickImage(p => { e.Path = p; Changed(); BuildProps(); }, false);
             });

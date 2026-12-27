@@ -21,15 +21,15 @@
 - 电路板上印有“Turing Smart Screen”，并有两个 USB-C 接口；
 - 元件布局相同，R4 位于 U1 左侧。
 
-**只要有任何不同，请勿刷写。** 这也包括 CH552G、CH551、CH554、其他品牌、XuanFang、UsbPCMonitor、Kipye 以及其他尺寸的屏幕。在不同的电路板上，下图标出的接触点可能是错误的。
+**只要有任何不同，请勿刷写。**请[发送电路板正反面的清晰照片](https://github.com/daudr94/auxel-smart-screen/issues/new)并等待回复。 这也包括 CH552G、CH551、CH554、其他品牌、XuanFang、UsbPCMonitor、Kipye 以及其他尺寸的屏幕。在不同的电路板上，下图标出的接触点可能是错误的。
 
 Auxel 也能识别 ST7796 控制器，但仅在模拟器中测试过。
 
 ## 首次刷写
 
-需要 [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html)（Auxel 只使用随其安装的驱动）、两根 USB-C 数据线（其中一根带 USB-A 插头）和一小段细导线。
+Auxel 已包含所需驱动，无需另外安装。需要两根 USB-C 数据线（其中一根带 USB-A 插头）和一小段细导线。
 
-1. 安装 WCHISPStudio，并保持关闭。
+1. 如果装有 WCHISPStudio，请将其关闭。
 2. 拔下屏幕，打开外壳，并**断开显示屏排线**。
 3. 在 Auxel 中打开 **设置 → 屏幕固件 → 自定义屏幕固件…**（先在左下角打开**高级**），勾选确认项，然后点击 **刷写到屏幕**。Auxel 最多等待 5 分钟。
 4. 按图连接。将导线按在 R4 右端和悬空插头**中间**两个触点之一上，然后把普通数据线插入电脑。约一秒后移开导线。
@@ -42,7 +42,7 @@ Auxel 也能识别 ST7796 控制器，但仅在模拟器中测试过。
 
 ### 如果 Auxel 无法完成
 
-从同一窗口保存固件文件（即 [auxel-ekran.hex](auxel-ekran.hex)），关闭 Auxel 并使用 WCHISPStudio：选择 **E8051 USB MCUs**，按下表设置选项，勾选 **Automatic Download When Device Connect**，然后重复第 4 步。等待出现 **Succeed!**，再取消勾选自动下载。
+从同一窗口保存固件文件（即 [auxel-ekran.hex](auxel-ekran.hex)），关闭 Auxel 并使用 [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html)：选择 **E8051 USB MCUs**，按下表设置选项，勾选 **Automatic Download When Device Connect**，然后重复第 4 步。等待出现 **Succeed!**，再取消勾选自动下载。
 
 | 选项 | 值 |
 |---|---|
@@ -56,9 +56,9 @@ Auxel 也能识别 ST7796 控制器，但仅在模拟器中测试过。
 
 ## 后续更新
 
-**请勿卸载 WCHISPStudio。** Auxel 更新固件时需要使用其驱动。
+不需要 WCHISPStudio。如果缺少驱动，Auxel 会安装自带的驱动，Windows 会请求许可。
 
-1. 关闭 WCHISPStudio。
+1. 如果 WCHISPStudio 已打开，请将其关闭。
 2. 在 Auxel 中打开 **设置 → 屏幕固件 → 自定义屏幕固件…**（先在左下角打开**高级**），点击 **刷写固件，版本 …**。无需打开外壳。
 3. 在 Auxel 显示结果之前，请勿拔下屏幕。
 

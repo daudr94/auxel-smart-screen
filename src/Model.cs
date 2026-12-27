@@ -22,6 +22,7 @@ namespace Auxel
         [XmlAttribute] public string Color = "#FFFFFF";
         [XmlAttribute] public string Color2 = "#33FFFFFF"; // tło paska, siatka, drugi kolor
         [XmlAttribute] public string WarnColor = "#FF5A4F";
+        [XmlAttribute] public string Rain = "";      // ikona pogody: deszcz, śnieg i mgła; pusty = jak słońce
         [XmlAttribute] public int Warn;              // 0 = wyłączone
         [XmlAttribute] public bool Unit = true;
         [XmlAttribute] public bool H12;              // godzina 12-godzinna; Unit decyduje wtedy o AM/PM

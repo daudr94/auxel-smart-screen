@@ -17,8 +17,8 @@ namespace Auxel
         { return new Element { Kind = Kind.Panel, X = x, Y = y, W = w, H = h, Color = col, Radius = rad }; }
         static Element C(int x, int y, int w, int h, string src, string col, string grid)
         { return new Element { Kind = Kind.Chart, X = x, Y = y, W = w, H = h, Source = src, Color = col, Color2 = grid }; }
-        static Element W(int x, int y, int s, int day, string col, string col2)
-        { return new Element { Kind = Kind.WeatherIcon, X = x, Y = y, W = s, H = s, Source = day.ToString(), Color = col, Color2 = col2 }; }
+        static Element W(int x, int y, int s, int day, string col, string col2, string rain = "")
+        { return new Element { Kind = Kind.WeatherIcon, X = x, Y = y, W = s, H = s, Source = day.ToString(), Color = col, Color2 = col2, Rain = rain }; }
 
         public static List<Theme> All()
         { return Brands().Concat(new List<Theme> { Noc(), Neon(), NeonGra(), NeonMuzyka(), NeonPogoda(), NeonWiadomosc(), NeonNoc(), Kokpit(), Dwa(), Papier(), Plyta(), Pogoda(), Wykresy(), Wieza(), Ramka(), OwnGreet(false, false), OwnGreet(true, false), Greet(false, false), Greet(true, false) }).Concat(Greetings()).ToList(); }
@@ -42,7 +42,7 @@ namespace Auxel
             var i = t.Items; const string ink = "#F1EEE6", dim = "#7F8C99", acc = "#8FD0C1", warm = "#F3C36B", tr = "#1E2832";
             i.Add(With(V(24, 28, 322, 110, "time", "Barlow Light", 128, ink), e => { e.Digits = 1; e.DigitMs = 600; }));
             i.Add(V(28, 152, 300, 30, "datelong", "Barlow", 24, dim));
-            i.Add(With(W(372, 26, 72, 0, ink, warm), e => { e.Move = 5; e.MoveMs = 6000; }));
+            i.Add(With(W(372, 26, 72, 0, ink, warm, "#7FB8E8"), e => { e.Move = 5; e.MoveMs = 6000; }));
             i.Add(With(V(352, 100, 112, 44, "weather.temp", "Barlow Light", 46, ink, 1), e => e.Digits = 3));
             i.Add(V(352, 152, 112, 30, "weather.city", "Barlow", 19, dim, 1));
             i.Add(With(V(28, 185, 424, 22, "music.title", "Barlow", 17, acc), e => { e.Cond = 3; e.Overflow = 1; })); // tylko gdy gra muzyka
@@ -69,8 +69,11 @@ namespace Auxel
         static Element Glitch(Element e) { e.Fx = 3; e.Seconds = 8; return e; }
 
         public const string Logo = "auxel:logo.png", Word = "auxel:napis.png"; // obrazki wbudowane w program
+        public const string AppIcons = "messenger discord slack"; // ikony wbudowane: logo/<nazwa>.png
         public const string Plain = "#33FFFFFF"; // drugi kolor logo: ta wartość oznacza oryginalne barwy
         public static bool Inner(string p) { return p == Logo || p == Word; }
+        /// Wbudowana ikona komunikatora albo null.
+        public static string AppIcon(string key) { return !string.IsNullOrEmpty(key) && AppIcons.Split(' ').Contains(key) ? "auxel:" + key + ".png" : null; }
         public const string Hello = "powitanie", Bye = "pozegnanie";
         static Theme Kokpit()
         {
@@ -121,7 +124,7 @@ namespace Auxel
             i.Add(V(26, 116, 210, 32, "weekday", "DM Serif", 30, red));
             i.Add(V(26, 148, 210, 28, "date", "Barlow", 23, dim));
             i.Add(P(26, 192, 196, 1, "#B9C2BD"));
-            i.Add(With(W(22, 206, 58, 0, "#8C9994", red), e => { e.Move = 5; e.MoveMs = 6000; }));
+            i.Add(With(W(22, 206, 58, 0, "#8C9994", red, "#4F8FB8"), e => { e.Move = 5; e.MoveMs = 6000; }));
             i.Add(With(V(92, 208, 100, 36, "weather.temp", "DM Serif", 38, ink), e => e.Digits = 3));
             i.Add(V(92, 246, 136, 44, "weather.desc", "Barlow", 18, dim));
             i.Add(P(246, 0, 234, 320, "#F6F8F5")); i.Add(P(246, 0, 234, 8, red)); // czerwony grzbiet jak w kalendarzu do zrywania
@@ -155,7 +158,7 @@ namespace Auxel
             var i = t.Items; const string w = "#FFFFFF", soft = "#D8ECF5", sun = "#FFD766";
             i.Add(V(24, 18, 250, 28, "weather.city", "Barlow Bold", 24, w));
             i.Add(With(V(300, 18, 156, 28, "time", "Barlow Bold", 24, w, 2), e => e.Digits = 1));
-            i.Add(With(W(300, 48, 140, 0, w, sun), e => { e.Move = 5; e.MoveMs = 4500; }));
+            i.Add(With(W(300, 48, 140, 0, w, sun, "#A9DCFF"), e => { e.Move = 5; e.MoveMs = 4500; }));
             i.Add(With(V(18, 56, 250, 84, "weather.temp", "Barlow Light", 102, w), e => e.Digits = 3));
             i.Add(V(24, 146, 270, 26, "weather.desc", "Barlow", 22, w));
             string[] n = { "Odczuwalna", "Wiatr", "Wilgotność" }, s = { "weather.feels", "weather.wind", "weather.humidity" }; int[] at = { 24, 172, 304 }, wide = { 88, 42, 84 };
@@ -165,7 +168,7 @@ namespace Auxel
             {
                 int x = 24 + (k - 1) * 150;
                 i.Add(V(x, 222, 76, 24, "weather.day" + k, "Barlow", 18, soft));
-                i.Add(With(W(x - 4, 248, 60, k, w, sun), e => { e.Move = 5; e.MoveMs = 6000; }));
+                i.Add(With(W(x - 4, 248, 60, k, w, sun, "#A9DCFF"), e => { e.Move = 5; e.MoveMs = 6000; }));
                 i.Add(V(x + 64, 250, 60, 28, "weather.max" + k, "Barlow Bold", 27, w));
                 i.Add(V(x + 64, 280, 60, 24, "weather.min" + k, "Barlow", 20, soft));
             }
@@ -205,7 +208,7 @@ namespace Auxel
                 i.Add(With(B(120, y + 38, 180, 14, l[k], c[k], tr, 90), e => { e.Grad = 1; e.Color3 = c3[q]; e.WarnFx = 1; e.Smooth = 700; }));
             }
             i.Add(P(20, 400, 280, 1, tr));
-            i.Add(With(W(16, 412, 56, 0, ink, "#FFD166"), e => { e.Move = 5; e.MoveMs = 5500; }));
+            i.Add(With(W(16, 412, 56, 0, ink, "#FFD166", "#7FB8E8"), e => { e.Move = 5; e.MoveMs = 5500; }));
             i.Add(V(84, 416, 80, 48, "weather.temp", "Barlow Bold", 42, ink));
             i.Add(V(160, 412, 140, 56, "weather.desc", "Barlow", 18, dim, 2));
             return t;

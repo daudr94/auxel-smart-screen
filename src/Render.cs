@@ -206,10 +206,10 @@ namespace Auxel
         {
             Pic p;
             if (pics.TryGetValue(file, out p)) return p;
-            if (pics.Count > 6) { foreach (var o in pics.Values) if (o != null) o.Free(); pics.Clear(); }
+            if (pics.Count > 16) { foreach (var o in pics.Values) if (o != null) o.Free(); pics.Clear(); }
             try
             {
-                var raw = Builtin.Inner(file) ? Inside(file.Substring(6)) : File.ReadAllBytes(file); // plik na dysku nie zostaje zablokowany
+                var raw = Builtin.Inner(file) || file.StartsWith("auxel:") ? Inside(file.Substring(6)) : File.ReadAllBytes(file); // plik na dysku nie zostaje zablokowany
                 if (IsAnimated(file)) { var gif = new Gif(raw); p = new Pic { Anim = gif, Img = gif.Image }; }
                 else
                 {
@@ -311,6 +311,7 @@ namespace Auxel
         void Panel(Graphics g, Element e, Color c, Color c2)
         {
             var r = (RectangleF)e.Rect;
+            if (e.Move == 6 && Live && Motion.Decor && e.Style != 1) { Fly(g, e, c); return; }
             if (e.Style == 1) { float th = Math.Max(1, Math.Min(e.Thickness, Math.Min(e.W, e.H) / 2f)); r.Inflate(-th / 2, -th / 2); using (var p = Shape(r, e)) using (var k = Ink(e, c, e.Rect)) using (var q = new Pen(k, th)) g.DrawPath(q, p); return; }
             if (e.Style < 2) { using (var p = Shape(r, e)) using (var b = Ink(e, c, e.Rect)) g.FillPath(b, p); return; }
             if (e.Style == 4)
@@ -626,7 +627,7 @@ namespace Auxel
                 {
                     int day; int.TryParse(e.Source, out day); bool night;
                     int code = d.WeatherCode(Math.Max(0, Math.Min(3, day)), out night);
-                    if (code >= 0) Weather(g, r, code, night, c, c2, e.Move == 5 && Live && Motion.Decor ? Turn(e) : -1); if (e.Move == 5 && Live && Motion.Decor) Tick();
+                    if (code >= 0) Weather(g, r, code, night, c, c2, e.Rain == "" ? c2 : Col.Parse(e.Rain), e.Move == 5 && Live && Motion.Decor ? Turn(e) : -1); if (e.Move == 5 && Live && Motion.Decor) Tick();
                     break;
                 }
 
@@ -665,10 +666,11 @@ namespace Auxel
             float dim = 1;
             if (!visible) { if (!Editing) return; dim = .35f; count = 1; from = L.T("Nadawca"); }
             else if (count == 0) dim = .5f;
-            bool room = e.Sender && e.W > e.H * 1.5f, wide = room && (count > 0 || Editing); float s = Math.Min(e.W, e.H), pad = room ? s * .14f : s * .1f; Func<Color, Color> F = q => Col.Alpha(q, (int)(q.A * dim));
+            bool tile = e.Sender && e.Style == 1, room = !tile && e.Sender && e.W > e.H * 1.5f, wide = tile || room && (count > 0 || Editing); float s = Math.Min(e.W, e.H), pad = room ? s * .14f : s * .1f; Func<Color, Color> F = q => Col.Alpha(q, (int)(q.A * dim));
             var ic = room ? new RectangleF(e.X + pad, e.Y + (e.H - s) / 2 + pad, s - 2 * pad, s - 2 * pad) : new RectangleF(e.X + (e.W - s) / 2f, e.Y + (e.H - s) / 2f + pad, s - pad, s - pad);
+            if (tile) { s = Math.Min(e.W, e.H * .62f); pad = s * .12f; ic = new RectangleF(e.X + (e.W - s) / 2 + pad, e.Y + pad * 1.3f, s - 2 * pad, s - 2 * pad); }
             if (wide) using (var p = Shape(e.Rect, e)) using (var b = new SolidBrush(F(card))) g.FillPath(b, p);
-            Image img = null; if (!string.IsNullOrEmpty(e.Path)) { var q = Load(e.Path); if (q != null) img = q.Img; } if (img == null) img = a.Icon;
+            Image img = null; if (!string.IsNullOrEmpty(e.Path)) { var q = Load(e.Path); if (q != null) img = q.Img; } if (img == null && Builtin.AppIcon(e.Source) != null) { var q = Load(Builtin.AppIcon(e.Source)); if (q != null) img = q.Img; } if (img == null) img = a.Icon;
             if (img != null)
                 using (var at = new ImageAttributes())
                 {
@@ -678,15 +680,21 @@ namespace Auxel
             else Bubble(g, ic, Alerts.Label(e.Source), F(e.Source == "slack" ? Color.FromArgb(0x2F, 0x9E, 0x7A) : e.Source == "messenger" ? Color.FromArgb(0x5B, 0x6C, 0xFF) : e.Source == "discord" ? Color.FromArgb(0x9A, 0x55, 0xC8) : Color.FromArgb(0xC9, 0x7A, 0x3A)), F(Color.White));
             if (count > 0)
             {
-                string t = count > 99 ? "99+" : count.ToString(); float bh = Math.Max(13, s * .4f); var f = Fonts.Get("Barlow Bold", (float)Math.Round(bh * .74f)); float bw = Math.Max(bh, Measure(g, t, f) + bh * .5f);
-                float bx = Math.Min(ic.Right + pad - bw, e.X + e.W - bw), by = Math.Max(e.Y, ic.Y - pad); var r = new RectangleF(bx, by, bw, bh);
+                string t = count > 99 ? "99+" : count.ToString(); float bh = Math.Max(13, s * (tile ? .3f : .4f)); var f = Fonts.Get("Barlow Bold", (float)Math.Round(bh * .74f)); float bw = Math.Max(bh, Measure(g, t, f) + bh * .5f);
+                float bx = Math.Min(ic.Right + pad * (tile ? 1.5f : 1) - bw, e.X + e.W - bw), by = Math.Max(e.Y, ic.Y - pad); var r = new RectangleF(bx, by, bw, bh);
                 using (var p = Round(r, bh / 2)) using (var b = new SolidBrush(F(Col.Parse(e.WarnColor)))) g.FillPath(b, p);
                 Center(g, t, f, F(Color.White), bx + bw / 2, by + bh / 2);
             }
             if (!wide) return;
-            float tx = ic.Right + pad * 1.3f, tw = e.X + e.W - pad - tx, z = (float)Math.Round(e.H * .27f); var f1 = Fonts.Get("Barlow Bold", z); var f2 = Fonts.Get("Barlow", z); float my = e.Y + e.H / 2f;
+            string bold = e.Font == "Barlow" ? "Barlow Bold" : e.Font; Color low = Col.Alpha(text, text.A * 180 / 255); string who = count == 0 ? L.T("Nic nowego") : from == "" ? L.T("Nowa wiadomość") : from;
+            if (tile)
+            {   // ikona u góry, pod nią nazwa i nadawca, wszystko na jednej osi
+                float mid = e.X + e.W / 2f, room2 = e.W - 10, left2 = e.Y + e.H - ic.Bottom, z1 = (float)Math.Round(Math.Min(left2 * .3f, e.W * .16f)), z2 = (float)Math.Round(z1 * .86f); while (z1 > 11 && Measure(g, Alerts.Label(e.Source), Fonts.Get(bold, z1)) > room2) z1--; while (z2 > 12 && Measure(g, who, Fonts.Get(e.Font, z2)) > room2) z2--; var a1 = Fonts.Get(bold, z1); var a2 = Fonts.Get(e.Font, z2); float y1 = ic.Bottom + left2 * .36f;
+                Center(g, Fit(g, Alerts.Label(e.Source), a1, room2), a1, F(text), mid, y1); Center(g, Fit(g, who, a2, room2), a2, F(low), mid, y1 + z1 * 1.25f); return;
+            }
+            float tx = ic.Right + pad * 1.3f, tw = e.X + e.W - pad - tx, z = (float)Math.Round(e.H * .27f); float za = z, zb = z, zm = Math.Max(12, z * .62f); while (za > zm && Measure(g, Alerts.Label(e.Source), Fonts.Get(bold, za)) > tw) za--; while (zb > zm && Measure(g, who, Fonts.Get(e.Font, zb)) > tw) zb--; var f1 = Fonts.Get(bold, za); var f2 = Fonts.Get(e.Font, zb); float my = e.Y + e.H / 2f;
             using (var b = new SolidBrush(F(text))) Base(g, Fit(g, Alerts.Label(e.Source), f1, tw), f1, b, tx, my - z * .22f);
-            using (var b = new SolidBrush(F(Col.Alpha(text, text.A * 180 / 255)))) Base(g, Fit(g, from == "" ? L.T("Nowa wiadomość") : from, f2, tw), f2, b, tx, my + z * .95f);
+            using (var b = new SolidBrush(F(low))) Base(g, Fit(g, who, f2, tw), f2, b, tx, my + z * .95f);
         }
         /// Własny, neutralny znak: dymek z pierwszą literą nazwy.
         static void Bubble(Graphics g, RectangleF r, string name, Color c, Color ink)
@@ -744,7 +752,7 @@ namespace Auxel
 
         // ---------- rysunki ----------
 
-        static void Weather(Graphics g, Rectangle r, int code, bool night, Color c, Color c2, double t = -1)
+        static void Weather(Graphics g, Rectangle r, int code, bool night, Color c, Color c2, Color c3, double t = -1)
         {
             bool go = t >= 0; if (!go) t = 0; float s = Math.Min(r.Width, r.Height) / 100f;
             g.TranslateTransform(r.X + (r.Width - 100 * s) / 2, r.Y + (r.Height - 100 * s) / 2);
@@ -752,7 +760,7 @@ namespace Auxel
             bool clear = code <= 1, part = code == 2, fog = code == 45 || code == 48;
             bool snow = (code >= 71 && code <= 77) || code == 85 || code == 86, storm = code >= 95;
             bool rain = !snow && !storm && code >= 51;
-            using (var sun = new SolidBrush(c2)) using (var cl = new SolidBrush(c)) using (var ray = new Pen(c2, 6) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+            using (var sun = new SolidBrush(c2)) using (var cl = new SolidBrush(c)) using (var ray = new Pen(c2, 6) { StartCap = LineCap.Round, EndCap = LineCap.Round }) using (var wet = new SolidBrush(c3)) using (var drop = new Pen(c3, 6) { StartCap = LineCap.Round, EndCap = LineCap.Round })
             {
                 if (clear || part)
                 {
@@ -786,12 +794,12 @@ namespace Auxel
                     g.SetClip(new RectangleF(0, 70 + 0, 110, 32), CombineMode.Intersect);
                     for (int i = 0; i < 3; i++) for (int k = 0; k < 2; k++)
                         {
-                            float q = (float)((t * 2 + i * .37 + k * .5) % 1), y = 58 + q * 46; if (rain) g.DrawLine(ray, 40 + i * 17 - q * 18, y, 36 + i * 17 - q * 18, y + 9); else g.FillEllipse(sun, 26 + i * 19 + (float)Math.Sin((q + i * .3) * 6.28) * 3, y, 8, 8);
+                            float q = (float)((t * 2 + i * .37 + k * .5) % 1), y = 58 + q * 46; if (rain) g.DrawLine(drop, 40 + i * 17 - q * 18, y, 36 + i * 17 - q * 18, y + 9); else g.FillEllipse(wet, 26 + i * 19 + (float)Math.Sin((q + i * .3) * 6.28) * 3, y, 8, 8);
                         } return;
                 }
-                if (rain) for (int i = 0; i < 3; i++) g.DrawLine(ray, 36 + i * 17, 76, 30 + i * 17, 91);
-                if (snow) for (int i = 0; i < 3; i++) g.FillEllipse(sun, 26 + i * 19, i == 1 ? 83 : 75, 9, 9);
-                if (fog) for (int i = 0; i < 2; i++) g.DrawLine(ray, 20 + i * 8, 78 + i * 12, 72 + i * 8, 78 + i * 12);
+                if (rain) for (int i = 0; i < 3; i++) g.DrawLine(drop, 36 + i * 17, 76, 30 + i * 17, 91);
+                if (snow) for (int i = 0; i < 3; i++) g.FillEllipse(wet, 26 + i * 19, i == 1 ? 83 : 75, 9, 9);
+                if (fog) for (int i = 0; i < 2; i++) g.DrawLine(drop, 20 + i * 8, 78 + i * 12, 72 + i * 8, 78 + i * 12);
                 if (storm && (!go || t < .12 || t > .2 && t < .26 || t > .62)) g.FillPolygon(sun, new[] { new PointF(54, 60), new PointF(38, 82), new PointF(50, 82), new PointF(44, 99), new PointF(64, 74), new PointF(52, 74) });
             }
         }

@@ -2,11 +2,45 @@
 
 # Auxel
 
+[English](#english) · [Polski](#polski)
+
+### English
+
+**Best with our own screen firmware.** Auxel is built mainly for its own firmware, which replaces the factory one on the **CH552T chip (WCH)** with the **ILI9488 display controller**. The factory firmware works too, but animations will be less smooth, because it takes in the image much more slowly:
+
+| | Factory firmware | Auxel firmware |
+|---|---|---|
+| Speed | 125–187 KB/s | about 700 KB/s |
+| Whole theme on the screen | about 1.6–2.5 s | about 0.4 s |
+
+*Measured on one screen. Factory speed depends on the USB port. Auxel compresses the image, so detailed photos take longer, up to about 1.4 s.*
+
+**Auxel guides you through the replacement, but it is at your own risk and cannot be undone.** [Read this first](firmware/README.md).
+
+**Same screen, but a different chip or controller? Do not flash it yet.** [Send us sharp, well-lit photos](https://github.com/daudr94/auxel-smart-screen/issues/new) of the whole board, front and back, and wait for a reply.
+
+### Polski
+
+**Najlepiej działa z naszym programem ekranu.** Auxel powstaje głównie z myślą o nim. Zastępuje on program fabryczny w **układzie CH552T (WCH)** ze **sterownikiem wyświetlacza ILI9488**. Na programie fabrycznym Auxel też działa, ale animacje będą mniej płynne, bo ekran znacznie wolniej przyjmuje obraz:
+
+| | Program fabryczny | Program Auxela |
+|---|---|---|
+| Prędkość | 125–187 KB/s | około 700 KB/s |
+| Cały motyw na ekranie | około 1,6–2,5 s | około 0,4 s |
+
+*Pomiar na jednym ekranie. Prędkość fabryczna zależy od gniazda USB. Auxel kompresuje obraz, więc szczegółowe zdjęcia trwają dłużej, do około 1,4 s.*
+
+**Auxel poprowadzi Cię przez podmianę, ale robisz to na własne ryzyko i nie da się jej cofnąć.** [Najpierw przeczytaj instrukcję](firmware/README.pl.md).
+
+**Masz taki sam ekran, ale z innym układem lub sterownikiem? Jeszcze nic nie wgrywaj.** [Wyślij nam ostre zdjęcia](https://github.com/daudr94/auxel-smart-screen/issues/new) całej płytki z przodu i z tyłu, w dobrym świetle, i poczekaj na odpowiedź.
+
+---
+
 *Auxiliary + pixel.* A Windows 11 app for the Turing Smart Screen 3.5" (USB). It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, 中文, Polski.
 
 ![Auxel window](obrazy/window.png)
 
-The default Auxel set turns the logo into the gauge: three parallel paths that turn together show the processor, the graphics card and memory. Six themes switch by game, message, music, time of day and rotation. Open the set and press Demo to see them all:
+The default Auxel set turns the logo into the gauge: its three parallel paths carry the readings and frame the content. Six themes switch by game, message, music, time of day and rotation. Open the set and press Demo to see them all:
 
 ![Auxel set](obrazy/auxel.png)
 
@@ -24,7 +58,7 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Music, not videos.** YouTube Music and other players show up on the screen, while YouTube videos, Shorts and Twitch in the browser are ignored. You can change this in Settings and correct a wrong guess with one click.
 
-**Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 72 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
+**Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 86 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
 
 **Install:** download `Auxel-….exe` from the [aktualizacja](aktualizacja) folder (`Ekranik-….exe` is only a bridge from older versions), close the vendor's app, and run the file. Windows may warn about an unknown publisher because the app has no paid signature. Later versions are found by the app, which asks before installing them.
 
@@ -48,7 +82,7 @@ Program na Windows 11 do ekranu Turing Smart Screen 3,5" (USB). Pokazuje obcią�
 
 ![Motywy](obrazy/motywy.png)
 
-Domyślny zestaw Auxel używa znaku programu jako wskaźnika: trzy równoległe ścieżki pokazują procesor, kartę graficzną i pamięć. Taką ścieżkę wstawisz też do własnego motywu.
+Domyślny zestaw Auxel używa znaku programu jako wskaźnika: trzy równoległe ścieżki pokazują odczyty i otaczają treść. Taką ścieżkę wstawisz też do własnego motywu.
 
 ![Zestaw Auxel](obrazy/auxel.png)
 

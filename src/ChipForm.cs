@@ -33,7 +33,7 @@ namespace Auxel
             if (own || wait)
             {
                 if (own) Note(app.Link.ChipVer < Newest ? L.T("Możesz wgrać nowszy program, numer ") + Newest + L.T(". Obudowy nie trzeba otwierać. Zajmie to kilka sekund.") : L.T("To najnowsza wersja. Nic nie musisz robić."));
-                Note(L.T("Auxel wgrywa program sam, ale korzysta ze sterownika z WCHISPStudio. Nie odinstalowuj WCHISPStudio, a na czas wgrywania je zamknij.")); y += U(4);
+                Note(L.T("Auxel wgrywa program sam i ma już potrzebny sterownik. Jeśli Windows zapyta o zgodę na instalację, wybierz „Tak”.")); y += U(4);
                 Put(new Btn(L.T("Wgraj program numer ") + Newest, () => Flash(false)) { Primary = wait || app.Link.ChipVer < Newest }, U(36)); y += U(42); Put(new Btn(L.T("Przywróć pewną wersję, numer ") + Safe, () => Flash(true)), U(34)); y += U(42);
                 tall = y; left += colW + U(40); y = top; Head(L.T("Gdyby to nie zadziałało"));
                 Note("1. " + L.T("Zapisz plik programu.") + "\n2. " + L.T("W WCHISPStudio wybierz CH55x, CH552, USB. Jako Object File1 wskaż zapisany plik i zostaw Download Cfg Pin na P3.6. Zaznacz Automatic Download When Device Connect.") + "\n3. " + L.T("Kliknij niżej „Przejdź w tryb wgrywania” i poczekaj na Succeed.") + "\n4. " + L.T("Odznacz automatyczne wgrywanie, odłącz ekran i podłącz go ponownie.")); y += U(4);
@@ -48,10 +48,10 @@ namespace Auxel
                 Head(L.T("Czy Twój ekran pasuje"));
                 Note((ScreenLink.Serial == "" ? "" : L.T("Ekran przedstawia się jako ") + ScreenLink.Serial + (ScreenLink.Serial.StartsWith("USB35INCHIPSV2", StringComparison.OrdinalIgnoreCase) ? L.T(", tak samo jak ten, na którym to sprawdziliśmy. ") : L.T(", inaczej niż ten, na którym to sprawdziliśmy. "))) + L.T("To za mało, żeby mieć pewność, bo pod tą samą nazwą sprzedawane są różne płytki. Otwórz obudowę i porównaj z naszym zdjęciem:"));
                 Note(L.T("• napis na największym układzie U1 to CH552T,\n• na płytce jest napis Turing Smart Screen i dwa gniazda USB-C,\n• rozkład elementów jest taki sam."));
-                Note(L.T("Inny układ, na przykład CH552G, CH551, CH554 albo inna firma: nie wgrywaj. Sprawdziliśmy to na jednej płytce, z wyświetlaczem ILI9488."), true);
+                Note(L.T("Inny układ, na przykład CH552G, CH551, CH554 albo inna firma: nie wgrywaj. Sprawdziliśmy to na jednej płytce, z wyświetlaczem ILI9488. Wyślij nam ostre zdjęcia płytki z przodu i z tyłu i poczekaj na odpowiedź."), true);
                 tall = y; left += colW + U(40); y = top; Head(L.T("Jak wgrać"));
-                foreach (var s in new[] { L.T("Przeczytaj całą instrukcję ze zdjęciem płytki. Za pierwszym razem trzeba otworzyć obudowę i na sekundę dotknąć przewodem dwóch miejsc."), L.T("Zainstaluj WCHISPStudio. Auxel potrzebuje tylko jego sterownika, więc go nie uruchamiaj ani nie odinstalowuj."), L.T("Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zacznie czekać."), L.T("Wprowadź ekran w tryb wgrywania według instrukcji. Resztę Auxel zrobi sam."), L.T("Odłącz ekran, złóż go i podłącz. Auxel sam rozpozna wyświetlacz.") }.Select((x, i) => i + 1 + ". " + x)) Note(s);
-                y += U(4); Pair(guide, tool);
+                foreach (var s in new[] { L.T("Przeczytaj całą instrukcję ze zdjęciem płytki. Za pierwszym razem trzeba otworzyć obudowę i na sekundę dotknąć przewodem dwóch miejsc."), L.T("Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zainstaluje sterownik (Windows zapyta o zgodę) i zacznie czekać."), L.T("Wprowadź ekran w tryb wgrywania według instrukcji. Resztę Auxel zrobi sam."), L.T("Odłącz ekran, złóż go i podłącz. Auxel sam rozpozna wyświetlacz.") }.Select((x, i) => i + 1 + ". " + x)) Note(s);
+                y += U(4); Pair(guide, new Btn(L.T("Wyślij zdjęcia płytki"), () => Open("https://github.com/daudr94/auxel-smart-screen/issues/new")));
                 var flash = new Btn(L.T("Wgraj do ekranu"), () => { using (var f = new FlashForm(app, false, true)) f.ShowDialog(this); Close(); }) { Enabled = false }; save.Enabled = false; y += U(6);
                 Put(new Toggle(L.T("Sprawdziłem płytkę i robię to na własne ryzyko"), false, v => { save.Enabled = flash.Enabled = flash.Primary = v; save.Invalidate(); flash.Invalidate(); }), U(32)); y += U(40); Put(flash, U(36)); y += U(42); Pair(save, null);
             }

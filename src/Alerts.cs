@@ -195,7 +195,7 @@ namespace Auxel
         int ticks;
         void Icon(string key)
         {
-            if (key == "") return; State s; lock (all) s = all[key]; if (s.Out.Icon != null || (s.IconTried && ticks++ % 30 != 0)) return; s.IconTried = true;
+            if (key == "" || Builtin.AppIcon(key) != null) return; State s; lock (all) s = all[key]; if (s.Out.Icon != null || (s.IconTried && ticks++ % 30 != 0)) return; s.IconTried = true;
             Bitmap b = null;
             try { if (File.Exists(IconFile(key))) using (var i = Image.FromStream(new MemoryStream(File.ReadAllBytes(IconFile(key))))) b = new Bitmap(i); } catch { }
             if (b == null) try { b = FromProcess(key); } catch (Exception e) { Log.Add("Ikona: " + e.Message); }

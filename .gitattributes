@@ -4,3 +4,4 @@
 *.png binary
 *.sh text eol=lf
 *.bin binary
+sterownik/ch375/* -text

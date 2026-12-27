@@ -51,7 +51,7 @@ namespace Auxel
         string Install(int ver, bool hand)
         {
             string err = null; int before = app.Link.Meets; log.Add("######## Wersja " + ver);
-            isp = new Isp(Show, TestPort == null ? null : TestPort(), log); var p = isp; if (first && !gone) p.WaitMs = 300000;
+            isp = new Isp(Show, TestPort == null ? null : TestPort(), log); var p = isp; p.WaitMs = first && !gone ? 300000 : 60000;
             try
             {
                 p.Run(Isp.Bundled(ver == ChipForm.Safe), hand ? (Action)(() => { var why = app.Link.Hand(); if (why != null) throw new IspError(why); }) : null);
@@ -72,8 +72,9 @@ namespace Auxel
         {
             log = new IspLog(); int was = app.Link.ChipVer, target = safe ? ChipForm.Safe : ChipForm.Newest; string err, text; bool ok = false, saved = false, waiting = Waiting; try { SetThreadExecutionState(0x80000001); } catch { }
             log.Add("Ekran przed: " + app.Link.ChipText + " " + ScreenLink.Serial + (waiting ? ", już czeka w trybie wgrywania" : "") + (gone ? ", poprzednia próba skasowała program" : ""));
-            if (first && !waiting) log.Add("Pierwsze wgranie, czekam na ekran w trybie wgrywania"); err = Install(target, !waiting && !first); bool touched = isp.Touched, written = isp.Verified; ok = err == null;
+            if (first && !waiting) log.Add("Pierwsze wgranie, czekam na ekran w trybie wgrywania"); err = TestPort == null || UsbDriver.TestReady != null ? UsbDriver.Need(log) : null; bool no = err != null; if (no) isp = new Isp(Show, TestPort == null ? null : TestPort(), log); else err = Install(target, !waiting && !first); bool touched = isp.Touched, written = isp.Verified; ok = err == null;
             if (ok) text = L.T("Gotowe. W ekranie działa program numer ") + app.Link.ChipVer + "." + (first ? "\n\n" + L.T("Odłącz oba kable, wepnij taśmę wyświetlacza i podłącz ekran. Auxel sam rozpozna wyświetlacz, to potrwa do dwóch minut.") : "");
+            else if (no) text = err + "\n\n" + (gone ? L.T("W ekranie nie ma teraz działającego programu. Nie odłączaj go.") : L.T("Niczego nie skasowano."));
             else if (!touched && !gone) { app.Link.Resume(); text = err + "\n\n" + (waiting || first ? L.T("Niczego nie skasowano. Odłącz ekran i podłącz go ponownie.") : L.T("Niczego nie skasowano, stary program nadal jest w ekranie. Odłącz ekran i podłącz go ponownie.")); }
             else
             {

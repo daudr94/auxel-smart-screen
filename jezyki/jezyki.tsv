@@ -555,7 +555,7 @@ Ekran przedstawia się jako 	Your screen identifies itself as 	您的屏幕标�
 , inaczej niż ten, na którym to sprawdziliśmy. 	, unlike the one we tested. 	，与我们测试过的屏幕不同。
 To za mało, żeby mieć pewność, bo pod tą samą nazwą sprzedawane są różne płytki. Otwórz obudowę i porównaj z naszym zdjęciem:	That is not enough to be sure, because different boards are sold under the same name. Open the case and compare it with our photo:	仅凭这一点无法确定，因为同一名称下销售的电路板并不相同。请打开外壳，与我们的照片对比：
 • napis na największym układzie U1 to CH552T,\n• na płytce jest napis Turing Smart Screen i dwa gniazda USB-C,\n• rozkład elementów jest taki sam.	• the largest chip, U1, is marked CH552T,\n• the board says Turing Smart Screen and has two USB-C sockets,\n• the parts are laid out the same way.	• 最大的芯片 U1 上印有 CH552T，\n• 电路板上印有 Turing Smart Screen，并有两个 USB-C 接口，\n• 元件布局相同。
-Inny układ, na przykład CH552G, CH551, CH554 albo inna firma: nie wgrywaj. Sprawdziliśmy to na jednej płytce, z wyświetlaczem ILI9488.	A different chip, for example CH552G, CH551, CH554 or another brand: do not flash it. We have tested one board, with an ILI9488 display.	如果是其他芯片，例如 CH552G、CH551、CH554 或其他品牌，请勿刷写。我们只测试过一块使用 ILI9488 显示屏的电路板。
+Inny układ, na przykład CH552G, CH551, CH554 albo inna firma: nie wgrywaj. Sprawdziliśmy to na jednej płytce, z wyświetlaczem ILI9488. Wyślij nam ostre zdjęcia płytki z przodu i z tyłu i poczekaj na odpowiedź.	A different chip, for example CH552G, CH551, CH554 or another brand: do not flash it. We have tested one board, with an ILI9488 display. Send us sharp photos of the board, front and back, and wait for a reply.	如果是其他芯片，例如 CH552G、CH551、CH554 或其他品牌，请勿刷写。我们只测试过一块使用 ILI9488 显示屏的电路板。请向我们发送电路板正反面的清晰照片，并等待回复。
 Możesz wgrać nowszy program, numer 	You can install newer firmware, version 	可以安装更新的固件，版本 
 To najnowsza wersja. Nic nie musisz robić.	This is the newest version. There is nothing to do.	已是最新版本，无需任何操作。
 Jak wgrać	How to install	如何安装
@@ -574,7 +574,6 @@ Zamknij	Close	关闭
 Nie udało się zapisać pliku: 	The file could not be saved: 	无法保存文件：
 Własny program ekranu…	Custom screen firmware…	自定义屏幕固件…
 Sprawdź program	Check firmware	检查固件
-Auxel wgrywa program sam, ale korzysta ze sterownika z WCHISPStudio. Nie odinstalowuj WCHISPStudio, a na czas wgrywania je zamknij.	Auxel installs the firmware by itself, but it uses the driver from WCHISPStudio. Do not uninstall WCHISPStudio, and keep it closed during the update.	Auxel 可自行刷写固件，但需要使用 WCHISPStudio 的驱动。请勿卸载 WCHISPStudio，刷写时请将其关闭。
 Wgraj program numer 	Install firmware version 	刷写固件，版本 
 Gdyby to nie zadziałało	If that does not work	如果上述方法无效
 Auxel skasuje program w ekranie i wgra nowy. Zajmie to kilka sekund. Nie odłączaj wtedy ekranu.\n\nRobisz to na własne ryzyko. Zaczynamy?	Auxel will erase the firmware in the screen and install the new one. This takes a few seconds. Do not unplug the screen meanwhile.\n\nYou do this at your own risk. Start?	Auxel 将擦除屏幕中的固件并刷写新固件，需要几秒钟。期间请勿拔下屏幕。\n\n风险由您自行承担。是否开始？
@@ -605,10 +604,7 @@ Gotowe. W ekranie działa program numer 	Done. The screen now runs firmware vers
 Rozmowa z układem się nie udała: 	Communication with the chip failed: 	与芯片通信失败：
 To nie jest CH552, tylko układ 	This is not a CH552 but chip 	这不是 CH552，而是芯片 
 Nieznana wersja trybu wgrywania: 	Unknown update mode version: 	未知的刷写模式版本：
-Ekran jest w trybie wgrywania, ale Windows nie ma do niego sterownika. Zainstaluj WCHISPStudio, sterownik jest w zestawie.	The screen is in update mode, but Windows has no driver for it. Install WCHISPStudio, which includes the driver.	屏幕已进入刷写模式，但 Windows 没有相应驱动。请安装 WCHISPStudio，其中包含驱动。
 Ekran jest w trybie wgrywania, ale używa innego sterownika: 	The screen is in update mode, but it uses a different driver: 	屏幕已进入刷写模式，但使用了其他驱动：
-Ekran jest w trybie wgrywania, ale nie da się z nim połączyć. Zamknij WCHISPStudio i spróbuj ponownie.	The screen is in update mode, but a connection is not possible. Close WCHISPStudio and try again.	屏幕已进入刷写模式，但无法连接。请关闭 WCHISPStudio 后重试。
-Brakuje biblioteki sterownika CH375DLL64.dll. Zainstaluj ponownie WCHISPStudio.	The driver library CH375DLL64.dll is missing. Install WCHISPStudio again.	缺少驱动库 CH375DLL64.dll。请重新安装 WCHISPStudio。
 Ekran nie zgłosił się w trybie wgrywania.	The screen did not appear in update mode.	屏幕没有进入刷写模式。
 Przywróć pewną wersję, numer 	Go back to the proven version, number 	恢复到经过验证的版本 
 Auxel skasuje program w ekranie i wgra wersję 	Auxel will erase the firmware in the screen and install version 	Auxel 将擦除屏幕中的固件并刷写版本 
@@ -625,7 +621,6 @@ Nowy program nie odpowiada. Ekran powinien sam przejść w tryb wgrywania, to po
 Przerwano.	Cancelled.	已取消。
 Teraz wprowadź ekran w tryb wgrywania, tak jak w instrukcji: przytrzymaj przewód i podłącz kabel do komputera. Auxel czeka 5 minut i sam zrobi resztę.	Now put the screen in update mode as the guide shows: hold the wire and plug the cable into the computer. Auxel waits for 5 minutes and does the rest by itself.	现在请按说明让屏幕进入刷写模式：按住导线，然后将数据线插入电脑。Auxel 会等待 5 分钟，并自动完成其余步骤。
 Odłącz oba kable, wepnij taśmę wyświetlacza i podłącz ekran. Auxel sam rozpozna wyświetlacz, to potrwa do dwóch minut.	Unplug both cables, plug the display ribbon back in and connect the screen. Auxel detects the display by itself, which takes up to two minutes.	请拔下两根数据线，插回显示屏排线，再连接屏幕。Auxel 会自动识别显示屏，最多需要两分钟。
-Zainstaluj WCHISPStudio. Auxel potrzebuje tylko jego sterownika, więc go nie uruchamiaj ani nie odinstalowuj.	Install WCHISPStudio. Auxel only needs its driver, so do not start it or uninstall it.	安装 WCHISPStudio。Auxel 只需要其驱动，请不要运行或卸载它。
 Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zacznie czekać.	Tick the consent below and press “Install to the screen”. Auxel starts waiting.	勾选下方的确认项，然后点击“刷写到屏幕”。Auxel 开始等待。
 Wprowadź ekran w tryb wgrywania według instrukcji. Resztę Auxel zrobi sam.	Put the screen in update mode as the guide shows. Auxel does the rest by itself.	按说明让屏幕进入刷写模式，其余步骤由 Auxel 自动完成。
 Odłącz ekran, złóż go i podłącz. Auxel sam rozpozna wyświetlacz.	Unplug the screen, put it back together and plug it in. Auxel detects the display by itself.	拔下屏幕，装好后重新插上。Auxel 会自动识别显示屏。
@@ -1326,3 +1321,23 @@ kwadratowa okładka	square cover	方形封面
 okładka w kształcie filmu	video-shaped cover	视频比例封面
 za mało danych	not enough data	信息不足
 Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Ekran, w zakładce Kolory.	Change this only if the image is mirrored or colours are swapped. The screen remembers the choice. Hues are adjusted on the Screen page, in the Colours tab.	仅在画面镜像或颜色互换时更改。屏幕会记住选择。色相请在“屏幕”页面的“颜色”选项卡中调整。
+Auxel wgrywa program sam i ma już potrzebny sterownik. Jeśli Windows zapyta o zgodę na instalację, wybierz „Tak”.	Auxel installs the firmware by itself and already includes the driver it needs. If Windows asks for permission to install it, choose “Yes”.	Auxel 会自行刷写固件，并已包含所需驱动。如果 Windows 询问是否允许安装，请选择“是”。
+Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zainstaluje sterownik (Windows zapyta o zgodę) i zacznie czekać.	Tick the consent below and press “Install to the screen”. Auxel installs the driver (Windows asks for permission) and starts waiting.	勾选下方同意项并点击“刷写到屏幕”。Auxel 会安装驱动（Windows 会请求许可）并开始等待。
+Deszcz i mgła	Rain and fog	雨和雾
+Przelot	Fly through	飞过
+Rusza później o	Starts later by	延后开始
+Kształt rysuje się, chwilę stoi i znika tą samą drogą. Kilka kształtów z różnym opóźnieniem leci jeden za drugim.	The shape draws itself, stays for a moment and leaves the same way. Several shapes with different delays follow one another.	形状逐渐绘出，停留片刻，再沿同一方向消失。多个延迟不同的形状会依次飞过。
+Napisy obok ikony	Text next to the icon	文字在图标旁
+Napisy pod ikoną	Text under the icon	文字在图标下方
+Nic nowego	Nothing new	没有新消息
+W ekranie nie ma teraz działającego programu. Nie odłączaj go.	The screen has no working firmware right now. Do not unplug it.	屏幕中目前没有可用的固件。请勿拔下。
+Niczego nie skasowano.	Nothing was erased.	没有擦除任何内容。
+Ekran jest w trybie wgrywania, ale Windows nie podłączył do niego sterownika. Kliknij „Spróbuj ponownie”.	The screen is in update mode, but Windows has not attached the driver to it. Press “Try again”.	屏幕已进入刷写模式，但 Windows 尚未为其加载驱动。请点击“重试”。
+Ekran jest w trybie wgrywania, ale nie da się z nim połączyć. Jeśli masz otwarte WCHISPStudio, zamknij je i spróbuj ponownie.	The screen is in update mode, but a connection is not possible. If WCHISPStudio is open, close it and try again.	屏幕已进入刷写模式，但无法连接。如果 WCHISPStudio 已打开，请关闭后重试。
+Windows jeszcze nie skończył instalować sterownika. Poczekaj chwilę i kliknij „Spróbuj ponownie”.	Windows has not finished installing the driver yet. Wait a moment and press “Try again”.	Windows 尚未完成驱动安装。请稍候，然后点击“重试”。
+Windows nie dostał zgody na instalację sterownika. Kliknij „Spróbuj ponownie” i wybierz „Tak”.	Windows did not get permission to install the driver. Press “Try again” and choose “Yes”.	未获得安装驱动的许可。请点击“重试”并选择“是”。
+Nie udało się zainstalować sterownika do wgrywania. Kod błędu: 	The update driver could not be installed. Error code: 	无法安装刷写驱动。错误代码：
+Obciążenie	Load	负载
+Procesor i karta obok siebie	CPU and GPU side by side	处理器与显卡并排
+Śnieg ma kolor deszczu.	Snow uses the rain colour.	雪使用雨的颜色。
+Wyślij zdjęcia płytki	Send board photos	发送电路板照片
