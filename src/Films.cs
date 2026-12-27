@@ -35,6 +35,12 @@ namespace Auxel
         }
         /// Nazwa strony stoi po kresce: „Tytuł - YouTube — Zen Browser”.
         static bool Tail(string rest, string site) { return rest.Split(new[] { " - ", " | ", " — ", " – ", " • " }, StringSplitOptions.RemoveEmptyEntries).Any(p => p.Trim(' ', '-', '|', '—', '–', '•') == site); }
+        /// Czy okładka w kształcie filmu to raczej teledysk z YouTube Music w ukrytej karcie. Zwykły YouTube daje obrazki 336x188, YouTube Music 400x225 albo 320x180.
+        public static bool Clip(Size art, Sort before)
+        {
+            if (art.Height < 1 || before == Sort.Film || Math.Abs(art.Width / (double)art.Height - 16 / 9.0) > .03 || art.Width == 336) return false; bool like = art.Width == 400 || art.Width == 320; if (before == Sort.Unknown && !like) return false;
+            return like && before == Sort.Music || !Windows().Any(w => { string x = w.ToLowerInvariant(); return !MusicSites.Any(x.Contains) && FilmSites.Any(s => Tail(x, s)); });
+        }
         static Verdict Say(Sort s, string why, bool sure) { return new Verdict { Is = s, Why = why, Sure = sure }; }
 
         // ---------- pamięć i ustawienia ----------
@@ -57,7 +63,8 @@ namespace Auxel
     /// Pamięta ocenę każdego utworu i ostatnią muzykę, żeby film z tej samej przeglądarki jej nie zasłonił.
     public class FilmGate
     {
-        class Note { public Films.Verdict V; public long At; }
+        class Note { public Films.Verdict V; public long At; public bool Next; public Size Art; }
+        readonly Dictionary<string, Films.Sort> before = new Dictionary<string, Films.Sort>(); // co ostatnio na pewno grało w danej przeglądarce
         readonly Dictionary<string, Note> notes = new Dictionary<string, Note>(); Track song; long songAt; double left; const int Wait = 3000;
         /// size: wymiary okładki, pytane tylko wtedy, gdy są potrzebne. Zwraca ocenę; Unknown = jeszcze poczekaj.
         public Films.Sort Look(Track t, string rawArtist, string album, Func<Size> size, long now)
@@ -66,8 +73,15 @@ namespace Auxel
             if (!known) { if (notes.Count > 80) notes.Clear(); notes[key] = n = new Note { At = now }; }
             if (n.V == null || !n.V.Sure || own != Films.Sort.Unknown || n.V.Why == "Twoja poprawka")
             {
-                var s = Size.Empty; bool web = Films.Browser(t.App); if (web && own == Films.Sort.Unknown && (n.V == null || n.V.Is == Films.Sort.Unknown)) s = size(); var v = Films.Judge(t.App, t.Title, rawArtist, album, s.Width, s.Height, web ? Films.Windows() : new List<string>(), own);
+                var s = Size.Empty; bool web = Films.Browser(t.App); if (web && own == Films.Sort.Unknown && (n.V == null || n.V.Is == Films.Sort.Unknown)) { s = size(); if (s.Width > 0) n.Art = s; } var v = Films.Judge(t.App, t.Title, rawArtist, album, s.Width, s.Height, web ? Films.Windows() : new List<string>(), own);
                 if (v.Is != Films.Sort.Unknown || n.V == null || n.V.Why == "Twoja poprawka") { if (web && (n.V == null || n.V.Is != v.Is) && v.Is != Films.Sort.Unknown) Log.Add("Przeglądarka: " + (v.Is == Films.Sort.Film ? "film" : "muzyka") + ", " + v.Why + (s.Width > 0 ? " " + s.Width + "x" + s.Height : "")); n.V = v; }
+            }
+            // Tytuł okna pokazuje tylko otwartą kartę, a YouTube Music przy teledyskach daje okładkę w kształcie filmu. Film włącza się ręcznie, więc jego karta jest wtedy widoczna;
+            // jeśli nie jest, a przed chwilą grała muzyka, to po prostu następny utwór z kolejki.
+            if (Films.Browser(t.App) && own == Films.Sort.Unknown)
+            {
+                Films.Sort was; if (n.V.Is != Films.Sort.Unknown && (n.V.Sure || n.V.Is == Films.Sort.Music)) before[t.App] = n.V.Is;
+                else if (n.V.Is == Films.Sort.Film && Films.Clip(n.Art, before.TryGetValue(t.App, out was) ? was : Films.Sort.Unknown)) { if (now - n.At < 2500) return Films.Sort.Unknown; if (!n.Next) { n.Next = true; Log.Add("Przeglądarka: jednak muzyka, następny utwór z kolejki"); } Films.LastArtist = t.Artist ?? ""; Films.LastTitle = t.Title; Films.LastWhy = "następny utwór z kolejki"; Films.LastFilm = false; Films.Any = true; return Films.Sort.Music; }
             }
             if (Films.Browser(t.App)) { Films.LastArtist = t.Artist ?? ""; Films.LastTitle = t.Title; Films.LastWhy = n.V.Why; Films.LastFilm = n.V.Is == Films.Sort.Film; Films.Any = true; }
             return n.V.Is == Films.Sort.Unknown && now - n.At > Wait ? Films.Sort.Music : n.V.Is;
