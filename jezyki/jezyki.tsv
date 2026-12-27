@@ -1143,3 +1143,34 @@ Pierwszeństwo: 	Priority: 	优先：
 Z których programów brać muzykę	Which programs to take music from	从哪些程序获取音乐
 Włącz muzykę w dowolnym programie, a pojawi się tutaj.	Play music in any program and it will appear here.	在任意程序中播放音乐，它就会出现在这里。
 Lista sama się uzupełnia, gdy muzykę włączy nowy program. Przeglądarka liczy się jako jeden program, niezależnie od strony.	The list fills itself in when a new program plays music. A browser counts as one program, whichever site is open.	有新程序播放音乐时，列表会自动补充。无论打开哪个网站，浏览器都算作一个程序。
+Dodatkowe dane	Extra data	附加数据
+Opóźnienie internetu (ping)	Internet delay (ping)	网络延迟（Ping）
+Ile milisekund zajmuje odpowiedź z internetu. Im mniej, tym lepiej, zwłaszcza w grach. Na ekran dodasz to w edytorze: odczyt Ping w grupie Dysk i sieć.	How many milliseconds the internet takes to respond. Lower is better, especially in games. To put it on the screen, use the Ping reading in the "Disk and network" group in the editor.	互联网响应所需的毫秒数。越低越好，玩游戏时尤其如此。要显示在屏幕上，请在编辑器的“磁盘和网络”组中选择 Ping。
+brak odpowiedzi	no response	无响应
+Kogo pytać	Server to ask	检测服务器
+1.1.1.1 to szybki, publiczny serwer, dobry na początek. Możesz wpisać adres serwera swojej gry.	1.1.1.1 is a fast public server, good to start with. You can enter the address of your game's server.	1.1.1.1 是快速的公共服务器，适合作为默认值。也可以输入游戏服务器的地址。
+Zapisywanie odczytów do pliku	Saving readings to a file	将读数保存到文件
+Auxel notuje np. temperatury i obciążenie, a Ty otwierasz to później w Excelu. Przydaje się, żeby sprawdzić, co działo się podczas gry.	Auxel notes down things like temperatures and load, and you open them later in Excel. Useful for checking what happened during a game.	Auxel 会记录温度、负载等数据，之后可用 Excel 打开。适合查看游戏期间发生了什么。
+Zapisuj odczyty	Save readings	保存读数
+Co zapisywać: 	What to save: 	保存内容：
+Jeden plik na każdy dzień. Temperatury są zawsze w °C.	One file for each day. Temperatures are always in °C.	每天一个文件。温度始终以 °C 为单位。
+Własna liczba lub tekst na ekranie	Your own number or text on the screen	在屏幕上显示自定义数字或文本
+Pokaż coś, czego Auxel sam nie zna, np. kurs euro, cenę bitcoina albo tekst z pliku. Podajesz adres strony lub plik, a Auxel sam odświeża wartość. Dodane odczyty znajdziesz w edytorze w grupie Własne.	Show something Auxel does not know by itself, such as the euro rate, the bitcoin price or text from a file. You give a web address or a file, and Auxel keeps the value up to date. Added readings are in the "Own" group in the editor.	显示 Auxel 本身没有的内容，例如欧元汇率、比特币价格或文件中的文本。提供网址或文件，Auxel 会自动更新数值。添加的读数位于编辑器的“自定义”组中。
+Dodaj własny odczyt…	Add your own reading…	添加自定义读数…
+Auxel wejdzie pod podany adres albo otworzy plik, wyjmie z niego wartość i pokaże ją na ekranie. Najłatwiej zacząć od przykładu.	Auxel visits the address or opens the file, takes a value from it and shows it on the screen. The easiest way to start is with an example.	Auxel 会访问网址或打开文件，从中提取数值并显示在屏幕上。从示例开始最简单。
+Miejsca po przecinku: 	Decimal places: 	小数位数：
+Wstaw przykład	Insert an example	插入示例
+Kurs euro w złotych (NBP)	Euro in Polish zloty (NBP)	欧元兑波兰兹罗提（NBP）
+Kurs euro	Euro rate	欧元汇率
+Kurs dolara w złotych (NBP)	US dollar in Polish zloty (NBP)	美元兑波兰兹罗提（NBP）
+Kurs dolara	Dollar rate	美元汇率
+Cena bitcoina w dolarach (Coinbase)	Bitcoin price in dollars (Coinbase)	比特币美元价格（Coinbase）
+Nazwa, pod którą znajdziesz go w edytorze	Name you will see in the editor	在编辑器中显示的名称
+Skąd: adres strony (http) albo plik na dysku	Source: web address (http) or a file on disk	来源：网址（http）或磁盘文件
+Wybierz plik…	Choose file…	选择文件…
+Który fragment (puste = pierwsza liczba)	Which part (empty = first number)	提取哪一部分（留空 = 第一个数字）
+Potrzebne tylko, gdy strona podaje wiele danych naraz. Dla JSON wpisz ścieżkę, np. dane.lista[0].cena. Dla zwykłego tekstu wyrażenie między ukośnikami, np. /Kurs: ([0-9.]+)/	Needed only when the page returns a lot of data at once. For JSON enter a path, e.g. data.list[0].price. For plain text, an expression between slashes, e.g. /Rate: ([0-9.]+)/	仅当页面一次返回大量数据时需要。JSON 请输入路径，例如 data.list[0].price。纯文本请使用斜杠之间的表达式，例如 /Rate: ([0-9.]+)/
+Pełny pasek przy	Full bar at	进度条满值
+Odświeżaj co (s)	Refresh every (s)	刷新间隔（秒）
+Pokaż jako tekst, nie liczbę	Show as text, not a number	显示为文本而非数字
+Nie znaleziono takiego fragmentu.	No such part was found.	未找到该部分。

@@ -68,8 +68,8 @@ namespace Auxel
             {
                 try
                 {
-                    if (data.Wants("ping.")) Do("ping", 2, Ping); if (data.Wants("bat.")) Do("bat", 60, Batteries); if (HistOn) Do("hist", Math.Max(1, HistEvery), Save);
-                    foreach (var o in Own) { var q = o; if (data.Wants(q.Id)) Do(q.Id, Math.Max(1, q.Every), () => Read(q)); }
+                    bool look = Watched; if (look || data.Wants("ping.")) Do("ping", 2, Ping); if (data.Wants("bat.")) Do("bat", 60, Batteries); if (HistOn) Do("hist", Math.Max(1, HistEvery), Save);
+                    foreach (var o in Own) { var q = o; if (look || data.Wants(q.Id)) Do(q.Id, Math.Max(1, q.Every), () => Read(q)); }
                 }
                 catch (Exception e) { Log.Add(e); }
                 Thread.Sleep(250);
@@ -80,6 +80,8 @@ namespace Auxel
             lock (busy) { long t, now = Renderer.Millis(); if (busy.Contains(key) || next.TryGetValue(key, out t) && now < t) return; busy.Add(key); next[key] = now + seconds * 1000L; }
             ThreadPool.QueueUserWorkItem(_ => { try { a(); } catch (Exception e) { Log.Add(key + ": " + e.Message); } finally { lock (busy) busy.Remove(key); } });
         }
+        /// Otwarta strona ustawień pokazuje wartości na żywo, nawet gdy nie używa ich żaden motyw.
+        int watch; bool Watched { get { return watch != 0 && Environment.TickCount - watch < 3000; } } public void Watch() { watch = Environment.TickCount | 1; }
         public void Hurry() { lock (busy) next.Clear(); }
 
         void Ping()
