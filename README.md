@@ -1,4 +1,4 @@
-<img src="logo/auxel.png" width="96" alt="Auxel logo">
+![Auxel](logo/baner.svg)
 
 # Auxel
 

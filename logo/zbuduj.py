@@ -41,3 +41,7 @@ if __name__ == '__main__':
     png(ikona, 512).save('auxel.png'); png(goly, 184).save('logo.png'); png(nap, 528).save('napis.png')
     rozm = [16, 20, 24, 32, 48, 64, 256]; im = [png(drobny if k <= 24 else maly if k <= 48 else ikona, k) for k in rozm]
     im[-1].save('../auxel.ico', sizes=[(k, k) for k in rozm], append_images=im[:-1])
+    # baner do README (własne tło, więc wygląda tak samo w jasnym i ciemnym GitHubie) i obrazek podglądu linku
+    def uklad(W, H, zh, y, rx=0):  # znak ma dwie wysokości napisu, odstęp 0,7 wysokości
+        k = zh / 100; zn = 2 * zh; return svg(f'<rect width="{W}" height="{H}" rx="{rx}" fill="{NOC}"/><g transform="translate({(W - zn) / 2:.1f} {y}) scale({zn / 368:.5f})">{znak()}</g><g transform="translate({(W - w * k) / 2:.1f} {y + zn + .7 * zh:.1f}) scale({k:.4f})">{n}</g>', W, H)
+    open('baner.svg', 'w').write(uklad(1280, 400, 64, 82, 24)); png(uklad(1280, 640, 92, 150), 1280).convert('RGB').save('podglad-linku.png')
