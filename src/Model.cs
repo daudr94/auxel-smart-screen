@@ -8,7 +8,7 @@ using System.Xml.Serialization;
 
 namespace Auxel
 {
-    public enum Kind { Text, Value, Bar, Ring, Chart, Clock, WeatherIcon, Calendar, Cover, Picture, Panel, Notify, Gauge, Spectrum }
+    public enum Kind { Text, Value, Bar, Ring, Chart, Clock, WeatherIcon, Calendar, Cover, Picture, Panel, Notify, Gauge, Spectrum, Pet }
 
     public class Element
     {
@@ -81,6 +81,13 @@ namespace Auxel
         [XmlAttribute] public string Hear = "";      // widmo dźwięku: "" program z muzyką, "*" cały komputer, inaczej nazwa programu
         [XmlAttribute] public int Gain = 100;        // widmo dźwięku: czułość w %
         [XmlAttribute] public bool Peaks = true;     // widmo dźwięku: opadające szczyty
+        // piksele i stworek
+        [XmlAttribute] public int Pix;               // wielkość dużego piksela; 0 = zwykły obraz
+        [XmlAttribute] public bool Shades;           // obraz w czterech kolorach elementu
+        [XmlAttribute] public bool Stair;            // rogi w schodki, jak na starych konsolach
+        [XmlAttribute] public int Mood;              // stworek: 0 sam decyduje, 1 stoi, 2 biegnie, 3 tańczy, 4 macha, 5 śpi
+        [XmlAttribute] public int Does = 7;          // co robi sam: 1 tańczy do muzyki, 2 macha przy wiadomości, 4 śpi w nocy
+        [XmlAttribute] public int NightFrom = 23, NightTo = 6;
         public Element Copy() { return (Element)MemberwiseClone(); }
         [XmlIgnore] public Rectangle Rect { get { return new Rectangle(X, Y, W, H); } }
     }

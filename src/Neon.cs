@@ -87,8 +87,8 @@ namespace Auxel
         public static string GreetFor(Theme t, bool bye) { return t.Palette > 0 && t.Family < Styles.Length ? t.Family == 0 ? bye ? Bye : Hello : GreetId(bye, Styles[t.Family]) : StyleOf(t) == "neon" ? bye ? Bye : Hello : GreetId(bye, StyleOf(t)); }
         /// Motyw nocny nie ma wariantów kolorów, ale należy do swojego stylu. Reszta dostaje ekran Auxela.
         static string StyleOf(Theme t) { string s = ((t.BuiltIn ? t.Id : t.Stock) ?? "").Split('-')[0]; return Styles.Contains(s) ? s : "auxel"; }
-        static readonly string[] Styles = { "neon", "szklo", "terminal", "fala", "zegary", "auxel" };
-        static IEnumerable<Theme> Greetings() { foreach (bool bye in new[] { false, true }) { yield return GreetSzklo(bye); yield return GreetTerm(bye); yield return GreetFala(bye); yield return GreetZegary(bye); } }
+        static readonly string[] Styles = { "neon", "szklo", "terminal", "fala", "zegary", "auxel", "piksele" };
+        static IEnumerable<Theme> Greetings() { foreach (bool bye in new[] { false, true }) { yield return GreetSzklo(bye); yield return GreetTerm(bye); yield return GreetFala(bye); yield return GreetZegary(bye); yield return ToyGreet(bye, false); } }
         const string Later = "Do zobaczenia";
         static string Way(bool bye) { return bye ? "greet.left" : "greet"; }
         static string GreetId(bool bye, string style) { return (bye ? "koniec-" : "start-") + style; }

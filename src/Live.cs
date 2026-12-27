@@ -64,6 +64,7 @@ namespace Auxel
                 {
                     case Kind.Value: case Kind.Bar: case Kind.Ring: case Kind.Gauge: n.Add(e.Source ?? ""); break;
                     case Kind.Chart: n.Add(e.Source ?? ""); if (!string.IsNullOrEmpty(e.Source2)) n.Add(e.Source2); if (!string.IsNullOrEmpty(e.Source3)) n.Add(e.Source3); break;
+                    case Kind.Pet: foreach (var q in Renderer.PetNeeds(e)) n.Add(q); break;
                     case Kind.WeatherIcon: n.Add("weather.temp"); break;
                     case Kind.Spectrum: if (string.IsNullOrEmpty(e.Hear)) n.Add("music.title"); break; // trzeba wiedzieć, który program gra
                     case Kind.Cover: n.Add("music.cover"); break;

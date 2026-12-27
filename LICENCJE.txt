@@ -25,6 +25,8 @@ Pogoda: Open-Meteo.com (CC BY 4.0)
 Czcionki na licencji SIL OFL 1.1, ze zmienionymi nazwami i wysokością wiersza:
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
+Copyright 2022-2024 The Tiny5 Project Authors (https://github.com/Gissio/font_tiny5)
+Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
 Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 Copyright 2014-2018 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries. Copyright 2019 Google LLC.

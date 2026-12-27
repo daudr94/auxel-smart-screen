@@ -1,9 +1,9 @@
 {
-  "wersja": "3.8.1.0",
-  "plik": "Auxel-3.8.1.0.exe",
-  "sha256": "661f64247cedeacaa9338ab67813da8226f47d065d0b6a95b0477913ae193894",
-  "rozmiar": 13824000,
-  "zmiany": "Poprawny czas utworu w YouTube Music: licznik nie sumuje już poprzednich piosenek. Długość można sprawdzać w internecie, opcja jest w Ustawieniach, na stronie Muzyka.",
-  "zmiany_en": "Correct song time in YouTube Music: it no longer adds up earlier songs. The song length can be looked up online, see the Music page in Settings.",
-  "zmiany_zh": "修正 YouTube Music 的歌曲时间：不再累加之前的歌曲。可联网查询歌曲时长，选项位于“设置”的“音乐”页面。"
+  "wersja": "3.9.0.0",
+  "plik": "Auxel-3.9.0.0.exe",
+  "sha256": "167b2b2ecffb23dff5ab5621bc68b73d8009abcb9b538777b6e12bc3184f1089",
+  "rozmiar": 14011392,
+  "zmiany": "Nowy zestaw motywów Piksele: stara konsola i stworek, który biegnie z obciążeniem, poci się z gorąca, tańczy do muzyki, macha przy wiadomościach i śpi w nocy. Stworka wstawisz też do własnego motywu. Okładki, zdjęcia i ikony można zamienić na duże piksele.",
+  "zmiany_en": "New Pixels theme set: an old console and a creature that runs with the load, sweats in the heat, dances to music, waves at messages and sleeps at night. You can add it to your own theme too. Covers, photos and icons can turn into big pixels.",
+  "zmiany_zh": "新增“像素”主题组：老游戏机风格，小家伙会随负载奔跑、过热流汗、随音乐跳舞、收到消息时挥手、夜间睡觉。也可以放进您自己的主题。封面、照片和图标可变成大像素。"
 }

@@ -48,6 +48,10 @@ The same six in the Neon style:
 
 ![Neon city theme](obrazy/neon.png)
 
+**Pixels** looks like an old handheld console in four shades of one colour, and a small creature lives in it. It runs faster as the load grows, sweats when the graphics card is hot, dances to music, waves at new messages and sleeps at night. The landscape follows your local weather. You can put the creature in your own theme and choose what it reacts to:
+
+![Pixels set](obrazy/piksele.png)
+
 Four more ready-made sets, each with six themes and four colour variants: Glass, Terminal, Synthwave and Gauges:
 
 ![Glass, Terminal, Synthwave and Gauges](obrazy/zestawy.png)
@@ -58,7 +62,7 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Music, not videos.** YouTube Music and other players show up on the screen, while YouTube videos, Shorts and Twitch in the browser are ignored. You can change this in Settings and correct a wrong guess with one click. YouTube Music can report the wrong song time; Auxel corrects the position by itself. Looking up the song length in Apple's catalogue is optional and off by default, because it sends the title and artist.
 
-**Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 86 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
+**Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 99 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
 
 **Install:** download `Auxel-….exe` from the [aktualizacja](aktualizacja) folder (`Ekranik-….exe` is only a bridge from older versions), close the vendor's app, and run the file. Windows may warn about an unknown publisher because the app has no paid signature. Later versions are found by the app, which asks before installing them.
 
@@ -89,6 +93,10 @@ Domyślny zestaw Auxel używa znaku programu jako wskaźnika: trzy równoległe 
 Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Zegary. Każdy ma sześć motywów i cztery warianty kolorów.
 
 ![Szkło, Terminal, Synthwave i Zegary](obrazy/zestawy.png)
+
+**Piksele** wyglądają jak stara konsola w czterech odcieniach jednego koloru, a na ekranie mieszka stworek. Biegnie tym szybciej, im większe obciążenie, poci się, gdy karta graficzna jest gorąca, tańczy do muzyki, macha przy nowej wiadomości i śpi w nocy. Krajobraz zmienia się z pogodą. Stworka wstawisz też do własnego motywu i wybierzesz, na co reaguje.
+
+![Piksele](obrazy/piksele.png)
 
 ## Instalacja
 

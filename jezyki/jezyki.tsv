@@ -1343,3 +1343,53 @@ Procesor i karta obok siebie	CPU and GPU side by side	处理器与显卡并排
 Wyślij zdjęcia płytki	Send board photos	发送电路板照片
 Sprawdzaj długość utworu w internecie	Look up the song length online	联网查询歌曲时长
 YouTube Music czasem podaje zły czas. Auxel poprawia go sam, ale długości nie zawsze jest pewien i wtedy jej nie pokazuje. Po włączeniu sprawdza ją w katalogu Apple, wysyłając tam tytuł i wykonawcę.	YouTube Music sometimes reports the wrong time. Auxel corrects it by itself, but it cannot always be sure of the length and then hides it. When this is on, it looks the length up in Apple's catalogue by sending the title and artist there.	YouTube Music 有时会报告错误的时间。Auxel 会自行修正，但无法始终确定时长，此时会将其隐藏。开启后，Auxel 会将歌名和艺人发送到 Apple 曲库查询时长。
+Biegnie	Runs	奔跑
+Ciemny	Dark	深色
+Droga	Road	道路
+Duże piksele, jak na starej konsoli	Big pixels, like on an old console	大像素，像老游戏机一样
+Gdzie stoi	Where it stands	站在哪里
+Idzie razem z odczytem	Walks along with the reading	随读数移动
+Im wyższy ten odczyt, tym szybciej biegnie	The higher this reading, the faster it runs	此读数越高，跑得越快
+Jasny	Light	浅色
+Krajobraz z pogodą	Landscape with weather	带天气的风景
+Macha	Waves	挥手
+Macha przy nowej wiadomości	Waves when a new message arrives	收到新消息时挥手
+Najjaśniejszy	Lightest	最浅色
+Otoczenie	Surroundings	环境
+Patrzy w lewo	Faces left	朝左
+Piksele	Pixels	像素
+Poci się, gdy jest gorąco	Sweats when it gets hot	过热时会流汗
+Przegrzanie	Overheating	过热
+Policzki, szalik	Cheeks, scarf	脸颊、围巾
+Sam decyduje	Decides on its own	自己决定
+Sam stworek	Creature only	仅小家伙
+Schodki	Steps	阶梯
+Stoi	Stands	站立
+Stworek	Creature	小家伙
+Tańczy	Dances	跳舞
+Tańczy, gdy gra muzyka	Dances when music plays	播放音乐时跳舞
+Tylko cztery kolory	Only four colours	仅四种颜色
+Wielkość piksela	Pixel size	像素大小
+Wielkość schodków	Step size	阶梯大小
+Wypełnienie chmury	Cloud fill	云朵填充
+Zachowanie	Behaviour	行为
+Zasypia w nocy	Falls asleep at night	夜间睡觉
+Śpi	Sleeps	睡觉
+Śpi do godziny	Sleeps until	睡到
+Śpi od godziny	Sleeps from	开始睡觉时间
+Średni	Medium	中等
+Listek	Leaf	嫩叶
+Truskawka	Strawberry	草莓
+Jagoda	Blueberry	蓝莓
+Miód	Honey	蜂蜜
+Piksele: wzór	Pixels: template	像素：模板
+Piksele: gra	Pixels: game	像素：游戏
+Piksele: muzyka	Pixels: music	像素：音乐
+Piksele: pogoda	Pixels: weather	像素：天气
+Piksele: wiadomości	Pixels: messages	像素：消息
+Piksele: noc	Pixels: night	像素：夜晚
+Piksele: start	Pixels: start	像素：开始
+Piksele: koniec	Pixels: end	像素：结束
+PA PA!	BYE BYE!	拜拜！
+Stworek w krajobrazie	Creature in a landscape	风景中的小家伙
+Stworek na drodze	Creature on the road	路上的小家伙

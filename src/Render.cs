@@ -73,6 +73,8 @@ namespace Auxel
             Embedded("Saira", "AuxelWide.ttf");
             Embedded("Saira Light", "AuxelWideLight.ttf");
             Embedded("Saira Bold", "AuxelWideStrong.ttf");
+            Embedded("Pixel", "AuxelPixel.ttf");
+            Embedded("Pixel Bold", "AuxelPixelStrong.ttf");
             foreach (var n in new[] { "Segoe UI", "Bahnschrift", "Consolas", "Georgia", "Impact" })
                 try { var f = new FontFamily(n); if (f.Name == n) { map[n] = f; Names.Add(n); } } catch { }
         }
@@ -194,7 +196,7 @@ namespace Auxel
                 using (var b = new LinearGradientBrush(new Rectangle(-1, -1, r.Width + 2, r.Height + 2), Color.FromArgb(255, c), Color.FromArgb(255, Col.Parse(t.Back2, c)), 90f)) g.FillRectangle(b, r);
             if (!string.IsNullOrEmpty(t.BackImage))
             {
-                Cover(g, t.BackImage, r, 0);
+                Cover(g, t.BackImage, r, 0, null);
                 if (t.Dim > 0) using (var b = new SolidBrush(Color.FromArgb(Math.Min(255, t.Dim * 255 / 100), 0, 0, 0))) g.FillRectangle(b, r);
             }
         }
@@ -260,14 +262,14 @@ namespace Auxel
             return d.Files[(int)((long)(DateTime.UtcNow - new DateTime(2020, 1, 1)).TotalSeconds / Math.Max(2, seconds) % d.Files.Length)];
         }
 
-        bool Cover(Graphics g, string path, Rectangle r, int seconds)
+        bool Cover(Graphics g, string path, Rectangle r, int seconds, Element e)
         {
             string f = Pick(path, seconds);
             if (string.IsNullOrEmpty(f)) return false;
             var p = Load(f);
             if (p == null) return false;
             if (p.Anim != null) p.Anim.Seek((long)(DateTime.UtcNow - start).TotalMilliseconds);
-            Crop(g, p.Img, r);
+            if (e != null && e.Pix > 0) Mosaic(g, p.Img, r, e, 1, p.Anim != null); else Crop(g, p.Img, r);
             return true;
         }
 
@@ -300,9 +302,15 @@ namespace Auxel
         }
 
         /// Kształt elementu: rogi zaokrąglone albo ścięte (lewy górny i prawy dolny).
+        /// Róg w dwa schodki.
+        static GraphicsPath Steps(RectangleF r, float rad)
+        {
+            float s = (float)Math.Max(1, Math.Floor(Math.Min(rad, Math.Min(r.Width, r.Height) / 2.5f) / 2)), a = r.X, b = r.Y, c = r.Right, d = r.Bottom, q = 2 * s; var p = new GraphicsPath();
+            p.AddPolygon(new[] { new PointF(a + q, b), new PointF(c - q, b), new PointF(c - q, b + s), new PointF(c - s, b + s), new PointF(c - s, b + q), new PointF(c, b + q), new PointF(c, d - q), new PointF(c - s, d - q), new PointF(c - s, d - s), new PointF(c - q, d - s), new PointF(c - q, d), new PointF(a + q, d), new PointF(a + q, d - s), new PointF(a + s, d - s), new PointF(a + s, d - q), new PointF(a, d - q), new PointF(a, b + q), new PointF(a + s, b + q), new PointF(a + s, b + s), new PointF(a + q, b + s) }); return p;
+        }
         GraphicsPath Shape(RectangleF r, Element e)
         {
-            if (e.Bent) return Slice(r, e, 0, grown);
+            if (e.Bent) return Slice(r, e, 0, grown); if (e.Stair && e.Radius > 1) return Steps(r, e.Radius);
             if (!e.Cut) return Round(r, e.Radius);
             float c = Math.Min(e.Radius, Math.Min(r.Width, r.Height) * .7f); var p = new GraphicsPath(); if (c < .5f) { p.AddRectangle(r); return p; }
             p.AddPolygon(new[] { new PointF(r.X + c, r.Y), new PointF(r.Right, r.Y), new PointF(r.Right, r.Bottom - c), new PointF(r.Right - c, r.Bottom), new PointF(r.X, r.Bottom), new PointF(r.X, r.Y + c) }); return p;
@@ -407,7 +415,7 @@ namespace Auxel
 
         /// Tekst ustawiony na linii bazowej: liczby o różnej wielkości równo stoją obok siebie.
         internal static void Base(Graphics g, string s, Font f, Brush b, float x, float baseline)
-        { var p = Glyphs.Split(s, f); if (p == null) g.DrawString(s, f, b, x, baseline - Ascent(f), Fmt); else Glyphs.Draw(g, p, f, b, x, baseline, Fmt); }
+        { if (f.Name.StartsWith("Auxel Pixel")) { x = (float)Math.Round(x); baseline = (float)Math.Round(baseline); } var p = Glyphs.Split(s, f); if (p == null) g.DrawString(s, f, b, x, baseline - Ascent(f), Fmt); else Glyphs.Draw(g, p, f, b, x, baseline, Fmt); }
 
         internal static string Fit(Graphics g, string s, Font f, float w)
         {
@@ -435,6 +443,9 @@ namespace Auxel
             return lines;
         }
 
+        /// Czcionki z pikseli są ostre tylko w wielokrotnościach swojej siatki; 0 = zwykła czcionka.
+        public static int Dots(string font) { return font == "Pixel" ? 8 : font == "Pixel Bold" ? 16 : 0; }
+        static float Grid(string font, float size, float least, float instead) { int n = Dots(font); if (n == 0) return size; float q = (float)Math.Floor(size / n) * n; return q >= least ? q : instead; }
         void TextIn(Graphics g, string s, string unit, Element e, Color c)
         {
             if (string.IsNullOrEmpty(s)) return;
@@ -452,7 +463,7 @@ namespace Auxel
                         // Najlepszy ruch to brak ruchu: najpierw lekko zmniejsza czcionkę, do 80%.
                         for (float k = 1; k > .79f && lines == null; k -= .05f)
                         {
-                            float z = k > .99f ? e.Size : (float)Math.Floor(e.Size * k); var fz = Fonts.Get(e.Font, z); int n = rowsAt(z);
+                            float z = k > .99f ? e.Size : Grid(e.Font, (float)Math.Floor(e.Size * k), e.Size * .6f, e.Size); var fz = Fonts.Get(e.Font, z); int n = rowsAt(z);
                             // zegar liczony jak dla samych zer, więc nie zmienia wielkości co minutę
                             var l = Lines(g, e.Kind == Kind.Value ? Zeros(s) : s, fz, e.W);
                             if (l.Count <= n) { f = fz; size0 = z; rows = n; lines = l.Count == 1 ? new List<string> { s } : Lines(g, s, fz, e.W); }
@@ -466,7 +477,7 @@ namespace Auxel
                     }
                     if (lines == null)
                     {   // mniejsza czcionka = mniej porcji do obejrzenia
-                        size0 = (float)Math.Floor(e.Size * .8f); f = Fonts.Get(e.Font, size0); rows = rowsAt(size0);
+                        size0 = Grid(e.Font, (float)Math.Floor(e.Size * .8f), e.Size * .6f, e.Size); f = Fonts.Get(e.Font, size0); rows = rowsAt(size0);
                         lines = Page(Lines(g, s, f, e.W - Measure(g, "…", f)), rows, e, s);
                     }
                     float y = e.Y + (e.H - (lines.Count - 1) * size0 * lead + size0 * cap) / 2f;
@@ -483,10 +494,10 @@ namespace Auxel
                 float size = e.Size, gap, wn, wu; Font u;
                 while (true)
                 {
-                    f = Fonts.Get(e.Font, size); u = degree ? f : Fonts.Get(e.Font, Math.Max(13, size * .46f));
+                    f = Fonts.Get(e.Font, size); u = degree ? f : Dots(e.Font) > 0 ? Fonts.Get("Pixel", Math.Max(16, (float)Math.Round(size * .5f / 8) * 8)) : Fonts.Get(e.Font, Math.Max(13, size * .46f));
                     gap = degree ? 0 : Math.Max(3, size * .09f); wn = Measure(g, clock ? "00:00" : Zeros(s), f); wu = clock ? Math.Max(Measure(g, "AM", u), Measure(g, "PM", u)) : Measure(g, unit, u);
                     if (wn + gap + wu <= e.W + 1 || size <= 12) break; // np. 100 °C zmniejsza się, zamiast wyjść poza pole
-                    size = Math.Max(12, (float)Math.Floor(Math.Min(size - 1, size * e.W / (wn + gap + wu))));
+                    size = Math.Max(12, Grid(e.Font, (float)Math.Floor(Math.Min(size - 1, size * e.W / (wn + gap + wu))), 12, 12));
                 }
                 wn = Measure(g, s, f); wu = Measure(g, unit, u);
                 float x = e.X + (e.W - wn - gap - wu) * e.Align / 2f, bl = e.Y + (e.H + size * cap) / 2f;
@@ -619,6 +630,8 @@ namespace Auxel
                 case Kind.Ring: case Kind.Gauge: RingOrGauge(g, e, d); break;
                 case Kind.Spectrum: Spectrum(g, e, d, c, c2); break;
 
+                case Kind.Pet: Pet(g, e, d); break;
+
                 case Kind.Chart: Chart(g, e, d, c, c2); break;
                 case Kind.Clock: Clock(g, e, d.Now, c, c2); break;
                 case Kind.Calendar: Calendar(g, e, d.Now, c, c2); break;
@@ -627,7 +640,7 @@ namespace Auxel
                 {
                     int day; int.TryParse(e.Source, out day); bool night;
                     int code = d.WeatherCode(Math.Max(0, Math.Min(3, day)), out night);
-                    if (code >= 0) Weather(g, r, code, night, c, c2, e.Rain == "" ? c2 : Col.Parse(e.Rain), e.Move == 5 && Live && Motion.Decor ? Turn(e) : -1); if (e.Move == 5 && Live && Motion.Decor) Tick();
+                    if (code >= 0 && e.Pix > 0) { WeatherPix(g, e, code, night, e.Move == 5 && Live && Motion.Decor); break; } if (code >= 0) Weather(g, r, code, night, c, c2, e.Rain == "" ? c2 : Col.Parse(e.Rain), e.Move == 5 && Live && Motion.Decor ? Turn(e) : -1); if (e.Move == 5 && Live && Motion.Decor) Tick();
                     break;
                 }
 
@@ -638,7 +651,7 @@ namespace Auxel
                         using (var b = new SolidBrush(c2)) g.FillPath(b, p);
                         g.SetClip(p);
                         var img = d.Cover;
-                        if (img != null) Crop(g, img, r); else Note(g, r, c); Decorate(g, e, r);
+                        if (img != null && e.Pix > 0) Mosaic(g, img, r, e); else if (img != null) Crop(g, img, r); else Note(g, r, c); Decorate(g, e, r);
                     }
                     break;
                 }
@@ -650,7 +663,7 @@ namespace Auxel
                     using (var p = Shape(r, e))
                     {
                         if (e.Radius > 0) g.SetClip(p); else g.SetClip(r);
-                        if (Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain) Crop(g, Dyed(e.Path, c, c2), r); else if (!Cover(g, e.Path, r, e.Seconds)) Scene(g, r); Decorate(g, e, r);
+                        if (Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain) Crop(g, Dyed(e.Path, c, c2), r); else if (!Cover(g, e.Path, r, e.Seconds, e)) Scene(g, r); Decorate(g, e, r);
                     }
                     break;
                 }
@@ -674,10 +687,11 @@ namespace Auxel
             if (img != null)
                 using (var at = new ImageAttributes())
                 {
-                    at.SetColorMatrix(new ColorMatrix { Matrix33 = dim }); float k = Math.Min(ic.Width / img.Width, ic.Height / img.Height), w = img.Width * k, h = img.Height * k;
+                    at.SetColorMatrix(new ColorMatrix { Matrix33 = dim }); float k = Math.Min(ic.Width / img.Width, ic.Height / img.Height), w = img.Width * k, h = img.Height * k; if (e.Pix > 0) { var o = e.Copy(); o.Pix = Math.Min(e.Pix, Math.Max(1, (int)(w / 12))); Mosaic(g, img, Rectangle.Round(new RectangleF(ic.X + (ic.Width - w) / 2, ic.Y + (ic.Height - h) / 2, w, h)), o, dim); goto drawn; }
                     g.DrawImage(img, Rectangle.Round(new RectangleF(ic.X + (ic.Width - w) / 2, ic.Y + (ic.Height - h) / 2, w, h)), 0, 0, img.Width, img.Height, GraphicsUnit.Pixel, at);
                 }
             else Bubble(g, ic, Alerts.Label(e.Source), F(e.Source == "slack" ? Color.FromArgb(0x2F, 0x9E, 0x7A) : e.Source == "messenger" ? Color.FromArgb(0x5B, 0x6C, 0xFF) : e.Source == "discord" ? Color.FromArgb(0x9A, 0x55, 0xC8) : Color.FromArgb(0xC9, 0x7A, 0x3A)), F(Color.White));
+            drawn:
             if (count > 0)
             {
                 string t = count > 99 ? "99+" : count.ToString(); float bh = Math.Max(13, s * (tile ? .3f : .4f)); var f = Fonts.Get("Barlow Bold", (float)Math.Round(bh * .74f)); float bw = Math.Max(bh, Measure(g, t, f) + bh * .5f);
