@@ -21,7 +21,7 @@ namespace Auxel
         { return new Element { Kind = Kind.WeatherIcon, X = x, Y = y, W = s, H = s, Source = day.ToString(), Color = col, Color2 = col2 }; }
 
         public static List<Theme> All()
-        { return new List<Theme> { Noc(), Neon(), NeonGra(), NeonMuzyka(), NeonPogoda(), NeonWiadomosc(), NeonNoc(), Kokpit(), Dwa(), Papier(), Plyta(), Pogoda(), Wykresy(), Wieza(), Ramka(), Greet(false, false), Greet(true, false) }.Concat(Greetings()).ToList(); }
+        { return Brands().Concat(new List<Theme> { Noc(), Neon(), NeonGra(), NeonMuzyka(), NeonPogoda(), NeonWiadomosc(), NeonNoc(), Kokpit(), Dwa(), Papier(), Plyta(), Pogoda(), Wykresy(), Wieza(), Ramka(), OwnGreet(false, false), OwnGreet(true, false), Greet(false, false), Greet(true, false) }).Concat(Greetings()).ToList(); }
 
         /// Poprawka układu z 1.20: w motywach zapisanych wcześniej zbliża "Wysyłanie" do liczby, o ile nikt tych pól nie ruszał.
         public static void Tidy(Theme t)
@@ -69,6 +69,7 @@ namespace Auxel
         static Element Glitch(Element e) { e.Fx = 3; e.Seconds = 8; return e; }
 
         public const string Logo = "auxel:logo.png", Word = "auxel:napis.png"; // obrazki wbudowane w program
+        public const string Plain = "#33FFFFFF"; // drugi kolor logo: ta wartość oznacza oryginalne barwy
         public static bool Inner(string p) { return p == Logo || p == Word; }
         public const string Hello = "powitanie", Bye = "pozegnanie";
         static Theme Kokpit()

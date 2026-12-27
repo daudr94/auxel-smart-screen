@@ -17,9 +17,11 @@ namespace Auxel
             // synthwave: różowy, turkus, słońce, tło u góry, tło u dołu, płyty
             new[] { new[] { "#FF4FC3", "#3DE7FF", "#FFC145", "#0D0522", "#3A0F57", "#150626" }, new[] { "#FF6A3D", "#FFD23F", "#FF3D7F", "#14060F", "#5A1631", "#1C0810" }, new[] { "#8B6BFF", "#4DFFC9", "#FF6FD8", "#060822", "#1C1F66", "#0A0C2C" }, new[] { "#39E6A0", "#5CC8FF", "#F9F871", "#04121A", "#0D4650", "#061A22" } },
             // zegary: wskazówka, opis, tło, płyta
-            new[] { new[] { "#FF3B2F", "#FFA45C", "#0C0D0F", "#1A1D21" }, new[] { "#2FA8FF", "#8FD0FF", "#090C10", "#16202B" }, new[] { "#FFC21A", "#FFE08A", "#0E0C08", "#221E16" }, new[] { "#3DDC84", "#A8F0C6", "#090D0B", "#17211C" } }
+            new[] { new[] { "#FF3B2F", "#FFA45C", "#0C0D0F", "#1A1D21" }, new[] { "#2FA8FF", "#8FD0FF", "#090C10", "#16202B" }, new[] { "#FFC21A", "#FFE08A", "#0E0C08", "#221E16" }, new[] { "#3DDC84", "#A8F0C6", "#090D0B", "#17211C" } },
+            // auxel: główny, drugi, tło, płyta
+            new[] { new[] { "#FFB994", "#FF8A66", "#11131A", "#262B39" }, new[] { "#FF7BE5", "#B45CFF", "#130F1A", "#2E2439" }, new[] { "#86F7E6", "#3FB8E0", "#0C1517", "#1C3237" }, new[] { "#D5D9E4", "#8F97AD", "#0F1013", "#282B33" } }
         };
-        static readonly string[][] FamilyNames = { PaletteNames, new[] { "Zmierzch", "Laguna", "Zachód", "Grafit" }, new[] { "Zielony", "Bursztynowy", "Niebieski", "Biały" }, new[] { "Różowy", "Pomarańczowy", "Fioletowy", "Miętowy" }, new[] { "Czerwony", "Niebieski", "Żółty", "Zielony" } };
+        static readonly string[][] FamilyNames = { PaletteNames, new[] { "Zmierzch", "Laguna", "Zachód", "Grafit" }, new[] { "Zielony", "Bursztynowy", "Niebieski", "Biały" }, new[] { "Różowy", "Pomarańczowy", "Fioletowy", "Miętowy" }, new[] { "Czerwony", "Niebieski", "Żółty", "Zielony" }, new[] { "Morela", "Orchidea", "Turkus", "Srebrny" } };
         public static string[][] PalettesOf(Theme t) { return Families[t.Family >= 0 && t.Family < Families.Length ? t.Family : 0]; }
         public static string[] NamesOf(Theme t) { return FamilyNames[t.Family >= 0 && t.Family < FamilyNames.Length ? t.Family : 0]; }
 

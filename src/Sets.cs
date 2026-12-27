@@ -100,10 +100,10 @@ namespace Auxel
         [XmlIgnore] public string Title { get { return IsTemplate ? L.T(Name) : Name; } }
         public string Print() { return string.Join("|", All.Select(c => string.Join(",", c.Themes.ToArray()) + ";" + c.Any + c.Every + ";" + string.Join(",", c.Rules.Select(r => r.Kind + r.Source + r.Value + "/" + r.Seconds + r.Front + r.From + r.To + r.Days + r.Off).ToArray())).ToArray()); }
         /// Wbudowany wzór: po jednym przykładzie każdego sposobu przełączania.
-        public static List<ThemeSet> Templates() { return new List<ThemeSet> { Make("", "neon", "Neon: wzór"), Make("-szklo", "szklo", "Szkło: wzór"), Make("-terminal", "terminal", "Terminal: wzór"), Make("-fala", "fala", "Synthwave: wzór"), Make("-zegary", "zegary", "Zegary: wzór") }; }
+        public static List<ThemeSet> Templates() { return new List<ThemeSet> { Make("-auxel", "auxel", "Auxel: wzór"), Make("", "neon", "Neon: wzór"), Make("-szklo", "szklo", "Szkło: wzór"), Make("-terminal", "terminal", "Terminal: wzór"), Make("-fala", "fala", "Synthwave: wzór"), Make("-zegary", "zegary", "Zegary: wzór") }; }
         static ThemeSet Make(string end, string k, string name)
         {
-            Func<string, string> T = id => TemplateId + "-" + k + id; var s = new ThemeSet { Id = TemplateId + end, Name = name, Closed = true };
+            Func<string, string> T = id => TemplateId + "-" + k + id; var s = new ThemeSet { Id = TemplateId + end, Name = name, Closed = end != "-auxel" };
             s.Cases.Add(new Case { Themes = { T("-gra") }, Rules = { Rule.New(When.Game), Rule.New(When.Load) } });
             s.Cases.Add(new Case { Themes = { T("-wiadomosc") }, Rules = { Rule.New(When.Message) } });
             s.Cases.Add(new Case { Themes = { T("-muzyka") }, Rules = { Rule.New(When.Music) } });

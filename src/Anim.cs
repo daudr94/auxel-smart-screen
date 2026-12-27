@@ -110,12 +110,12 @@ namespace Auxel
             {
                 l.CompositingMode = CompositingMode.SourceCopy; using (var b = new SolidBrush(Color.Transparent)) l.FillRectangle(b, r); l.CompositingMode = CompositingMode.SourceOver;
                 l.SmoothingMode = SmoothingMode.AntiAlias; l.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias; l.InterpolationMode = InterpolationMode.HighQualityBicubic; l.PixelOffsetMode = PixelOffsetMode.Half;
-                One(l, e, d);
+                if (e.Bent) grown = Math.Max(0, k.Part); try { One(l, e, d); } finally { grown = 1; }
             }
             using (var a = new ImageAttributes())
             {
                 a.SetColorMatrix(new ColorMatrix { Matrix33 = (float)Math.Min(1, k.Alpha) }); var q = r;
-                if (k.Part < 1) { q.Width = Math.Max(1, (int)(r.Width * k.Part)); r.Width = q.Width; }
+                if (k.Part < 1 && !e.Bent) { q.Width = Math.Max(1, (int)(r.Width * k.Part)); r.Width = q.Width; }
                 q.Offset((int)Math.Round(k.X), (int)Math.Round(k.Y));
                 if (k.Scale != 1) { int w = Math.Max(1, (int)(q.Width * k.Scale)), h = Math.Max(1, (int)(q.Height * k.Scale)); q = new Rectangle(q.X + (q.Width - w) / 2, q.Y + (q.Height - h) / 2, w, h); g.InterpolationMode = InterpolationMode.Bilinear; } else g.InterpolationMode = InterpolationMode.NearestNeighbor;
                 g.DrawImage(layer, q, r.X, r.Y, r.Width, r.Height, GraphicsUnit.Pixel, a);
@@ -174,7 +174,7 @@ namespace Auxel
         /// Światło i błysk rysowane na gotowym elemencie. area: część, po której błysk może iść (np. wypełnienie paska).
         void Decorate(Graphics g, Element e, RectangleF area)
         {
-            if (e.Move != 2 && e.Move != 3 || !Live || !Motion.Decor) return; var c = Col.Parse(e.MoveColor); double p = Turn(e);
+            if (e.Move != 2 && e.Move != 3 || !Live || !Motion.Decor) return; if (e.Move == 2 && e.Bent) { Spark(g, e, 1); return; } var c = Col.Parse(e.MoveColor); double p = Turn(e);
             if (e.Move == 3)
             {
                 double run = .45; if (e.MoveBack) p = 1 - p; if (p > run) { Next((long)((1 - p) * Math.Max(200, e.MoveMs)) + 1); return; } Tick(); p /= run; if (e.MoveBack) p = 1 - p;
@@ -195,6 +195,45 @@ namespace Auxel
                 float f = (float)(p * all), s0 = len * i / parts, s1 = len * (i + 1) / parts + .6f; int al = (int)(c.A * Math.Pow(1 - i / (double)parts, 1.6)); var l = new List<PointF>();
                 for (float q = s0; q < s1; q += 3) l.Add(P(e.MoveBack ? f + q : f - q)); l.Add(P(e.MoveBack ? f + s1 : f - s1));
                 using (var pen = new Pen(Col.Alpha(c, al), th) { StartCap = i == 0 ? LineCap.Round : LineCap.Flat, LineJoin = LineJoin.Round }) g.DrawLines(pen, l.ToArray());
+            }
+        }
+
+        // ---------- ścieżka: noga pod kątem i odcinek poziomy, jak w znaku Auxela ----------
+
+        double grown = 1; // część ścieżki narysowana przy wejściu motywu
+        /// Kawałek ścieżki od a do b (0..1 długości). Noga ma cięcie poziome, ramię pionowe, zagięcie jest ostre.
+        static GraphicsPath Slice(RectangleF r, Element e, double a, double b)
+        {
+            float W = r.Width, H = r.Height, s = Math.Max(1, e.Bend) / 100f, th = Math.Min(Math.Max(1, e.Thickness), H * .9f), k = (float)Math.Sqrt(1 + s * s), o = th * k; if (s * H + o > W - 1) s = Math.Max(0, (W - 1 - o) / H);
+            float top = s * H, inner = o + s * (H - th), L1 = (H - th) * k, L2 = th, L3 = Math.Max(0, W - inner), all = L1 + L2 + L3; var p = new GraphicsPath(); if (b <= a || all < 1) return p; float q0 = (float)Math.Max(0, a) * all, q1 = (float)Math.Min(1, b) * all;
+            Func<float, PointF[]> at = q =>
+            {
+                if (q <= L1) { float y = H - q / k, x = s * (H - y); return new[] { new PointF(x, y), new PointF(x + o, y) }; }
+                if (q >= L1 + L2) { float x = inner + q - L1 - L2; return new[] { new PointF(x, 0), new PointF(x, th) }; }
+                float t = (q - L1) / L2, up = th * k, side = Math.Max(0, inner - top), run = t * (up + side), y0 = H - th; return new[] { run < up ? new PointF(s * (y0 + run / up * th), th - run / up * th) : new PointF(top + run - up, 0), new PointF(inner, th) };
+            };
+            var A = at(q0); var B = at(q1); var l = new List<PointF> { A[0] }; if (A[0].Y > .01f && B[0].Y <= .01f) l.Add(new PointF(top, 0)); l.Add(B[0]); l.Add(B[1]); if (q0 < L1 && q1 > L1) l.Add(new PointF(inner, th)); l.Add(A[1]);
+            p.AddPolygon(l.Select(v => new PointF(r.X + (e.BendTo > 1 ? W - v.X : v.X), r.Y + (e.BendTo % 2 == 1 ? H - v.Y : v.Y))).ToArray()); return p;
+        }
+        /// Pasek w kształcie ścieżki: tło, wypełnienie wzdłuż i światło na wypełnionej części.
+        void Trace(Graphics g, Element e, double k, Color on, Color off)
+        {
+            var r = (RectangleF)e.Rect; int n = e.Segments; Action<double, double, Brush> part = (a, b, q) => { b = Math.Min(b, grown); if (b - a < .002) return; using (var p = Slice(r, e, a, b)) if (p.PointCount > 2) g.FillPath(q, p); };
+            using (var dim = new SolidBrush(off)) using (var lit = Ink(e, on, r))
+                if (n > 1) { double gap = Math.Min(.4 / n, 3.0 / Math.Max(20, e.W + e.H * .5)), one = (1 + gap) / n; int full = k <= .004 ? 0 : Math.Max(1, (int)Math.Round(k * n)); for (int i = 0; i < n; i++) part(i * one, i * one + one - gap, i < full ? lit : dim); }
+                else { part(0, 1, dim); part(0, k, lit); }
+            if (e.Move == 2) Spark(g, e, k * grown); else if (e.Move == 3) Decorate(g, e, r);
+        }
+        /// Światło biegnie wzdłuż ścieżki przez połowę cyklu, potem odpoczywa.
+        void Spark(Graphics g, Element e, double max)
+        {
+            if (!Live || !Motion.Decor || max < .03) return; double p = Turn(e); const double run = .5; if (e.MoveBack) p = 1 - p; if (p > run) { Next((long)((1 - p) * Math.Max(200, e.MoveMs)) + 1); return; } Tick(); p /= run;
+            // warstwy od najdłuższej do najkrótszej, wszystkie z tym samym czołem, więc między odcieniami nie ma szwów
+            double len = Math.Max(5, Math.Min(100, e.MoveSize)) / 100.0, head = p * (1 + len), was = 0; var c = Col.Parse(e.MoveColor); const int parts = 12;
+            for (int i = 1; i <= parts; i++)
+            {
+                double want = c.A / 255.0 * Math.Pow(i / (double)parts, 1.6), one = 1 - (1 - want) / Math.Max(.001, 1 - was); was = want; double b = head, a = head - len * (parts - i + 1) / parts; if (e.MoveBack) { double t = max - a; a = max - b; b = t; } a = Math.Max(0, a); b = Math.Min(max, b); if (b - a < .001) continue;
+                using (var q = Slice(e.Rect, e, a, b)) using (var ink = new SolidBrush(Col.Alpha(c, (int)Math.Round(255 * Math.Max(0, Math.Min(1, one)))))) if (q.PointCount > 2) g.FillPath(ink, q);
             }
         }
 

@@ -70,6 +70,9 @@ namespace Auxel
             Embedded("Chakra Petch Bold", "AuxelTechStrong.ttf");
             Embedded("Plex Mono", "AuxelMono.ttf");
             Embedded("DM Serif", "AuxelSerif.ttf");
+            Embedded("Saira", "AuxelWide.ttf");
+            Embedded("Saira Light", "AuxelWideLight.ttf");
+            Embedded("Saira Bold", "AuxelWideStrong.ttf");
             foreach (var n in new[] { "Segoe UI", "Bahnschrift", "Consolas", "Georgia", "Impact" })
                 try { var f = new FontFamily(n); if (f.Name == n) { map[n] = f; Names.Add(n); } } catch { }
         }
@@ -268,6 +271,14 @@ namespace Auxel
             return true;
         }
 
+        readonly Dictionary<string, Bitmap> dyed = new Dictionary<string, Bitmap>();
+        /// Logo i napis w kolorach motywu: morelowe części biorą kolor główny, jasne drugi.
+        Bitmap Dyed(string path, Color acc, Color ink)
+        {
+            string key = path + acc.ToArgb() + "|" + ink.ToArgb(); Bitmap b; if (dyed.TryGetValue(key, out b)) return b; if (dyed.Count > 12) { foreach (var o in dyed.Values) o.Dispose(); dyed.Clear(); }
+            b = new Bitmap(Load(path).Img); for (int y = 0; y < b.Height; y++) for (int x = 0; x < b.Width; x++) { var p = b.GetPixel(x, y); if (p.A == 0) continue; var m = Col.Mix(ink, acc, Math.Max(0, Math.Min(1, (234 - p.B) / 86.0))); b.SetPixel(x, y, Color.FromArgb(p.A, m.R, m.G, m.B)); } return dyed[key] = b;
+        }
+
         static void Crop(Graphics g, Image img, Rectangle r)
         {
             float k = Math.Max((float)r.Width / img.Width, (float)r.Height / img.Height);
@@ -289,8 +300,9 @@ namespace Auxel
         }
 
         /// Kształt elementu: rogi zaokrąglone albo ścięte (lewy górny i prawy dolny).
-        static GraphicsPath Shape(RectangleF r, Element e)
+        GraphicsPath Shape(RectangleF r, Element e)
         {
+            if (e.Bent) return Slice(r, e, 0, grown);
             if (!e.Cut) return Round(r, e.Radius);
             float c = Math.Min(e.Radius, Math.Min(r.Width, r.Height) * .7f); var p = new GraphicsPath(); if (c < .5f) { p.AddRectangle(r); return p; }
             p.AddPolygon(new[] { new PointF(r.X + c, r.Y), new PointF(r.Right, r.Y), new PointF(r.Right, r.Bottom - c), new PointF(r.Right - c, r.Bottom), new PointF(r.X, r.Bottom), new PointF(r.X, r.Y + c) }); return p;
@@ -591,6 +603,7 @@ namespace Auxel
                 case Kind.Bar:
                 {
                     double v1 = d.Num(e.Source), k = Glide(e, "", Part(e.Source, v1, d), e.Smooth); bool vert = e.H > e.W; float fill = (float)((vert ? e.H : e.W) * k); var lit = vert ? new RectangleF(e.X, e.Y + e.H - fill, e.W, fill) : new RectangleF(e.X, e.Y, fill, e.H);
+                    if (e.Bent) { Trace(g, e, k, Tone(e, v1), c2); break; }
                     if (e.Segments > 0) { Blocks(g, e, k, Tone(e, v1), c2); Decorate(g, e, lit); break; }
                     using (var p = Shape(r, e)) using (var b = new SolidBrush(c2)) g.FillPath(b, p);
                     if (fill < 1) break; var clip = g.Save();
@@ -636,7 +649,7 @@ namespace Auxel
                     using (var p = Shape(r, e))
                     {
                         if (e.Radius > 0) g.SetClip(p); else g.SetClip(r);
-                        if (!Cover(g, e.Path, r, e.Seconds)) Scene(g, r); Decorate(g, e, r);
+                        if (Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain) Crop(g, Dyed(e.Path, c, c2), r); else if (!Cover(g, e.Path, r, e.Seconds)) Scene(g, r); Decorate(g, e, r);
                     }
                     break;
                 }

@@ -71,6 +71,8 @@ namespace Auxel
         [XmlAttribute] public int Cond;              // widoczny: 0 zawsze, 1 odczyt od, 2 odczyt poniżej, 3 gra muzyka, 4 cisza, 5 trwa gra, 6 nie ma gry
         [XmlAttribute] public string CondSource = "cpu.temp"; [XmlAttribute] public int CondValue = 80;
         [XmlAttribute] public string Link = "";      // które kolory idą z palety motywu, np. "Color:0,Color2:7"
+        [XmlAttribute] public int Bend, BendTo;      // ścieżka: pochylenie nogi w % wysokości (0 = zwykły prostokąt); 0 z dołu w prawo, 1 z góry w prawo, 2 z dołu w lewo, 3 z góry w lewo
+        [XmlIgnore] public bool Bent { get { return Bend > 0 && (Kind == Kind.Bar || Kind == Kind.Panel); } }
         [XmlAttribute] public string Name = "";      // własna nazwa na liście elementów
         [XmlAttribute] public bool Hidden;           // ukryty na ekranie, na podglądzie przygaszony
         [XmlAttribute] public bool Locked;           // nie daje się złapać na podglądzie
@@ -129,7 +131,7 @@ namespace Auxel
     public class Settings
     {
         public string Lang; // brak = ustawienia sprzed wyboru języka
-        public string ThemeId = "noc";
+        public string ThemeId = "wzor-auxel";
         public int Brightness = 70;
         public bool Flip;
         public string Port = "auto";

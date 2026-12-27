@@ -6,7 +6,11 @@
 
 ![Auxel window](obrazy/window.png)
 
-The built-in Neon template: six themes that switch by game, message, music, time of day and rotation. Open it and press Demo to see them all:
+The default Auxel set turns the logo into the gauge: three parallel paths that turn together show the processor, the graphics card and memory. Six themes switch by game, message, music, time of day and rotation. Open the set and press Demo to see them all:
+
+![Auxel set](obrazy/auxel.png)
+
+The same six in the Neon style:
 
 ![Neon city theme](obrazy/neon.png)
 
@@ -40,7 +44,11 @@ Program na Windows 11 do ekranu Turing Smart Screen 3,5" (USB). Pokazuje obcią�
 
 ![Motywy](obrazy/motywy.png)
 
-Oprócz zestawu Neon są cztery kolejne: Szkło, Terminal, Synthwave i Zegary. Każdy ma sześć motywów i cztery warianty kolorów.
+Domyślny zestaw Auxel używa znaku programu jako wskaźnika: trzy równoległe ścieżki pokazują procesor, kartę graficzną i pamięć. Taką ścieżkę wstawisz też do własnego motywu.
+
+![Zestaw Auxel](obrazy/auxel.png)
+
+Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Zegary. Każdy ma sześć motywów i cztery warianty kolorów.
 
 ![Szkło, Terminal, Synthwave i Zegary](obrazy/zestawy.png)
 

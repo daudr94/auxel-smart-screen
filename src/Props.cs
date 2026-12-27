@@ -316,7 +316,9 @@ namespace Auxel
                 Part_(L.T("Pismo")); Label(L.T("Czcionka")); Row(U(32), Drop(e.Font, m => { foreach (var f in Fonts.Names) { var x = f; m.Item(f, () => Do(() => e.Font = x), e.Font == f); } })); SlideRow(L.T("Wielkość"), 9, 180, e.Size, "px", v => { e.Size = v; if (text && e.H < v * 1.05) e.H = (int)(v * 1.05); ShowPos(); }); if (text) Pick(L.T("Wyrównanie"), new[] { L.T("Lewo"), L.T("Środek"), L.T("Prawo") }, e.Align, v => e.Align = v);
             }
             if (k == Kind.Ring || k == Kind.Gauge) { Part_(L.T("Kształt")); SlideRow(L.T("Grubość"), 3, 40, e.Thickness, "px", v => e.Thickness = v); SlideRow(L.T("Rozpiętość łuku"), 60, 360, e.Sweep > 0 ? e.Sweep : k == Kind.Ring ? 270 : 180, "°", v => e.Sweep = v); SlideRow(L.T("Podział na części (0 = ciągły)"), 0, 60, e.Segments, "", v => e.Segments = v); }
-            if (k == Kind.Bar) { Part_(L.T("Kształt")); SlideRow(L.T("Podział na części (0 = ciągły)"), 0, 60, e.Segments, "", v => e.Segments = v); }
+            if (k == Kind.Bar || k == Kind.Panel && e.Style != 4) BendProps(e);
+            if (k == Kind.Picture && Builtin.Inner(e.Path)) { Part_(L.T("Kolory")); Flip(L.T("Kolory z motywu"), e.Color2 != Builtin.Plain, v => { Roles.SetLink(e, "Color", -1); Roles.SetLink(e, "Color2", -1); e.Color = "#FFFFFF"; e.Color2 = Builtin.Plain; if (v) { e.Color2 = "#FFFFFF"; Roles.Use(T, e, "Color", Roles.Main); Roles.Use(T, e, "Color2", Roles.Text); } }); if (e.Color2 != Builtin.Plain) { Colour(L.T("Kolor główny"), e, "Color"); Colour(L.T("Kolor jasny"), e, "Color2"); } }
+            if (k == Kind.Bar) { SlideRow(L.T("Podział na części (0 = ciągły)"), 0, 60, e.Segments, "", v => e.Segments = v); }
             if (k != Kind.Picture)
             {
                 Part_(L.T("Kolory"));
@@ -329,10 +331,16 @@ namespace Auxel
                     if (k != Kind.Cover && k != Kind.WeatherIcon) Pick(L.T("Kolor z okładki utworu"), new[] { L.T("Nie"), L.T("Główny kolor okładki"), L.T("Drugi kolor okładki"), L.T("Ciemny kolor okładki") }, e.CoverTint, v => e.CoverTint = v);
                 }
             }
-            if (k == Kind.Panel || k == Kind.Picture || k == Kind.Cover || k == Kind.Bar || k == Kind.Spectrum && e.Style == 0 || k == Kind.Notify && e.Sender) Corners(e);
+            if (k == Kind.Panel || k == Kind.Picture || k == Kind.Cover || k == Kind.Bar || k == Kind.Spectrum && e.Style == 0 || k == Kind.Notify && e.Sender) if (!e.Bent) Corners(e);
             if (k == Kind.Value) { Part_(L.T("Płytki pod cyframi")); Flip(L.T("Płytka pod każdą cyfrą"), e.Card != "", v => { e.Card = v ? "#2A2F36" : ""; Roles.SetLink(e, "Card", -1); if (v) { Roles.Use(T, e, "Card", Roles.Card); if (e.Radius == 0) e.Radius = 6; } }); if (e.Card != "") { Colour(L.T("Płytka"), e, "Card"); SlideRow(L.T("Zaokrąglenie"), 0, 40, e.Radius, "px", v => e.Radius = v); } }
             if (text) { Part_(L.T("Cień i obrys")); SlideRow(L.T("Cień"), 0, 12, e.Shadow, "px", v => e.Shadow = v); if (e.Shadow > 0) Colour(L.T("Kolor cienia"), e, "ShadowColor"); SlideRow(L.T("Obrys"), 0, 6, e.Outline, "px", v => e.Outline = v); if (e.Outline > 0) Colour(L.T("Kolor obrysu"), e, "OutlineColor"); }
             Part_(L.T("Przezroczystość")); SlideRow(L.T("Krycie elementu"), 5, 100, e.Opacity, "%", v => e.Opacity = v);
+        }
+        /// Pasek albo linia jako ścieżka: noga pod kątem, zagięcie i odcinek poziomy.
+        void BendProps(Element e)
+        {
+            Part_(L.T("Kształt")); Pick(null, new[] { L.T("Bez zagięcia"), L.T("Ścieżka z zagięciem") }, e.Bend > 0 ? 1 : 0, v => { if (v == 0) { e.Bend = 0; if (e.Kind == Kind.Bar) e.H = Math.Min(e.H, 16); return; } e.Bend = 50; e.Thickness = Math.Max(4, Math.Min(14, Math.Min(e.W, e.H))); if (e.H < 60) { e.H = Math.Min(120, T.Height); e.Y = Math.Max(0, Math.Min(e.Y, T.Height - e.H)); } if (e.W < 100) { e.W = 160; e.X = Math.Max(0, Math.Min(e.X, T.Width - e.W)); } ShowPos(); });
+            if (e.Bend == 0) return; SlideRow(L.T("Grubość"), 1, 60, e.Thickness, "px", v => e.Thickness = v); SlideRow(L.T("Pochylenie"), 5, 150, e.Bend, "%", v => e.Bend = v); Pick(L.T("Kierunek"), new[] { L.T("Z dołu w prawo"), L.T("Z góry w prawo"), L.T("Z dołu w lewo"), L.T("Z góry w lewo") }, e.BendTo, v => e.BendTo = v);
         }
         void Corners(Element e)
         {

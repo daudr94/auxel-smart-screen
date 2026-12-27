@@ -1,9 +1,9 @@
 {
-  "wersja": "3.4.0.0",
-  "plik": "Auxel-3.4.0.0.exe",
-  "sha256": "ec5157384dddc2d83841638c2e99c852c81e1958d379737d153acdf1b7811fb9",
-  "rozmiar": 13276160,
-  "zmiany": "Nowe logo, napis i kolory Auxela. Logo i napis możesz dodać do własnego motywu (Tekst i obraz). Program ekranu numer 6 pokazuje nowe logo po włączeniu prądu, poza tym działa tak samo.",
-  "zmiany_en": "New Auxel logo, wordmark and colours. You can add the logo and wordmark to your own theme (Text and picture). Screen firmware 6 shows the new logo after power-on and otherwise works the same.",
-  "zmiany_zh": "全新的 Auxel 标志、字标和配色。可将标志和字标添加到自己的主题（文字和图片）。6 号屏幕程序在通电后显示新标志，其他功能相同。"
+  "wersja": "3.5.0.0",
+  "plik": "Auxel-3.5.0.0.exe",
+  "sha256": "55a9a9a840e9d7a69b5fc5a6a3460b87f617bde6210c553ebbaec3af0f9d5ca7",
+  "rozmiar": 13443072,
+  "zmiany": "Nowy domyślny zestaw Auxel: trzy ścieżki z logo pokazują procesor, kartę i pamięć. Sześć motywów, cztery kolory, własny start i koniec. Pasek i linię możesz teraz zagiąć w ścieżkę także we własnym motywie.",
+  "zmiany_en": "New default Auxel set: three paths from the logo show processor, graphics card and memory. Six themes, four colours, own start and exit screens. You can now bend bars and lines into paths in your own themes too.",
+  "zmiany_zh": "全新默认 Auxel 套装：标志中的三条路径显示处理器、显卡和内存。六个主题、四种配色、专属启动与退出画面。您也可以在自己的主题中把进度条和线条折成路径。"
 }

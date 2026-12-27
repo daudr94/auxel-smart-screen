@@ -50,7 +50,7 @@ namespace Auxel
                 foreach (var r in rs) { double h = high(r); for (int i = r[0]; i <= r[1]; i++) { double k = h / Math.Max(8, box[i].Height); if (k < .8) cost += (.8 - k) * 3 * Math.Max(Math.Sqrt(box[i].Width * (double)box[i].Height) / 200, box[i].Width / 350.0); } }
                 if (cost < best) { best = cost; pick = m; }
             }
-            var use = rows(pick); double all = use.Sum(high), f = Math.Max(.5, Math.Min(1.4, (room - gap * (use.Count - 1)) / all)), y0 = margin + Math.Max(0, room - all * f - gap * (use.Count - 1)) / 2;
+            var use = rows(pick); double all = use.Sum(high), f = Math.Max(.4, Math.Min(1.4, (room - gap * (use.Count - 1)) / all)), y0 = margin + Math.Max(0, room - all * f - gap * (use.Count - 1)) / 2;
             foreach (var r in use)
             {
                 double h = high(r), sum = 0; for (int i = r[0]; i <= r[1]; i++) sum += box[i].Width * h / Math.Max(8, box[i].Height); double kx = 1, x = margin + Math.Max(0, (wide - sum - gap * (r[1] - r[0])) / 2);
@@ -87,10 +87,13 @@ namespace Auxel
         {
             if (t.Portrait == tall) return; var now = t.Items; int w = t.Width, h = t.Height; t.Portrait = tall; List<Element> next = t.Alt != null && t.Alt.Count > 0 ? t.Alt : null;
 string stock = t.BuiltIn ? t.Id : t.Stock ?? "";
-            if (next == null && (stock == Builtin.Hello || stock == Builtin.Bye))
-            {   // powitanie Neon ma oba układy w projekcie; kolory i napisy zostają z obecnego
-                var a = Builtin.Greet(stock == Builtin.Bye, !tall).Items; var b = Builtin.Greet(stock == Builtin.Bye, tall).Items;
-                if (a.Count == now.Count && !a.Where((e, k) => e.Rect != now[k].Rect).Any()) next = now.Select((e, k) => { var c = e.Copy(); c.X = b[k].X; c.Y = b[k].Y; c.W = b[k].W; c.H = b[k].H; if (e.Size == a[k].Size) c.Size = b[k].Size; if (e.Segments == a[k].Segments) c.Segments = b[k].Segments; return c; }).ToList();
+            if (next == null)
+            {   // zestaw Auxel i powitanie Neon mają oba układy w projekcie; kolory, napisy i ruch zostają z obecnego
+                var p = Builtin.Brand(stock, !tall); if (p != null)
+                {
+                    var a = p.Items; var b = Builtin.Brand(stock, tall).Items;
+                    if (a.Count == now.Count && b.Count == a.Count && !a.Where((e, k) => e.Rect != now[k].Rect).Any()) next = now.Select((e, k) => { var c = e.Copy(); c.X = b[k].X; c.Y = b[k].Y; c.W = b[k].W; c.H = b[k].H; if (e.Size == a[k].Size) c.Size = b[k].Size; if (e.Segments == a[k].Segments) c.Segments = b[k].Segments; if (e.Bend == a[k].Bend) c.Bend = b[k].Bend; if (e.Thickness == a[k].Thickness) c.Thickness = b[k].Thickness; if (e.Align == a[k].Align) c.Align = b[k].Align; return c; }).ToList();
+                }
             }
             if (next == null)
             {   // gotowy motyw ma drugi układ przygotowany z góry; kolory przejmuje z obecnego

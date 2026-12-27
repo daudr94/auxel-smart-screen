@@ -11,11 +11,13 @@ namespace Auxel
     /// Klocek: kilka elementów, które razem coś pokazują. Po wstawieniu to zwykłe elementy w jednej grupie.
     public class Part
     {
-        public string Name, Cat, File, From; public bool Scenery; Rectangle area; Theme own; string font;
+        public string Name, Cat, File, From; public bool Scenery; Rectangle area; int row; Theme own; string font;
         public static readonly string[] Cats = { "Czas i pogoda", "Podzespoły", "Gry", "Muzyka", "Wiadomości", "Tła i ozdoby", "Moje klocki" };
         public string Title { get { return own != null ? Name : L.T(Name) + (From == null ? "" : " · " + L.T(From)); } }
 
         static Part P(string cat, string name, string from, string theme, int x, int y, int w, int h) { return new Part { Cat = cat, Name = name, From = from, File = theme, area = new Rectangle(x, y, w, h) }; }
+        /// Wiersz ze ścieżką: ścieżki obejmują się nawzajem, więc o przynależności decyduje numer klocka, nie położenie.
+        static Part L3(string cat, string name, string theme, int row) { return new Part { Cat = cat, Name = name, From = "Auxel", File = theme, row = row, area = new Rectangle(0, 0, 480, 320) }; }
         static Part S(string name, string from, string theme) { return new Part { Cat = Cats[5], Name = name, From = from, File = theme, Scenery = true }; }
         static List<Part> stock;
         /// Klocki wycięte z gotowych motywów, więc zawsze wyglądają dokładnie tak jak tam.
@@ -23,9 +25,10 @@ namespace Auxel
         {
             get
             {
-                if (stock != null) return stock; const string N = "Neon", G = "Szkło", T = "Terminal", F = "Synthwave", Z = "Zegary", M = "Prosty"; string a = Cats[0], b = Cats[1], c = Cats[2], d = Cats[3], e = Cats[4];
+                if (stock != null) return stock; const string X = "Auxel", N = "Neon", G = "Szkło", T = "Terminal", F = "Synthwave", Z = "Zegary", M = "Prosty"; string a = Cats[0], b = Cats[1], c = Cats[2], d = Cats[3], e = Cats[4];
                 return stock = new List<Part>
                 {
+                    P(a, "Zegar z datą", X, "auxel", 8, 2, 296, 102), P(a, "Pogoda teraz", X, "auxel", 280, 8, 188, 90), P(a, "Pogoda teraz", X, "auxel-pogoda", 8, 0, 460, 102), L3(b, "Procesor", "auxel", 1), L3(b, "Karta graficzna", "auxel", 2), L3(b, "RAM", "auxel", 3), P(b, "Pobieranie i wysyłanie", X, "auxel", 180, 262, 286, 46), P(c, "FPS", X, "auxel-gra", 8, 0, 460, 110), P(d, "Teraz gra", X, "auxel-muzyka", 12, 10, 456, 172), P(d, "Widmo dźwięku", X, "auxel-muzyka", 114, 226, 354, 84),
                     P(a, "Zegar z datą", N, "neon", 12, 28, 300, 112), P(a, "Zegar z datą", G, "szklo", 14, 14, 296, 176), P(a, "Zegar z datą", T, "terminal", 18, 202, 238, 104), P(a, "Zegar z datą", F, "fala", 20, 6, 440, 148), P(a, "Zegar klapkowy", Z, "zegary", 100, 8, 280, 84), P(a, "Zegar ze wskazówkami", Z, "zegary-pogoda", 10, 10, 196, 196), P(a, "Zegar z datą", M, "noc", 24, 28, 322, 156),
                     P(a, "Pogoda teraz", N, "neon", 322, 28, 146, 112), P(a, "Pogoda teraz", G, "szklo", 320, 14, 146, 176), P(a, "Pogoda teraz", T, "terminal-pogoda", 22, 52, 440, 116), P(a, "Pogoda teraz", F, "fala-pogoda", 46, 18, 422, 152), P(a, "Pogoda teraz", Z, "zegary-pogoda", 220, 8, 254, 200), P(a, "Pogoda teraz", M, "noc", 350, 24, 116, 160),
                     P(a, "Prognoza na 3 dni", N, "neon-pogoda", 12, 198, 456, 112), P(a, "Prognoza na 3 dni", G, "szklo-pogoda", 14, 184, 452, 122), P(a, "Prognoza na 3 dni", T, "terminal-pogoda", 18, 184, 444, 118), P(a, "Prognoza na 3 dni", F, "fala-pogoda", 14, 192, 452, 114), P(a, "Prognoza na 3 dni", Z, "zegary-pogoda", 10, 218, 460, 94), P(a, "Kalendarz", M, "papier", 246, 0, 234, 320),
@@ -42,16 +45,20 @@ namespace Auxel
             }
         }
         /// Style kreatora i czcionka, której używają, gdy klocek pochodzi z innego stylu.
-        public static readonly string[] Styles = { "Neon", "Szkło", "Terminal", "Synthwave", "Zegary", "Prosty" }; public static readonly string[] StyleTheme = { "neon", "szklo", "terminal", "fala", "zegary", "noc" };
-        static readonly string[] fonts = { "Chakra Petch", "Barlow", "Plex Mono", "Chakra Petch", "Barlow Condensed", "Barlow" };
-        public static Part For(int style, string name) { var l = Stock.Where(p => p.Name == name).ToList(); var hit = l.FirstOrDefault(p => p.From == Styles[style]) ?? (name == "Zegar z datą" ? l.FirstOrDefault(p => p.From == "Zegary") ?? Stock.FirstOrDefault(p => p.Name == "Zegar klapkowy" && style == 4) : null); if (hit != null) return hit; hit = l.FirstOrDefault(); return hit == null ? null : new Part { Cat = hit.Cat, Name = hit.Name, From = hit.From, File = hit.File, area = hit.area, font = fonts[style] }; }
+        public static readonly string[] Styles = { "Auxel", "Neon", "Szkło", "Terminal", "Synthwave", "Zegary", "Prosty" }; public static readonly string[] StyleTheme = { "auxel", "neon", "szklo", "terminal", "fala", "zegary", "noc" };
+        static readonly string[] fonts = { "Saira", "Chakra Petch", "Barlow", "Plex Mono", "Chakra Petch", "Barlow Condensed", "Barlow" };
+        public static Part For(int style, string name) { var l = Stock.Where(p => p.Name == name).ToList(); var hit = l.FirstOrDefault(p => p.From == Styles[style]) ?? (name == "Zegar z datą" ? l.FirstOrDefault(p => p.From == "Zegary") ?? Stock.FirstOrDefault(p => p.Name == "Zegar klapkowy" && style == 5) : null); if (hit != null) return hit; hit = l.FirstOrDefault(); return hit == null ? null : new Part { Cat = hit.Cat, Name = hit.Name, From = hit.From, File = hit.File, area = hit.area, row = hit.row, font = fonts[style] }; }
 
         public static Part Mine(Theme t) { return new Part { Cat = Cats[6], Name = t.Name, File = t.Id, own = t }; }
         public bool IsMine { get { return own != null; } } public Theme Own { get { return own; } }
         /// Świeże elementy klocka, od lewego górnego rogu. Ozdoby tła zostają na swoim miejscu.
         public List<Element> Make()
         {
-            var t = own ?? Builtin.Find(File); if (t == null) return new List<Element>(); var r = Rectangle.Inflate(area, 2, 2); var l = (own != null ? t.Items : t.Items.Where(e => Scenery ? e.Locked : !e.Locked && r.Contains(e.Rect))).Select(e => e.Copy()).ToList();
+            var t = own ?? Builtin.Find(File); if (t == null) return new List<Element>(); var r = Rectangle.Inflate(area, 2, 2); var l = (own != null ? t.Items : t.Items.Where(e => Scenery ? e.Locked : !e.Locked && r.Contains(e.Rect) && (row == 0 || e.Group == row))).Select(e => e.Copy()).ToList();
+            var road = row > 0 ? l.FirstOrDefault(e => e.Bent) : null; if (road != null)
+            {   // sam wiersz: krótsza noga i jedna szerokość, żeby trzy takie klocki pasowały do siebie
+                const int H = 60, Wide = 330; int dx = (road.H - H) * road.Bend / 100, cut = road.W - Wide; foreach (var e in l) if (e != road) e.X -= e.Align == 0 ? dx : cut; road.H = H; road.W = Wide;
+            }
             if (!Scenery && l.Count > 0) { var b = Arrange.Around(l); foreach (var e in l) { e.X -= b.X; e.Y -= b.Y; e.Locked = false; } }
             if (font != null) foreach (var e in l) if (e.Kind == Kind.Text || e.Kind == Kind.Value) { bool bold = e.Font.Contains("Bold") || e.Font.Contains("Strong"); e.Font = font == "Plex Mono" || font == "DM Serif" ? font : bold ? font + " Bold" : font; } return l;
         }
@@ -140,7 +147,7 @@ namespace Auxel
         {
             Text = L.T("Kreator motywu"); Icon = App.AppIcon(); BackColor = Ui.Side; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; StartPosition = FormStartPosition.CenterParent; ShowInTaskbar = false; AutoScaleMode = AutoScaleMode.None; Ui.DarkTitle(this); int W = U(420), x = U(24), y = U(18); ClientSize = new Size(U(980), U(640));
             Action<string> head = s => { var l = new Lbl(s, 16, true) { Tint = Ui.Ink }; l.SetBounds(x, y, W, U(24)); Controls.Add(l); y += U(30); };
-            head("1. " + L.T("Wybierz styl")); int w = (W - 2 * U(10)) / 3; for (int i = 0; i < Part.Styles.Length; i++) { int n = i; var c = new Thumb(Builtin.Find(Part.StyleTheme[i]), L.T(Part.Styles[i]), w, () => { style = n; Show2(); }); c.Location = new Point(x + i % 3 * (w + U(10)), y + i / 3 * (c.Height + U(6))); styles.Add(c); Controls.Add(c); } y += 2 * (styles[0].Height + U(6)) + U(8);
+            head("1. " + L.T("Wybierz styl")); int w = (W - 3 * U(10)) / 4; for (int i = 0; i < Part.Styles.Length; i++) { int n = i; var c = new Thumb(Builtin.Find(Part.StyleTheme[i]), L.T(Part.Styles[i]), w, () => { style = n; Show2(); }); c.Location = new Point(x + i % 4 * (w + U(10)), y + i / 4 * (c.Height + U(6))); styles.Add(c); Controls.Add(c); } y += 2 * (styles[0].Height + U(6)) + U(8);
             head("2. " + L.T("Ułożenie ekranu")); flat = new Btn(L.T("Poziomo"), () => { tall = false; Show2(); }); high = new Btn(L.T("Pionowo"), () => { tall = true; Show2(); }); flat.SetBounds(x, y, W / 2 - U(4), U(34)); high.SetBounds(x + W / 2 + U(4), y, W / 2 - U(4), U(34)); Controls.Add(flat); Controls.Add(high); y += U(50);
             head("3. " + L.T("Co ma pokazywać")); for (int i = 0; i < Offer.Length; i++) { string id = Offer[i]; var t = new Toggle(L.T(Label[i]), what.Contains(id), v => { if (v) what.Add(id); else what.Remove(id); Show2(); }); t.SetBounds(x + i % 2 * (W / 2 + U(6)), y + i / 2 * U(31), W / 2 - U(6), U(30)); Controls.Add(t); }
             view.SetBounds(U(468), U(18), ClientSize.Width - U(492), U(500)); Controls.Add(view); note = new Lbl("", 14) { Wrap = true }; note.SetBounds(U(468), U(526), ClientSize.Width - U(492), U(40)); Controls.Add(note);

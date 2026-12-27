@@ -66,8 +66,8 @@ namespace Auxel
             bool text = e.Kind == Kind.Text || e.Kind == Kind.Value;
             switch (f)
             {
-                case "Color2": return !text && !(e.Kind == Kind.Panel && e.Style < 2); case "Color3": case "Color4": return e.Grad > 0; case "WarnColor": return e.Warn > 0 || e.Kind == Kind.Clock || e.Kind == Kind.Calendar || e.Kind == Kind.Notify;
-                case "MoveColor": return e.Move == 2 || e.Move == 3 || e.Kind == Kind.Spectrum; case "Needle": return e.Kind == Kind.Gauge; case "Line2": return e.Source2 != ""; case "Line3": return e.Source3 != ""; case "Card": return e.Card != ""; case "ShadowColor": return e.Shadow > 0; case "OutlineColor": return e.Outline > 0; default: return e.Kind != Kind.Picture;
+                case "Color2": if (e.Kind == Kind.Picture) return Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain; return !text && !(e.Kind == Kind.Panel && e.Style < 2); case "Color3": case "Color4": return e.Grad > 0; case "WarnColor": return e.Warn > 0 || e.Kind == Kind.Clock || e.Kind == Kind.Calendar || e.Kind == Kind.Notify;
+                case "MoveColor": return e.Move == 2 || e.Move == 3 || e.Kind == Kind.Spectrum; case "Needle": return e.Kind == Kind.Gauge; case "Line2": return e.Source2 != ""; case "Line3": return e.Source3 != ""; case "Card": return e.Card != ""; case "ShadowColor": return e.Shadow > 0; case "OutlineColor": return e.Outline > 0; default: return e.Kind != Kind.Picture || Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain;
             }
         }
         /// Kolory naprawdę używane w zaznaczeniu, razem z polami, z których pochodzą.
@@ -77,15 +77,15 @@ namespace Auxel
 
         // ---------- gotowe palety ----------
 
-        static readonly int[][] FamilyMap = { new[] { Main, Second, Warn }, new[] { Back, Back2, Main, Second }, new[] { Main, Soft, Back, Warn }, new[] { Main, Second, Third, Back, Back2, Card }, new[] { Main, Second, Back, Card } };
-        static readonly string[] Heads = { "Neon", "Szkło", "Terminal", "Synthwave", "Zegary" };
+        static readonly int[][] FamilyMap = { new[] { Main, Second, Warn }, new[] { Back, Back2, Main, Second }, new[] { Main, Soft, Back, Warn }, new[] { Main, Second, Third, Back, Back2, Card }, new[] { Main, Second, Back, Card }, new[] { Main, Second, Back, Card } };
+        static readonly string[] Heads = { "Neon", "Szkło", "Terminal", "Synthwave", "Zegary", "Auxel" };
         /// Reszta ról dla każdej rodziny, żeby paleta pasowała także do cudzego motywu. null = dobierz.
-        static readonly string[][] Rest = { new[] { null, null, null, "#E8EEF2", "#8B97A6", "#08090D", null, "#141821", null }, new[] { null, null, null, "#FFFFFF", "#D3D6E6", null, null, "#4A4F7A", "#FF5A4F" }, new string[] { null, null, null, null, null, null, null, null, null }, new[] { null, null, null, "#F6EEFF", "#B9A5D6", null, null, null, "#FF5A4F" }, new[] { null, null, null, "#F4F5F7", "#8D949E", null, null, null, null } };
+        static readonly string[][] Rest = { new[] { null, null, null, "#E8EEF2", "#8B97A6", "#08090D", null, "#141821", null }, new[] { null, null, null, "#FFFFFF", "#D3D6E6", null, null, "#4A4F7A", "#FF5A4F" }, new string[] { null, null, null, null, null, null, null, null, null }, new[] { null, null, null, "#F6EEFF", "#B9A5D6", null, null, null, "#FF5A4F" }, new[] { null, null, null, "#F4F5F7", "#8D949E", null, null, null, null }, new[] { null, null, null, "#F6F1EA", "#9298AB", null, null, null, "#FF6257" } };
         public class Ready1 { public string Name; public string[] C; public int Family = -1, Index; public SavedPalette Own; }
         public static List<Ready1> Gallery(IEnumerable<SavedPalette> own)
         {
             var l = own.Where(p => p.Colors.Split(',').Length == Count).Select(p => new Ready1 { Name = p.Name, C = p.Colors.Split(','), Own = p }).ToList(); var t = new Theme();
-            for (int f = 0; f < FamilyMap.Length; f++) { t.Family = f; var pal = Builtin.PalettesOf(t); var nm = Builtin.NamesOf(t); for (int i = 0; i < pal.Length; i++) { var c = (string[])Rest[f].Clone(); for (int k = 0; k < FamilyMap[f].Length && k < pal[i].Length; k++) c[FamilyMap[f][k]] = pal[i][k]; if (c[Text] == null) c[Text] = c[Main]; Fill(c); l.Add(new Ready1 { Name = L.T(Heads[f]) + ": " + L.T(nm[i]).ToLower(L.Culture), C = c, Family = f, Index = i + 1 }); } } return l;
+            foreach (int f in new[] { 5, 0, 1, 2, 3, 4 }) { t.Family = f; var pal = Builtin.PalettesOf(t); var nm = Builtin.NamesOf(t); for (int i = 0; i < pal.Length; i++) { var c = (string[])Rest[f].Clone(); for (int k = 0; k < FamilyMap[f].Length && k < pal[i].Length; k++) c[FamilyMap[f][k]] = pal[i][k]; if (c[Text] == null) c[Text] = c[Main]; Fill(c); l.Add(new Ready1 { Name = L.T(Heads[f]) + ": " + L.T(nm[i]).ToLower(L.Culture), C = c, Family = f, Index = i + 1 }); } } return l;
         }
         /// Paleta tej samej rodziny zmienia tylko swoje role, więc napisy i reszta zostają, jak były.
         public static void Take(Theme t, Ready1 p)

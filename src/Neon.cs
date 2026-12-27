@@ -84,8 +84,10 @@ namespace Auxel
         }
         public static bool IsGreet(string id) { return id == Hello || id == Bye || id != null && (id.StartsWith("start-") || id.StartsWith("koniec-")); }
         /// Który ekran startu albo końca pasuje do stylu motywu.
-        public static string GreetFor(Theme t, bool bye) { return t.Palette > 0 && t.Family > 0 && t.Family < Styles.Length ? (bye ? "koniec-" : "start-") + Styles[t.Family] : bye ? Bye : Hello; }
-        static readonly string[] Styles = { "neon", "szklo", "terminal", "fala", "zegary" };
+        public static string GreetFor(Theme t, bool bye) { return t.Palette > 0 && t.Family < Styles.Length ? t.Family == 0 ? bye ? Bye : Hello : GreetId(bye, Styles[t.Family]) : StyleOf(t) == "neon" ? bye ? Bye : Hello : GreetId(bye, StyleOf(t)); }
+        /// Motyw nocny nie ma wariantów kolorów, ale należy do swojego stylu. Reszta dostaje ekran Auxela.
+        static string StyleOf(Theme t) { string s = ((t.BuiltIn ? t.Id : t.Stock) ?? "").Split('-')[0]; return Styles.Contains(s) ? s : "auxel"; }
+        static readonly string[] Styles = { "neon", "szklo", "terminal", "fala", "zegary", "auxel" };
         static IEnumerable<Theme> Greetings() { foreach (bool bye in new[] { false, true }) { yield return GreetSzklo(bye); yield return GreetTerm(bye); yield return GreetFala(bye); yield return GreetZegary(bye); } }
         const string Later = "Do zobaczenia";
         static string Way(bool bye) { return bye ? "greet.left" : "greet"; }
