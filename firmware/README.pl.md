@@ -27,7 +27,7 @@ Auxel rozpoznaje też sterownik ST7796, ale to sprawdziliśmy tylko w symulatorz
 
 ## Pierwsze wgranie
 
-Potrzebny sterownik jest w Auxelu, nie musisz niczego instalować. Przygotuj dwa kable USB-C do danych (jeden z wtyczką USB-A) i krótki, cienki przewód.
+Potrzebny sterownik jest w Auxelu, nie musisz niczego instalować. Przygotuj dwa kable USB-C do danych (jeden z wtyczką USB-A) i dowolny krótki, cienki przewód.
 
 1. Zamknij WCHISPStudio, jeśli je masz.
 2. Odłącz ekran, otwórz obudowę i **wypnij taśmę wyświetlacza**.
@@ -39,6 +39,8 @@ Potrzebny sterownik jest w Auxelu, nie musisz niczego instalować. Przygotuj dwa
 5. Auxel sprawdzi układ, wgra program i pokaże wynik. Jeśli nadal czeka, odłącz kabel i spróbuj z drugim środkowym stykiem. Skrajnych styków nie dotykaj nigdy.
 6. Odłącz **oba** kable, wepnij taśmę i podłącz ekran. Auxel rozpozna wyświetlacz, to potrwa do dwóch minut. Jeśli ekran zostaje czarny, kliknij **Rozpoznaj wyświetlacz** w **Ustawienia → Ekran**.
 7. Jeśli kolory są złe, wypróbuj inne zestawy barw w **Ustawienia → Program ekranu**. Obudowę złóż, gdy wszystko działa.
+
+*Masz opornik 10 kΩ? Prawdopodobnie wystarczy on zamiast przewodu, bez otwierania obudowy: połącz nim na luźnej wtyczce 5 V z D+ (kolejność styków: 5 V, D−, D+, masa). Tego sposobu jeszcze nie sprawdziliśmy. Samym przewodem nigdy nie dotykaj styku 5 V.*
 
 ### Gdyby Auxel nie dał rady
 

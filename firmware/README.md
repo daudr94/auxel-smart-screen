@@ -27,7 +27,7 @@ Auxel also looks for an ST7796 display controller, but that has only been tested
 
 ## First installation
 
-Auxel already includes the driver, so there is nothing to install. You need two USB-C data cables (one with a USB-A plug) and a short thin wire.
+Auxel already includes the driver, so there is nothing to install. You need two USB-C data cables (one with a USB-A plug) and any short thin wire.
 
 1. Close WCHISPStudio if you have it.
 2. Unplug the screen, open the case and **unplug the display ribbon**.
@@ -39,6 +39,8 @@ Auxel already includes the driver, so there is nothing to install. You need two 
 5. Auxel checks the chip, installs the firmware and shows the result. If it keeps waiting, unplug the cable and try the other middle contact. Never touch the outer contacts.
 6. Unplug **both** cables, plug the ribbon back in and connect the screen. Auxel detects the display, which takes up to two minutes. If the screen stays black, press **Recognise display** in **Settings → Screen**.
 7. If the colours look wrong, try the other colour sets in **Settings → Screen firmware**. Close the case once everything works.
+
+*Have a 10 kΩ resistor? It can probably replace the wire without opening the case: use it to join 5 V and D+ on the loose plug (contact order: 5 V, D−, D+, ground). We have not tested this yet. Never touch the 5 V contact with a bare wire.*
 
 ### If Auxel cannot do it
 

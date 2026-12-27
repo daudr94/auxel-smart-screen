@@ -40,6 +40,8 @@ Auxel 已包含所需驱动，无需另外安装。需要两根 USB-C 数据线�
 6. 拔下**两根**数据线，插回排线，再连接屏幕。Auxel 会识别显示屏，最多需要两分钟。如果屏幕仍为黑色，请在 **设置 → 屏幕** 中点击 **识别显示屏**。
 7. 如果颜色不正确，请在 **设置 → 屏幕固件** 中尝试其他颜色方案。一切正常后再装回外壳。
 
+*有 10 kΩ 电阻？也许可以用它代替导线，且无需打开外壳：在悬空插头上用电阻连接 5 V 与 D+（触点顺序：5 V、D−、D+、地）。此方法我们尚未测试。切勿用裸导线接触 5 V 触点。*
+
 ### 如果 Auxel 无法完成
 
 从同一窗口保存固件文件（即 [auxel-ekran.hex](auxel-ekran.hex)），关闭 Auxel 并使用 [WCHISPStudio](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html)：选择 **E8051 USB MCUs**，按下表设置选项，勾选 **Automatic Download When Device Connect**，然后重复第 4 步。等待出现 **Succeed!**，再取消勾选自动下载。
