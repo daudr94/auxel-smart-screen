@@ -112,7 +112,7 @@ namespace Auxel
         {
             try
             {
-                meter.Clear(); seen = rows = 0; var i = new ProcessStartInfo(Tool(), "--process_id " + pid + " --output_stdout --no_console_stats --no_track_gpu --no_track_input --track_frame_type --track_pc_latency --session_name " + Session + " --stop_existing_session --terminate_on_proc_exit") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+                meter.Clear(); seen = rows = 0; var i = new ProcessStartInfo(Tool(), "--process_id " + pid + " --output_stdout --no_console_stats --no_track_gpu --no_track_input --track_frame_type --track_pc_latency --set_circular_buffer_size 8192 --session_name " + Session + " --stop_existing_session --terminate_on_proc_exit") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
                 var p = new Process { StartInfo = i }; bool any = false; p.OutputDataReceived += (s, e) => { if (e.Data != null && meter.Feed(e.Data, clock.Elapsed.TotalSeconds)) { any = true; if (Watching(p)) { double w = clock.Elapsed.TotalSeconds; if (rows++ > 600) still = 4; seen = w; } } };
                 p.ErrorDataReceived += (s, e) => { if (string.IsNullOrWhiteSpace(e.Data)) return; Log.Add("FPS: " + e.Data.Trim()); if (!any && e.Data.IndexOf("access denied", StringComparison.OrdinalIgnoreCase) >= 0) Denied = true; };
                 p.Start(); try { p.PriorityClass = ProcessPriorityClass.BelowNormal; } catch { } run = p; p.BeginOutputReadLine(); p.BeginErrorReadLine();

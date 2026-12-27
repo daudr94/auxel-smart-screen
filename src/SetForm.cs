@@ -352,7 +352,7 @@ namespace Auxel
             add(L.T("Stan"), () => StateText); add(L.T("Program ekranu"), () => ChipName + (k.Own && k.Cause != "" ? ", " + L.T("start: ") + L.T(k.Cause) : ""));
             add(L.T("Gniazdo USB"), () => k.State == LinkState.Connected ? (k.PortName + " " + ScreenLink.Place).Trim() : "");
             add(L.T("Szybkość łącza"), () => k.State == LinkState.Connected ? L.T("około ") + Num(k.Rate / 1024, "0") + " KB/s" : ""); add(L.T("Ostatnia zmiana motywu"), () => k.LastWipe > 0 ? Num(k.LastWipe, "0.00") + " s" : "");
-            add(L.T("Połączony od"), () => k.State == LinkState.Connected ? Ago(DateTime.UtcNow - k.Since) : ""); add(L.T("Połączeń w tej sesji"), () => k.Opens.ToString()); add(L.T("Wysłano"), () => Num(Interlocked.Read(ref k.Sent) / 1048576.0, "0.0") + " MB");
+            add(L.T("Połączony od"), () => k.State == LinkState.Connected ? Ago(DateTime.UtcNow - k.Since) : ""); add(L.T("Połączeń w tej sesji"), () => k.Opens.ToString()); add(L.T("Zacięcia w środku obrazu"), () => k.Stalls == 0 ? L.T("brak") : L.T("naprawione: ") + k.Stalls); add(L.T("Wysłano"), () => Num(Interlocked.Read(ref k.Sent) / 1048576.0, "0.0") + " MB");
             var me = Process.GetCurrentProcess(); add(L.T("Auxel działa od"), () => Ago(DateTime.Now - me.StartTime)); add(L.T("Pamięć"), () => { me.Refresh(); return Num(me.PrivateMemorySize64 / 1048576.0, "0") + " MB"; }); return r;
         }
         static string Ago(TimeSpan t) { return t.TotalDays >= 1 ? string.Format(L.T("{0} d {1} godz."), (int)t.TotalDays, t.Hours) : t.TotalHours >= 1 ? string.Format(L.T("{0} godz. {1} min"), (int)t.TotalHours, t.Minutes) : (int)t.TotalMinutes + " min " + t.Seconds + " s"; }

@@ -445,12 +445,12 @@ namespace Auxel
         /// Sprawdza po kolei ustawienia, które mogłyby przyspieszyć łącze, i zostawia najszybsze.
         void RunTest(ushort[] f, int w, int h, Stopwatch sw)
         {
+            if (Fast) { RunFast(f, w, h, sw); return; }
             int c0 = chunk, b0 = baud; bool r0 = rts; var log = new List<string>();
             try
             {
                 chunk = 3840; if (baud != 115200 || !rts) { baud = 115200; rts = true; Reopen(); }
                 double basic = Speed(f, w, h, sw), best = basic; int bc = chunk, bb = baud; bool br = rts; log.Add("zwykłe " + (basic / 1024).ToString("0.0"));
-                if (Fast) { Rate = basic; TestText = L.T("Ekran przyjmuje ") + (int)(basic / 1024) + L.T(" KB/s, cały obraz w ") + (w * h * 2 / basic).ToString("0.00") + " s."; return; }
                 Action<string> tryIt = n => { double v = Speed(f, w, h, sw); log.Add(n + " " + (v / 1024).ToString("0.0")); if (v > best * 1.05) { best = v; bc = chunk; bb = baud; br = rts; } };
                 TestText = L.T("Mierzę: większe paczki…"); chunk = 30720; tryIt("większe paczki"); chunk = bc;
                 TestText = L.T("Mierzę: bez RTS/CTS…"); rts = false; Reopen(); tryIt("bez RTS/CTS"); rts = br;

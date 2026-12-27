@@ -1,9 +1,9 @@
 {
-  "wersja": "3.2.6.0",
-  "plik": "Auxel-3.2.6.0.exe",
-  "sha256": "e039a0667cc5bf9ff353eea5ce54ccc8af9969133e3a0f94f8f9fc1f3cc8ddc1",
-  "rozmiar": 13232640,
-  "zmiany": "Strona „Własne dane i historia” nazywa się teraz „Dodatkowe dane” i wyjaśnia, do czego służy każda opcja. Podgląd pingu na żywo, gotowe przykłady własnych odczytów (kurs euro, dolara, cena bitcoina) i do trzech miejsc po przecinku.",
-  "zmiany_en": "The \"Own data and history\" page is now called \"Extra data\" and explains what each option is for. Live ping readout, ready-made examples of your own readings (euro, dollar, bitcoin) and up to three decimal places.",
-  "zmiany_zh": "“自定义数据与历史”页面更名为“附加数据”，并说明每个选项的用途。新增实时 Ping 显示、自定义读数示例（欧元、美元、比特币）以及最多三位小数。"
+  "wersja": "3.2.7.0",
+  "plik": "Auxel-3.2.7.0.exe",
+  "sha256": "dcf8918b3bfacc48866857457c4d120475d18b38944b3f031b567ecdad1cc4ee",
+  "rozmiar": 13236224,
+  "zmiany": "Stabilność: gdy komputer zatnie się w trakcie wysyłania obrazu, np. w grze, Auxel wysyła przerwany fragment jeszcze raz, więc na ekranie nie zostają resztki. Dokładniejszy pomiar łącza dla programu Auxel w ekranie. Większy bufor licznika FPS dla gier z bardzo dużą liczbą klatek. Dziennik nie przestaje zapisywać przy długiej pracy.",
+  "zmiany_en": "Stability: when the computer stalls while sending an image, for example in a game, Auxel sends the interrupted part again, so no leftovers stay on the screen. More precise connection measurement for the Auxel screen firmware. Larger FPS counter buffer for games with very high frame rates. The log keeps recording during long sessions.",
+  "zmiany_zh": "稳定性：电脑在发送画面时卡顿（例如游戏中），Auxel 会重新发送中断的部分，屏幕上不再残留旧画面。针对 Auxel 屏幕固件的连接测量更精确。为超高帧率游戏增大 FPS 计数缓冲区。长时间运行时日志不再停止记录。"
 }

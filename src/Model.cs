@@ -137,6 +137,7 @@ namespace Auxel
         public double Lat = 52.2298, Lon = 21.0118; public int CityId; // numer miasta w Open-Meteo, żeby znać jego nazwę w innym języku
         public List<string> Recent = new List<string>(); // ostatnio wybrane kolory
         public bool FillOn = true, FillBlack, FillWhite, PureBlack = true; // szybkie zamalowywanie ekranu, potwierdzone przez użytkownika
+        public int PackSize; public double PackMs; // to samo dla programu Auxel w ekranie
         public double CmdMs; public int LinkChunk, LinkBaud; public bool LinkRts = true; // wynik testu łącza
         public string ChipOwn = "", ChipFactory = ""; // ekran, który odpowiedział jak nasz program, i ekran z programem fabrycznym
         public List<string> AlertRules = new List<string>(); // powiadomienia wskazane ręcznie
@@ -312,20 +313,22 @@ namespace Auxel
     public static class Log
     {
         static readonly object Gate = new object();
-        static readonly HashSet<string> seen = new HashSet<string>();
+        static readonly Dictionary<string, long> seen = new Dictionary<string, long>(); static readonly Dictionary<string, int> more = new Dictionary<string, int>();
         public static string File { get { return System.IO.Path.Combine(Store.Dir, "dziennik.txt"); } }
         public static void Add(object o)
         {
             lock (Gate)
             {
                 string s = o.ToString();
-                if (seen.Count > 200 || !seen.Add(s)) return; // ten sam błąd w kółko nie zapełnia dysku
+                // ten sam wpis najwyżej raz na 10 minut, żeby błąd w kółko nie zapełniał dysku; przy następnym widać, ile razy się powtórzył
+                long now = System.Diagnostics.Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency, was; int n; more.TryGetValue(s, out n);
+                if (seen.TryGetValue(s, out was) && now - was < 600) { more[s] = n + 1; return; } if (seen.Count > 1000) { seen.Clear(); more.Clear(); } seen[s] = now; more.Remove(s); string text = n > 0 ? s + "  (wcześniej jeszcze " + n + " razy)" : s;
                 try
                 {
                     Directory.CreateDirectory(Store.Dir);
                     var fi = new FileInfo(File);
                     if (fi.Exists && fi.Length > 300000) fi.Delete();
-                    System.IO.File.AppendAllText(File, DateTime.Now.ToString("s") + "  " + s + Environment.NewLine);
+                    System.IO.File.AppendAllText(File, DateTime.Now.ToString("s") + "  " + text + Environment.NewLine);
                 }
                 catch { }
             }

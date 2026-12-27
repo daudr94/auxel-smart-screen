@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -63,7 +64,7 @@ namespace Auxel
             Fast = v[1] != 0; ChipText = L.T("Program ekranu: Auxel ") + v[0] + (Fast ? "." : L.T(", nie rozpoznał wyświetlacza."));
             if (!Fast && chipJob != null) { var j = chipJob; chipJob = null; j(); if (port == null) return; } // polecenia działają także bez wyświetlacza, np. przejście w tryb wgrywania
             if (!Fast) throw new System.IO.IOException(L.T("Ekran ma program Auxel, ale nie rozpoznał wyświetlacza. Otwórz Ustawienia i wybierz „Rozpoznaj wyświetlacz”."));
-            Swap(); if (cfg[126] == 0 && Kind(Ask(8, 0xD3, 4)) == "ILI9488") Tint(2); Rate = Math.Max(Rate, 900000); RectMs = .4;
+            Swap(); if (cfg[126] == 0 && Kind(Ask(8, 0xD3, 4)) == "ILI9488") Tint(2); Rate = Math.Max(Rate, 900000); RectMs = packMs;
         }
         void Swap() { for (int v = 0; v < 256; v++) { int r = 0; for (int b = 0; b < 8; b++) if ((v >> b & 1) != 0) r |= 1 << cfg[7 + b]; swap[v] = (byte)r; } }
 
@@ -202,8 +203,34 @@ namespace Auxel
         }
         void SendPacked(ushort[] f, int w, Rectangle r)
         {
-            int n = Pack(f, w, r, swap, ref buf); Write(Head(PACKED, r.X, r.Y, r.Right - 1, r.Bottom - 1), 0, 6);
-            for (int o = 0; o < n; o += 3840) Write(buf, o, Math.Min(3840, n - o));
+            int n = Pack(f, w, r, swap, ref buf);
+            for (int go = 0; go < 4; go++)
+            {
+                // Układ po 0,25 s ciszy uznaje obraz za urwany i resztę odrzuca. Gdy komputer się zatnie, np. w grze, prostokąt idzie więc jeszcze raz.
+                long last = Stopwatch.GetTimestamp(); bool gap = false; Write(Head(PACKED, r.X, r.Y, r.Right - 1, r.Bottom - 1), 0, 6);
+                for (int o = 0; o < n; o += pack) { if (Hiccup != null) Hiccup(o); long now = Stopwatch.GetTimestamp(); gap |= (now - last) * 1000 / Stopwatch.Frequency > 200; last = now; Write(buf, o, Math.Min(pack, n - o)); }
+                if (!gap) return; Stalls++; Log.Add("Komputer zaciął się w środku obrazu, wysyłam fragment jeszcze raz");
+            }
+        }
+        public int Stalls; public static Action<int> Hiccup; // Hiccup: tylko dla testów
+        int pack = 3840; double packMs = .4; public Action<int, double> PackSaved; public void TunePack(int size, double ms) { if (size >= 3840) pack = size; if (ms > 0) packMs = ms; }
+        /// Osobno: sam kabel (szum, którego nie da się ścisnąć), sam układ (jednolity kolor) i zwykły motyw. Różnica między nimi pokazuje, co hamuje.
+        void RunFast(ushort[] f, int w, int h, Stopwatch sw)
+        {
+            var all = new Rectangle(0, 0, w, h); var rnd = new Random(1); var noise = new ushort[f.Length]; for (int i = 0; i < noise.Length; i++) noise[i] = (ushort)rnd.Next(65536); var flat = new ushort[f.Length]; var log = new List<string>(); var tmp = new byte[0];
+            int size = Pack(f, w, all, swap, ref tmp), keep = pack, best = pack; double top = double.MaxValue, motif = 0;
+            Func<ushort[], double> run = q => { Send(q, w, all); Ask(1); double t = sw.Elapsed.TotalMilliseconds; for (int i = 0; i < 3; i++) Send(q, w, all); Ask(1); return (sw.Elapsed.TotalMilliseconds - t) / 3; }; // pytanie na końcu: czas liczy się do chwili, gdy układ naprawdę skończył
+            try
+            {
+                foreach (int p in new[] { 3840, 15360, 61440 })
+                {
+                    TestText = L.T("Mierzę: porcje po ") + (p / 1024.0).ToString("0.#") + " KB…"; pack = p; double a = run(noise), b = run(flat), c = run(f); log.Add("porcje " + p + ": szum " + a.ToString("0") + ", jednolity " + b.ToString("0") + ", motyw " + c.ToString("0") + " ms"); if (a + c < top * .97) { top = a + c; best = p; motif = c; }
+                }
+                pack = best; double t0 = sw.Elapsed.TotalMilliseconds; for (int i = 0; i < 300; i++) Send(f, w, new Rectangle(i % 40 * 8, i / 40 * 8, 8, 8)); Ask(1); double one = (sw.Elapsed.TotalMilliseconds - t0) / 300; t0 = sw.Elapsed.TotalMilliseconds; for (int i = 0; i < 50; i++) Ask(1); double ask = (sw.Elapsed.TotalMilliseconds - t0) / 50;
+                RectMs = packMs = Math.Max(.05, Math.Min(5, one)); Rate = w * h * 2 / motif * 1000; log.Add("mały prostokąt " + one.ToString("0.00") + " ms"); log.Add("pytanie i odpowiedź " + ask.ToString("0.0") + " ms"); log.Add("motyw po kompresji " + size / 1024 + " KB"); keep = best;
+                TestText = L.T("Cały obraz motywu wchodzi w ") + (motif / 1000).ToString("0.00") + " s. " + L.T("Zapisałem najszybsze ustawienie."); if (PackSaved != null) PackSaved(best, packMs);
+            }
+            finally { pack = keep; shown = null; Log.Add("Pomiar łącza, program Auxel " + ChipVer + ", " + DateTime.Now.ToString("HH:mm:ss") + ": " + string.Join("; ", log.ToArray())); }
         }
     }
 }
