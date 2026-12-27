@@ -1341,3 +1341,5 @@ Obciążenie	Load	负载
 Procesor i karta obok siebie	CPU and GPU side by side	处理器与显卡并排
 Śnieg ma kolor deszczu.	Snow uses the rain colour.	雪使用雨的颜色。
 Wyślij zdjęcia płytki	Send board photos	发送电路板照片
+Sprawdzaj długość utworu w internecie	Look up the song length online	联网查询歌曲时长
+YouTube Music czasem podaje zły czas. Auxel poprawia go sam, ale długości nie zawsze jest pewien i wtedy jej nie pokazuje. Po włączeniu sprawdza ją w katalogu Apple, wysyłając tam tytuł i wykonawcę.	YouTube Music sometimes reports the wrong time. Auxel corrects it by itself, but it cannot always be sure of the length and then hides it. When this is on, it looks the length up in Apple's catalogue by sending the title and artist there.	YouTube Music 有时会报告错误的时间。Auxel 会自行修正，但无法始终确定时长，此时会将其隐藏。开启后，Auxel 会将歌名和艺人发送到 Apple 曲库查询时长。

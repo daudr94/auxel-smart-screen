@@ -72,9 +72,9 @@ namespace Auxel
             if (Films.Browser(t.App)) { Films.LastArtist = t.Artist ?? ""; Films.LastTitle = t.Title; Films.LastWhy = n.V.Why; Films.LastFilm = n.V.Is == Films.Sort.Film; Films.Any = true; }
             return n.V.Is == Films.Sort.Unknown && now - n.At > Wait ? Films.Sort.Music : n.V.Is;
         }
-        public void Shown(Track t, long now) { song = t; songAt = now; left = t.Len > 0 ? t.Len - t.Pos : 600; }
+        public void Shown(Track t, long now) { song = t; songAt = now; left = t.Len > 0 && t.Pos >= 0 ? t.Len - t.Pos : 600; }
         /// Muzyka grała w tej samej przeglądarce do chwili, gdy ruszył film, więc zapewne gra dalej, tylko Windows jej już nie widzi. Trzymamy ją do końca utworu.
-        public Track Held(string app, long now) { if (song == null || song.App != app || !song.Playing) return null; double gone = (now - songAt) / 1000.0; if (gone > left + 2) { song = null; return null; } return new Track { App = song.App, Title = song.Title, Artist = song.Artist, Len = song.Len, Playing = true, Pos = song.Pos + gone }; }
+        public Track Held(string app, long now) { if (song == null || song.App != app || !song.Playing) return null; double gone = (now - songAt) / 1000.0; if (gone > left + 2) { song = null; return null; } return new Track { App = song.App, Title = song.Title, Artist = song.Artist, Len = song.Len, Playing = true, Bare = song.Bare, Pos = song.Pos < 0 ? -1 : song.Pos + gone }; }
         public void Drop() { song = null; }
     }
 }

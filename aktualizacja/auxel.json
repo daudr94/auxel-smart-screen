@@ -1,9 +1,9 @@
 {
-  "wersja": "3.8.0.0",
-  "plik": "Auxel-3.8.0.0.exe",
-  "sha256": "1c42f62534af154b60181465303c1f1d771f807e7614eae77efc95da3cad438e",
-  "rozmiar": 13817856,
-  "zmiany": "Nowy wygląd zestawu Auxel: symetryczne motywy główny, pogoda i wiadomości, a nocą przelatujące ścieżki. Ikona pogody ma trzeci kolor: deszcz i mgła. Prawdziwe ikony Messengera, Discorda i Slacka. Sterownik do wgrywania programu ekranu jest już w Auxelu.",
-  "zmiany_en": "New look for the Auxel set: symmetrical main, weather and messages themes, and paths flying by at night. The weather icon has a third colour for rain and fog. Real Messenger, Discord and Slack icons. The driver for updating the screen firmware is now included.",
-  "zmiany_zh": "Auxel 套装焕然一新：对称的主页、天气和消息主题，夜间有线条飞过。天气图标新增雨和雾的颜色。采用真实的 Messenger、Discord 和 Slack 图标。刷写屏幕固件所需的驱动现已内置。"
+  "wersja": "3.8.1.0",
+  "plik": "Auxel-3.8.1.0.exe",
+  "sha256": "661f64247cedeacaa9338ab67813da8226f47d065d0b6a95b0477913ae193894",
+  "rozmiar": 13824000,
+  "zmiany": "Poprawny czas utworu w YouTube Music: licznik nie sumuje już poprzednich piosenek. Długość można sprawdzać w internecie, opcja jest w Ustawieniach, na stronie Muzyka.",
+  "zmiany_en": "Correct song time in YouTube Music: it no longer adds up earlier songs. The song length can be looked up online, see the Music page in Settings.",
+  "zmiany_zh": "修正 YouTube Music 的歌曲时间：不再累加之前的歌曲。可联网查询歌曲时长，选项位于“设置”的“音乐”页面。"
 }

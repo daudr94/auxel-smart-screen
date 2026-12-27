@@ -29,7 +29,7 @@ namespace Auxel
         HashSet<string> need = new HashSet<string>();
         volatile bool stop; readonly Thread fast, slow;
         readonly AutoResetEvent wakeFast = new AutoResetEvent(false), wakeSlow = new AutoResetEvent(false);
-        Image cover; int coverVer; DateTime musicAt; double musicPos, musicLen; bool playing;
+        Image cover; int coverVer; DateTime musicAt; double musicPos, musicLen; bool playing, musicBare;
         double lat, lon; string city; volatile bool weatherDirty = true;
         int[] codes = { -1, -1, -1, -1 }; bool isNight;
         public volatile string WeatherError;
@@ -82,11 +82,11 @@ namespace Auxel
             if (id == "greet") return GreetClock.Part; if (id == "greet.left") return 100 - GreetClock.Part;
             lock (gate)
             {
-                if (id == "music.progress") return musicLen > 0 ? 100 * Pos() / musicLen : double.NaN;
+                if (id == "music.progress") return musicLen > 0 && musicPos >= 0 ? 100 * Pos() / musicLen : double.NaN;
                 double v; return nums.TryGetValue(id ?? "", out v) ? v : double.NaN;
             }
         }
-        double Pos() { return Math.Max(0, Math.Min(musicLen, musicPos + (playing ? (DateTime.UtcNow - musicAt).TotalSeconds : 0))); }
+        double Pos() { return Math.Max(0, Math.Min(musicBare ? 36000 : musicLen, musicPos + (playing ? (DateTime.UtcNow - musicAt).TotalSeconds : 0))); }
         static string Ms(double s) { return (int)s / 60 + ":" + ((int)s % 60).ToString("00"); }
 
         public override string Str(string id)
@@ -102,7 +102,7 @@ namespace Auxel
             lock (gate)
             {
                 if (id == "weather.city") return city;
-                if (id == "music.time") return musicLen > 0 ? Ms(Pos()) + " / " + Ms(musicLen) : "";
+                if (id == "music.time") return musicBare ? Ms(Pos()) : musicLen > 0 ? (musicPos < 0 ? "–" : Ms(Pos())) + " / " + Ms(musicLen) : "";
                 string s; if (strs.TryGetValue(id, out s) && s != null) return id.StartsWith("weather.") ? L.T(s) : s;
             }
             if (id == "fps.gen") return ""; return id == "music.title" ? L.T("Nic nie gra") : id == "music.artist" ? "" : "–";
@@ -297,7 +297,7 @@ namespace Auxel
             DateTime next = DateTime.MinValue; var music = new Media(); bool tock = false;
             while (!stop)
             {
-                bool wantMusic = Needs("music.") || Asked;
+                bool wantMusic = Needs("music.") || Asked || music.Queue; // kolejki w przeglądarce trzeba pilnować także wtedy, gdy na ekranie jest inny motyw
                 if (wantMusic && (tock = !tock || !Needs("alert."))) try { ReadMusic(music); } catch (Exception e) { Log.Add(e); }
                 if (Needs("weather.") && (weatherDirty || DateTime.UtcNow > next))
                 {
@@ -318,7 +318,7 @@ namespace Auxel
             lock (gate)
             {
                 strs["music.title"] = t == null ? null : t.Title; strs["music.artist"] = t == null ? null : t.Artist;
-                playing = t != null && t.Playing; musicPos = t == null ? 0 : t.Pos; musicLen = t == null ? 0 : t.Len; musicAt = DateTime.UtcNow;
+                playing = t != null && t.Playing; musicPos = t == null ? 0 : t.Pos; musicLen = t == null ? 0 : t.Len; musicBare = t != null && t.Bare; musicAt = DateTime.UtcNow;
             }
             string key = t == null ? null : t.App + "|" + t.Title + "|" + t.Artist;
             if (key == lastTrack) { if (t != null && coverTries++ < 4) LoadCover(m); return; } // przeglądarka podaje nową okładkę chwilę po tytule
@@ -334,6 +334,7 @@ int coverPrint;
         public string MusicFrom { get { string a = musicApp; if (a == null) return ""; lock (Media.Seen) { string n; return Media.Seen.TryGetValue(a, out n) ? n : MusicText.App(a, x => ""); } } }
         void SetCover(Image i) { lock (Renderer.Gdi) { var old = cover; cover = i; coverVer++; if (old != null) old.Dispose(); } }
 
+        static LiveData() { SongLength.Web = Http; }
         static string Http(string url)
         {
             var r = (HttpWebRequest)WebRequest.Create(url);
@@ -440,7 +441,7 @@ int coverPrint;
         }
     }
 
-    public class Track { public string Title, Artist, App; public bool Playing; public double Pos, Len; }
+    public class Track { public string Title, Artist, App; public bool Playing, Bare; public double Pos, Len; } // Bare: miejsce znane, długość nie
 
     /// „Teraz gra” z Windows (Spotify, przeglądarki, odtwarzacze). System udostępnia to przez WinRT,
     /// a my sięgamy po to refleksją, żeby program został jednym małym plikiem.
@@ -491,13 +492,15 @@ int coverPrint;
                     var sort = Films.Mode == 2 ? Films.Sort.Music : gate.Look(t, Get(pr, tp, "Artist") as string, Get(pr, tp, "AlbumTitle") as string, () => Shape(Get(pr, tp, "Thumbnail")), tick);
                     if (sort != Films.Sort.Music) { if (plays[i]) { var held = gate.Held(t.App, tick); if (held != null) { choice.Shown = held.App; return held; } } else gate.Drop(); if (sort == Films.Sort.Unknown || Films.Mode == 0) continue; if (spare != null) continue; }
                     var line = ts.GetMethod("GetTimelineProperties").Invoke(s, null); t.Len = ((TimeSpan)Get(line, tl, "EndTime")).TotalSeconds;
-                    t.Pos = where.Where(t.App + "|" + t.Title + "|" + t.Artist, ((TimeSpan)Get(line, tl, "Position")).TotalSeconds, ((DateTimeOffset)Get(line, tl, "LastUpdatedTime")).UtcDateTime, t.Playing, DateTime.UtcNow); if (sort != Films.Sort.Music) { spare = t; spareProps = pr; continue; } if (spare != null && !t.Playing && spare.Playing) break; props = pr; choice.Shown = t.App; gate.Shown(t, tick); return t;
+                    Queue = false; double at = ((TimeSpan)Get(line, tl, "Position")).TotalSeconds; var when = ((DateTimeOffset)Get(line, tl, "LastUpdatedTime")).UtcDateTime; string song = t.App + "|" + t.Title + "|" + t.Artist;
+                    if (sort == Films.Sort.Music && t.Len > 0 && (Films.Browser(t.App) || t.App.IndexOf("youtube", StringComparison.OrdinalIgnoreCase) >= 0)) { Queue = t.Playing; queue.Feed(song, at, t.Len, when, t.Playing, DateTime.UtcNow, SongLength.Of(t.Title, t.Artist, queue.Ask)); t.Pos = queue.Pos; t.Len = queue.Len; t.Bare = t.Len == 0 && t.Pos >= 0; }
+                    else t.Pos = where.Where(song, at, when, t.Playing, DateTime.UtcNow); if (sort != Films.Sort.Music) { spare = t; spareProps = pr; continue; } if (spare != null && !t.Playing && spare.Playing) break; props = pr; choice.Shown = t.App; gate.Shown(t, tick); return t;
                 }
                 catch (Exception e) { if (i == 0 && all.Count == 1) throw; Log.Add("Odtwarzacz " + apps[i] + ": " + (e.InnerException ?? e).Message); }
             if (spare != null) { props = spareProps; choice.Shown = spare.App; return spare; }
             props = null; return Skip.Contains(SpotifyApp) || all.Count > 0 ? null : FromSpotifyTitle(); // Spotify z wyłączonymi klawiszami multimedialnymi nie zgłasza się w Windows
         }
-        const string SpotifyApp = "Spotify.exe"; readonly MusicChoice choice = new MusicChoice(); readonly MusicClock where = new MusicClock(); readonly FilmGate gate = new FilmGate(); bool listLog;
+        const string SpotifyApp = "Spotify.exe"; readonly MusicChoice choice = new MusicChoice(); readonly MusicClock where = new MusicClock(); readonly SongTime queue = new SongTime(); public bool Queue; readonly FilmGate gate = new FilmGate(); bool listLog;
         /// Wybór użytkownika: program z pierwszeństwem i programy pomijane. Seen: identyfikator i nazwa programów, które się zgłosiły.
         public static volatile string First = ""; public static volatile HashSet<string> Skip = new HashSet<string>(); public static readonly Dictionary<string, string> Seen = new Dictionary<string, string>();
 

@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.8.0.0")]
+[assembly: AssemblyVersion("3.8.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -182,7 +182,7 @@ namespace Auxel
         int GreetMs(Theme t, bool bye) { return (t.Sec > 0 ? t.Sec : bye ? Cfg.ByeSec : Cfg.HelloSec) * 1000; }
         // ---------- programy z muzyką ----------
 
-        public void TellPlayers() { Films.Mode = Cfg.FilmMode; Films.Fixes = Cfg.FilmFixes.ToArray(); Media.First = Cfg.MusicFirst ?? ""; Media.Skip = new HashSet<string>(Cfg.MusicApps.Where(a => a.Off).Select(a => a.Id)); Store.Save(Cfg); }
+        public void TellPlayers() { Films.Mode = Cfg.FilmMode; Films.Fixes = Cfg.FilmFixes.ToArray(); SongLength.On = Cfg.SongNet; Media.First = Cfg.MusicFirst ?? ""; Media.Skip = new HashSet<string>(Cfg.MusicApps.Where(a => a.Off).Select(a => a.Id)); Store.Save(Cfg); }
         /// Dopisuje do ustawień programy, które zgłosiły muzykę.
         public void MeetPlayers() { bool more = false; lock (Media.Seen) foreach (var p in Media.Seen) if (!Cfg.MusicApps.Any(a => a.Id == p.Key)) { Cfg.MusicApps.Add(new MusicApp { Id = p.Key, Name = p.Value }); more = true; } if (more) Store.Save(Cfg); }
 

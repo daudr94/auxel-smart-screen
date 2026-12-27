@@ -56,7 +56,7 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Screen care.** Match the screen colours to your monitor step by step, for example when red looks pink. A panel refresh and a slow pixel shift help against traces of earlier images. Both work with the factory firmware.
 
-**Music, not videos.** YouTube Music and other players show up on the screen, while YouTube videos, Shorts and Twitch in the browser are ignored. You can change this in Settings and correct a wrong guess with one click.
+**Music, not videos.** YouTube Music and other players show up on the screen, while YouTube videos, Shorts and Twitch in the browser are ignored. You can change this in Settings and correct a wrong guess with one click. YouTube Music can report the wrong song time; Auxel corrects the position by itself. Looking up the song length in Apple's catalogue is optional and off by default, because it sends the title and artist.
 
 **Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 86 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
 
