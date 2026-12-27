@@ -221,7 +221,7 @@ namespace Auxel
             hat.Controls.Add(new Lbl(big, 20, true) { Tint = Ui.Ink, Bounds = new Rectangle(U(16), U(10), PW - U(88), U(28)) }); hat.Controls.Add(new Lbl(small, 14) { Bounds = new Rectangle(U(16), U(38), PW - U(4), U(20)) });
             if (many || e != null) hat.Controls.Add(new Btn(L.T("Motyw"), () => { canvas.Sel = null; BuildProps(); canvas.Invalidate(); }) { Bounds = new Rectangle(U(16) + PW - U(84), U(10), U(84), U(28)) });
             var names = many ? new[] { L.T("Wygląd"), L.T("Odczyty"), L.T("Ruch"), L.T("Układ") } : e == null ? new[] { L.T("Motyw"), L.T("Kolory"), L.T("Ruch"), L.T("Elementy") } : new[] { L.T("Treść"), L.T("Wygląd"), L.T("Ruch"), L.T("Układ") }; int at = many ? tabMany : e == null ? tabTheme : tabOne;
-            hat.Controls.Add(new Tabs(names, at, v => { if (many) tabMany = v; else if (e == null) tabTheme = v; else tabOne = v; BeginInvokeSafe(BuildProps); }) { Bounds = new Rectangle(U(8), U(64), hat.Width - U(16), U(36)) });
+            hat.Controls.Add(new Tabs(names, at, v => { if (many) tabMany = v; else if (e == null) tabTheme = v; else tabOne = v; BeginInvokeSafe(BuildProps); }) { Bounds = new Rectangle(U(8), U(64), PW + U(16), U(36)) });
             if (many) { if (at == 0) ManyLook(); else if (at == 1) ManySource(); else if (at == 2) ManyMotion(); else ManyPlace(); }
             else if (e == null) { if (at == 0) ThemeMain(); else if (at == 1) ThemeColours(); else if (at == 2) ThemeMotion(); else ThemeLayers(); }
             else { if (at == 0) OneContent(e); else if (at == 1) OneLook(e); else if (at == 2) OneMotion(e); else OnePlace(e); }

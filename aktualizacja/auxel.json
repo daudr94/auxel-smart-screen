@@ -1,9 +1,9 @@
 {
-  "wersja": "3.2.4.0",
-  "plik": "Auxel-3.2.4.0.exe",
-  "sha256": "90dd477596b4d0994dec2d8a19dbb104c0428d5c7f68f56362362e814c64efc2",
+  "wersja": "3.2.5.0",
+  "plik": "Auxel-3.2.5.0.exe",
+  "sha256": "391cff92192888d589796c8131b5d3ad95d1cd0cef3ceff516268ae146e24c27",
   "rozmiar": 13223424,
-  "zmiany": "Muzyka: gdy zgłasza się kilka programów, Auxel pokazuje ten, który naprawdę gra. Nowa strona Muzyka w Ustawieniach: podgląd odczytu, program z pierwszeństwem i programy pomijane. Dokładniejszy postęp po pauzie i pewniejsza zmiana okładki.",
-  "zmiany_en": "Music: when several programs report media, Auxel shows the one that is really playing. New Music page in Settings: live readout, a priority program and programs to skip. More accurate progress after a pause and more reliable cover changes.",
-  "zmiany_zh": "音乐：当多个程序同时报告媒体时，Auxel 显示真正在播放的那个。设置中新增“音乐”页面：实时读取信息、优先程序和忽略的程序。暂停后进度更准确，封面切换更可靠。"
+  "zmiany": "Naprawione: zakładki w panelu motywu były ściśnięte zaraz po otwarciu okna.",
+  "zmiany_en": "Fixed: the tabs in the theme panel were squeezed right after the window opened.",
+  "zmiany_zh": "修复：打开窗口后，主题面板中的选项卡被挤在一起。"
 }
