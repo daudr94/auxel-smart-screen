@@ -1,9 +1,9 @@
 {
-  "wersja": "3.10.3.0",
-  "plik": "Auxel-3.10.3.0.exe",
-  "sha256": "f9b8bed0b1c54c3ae5e430006b8cd56256af687513b09350847434449985fcee",
-  "rozmiar": 14076928,
-  "zmiany": "Muzyka z YouTube Music nie znika, gdy obok w innej karcie leci zwykły YouTube. Oficjalne teledyski na YouTube liczą się jako muzyka.",
-  "zmiany_en": "YouTube Music no longer disappears while a regular YouTube video plays in another tab. Official music videos on YouTube count as music.",
-  "zmiany_zh": "在其他标签页播放普通 YouTube 视频时，YouTube Music 不再消失。YouTube 上的官方 MV 也算作音乐。"
+  "wersja": "3.10.4.0",
+  "plik": "Auxel-3.10.4.0.exe",
+  "sha256": "c4a582805c15701c9e6a27f64f2445dd5816d3cb42d0cd24f6cc9a45b6eda424",
+  "rozmiar": 14081024,
+  "zmiany": "Stworek lepiej łapie rytm w rapie i metalu, dobiera styl tańca do muzyki i mocniej skacze w refrenach. Styl można też wybrać samemu.",
+  "zmiany_en": "The creature follows the beat better in rap and metal, matches its dance style to the music and jumps higher in the choruses. You can also pick the style yourself.",
+  "zmiany_zh": "小家伙在说唱和金属乐中更准地跟上节拍，会根据音乐选择舞蹈风格，副歌时跳得更高。也可以自己选择风格。"
 }

@@ -97,7 +97,7 @@ namespace Auxel
         public override Image Cover { get { return cover; } }
         public override int CoverVersion { get { return 1; } }
         public override bool Playing { get { return true; } }
-        public override Groove Rhythm(string from) { long t = Renderer.Millis(), b = t / 600; return new Groove { Beat = b * 600, NextBeat = b * 600 + 600, Hop = b * 600, NextHop = b * 600 + 600, Period = 600, Sure = true, Power = 1, Count = (int)b, Hops = (int)b }; }
+        public override Groove Rhythm(string from) { long t = Renderer.Millis(), b = t / 600; return new Groove { Beat = b * 600, NextBeat = b * 600 + 600, Hop = b * 600, NextHop = b * 600 + 600, Period = 600, Sure = true, Power = .6f, Bright = .3, Count = (int)b, Hops = (int)b }; }
         public override float[] Spectrum(int n, string from)
         {
             var r = new float[n]; double t = Renderer.Millis() / 1000.0; for (int i = 0; i < n; i++) { double x = i / (double)n; r[i] = (float)Math.Max(.03, (.86 - x * .5) * (.55 + .45 * Math.Sin(x * 23 + Math.Sin(t * 2.1 + x * 9) * 2.2) * Math.Cos(t * 3.3 + x * 5))); } return r;
