@@ -2,7 +2,7 @@
 
 # Auxel
 
-[English](#english) · [Polski](#polski)
+[English](#english) · [Polski](#polski) · [Deutsch](#deutsch) · [Español](#español) · [日本語](#日本語)
 
 ### English
 
@@ -36,7 +36,7 @@
 
 ---
 
-*Auxiliary + pixel.* A Windows 11 app for the Turing Smart Screen 3.5" (USB). It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, WhatsApp, Telegram, WeChat, QQ, Signal, LINE, Teams, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, 中文, Polski.
+*Auxiliary + pixel.* A Windows 11 app for the Turing Smart Screen 3.5" (USB). It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, WhatsApp, Telegram, WeChat, QQ, Signal, LINE, Teams, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, Deutsch, Español, 日本語, 中文, Polski.
 
 ![Auxel window](obrazy/window.png)
 
@@ -94,7 +94,7 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Optional: faster screen firmware.** Auxel works with the factory firmware. For boards with the CH552T chip there is also our own firmware, which changes themes in a fraction of a second. It permanently replaces the factory one and you install it at your own risk: [read the guide first](firmware/README.md).
 
-Translations are in [jezyki/jezyki.tsv](jezyki/jezyki.tsv).
+Translations are in the [jezyki](jezyki) folder: `jezyki.tsv` (English, Chinese) and one file for each other language. Corrections from native speakers are welcome.
 
 ---
 
@@ -103,6 +103,18 @@ Auxel recognizes games installed from Steam, Epic Games, GOG, Ubisoft and Xbox, 
 A welcome screen appears when Auxel starts and a goodbye screen when it exits or the PC shuts down. Every style has its own animated pair, and Auxel picks the one that matches the theme on the screen. You can also link any pair, built-in or your own, to a single theme, a whole set or everything: on the Theme tab under Start and exit, in the set window, or in the panel of the welcome theme itself. They are ordinary themes in the Start and exit folder, so every part can be edited.
 
 ![Start and exit screens](obrazy/start.png)
+
+## Deutsch
+
+Auxel ist ein Programm für Windows 11 und den Turing Smart Screen 3,5" (USB). Es zeigt Auslastung und Temperaturen, Uhr, Wetter, Kalender, Musik, Fotos und neue Nachrichten. Designs gestaltest du mit der Maus im eingebauten Editor. Lade `Auxel-….exe` mit der höchsten Nummer aus dem Ordner `aktualizacja`, starte es und wähle oben rechts neben „Settings“ die Sprache Deutsch.
+
+## Español
+
+Auxel es un programa para Windows 11 y la pantalla Turing Smart Screen de 3,5" (USB). Muestra la carga y las temperaturas, la hora, el tiempo, el calendario, la música, las fotos y los mensajes nuevos. Los temas se diseñan con el ratón en el editor incluido. Descarga `Auxel-….exe` con el número más alto de la carpeta `aktualizacja`, ábrelo y elige Español arriba a la derecha, junto a «Settings».
+
+## 日本語
+
+Auxelは、Turing Smart Screen 3.5インチ（USB）用のWindows 11アプリです。負荷と温度、時計、天気、カレンダー、音楽、写真、新着メッセージを表示します。テーマは内蔵エディターでマウスを使って作れます。`aktualizacja` フォルダーから番号が最も大きい `Auxel-….exe` をダウンロードして起動し、右上の「Settings」の横で日本語を選んでください。
 
 ## Po polsku
 
@@ -173,7 +185,7 @@ Linux z Monem 6.8 (`apt install mono-complete`):
 ## Nowa wersja
 
 1. Zmień numer `AssemblyVersion` w `src/Main.cs` i uruchom `./build.sh`.
-2. Uruchom `./wydaj.sh . "Co się zmieniło" "What changed" "更新内容"`.
+2. Uruchom `./wydaj.sh . "Co się zmieniło" "What changed" "更新内容" "Was ist neu" "Novedades" "変更点"`.
 3. Wyślij zmiany na gałąź `main`. Programy użytkowników sprawdzają `aktualizacja/auxel.json` co 12 godzin.
 
 ## Dawna nazwa

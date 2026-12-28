@@ -1,9 +1,12 @@
 {
-  "wersja": "3.18.0.0",
-  "plik": "Auxel-3.18.0.0.exe",
-  "sha256": "fb67fba460239c40ba9d9ede6485661a2790cb01366472ad2df69866e8a90135",
-  "rozmiar": 15629824,
-  "zmiany": "Wygodniejszy edytor: dwuklik poprawia napis na podglądzie, obrazy można upuszczać i wklejać, Alt robi kopię, a maska rusza się razem z elementem. Nowe: cień i poświata, barwy obrazu, odstęp między literami, siatka, równe odstępy, obrót kilku elementów i lista skrótów pod przyciskiem ?.",
-  "zmiany_en": "A handier editor: double-click edits text in the preview, images can be dropped or pasted, Alt makes a copy, and a mask moves with its element. New: shadow and glow, image colors, letter spacing, grid, equal gaps, rotating several elements and a shortcut list under the ? button.",
-  "zmiany_zh": "编辑器更顺手：双击即可在预览中编辑文字，图片可拖放或粘贴，按住 Alt 拖动可复制，蒙版随元素移动。新增：阴影和光晕、图片色彩、字间距、网格、等间距、多元素旋转，以及 ? 按钮下的快捷键列表。"
+  "wersja": "3.19.0.0",
+  "plik": "Auxel-3.19.0.0.exe",
+  "sha256": "485bd0a0dbbe7de91cd46e895a37a1e98ef23fa7ba87d33590b998688306dd83",
+  "rozmiar": 15936000,
+  "zmiany": "Auxel mówi teraz także po niemiecku, hiszpańsku i japońsku. Dłuższe napisy same się dopasowują do przycisków, a style w Kreatorze motywu nie zasłaniają już reszty okna.",
+  "zmiany_en": "Auxel now also speaks German, Spanish and Japanese. Longer labels adjust to their buttons, and the styles in the theme wizard no longer cover the rest of the window.",
+  "zmiany_zh": "Auxel 现在还支持德语、西班牙语和日语。较长的文字会自动适应按钮，主题向导中的样式不再遮挡窗口其他部分。",
+  "zmiany_de": "Auxel spricht jetzt auch Deutsch, Spanisch und Japanisch. Längere Beschriftungen passen sich den Schaltflächen an, und die Stile im Design-Assistenten verdecken nichts mehr.",
+  "zmiany_es": "Auxel ya habla también alemán, español y japonés. Los textos largos se ajustan a sus botones y los estilos del asistente de temas ya no tapan el resto de la ventana.",
+  "zmiany_ja": "ドイツ語、スペイン語、日本語に対応しました。長い文字はボタンに合わせて調整され、テーマ作成ウィザードのスタイルがほかの部分を隠さなくなりました。"
 }

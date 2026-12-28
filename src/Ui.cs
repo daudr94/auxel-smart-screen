@@ -16,6 +16,8 @@ namespace Auxel
         public static readonly Color Bg = Hex(0x161922), Side = Hex(0x1B1F2A), Field = Hex(0x272C3A), Hover = Hex(0x343A4B), Line = Hex(0x2D3342),
             Ink = Hex(0xF6F1EA), Dim = Hex(0xA6ABBA), Acc = Hex(0xFFB994), AccInk = Hex(0x11131A), Good = Hex(0x7BD3A0), Bad = Hex(0xFF7D73);
         static Color Hex(int c) { return Color.FromArgb(255, Color.FromArgb(c)); }
+        /// Trochę mniejsze pismo, gdy napis w danym języku jest dłuższy niż jego miejsce. Najwyżej o jedną szóstą.
+        public static Font Snug(Graphics g, string s, float px, bool strong, float w) { var f = F(px, strong); if (string.IsNullOrEmpty(s) || w <= 0) return f; float need = Renderer.Measure(g, s, f); return need <= w ? f : F((float)Math.Max(Math.Ceiling(px * S * .82), Math.Floor(px * S * w / need)) / S, strong); }
         public static Font F(float px, bool strong = false) { return Fonts.Get(L.Cjk ? strong ? Fonts.Cjk + "|b" : Fonts.Cjk : strong ? "Barlow Bold" : "Barlow", (float)Math.Round(px * S)); }
         public static void Quality(Graphics g) { Auxel.Renderer.NeedLock(); g.SmoothingMode = SmoothingMode.AntiAlias; g.TextRenderingHint = TextRenderingHint.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.Half; }
         public static void Text(Graphics g, string s, Font f, Color c, RectangleF r, StringAlignment h = StringAlignment.Near, bool wrap = false)
@@ -27,7 +29,7 @@ namespace Auxel
                 using (var b = new SolidBrush(c)) Renderer.Base(g, q, f, b, x, r.Y + r.Height / 2 + f.Size * .36f); return;
             }
             using (var fmt = new StringFormat(StringFormat.GenericTypographic) { Alignment = h, LineAlignment = wrap ? StringAlignment.Near : StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter })
-            using (var b = new SolidBrush(c)) { if (!wrap) fmt.FormatFlags |= StringFormatFlags.NoWrap; g.DrawString(s, f, b, r, fmt); }
+            using (var b = new SolidBrush(c)) { if (!wrap) fmt.FormatFlags = (fmt.FormatFlags | StringFormatFlags.NoWrap | StringFormatFlags.NoClip) & ~StringFormatFlags.LineLimit; /* wysokie pismo (chińskie, japońskie) nie znika, gdy wiersz jest wyższy niż pole */ g.DrawString(s, f, b, r, fmt); }
         }
         public static void Box(Graphics g, RectangleF r, float rad, Color c) { using (var p = Renderer.Round(r, rad)) using (var b = new SolidBrush(c)) g.FillPath(b, p); }
         public static int TextW(string s, Font f) { lock (Auxel.Renderer.Gdi) using (var b = new Bitmap(1, 1)) using (var g = Graphics.FromImage(b)) return (int)Math.Ceiling(Renderer.Measure(g, s, f)); }
@@ -56,10 +58,11 @@ namespace Auxel
     public class Lbl : Ctl
     {
         public Font Face; public Color Tint = Ui.Dim; public bool Wrap; public StringAlignment Al = StringAlignment.Near;
-        public Lbl(string t, float px = 14, bool strong = false) { Text = t; Face = Ui.F(px, strong); }
+        readonly float size; readonly bool thick; bool own { get { return Face == made; } } readonly Font made;
+        public Lbl(string t, float px = 14, bool strong = false) { Text = t; size = px; thick = strong; Face = made = Ui.F(px, strong); }
         protected override void OnTextChanged(EventArgs e) { Invalidate(); base.OnTextChanged(e); }
         public int Fit(int w) { lock (Auxel.Renderer.Gdi) using (var b = new Bitmap(1, 1)) using (var g = Graphics.FromImage(b)) return (int)Math.Ceiling(g.MeasureString(Text, Face, w, StringFormat.GenericTypographic).Height) + Ui.U(3); }
-        protected override void OnPaint(PaintEventArgs e) { Ui.Quality(e.Graphics); Ui.Text(e.Graphics, Text, Face, Tint, new RectangleF(0, 0, Width, Height), Al, Wrap); }
+        protected override void OnPaint(PaintEventArgs e) { Ui.Quality(e.Graphics); Ui.Text(e.Graphics, Text, Wrap || !own ? Face : Ui.Snug(e.Graphics, Text, size, thick, Width), Tint, new RectangleF(0, 0, Width, Height), Al, Wrap); }
     }
 
     public class Btn : Ctl
@@ -83,7 +86,7 @@ namespace Auxel
                 x += Ui.U(27);
             }
             var ink = !Enabled ? Color.FromArgb(110, Ui.Dim) : Primary ? Ui.AccInk : Ui.Ink;
-            Ui.Text(g, Text, Ui.F(15), ink, new RectangleF(Left || Chip.HasValue ? x : 0, 0, Width - (Left || Chip.HasValue ? x + (Arrow ? Ui.U(24) : Ui.U(4)) : 0), Height), Left || Chip.HasValue ? StringAlignment.Near : StringAlignment.Center);
+            Ui.Text(g, Text, Ui.Snug(g, Text, 15, false, Left || Chip.HasValue ? Width - x - (Arrow ? Ui.U(24) : Ui.U(4)) : Width - (Arrow ? Ui.U(26) : Ui.U(8))), ink, new RectangleF(Left || Chip.HasValue ? x : 0, 0, Width - (Left || Chip.HasValue ? x + (Arrow ? Ui.U(24) : Ui.U(4)) : 0), Height), Left || Chip.HasValue ? StringAlignment.Near : StringAlignment.Center);
             if (Arrow) using (var p = new Pen(Ui.Dim, Ui.U(1) + .5f)) { float ax = Width - Ui.U(17), ay = Height / 2f - Ui.U(2), d = Ui.U(4); g.DrawLines(p, new[] { new PointF(ax - d, ay), new PointF(ax, ay + d), new PointF(ax + d, ay) }); }
             FocusRing(g, rad);
         }
@@ -98,7 +101,7 @@ namespace Auxel
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics; Ui.Quality(g); int w = Ui.U(36), h = Ui.U(20); float y = (Height - h) / 2f;
-            Ui.Text(g, Text, Ui.F(15), Ui.Ink, new RectangleF(0, 0, Width - w - Ui.U(8), Height));
+            Ui.Text(g, Text, Ui.Snug(g, Text, 15, false, Width - w - Ui.U(8)), Ui.Ink, new RectangleF(0, 0, Width - w - Ui.U(8), Height));
             Ui.Box(g, new RectangleF(Width - w - 1, y, w, h), h / 2f, On ? Ui.Acc : Ui.Hover);
             float d = h - Ui.U(6); using (var b = new SolidBrush(On ? Ui.AccInk : Ui.Ink)) g.FillEllipse(b, On ? Width - 1 - Ui.U(3) - d : Width - w - 1 + Ui.U(3), y + Ui.U(3), d, d);
             FocusRing(g, Ui.U(4));

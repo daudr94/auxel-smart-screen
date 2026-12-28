@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.18.0.0")]
+[assembly: AssemblyVersion("3.19.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -408,7 +408,7 @@ namespace Auxel
             if (code == L.Code) return; string from = L.Code;
             ui.BeginInvoke((Action)(() =>
             {
-                L.Set(code); Cfg.Lang = code; Store.Save(Cfg); Link.TestText = null; if (Cfg.City == "Warszawa" || Cfg.City == "Warsaw" || Cfg.City == "华沙") { Cfg.City = L.T("Warszawa"); Cfg.CityId = 756135; Store.Save(Cfg); Data.SetPlace(Cfg.City, Cfg.Lat, Cfg.Lon); } else MoveCity(from, code);
+                L.Set(code); Cfg.Lang = code; Store.Save(Cfg); Link.TestText = null; if (new[] { "Warszawa", "Warsaw", "华沙", "Warschau", "Varsovia", "ワルシャワ" }.Contains(Cfg.City)) { Cfg.City = L.T("Warszawa"); Cfg.CityId = 756135; Store.Save(Cfg); Data.SetPlace(Cfg.City, Cfg.Lat, Cfg.Lon); } else MoveCity(from, code);
                 var old = win; if (old != null) { win = null; Open(old); old.Close(); old.Dispose(); } Edited();
             }));
         }

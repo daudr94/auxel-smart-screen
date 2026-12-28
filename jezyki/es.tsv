@@ -1,0 +1,1741 @@
+Aplikacja	Aplicación
+Próbna wiadomość	Mensaje de prueba
+Windows nie udostępnił powiadomień.	Windows no ha facilitado las notificaciones.
+Windows blokuje dostęp do powiadomień.	Windows bloquea el acceso a las notificaciones.
+Noc	Noche
+Kokpit	Cabina
+Dwie liczby	Dos números
+Kartka z kalendarza	Hoja de calendario
+Teraz gra	Sonando ahora
+Pogoda	Tiempo
+Wykresy	Gráficos
+Wieża (pionowy)	Torre (vertical)
+Ramka na zdjęcia	Marco de fotos
+Procesor	Procesador
+Karta	Gráfica
+Karta graficzna	Tarjeta gráfica
+Dysk	Disco
+Pobieranie	Descarga
+Wysyłanie	Subida
+Anna w #projekt	Anna en #proyecto
+Ekran się restartuje…	La pantalla se está reiniciando…
+Połączenie zerwane, łączę ponownie…	Conexión perdida, reconectando…
+To ekran XuanFang (rev. B). Ten program obsługuje ekrany Turing 3.5".	Es una pantalla XuanFang (rev. B). Este programa es para pantallas Turing de 3,5".
+Nie widzę ekranu. Podłącz go kablem USB.	No veo la pantalla. Conéctala con el cable USB.
+Port 	El puerto 
+ zajmuje inny program. Zamknij program Turing Smart Screen (także przy zegarze).	 lo usa otro programa. Cierra Turing Smart Screen (también junto al reloj).
+Nie mogę otworzyć 	No se puede abrir 
+Nie mogę ponownie otworzyć 	No se puede volver a abrir 
+Najpierw podłącz ekran.	Conecta primero la pantalla.
+Mierzę, to potrwa do minuty…	Midiendo, tardará hasta un minuto…
+Mierzę: większe paczki…	Midiendo: paquetes más grandes…
+Mierzę: bez RTS/CTS…	Midiendo: sin RTS/CTS…
+Mierzę: wyższa prędkość portu…	Midiendo: mayor velocidad del puerto…
+Ekran przyjmuje 	La pantalla acepta 
+ KB/s, cały obraz w 	 KB/s, una imagen completa en 
+ s. 	 s. 
+Znalazłem szybsze ustawienie (+	He encontrado un ajuste más rápido (+
+%) i je włączyłem.	%) y lo he activado.
+Obecne ustawienie jest najszybsze.	El ajuste actual es el más rápido.
+Test się nie udał, wracam do poprzednich ustawień.	La prueba ha fallado, vuelvo a los ajustes anteriores.
+{0} d {1} godz.	{0} d {1} h
+{0} godz. {1} min	{0} h {1} min
+Nic nie gra	No suena nada
+Nie udało się pobrać pogody	No se pudo cargar el tiempo
+śr.	mié.
+niedz.	dom.
+pon.	lun.
+wt.	mar.
+czw.	jue.
+pt.	vie.
+sob.	sáb.
+Bezchmurnie	Despejado
+Słonecznie	Soleado
+Prawie bezchmurnie	Casi despejado
+Lekkie zachmurzenie	Algo nublado
+Pochmurno	Cubierto
+Mgła	Niebla
+Mżawka	Llovizna
+Marznąca mżawka	Llovizna helada
+Lekki deszcz	Lluvia débil
+Deszcz	Lluvia
+Mocny deszcz	Lluvia fuerte
+Marznący deszcz	Lluvia helada
+Lekki śnieg	Nieve débil
+Śnieg	Nieve
+Mocny śnieg	Nieve fuerte
+Ziarnisty śnieg	Cinarra
+Przelotny deszcz	Chubascos
+Ulewa	Aguacero
+Przelotny śnieg	Chubascos de nieve
+Burza	Tormenta
+Poprzednie uruchomienie Auxela nie odpowiada. Zakończyć je i uruchomić program od nowa?	El Auxel iniciado antes no responde. ¿Cerrarlo e iniciar el programa de nuevo?
+Auxel musi się zamknąć przez błąd.	Auxel tiene que cerrarse por un error.
+Wystąpił błąd, ale Auxel działa dalej.	Se ha producido un error, pero Auxel sigue funcionando.
+\nNaciśnij Ctrl+C, aby skopiować tę wiadomość.\n\n	\nPulsa Ctrl+C para copiar este mensaje.\n\n
+Auxel – błąd	Auxel – error
+Masz najnowszą wersję 	Tienes la última versión 
+Repozytorium z aktualizacjami jeszcze nie istnieje.	El repositorio de actualizaciones aún no existe.
+Nie mogę sprawdzić. Brak połączenia z GitHubem.	No se puede comprobar. Sin conexión con GitHub.
+Opis nowej wersji jest nieprawidłowy.	La descripción de la nueva versión no es válida.
+Nowa wersja Auxela 	Nueva versión de Auxel 
+Kliknij, aby zobaczyć zmiany i zaktualizować.	Haz clic para ver los cambios y actualizar.
+Nowa wersja jest gotowa. Uruchom Auxel ponownie.	La nueva versión está lista. Reinicia Auxel.
+Otwórz Auxel	Abrir Auxel
+Motyw	Tema
+Zaktualizuj do 	Actualizar a 
+Zakończ	Salir
+Auxel działa dalej	Auxel sigue funcionando
+Znajdziesz go przy zegarze. Aby go wyłączyć, kliknij ikonę prawym przyciskiem i wybierz „Zakończ”.	Lo encontrarás junto al reloj. Para cerrarlo, haz clic derecho en el icono y elige «Salir».
+Sterownik jest zainstalowany. Uruchom ponownie komputer, żeby zobaczyć temperaturę procesora.	El controlador está instalado. Reinicia el ordenador para ver la temperatura del procesador.
+Nie udało się zainstalować sterownika PawnIO. Reszta programu działa normalnie.\nSzczegóły są w Ustawieniach, w dzienniku błędów.	No se pudo instalar el controlador PawnIO. El resto del programa funciona con normalidad.\nLos detalles están en Ajustes, en el registro de errores.
+Nie udało się włączyć temperatury procesora.\n	No se pudo activar la temperatura del procesador.\n
+Ustawienia	Ajustes
+Nowy motyw	Nuevo tema
+Więcej	Más
+Dodaj:	Añadir:
+Wartość	Valor
+Pasek	Barra
+Pierścień	Anillo
+Wykres	Gráfico
+Zegar	Reloj
+Tarcza	Esfera
+Kalendarz	Calendario
+Okładka	Portada
+Obraz lub GIF	Imagen o GIF
+Napis	Texto
+Wiadomości	Mensajes
+Prostokąt	Rectángulo
+Cofnij	Deshacer
+Ponów	Rehacer
+Przywróć oryginał	Restaurar el original
+Jasność 	Brillo 
+Ekran połączony (	Pantalla conectada (
+Szukam ekranu…	Buscando la pantalla…
+Pusty, poziomy	Vacío, horizontal
+Pusty, pionowy	Vacío, vertical
+Mój motyw	Mi tema
+Kopia bieżącego motywu	Copia del tema actual
+ (kopia)	 (copia)
+Powiel motyw	Duplicar tema
+Zapisz motyw do pliku…	Guardar tema en un archivo…
+Motyw Auxela|*.auxel;*.ekranik	Tema de Auxel|*.auxel;*.ekranik
+Nie udało się zapisać pliku.\n	No se pudo guardar el archivo.\n
+Wczytaj motyw z pliku…	Cargar tema de un archivo…
+Ten plik nie jest motywem Auxela.	Este archivo no es un tema de Auxel.
+Usuń motyw	Eliminar tema
+Usunąć motyw „	¿Eliminar el tema «
+”? Tego nie da się cofnąć.	»? No se puede deshacer.
+Zgrupuj	Agrupar
+Rozgrupuj	Desagrupar
+Powiel	Duplicar
+Na wierzch	Traer al frente
+Pod spód	Enviar al fondo
+Usuń	Eliminar
+Wybierz folder ze zdjęciami	Elige una carpeta de fotos
+Obrazy i animacje|*.jpg;*.jpeg;*.png;*.bmp;*.gif	Imágenes y animaciones|*.jpg;*.jpeg;*.png;*.bmp;*.gif
+Napis: 	Texto: 
+Pasek: 	Barra: 
+Pierścień: 	Anillo: 
+Wykres: 	Gráfico: 
+Wiadomości: 	Mensajes: 
+Tarcza zegara	Esfera del reloj
+Ikona pogody	Icono del tiempo
+Okładka albumu	Portada del álbum
+Obraz	Imagen
+Nazwa	Nombre
+Ułożenie ekranu	Orientación de la pantalla
+Poziomo	Horizontal
+Pionowo	Vertical
+Obróć o 180°	Girar 180°
+Tło	Fondo
+Kolor	Color
+Przejście	Degradado
+Bez przejścia koloru	Sin degradado
+Wybierz obraz lub GIF	Elegir imagen o GIF
+Przyciemnienie	Oscurecer
+Usuń obraz tła	Quitar la imagen de fondo
+Pełnoekranowa animacja odświeża się wolno, bo ekran ma powolne łącze. Mniejszy GIF jako element będzie płynniejszy.	Una animación a pantalla completa va lenta porque la conexión de la pantalla es lenta. Un GIF más pequeño como elemento irá más fluido.
+Elementy (kliknij, aby zaznaczyć)	Elementos (haz clic para seleccionar)
+Grupa	Grupo
+Zaznaczono 	Seleccionados: 
+Przesuwaj i skaluj całość myszą. Dwuklik na podglądzie wybiera jeden element z grupy.	Mueve y escala el conjunto con el ratón. Un doble clic en la vista previa elige un elemento del grupo.
+Możesz je razem przesuwać i skalować. Grupa zapamięta, że należą do siebie.	Puedes moverlos y escalarlos juntos. El grupo recordará que van unidos.
+Alt przy przeciąganiu kropki zachowuje proporcje.	Alt al arrastrar un punto mantiene las proporciones.
+Elementy (kliknij, aby zmienić jeden)	Elementos (haz clic para cambiar uno)
+Treść	Contenido
+Co pokazuje	Qué muestra
+Wybierz	Elegir
+Włącz ten odczyt w Ustawieniach, jednym przyciskiem.	Activa esta lectura en Ajustes con un botón.
+Teraz	Ahora
+Jutro	Mañana
+Za 2 dni	En 2 días
+Za 3 dni	En 3 días
+Dzień	Día
+Plik lub folder	Archivo o carpeta
+Folder zdjęć	Carpeta de fotos
+Zmiana zdjęcia co	Cambiar foto cada
+Czcionka	Fuente
+Wielkość	Tamaño
+Pokazuj po kawałku	Mostrar por partes
+Przewijaj płynnie	Desplazar suavemente
+Utnij	Cortar
+Gdy tekst się nie mieści	Cuando el texto no cabe
+Wyrównanie	Alineación
+Lewo	Izquierda
+Środek	Centro
+Prawo	Derecha
+Kolory	Colores
+Chmura	Nube
+Główny	Principal
+Słońce	Sol
+Siatka	Cuadrícula
+Dodatkowy	Secundario
+Sekundnik	Segundero
+Dziś i niedziele	Hoy y domingos
+Pokaż jednostkę	Mostrar unidad
+Grubość	Grosor
+Zaokrąglenie	Radio de esquina
+Ostrzegaj kolorem	Avisar con color
+Od	Desde
+Krycie elementu	Opacidad del elemento
+Położenie i rozmiar	Posición y tamaño
+Szer.	Ancho
+Wys.	Alto
+Alt przy przeciąganiu kropki zachowuje proporcje. Ctrl i kliknięcie zaznacza kilka elementów.	Alt al arrastrar un punto mantiene las proporciones. Ctrl y clic selecciona varios elementos.
+Cała grupa	Grupo completo
+Wyjmij z grupy	Sacar del grupo
+Inna aplikacja	Otra aplicación
+Zawsze	Siempre
+Gdy są nieprzeczytane	Cuando haya sin leer
+Tylko przez chwilę	Solo un momento
+Kiedy pokazywać	Cuándo mostrar
+Znika po	Desaparece tras
+ s	 s
+Pokaż nadawcę	Mostrar remitente
+Kółko	Círculo
+Napisy	Textos
+Ikona	Icono
+Własny obrazek	Imagen propia
+Domyślna	Predeterminado
+Liczy wiadomości, które przyszły, odkąd ostatnio otwierałeś aplikację.	Cuenta los mensajes llegados desde que abriste la aplicación por última vez.
+Pokaż próbną wiadomość	Mostrar mensaje de prueba
+Nie działa? Sprawdź, co widzę	¿No funciona? Mira lo que veo
+ Włącz dostęp aplikacji do powiadomień.	 Activa el acceso de las aplicaciones a las notificaciones.
+Otwórz ustawienia Windows	Abrir Configuración de Windows
+Co widzi Auxel	Lo que ve Auxel
+Poproś kogoś o wiadomość i patrz na listę. Jeśli się pojawi, ale nie jest liczona jako 	Pide a alguien que te escriba y mira la lista. Si aparece pero no se cuenta como 
+, kliknij przycisk obok niej.	, pulsa el botón de al lado.
+Kopiuj raport	Copiar informe
+Gotowe	Listo
+Czekam na odpowiedź Windows…	Esperando a Windows…
+Dostęp do powiadomień działa. W centrum powiadomień: 	El acceso a las notificaciones funciona. En el centro de notificaciones: 
+Nowych: 	Nuevos: 
+Na razie nic. Jeśli wiadomość przyszła, a powiadomienie Windows nie wyskoczyło w rogu ekranu, trzeba je włączyć w przeglądarce i w Windows.	De momento nada. Si llegó un mensaje pero no apareció la notificación de Windows en la esquina, hay que activarla en el navegador y en Windows.
+Nieznana aplikacja	Aplicación desconocida
+Licz jako 	Contar como 
+Przestań liczyć	Dejar de contar
+liczone	contada
+Szukaj miasta	Buscar ciudad
+Dane z serwisu Open-Meteo. Program wysyła tam tylko nazwę wyszukiwanego miasta i jego współrzędne.	Datos de Open-Meteo. El programa solo envía el nombre de la ciudad buscada y sus coordenadas.
+Uruchamianie	Inicio
+Uruchamiaj razem z Windows	Iniciar con Windows
+Nie udało się zmienić tego ustawienia. Uruchom program jako administrator i spróbuj ponownie.	No se pudo cambiar este ajuste. Ejecuta el programa como administrador e inténtalo de nuevo.
+Aktualizacje	Actualizaciones
+Sprawdzaj nowe wersje automatycznie	Buscar versiones nuevas automáticamente
+Sprawdź teraz	Comprobar ahora
+Sprawdzam…	Comprobando…
+Jest nowa wersja.	Hay una versión nueva.
+Temperatura procesora	Temperatura del procesador
+Włączona. Auxel działa jako administrator, bo Windows tego wymaga.	Activada. Auxel se ejecuta como administrador porque Windows lo exige.
+Wyłącz od następnego uruchomienia	Desactivar desde el próximo inicio
+Wyłączona od następnego uruchomienia. Sterownik PawnIO usuniesz w Ustawieniach Windows, w sekcji Aplikacje.	Desactivada desde el próximo inicio. El controlador PawnIO se quita en Configuración de Windows, en Aplicaciones.
+Do jej odczytu potrzebny jest sterownik PawnIO. Jeden przycisk zainstaluje go i uruchomi Auxel ponownie jako administrator. Windows zapyta o zgodę.	Para leerla hace falta el controlador PawnIO. Un botón lo instala y reinicia Auxel como administrador. Windows pedirá permiso.
+Włącz temperaturę procesora	Activar la temperatura del procesador
+Odczyty karty graficznej są wyłączone, bo przy poprzednim uruchomieniu nie dokończyły się poprawnie.	Las lecturas de la tarjeta gráfica están desactivadas porque en el inicio anterior no terminaron bien.
+Spróbuj ponownie po restarcie programu	Reintentar tras reiniciar el programa
+Ekran	Pantalla
+Port: wykrywaj sam	Puerto: automático
+Port: 	Puerto: 
+Wykrywaj sam	Automático
+Zrestartuj ekran	Reiniciar la pantalla
+ KB/s.	 KB/s.
+Szybka zmiana motywu	Cambio rápido de tema
+Bardzo ciemne tła jako czerń (najszybciej)	Fondos muy oscuros como negro (lo más rápido)
+Sprawdź ponownie, czy ekran to obsługuje	Volver a comprobar si la pantalla lo admite
+Włącz szybką zmianę motywu	Activar el cambio rápido de tema
+Ekran zamaluje się na chwilę na czarno i na biało, a program zapyta, czy to widać.	La pantalla se pondrá un momento en negro y en blanco, y el programa preguntará si se ve.
+Dziennik jest pusty. Program nie zapisał żadnych błędów.	El registro está vacío. El programa no ha anotado errores.
+Spójrz na ekran Turing.\nCzy jest teraz CAŁY CZARNY, bez resztek obrazu?	Mira la pantalla Turing.\n¿Está ahora TODA NEGRA, sin restos de imagen?
+A teraz: czy ekran jest CAŁY BIAŁY, bez resztek obrazu?	Y ahora: ¿está TODA BLANCA, sin restos de imagen?
+Szukam…	Buscando…
+Brak połączenia z serwisem pogodowym.	Sin conexión con el servicio meteorológico.
+Nie znalazłem takiego miasta. Sprawdź pisownię.	No encuentro esa ciudad. Revisa la ortografía.
+Obciążenie procesora	Carga del procesador
+Taktowanie procesora	Frecuencia del procesador
+Pobór mocy procesora	Consumo del procesador
+Obciążenie karty	Carga de la gráfica
+Temperatura karty	Temperatura de la gráfica
+Taktowanie karty	Frecuencia de la gráfica
+Pobór mocy karty	Consumo de la gráfica
+Zajęta pamięć karty	Memoria gráfica usada
+Zajęta pamięć karty (GB)	Memoria gráfica usada (GB)
+Pamięć RAM	Memoria RAM
+RAM	RAM
+Zajęty RAM	RAM usada
+Zajęty RAM (GB)	RAM usada (GB)
+Wolny RAM (GB)	RAM libre (GB)
+Dysk i sieć	Disco y red
+Zajęty dysk C	Disco C usado
+Wolne miejsce na dysku C	Espacio libre en el disco C
+Czas	Tiempo
+Godzina	Hora
+Sekundy	Segundos
+Data (25 grudnia)	Fecha (25 de diciembre)
+Dzień tygodnia	Día de la semana
+Dzień i data	Día y fecha
+Czas pracy komputera	Tiempo encendido del ordenador
+3 godz. 12 min	3 h 12 min
+Temperatura	Temperatura
+Temperatura odczuwalna	Sensación térmica
+Opis pogody	Descripción del tiempo
+Miasto	Ciudad
+Warszawa	Varsovia
+Wiatr	Viento
+Wilgotność	Humedad
+Prognoza	Pronóstico
+Najwyższa dziś	Máxima hoy
+Najniższa dziś	Mínima hoy
+Nazwa dnia: dziś	Nombre del día: hoy
+Najwyższa jutro	Máxima mañana
+Najniższa jutro	Mínima mañana
+Nazwa dnia: jutro	Nombre del día: mañana
+Najwyższa za 2 dni	Máxima en 2 días
+Najniższa za 2 dni	Mínima en 2 días
+Nazwa dnia: za 2 dni	Nombre del día: en 2 días
+Najwyższa za 3 dni	Máxima en 3 días
+Najniższa za 3 dni	Mínima en 3 días
+Nazwa dnia: za 3 dni	Nombre del día: en 3 días
+Muzyka	Música
+Tytuł	Título
+Nocny pociąg	Tren nocturno
+Wykonawca	Artista
+Przykładowy Zespół	Banda de ejemplo
+Postęp utworu	Progreso de la canción
+Czas utworu	Tiempo de la canción
+Pipeta	Cuentagotas
+Krycie	Opacidad
+W tym motywie	En este tema
+Ostatnio używane	Usados recientemente
+Paleta	Paleta
+Anuluj	Cancelar
+Nadawca	Remitente
+Nowa wiadomość	Mensaje nuevo
+pn	lu
+wt	ma
+śr	mi
+cz	ju
+pt	vi
+sb	sá
+nd	do
+Plik jest za duży	El archivo es demasiado grande
+Pobrany plik jest uszkodzony albo niepełny. Nic nie zmieniłem.	El archivo descargado está dañado o incompleto. No he cambiado nada.
+Pobrany plik to nie ta wersja programu. Nic nie zmieniłem.	El archivo descargado no es la versión esperada. No he cambiado nada.
+Aktualizacja Auxela	Actualización de Auxel
+Jest nowa wersja 	Hay una versión nueva: 
+Masz 	Tienes la 
+. Motywy i ustawienia zostaną.	. Tus temas y ajustes se conservan.
+Pomiń tę wersję	Omitir versión
+Później	Más tarde
+Zaktualizuj	Actualizar
+Pobieram…	Descargando…
+Pobieram… 	Descargando… 
+Nie mogę zapisać pliku w folderze programu. Przenieś Auxel.exe na przykład do Dokumentów i spróbuj ponownie.	No puedo guardar el archivo en la carpeta del programa. Mueve Auxel.exe a Documentos, por ejemplo, e inténtalo de nuevo.
+Nie udało się pobrać nowej wersji. Sprawdź internet i spróbuj ponownie.	No se pudo descargar la nueva versión. Revisa la conexión e inténtalo de nuevo.
+Format godziny	Formato de hora
+Pokaż AM/PM	Mostrar AM/PM
+Neonowe miasto	Ciudad de neón
+Żółty	Amarillo
+Czerwony	Rojo
+Turkusowy	Turquesa
+Różowy	Rosa
+Wariant kolorów	Variante de color
+Efekt	Efecto
+Brak	Ninguno
+Neonowa poświata	Brillo de neón
+Rozszczepienie barw	Separación de colores
+Zakłócenia	Interferencias
+Zakłócenia co	Interferencia cada
+Wypełnienie	Relleno
+Pełne	Sólido
+Ramka	Marco
+Pasy ostrzegawcze	Franjas de aviso
+Linie	Líneas
+Pasy	Franjas
+Liczba klocków (0 = ciągły)	Número de segmentos (0 = continuo)
+Ścięte rogi	Esquinas cortadas
+Wielkość ścięcia	Tamaño del corte
+Razem z innymi elementami	Junto con otros elementos
+Gra muzyka	Suena música
+ od 	 de 
+ na wierzchu	 en primer plano
+ działa	 en marcha
+dni robocze	laborables
+weekend	fin de semana
+Automatyka wyłączona	Automático desactivado
+Zestaw motywów	Conjunto de temas
+Przełączaj automatycznie	Cambiar automáticamente
+Dodaj motyw z warunkiem	Añadir tema con condición
+Usuń zestaw	Eliminar conjunto
+Teraz nic nie pasuje, więc motyw się nie zmieni.	Ahora nada coincide, así que el tema no cambiará.
+Teraz pasuje: 	Coincide ahora: 
+Uwaga: w zestawie są motywy poziome i pionowe. Ekran stoi w jednej pozycji, więc część będzie obrócona.	Atención: el conjunto tiene temas horizontales y verticales. La pantalla está en una sola posición, así que algunos saldrán girados.
+W pozostałych przypadkach	En los demás casos
+Zmień na	Cambiar a
++ Motyw	+ Tema
++ Warunek	+ Condición
+Na zmianę co 	Alternar cada 
+wystarczy dowolny	basta con una
+wymagane wszystkie	se exigen todas
+Bez włączonego warunku ten motyw się nie pokaże.	Sin una condición activa este tema no se mostrará.
+Warunek	Condición
+Obciążenie lub temperatura	Carga o temperatura
+Godziny i dni	Horas y días
+Liczy się każdy odtwarzacz, który Windows pokazuje przy suwaku głośności, także film w przeglądarce.	Cuenta cualquier reproductor que Windows muestre junto al volumen, también un vídeo en el navegador.
+Znika po pauzie dłuższej niż	Desaparece tras una pausa de más de
+Nigdy nie traktuj jako gry	No tratar nunca como juego
+Odczyt	Lectura
+Od wartości	Desde el valor
+Utrzymuje się przez	Se mantiene durante
+Motyw znika, gdy wartość spadnie wyraźnie poniżej progu na 20 s.	El tema desaparece cuando el valor baja claramente del umbral durante 20 s.
+Tylko gdy jest na wierzchu	Solo si está en primer plano
+Od i do, np. 22:00 i 7:00	Desde y hasta, p. ej. 22:00 y 7:00
+Wpisz godzinę w postaci 22:00.	Escribe la hora como 22:00.
+Dni	Días
+Dowolna	Cualquiera
+Pokazuj przez	Mostrar durante
+Usuń warunek	Eliminar condición
+Teraz spełniony	Se cumple ahora
+Teraz niespełniony	No se cumple ahora
+brak odczytu	sin lectura
+Ostatnio na wierzchu: 	Último en primer plano: 
+To gra.	Es un juego.
+To nie gra.	No es un juego.
+ Karta: 	 Gráfica: 
+, pełny ekran	, pantalla completa
+, w oknie	, en ventana
+Automatycznie	Automático
+Czeka, aż skończysz zmiany	Espera a que termines los cambios
+Nic nie pasuje	Nada coincide
+Na zmianę	Por turnos
+Praca, muzyka, granie	Trabajo, música, juegos
+Mój zestaw	Mi conjunto
+Automatycznie: 	Automático: 
+Otwórz zestaw	Abrir conjunto
+Gotowy zestaw: praca, muzyka, granie	Conjunto listo: trabajo, música, juegos
+Nowy zestaw	Nuevo conjunto
+Pole z lewej włącza warunek, kliknięcie nazwy otwiera ustawienia. Zielona kropka: teraz spełniony.	La casilla de la izquierda activa la condición; un clic en el nombre abre sus ajustes. Punto verde: se cumple ahora.
+Gotowy zestaw: Neonowe miasto	Conjunto listo: Ciudad de neón
+Neon: gra	Neón: juego
+Neon: muzyka	Neón: música
+Neon: pogoda	Neón: tiempo
+VRAM	VRAM
+Motywów: 	Temas: 
+Kopia domyślnego	Copia de uno predeterminado
+Kopia z Moich motywów	Copia de Mis temas
+Usunąć zestaw i jego kopie motywów?	¿Eliminar el conjunto y sus copias de temas?
+Motywy, które w nim zmieniałeś, trafią do folderu Moje motywy.	Los temas que hayas cambiado en él pasarán a la carpeta Mis temas.
+Motywy domyślne i Twoje własne zostaną.	Los temas predeterminados y los tuyos se conservan.
+Moje motywy	Mis temas
+Domyślne	Predeterminados
+Skopiuj do zestawu	Copiar a un conjunto
+Skopiuj do Moich motywów	Copiar a Mis temas
+Neon: wzór	Neón: modelo
+Neon: wiadomości	Neón: mensajes
+Neon: noc	Neón: noche
+Pokaz	Demo
+Pokaz 	Demo 
+Zatrzymaj	Detener
+Przywróć wzór	Restaurar modelo
+Przywrócić wzór? Zmiany w nim przepadną.	¿Restaurar el modelo? Se perderán los cambios.
+To wzór, który zawsze tu jest. Pokaz przejdzie po kolei przez wszystkie motywy. Powiel zrobi z niego Twój własny zestaw.	Este modelo siempre está aquí. La demostración recorre todos los temas. Duplicar lo convierte en tu propio conjunto.
+ lub 	 o 
+Działają w tle	Funcionan en segundo plano
+Gotowe. Zaloguj się ponownie do Windows	Listo. Vuelve a iniciar sesión en Windows
+Gra jest uruchomiona	Hay un juego en marcha
+Gram w grę	Estoy jugando
+Gry na tym komputerze	Juegos de este ordenador
+Gry z tego komputera Auxel zna sam: ze Steama, Epic Games, GOG, Ubisoft, Xbox i z listy gier Windows. Inne rozpoznaje po pełnym ekranie i pracy karty graficznej.	Auxel reconoce solo los juegos de este ordenador: de Steam, Epic Games, GOG, Ubisoft, Xbox y la lista de juegos de Windows. Los demás los reconoce por la pantalla completa y el uso de la gráfica.
+Klatki liczy dołączony program PresentMon firmy Intel. Czyta zdarzenia Windows i nie zmienia nic w grze. Niektóre gry z ochroną przed oszustwami mogą go zablokować, wtedy zobaczysz kreskę.	Los fotogramas los cuenta PresentMon, un programa de Intel incluido. Lee eventos de Windows y no cambia nada en el juego. Algunos juegos con protección antitrampas pueden bloquearlo; entonces verás un guion.
+Licznik FPS	Contador de FPS
+Nie udało się. Spróbuj ponownie	No ha funcionado. Inténtalo de nuevo
+Obie listy działają we wszystkich zestawach.	Las dos listas sirven para todos los conjuntos.
+Programy	Programas
+Programy z menu Start	Programas del menú Inicio
+Spoza listy	Fuera de la lista
+Szukaj albo wpisz nazwę programu	Busca o escribe el nombre del programa
+Szukam programów…	Buscando programas…
+Tylko gdy gra jest na wierzchu	Solo cuando el juego está en primer plano
+Uruchomione teraz	En marcha ahora
+Windows pozwala mierzyć klatki tylko wybranym kontom. Jeden przycisk doda Twoje, a Windows zapyta o zgodę. Zadziała po ponownym zalogowaniu do Windows.	Windows solo deja medir fotogramas a ciertas cuentas. Un botón añade la tuya y Windows pedirá permiso. Funcionará al volver a iniciar sesión.
+Wskaż plik…	Elegir archivo…
+Wybierz programy	Elegir programas
+Wybierz…	Elegir…
+Wybrane	Elegidos
+Wybrane programy	Programas elegidos
+Wystarczy dowolny z zaznaczonych	Basta con uno de los marcados
+Włącz licznik FPS	Activar el contador de FPS
+Zawsze traktuj jako grę	Tratar siempre como juego
+Zaznaczone: 	Marcados: 
+działa	en marcha
+Gry	Juegos
+Najwolniejszy 1% klatek (1% low)	El 1 % de fotogramas más lento (1% low)
+FPS ze wszystkimi klatkami	FPS con todos los fotogramas
+FPS bez wygenerowanych klatek	FPS sin fotogramas generados
+Generowanie klatek (np. ×2)	Generación de fotogramas (p. ej. ×2)
+Gotowy. Dodaj do motywu odczyt z grupy Gry. Pomiar rusza sam, gdy grasz.	Listo. Añade al tema una lectura del grupo Juegos. La medición empieza sola cuando juegas.
+Przy generowaniu klatek (DLSS, FSR, XeSS, AFMF) osobny odczyt pokazuje FPS samej gry. Gdy gra nie zdradza, które klatki są prawdziwe, widać w nim kreskę.	Con generación de fotogramas (DLSS, FSR, XeSS, AFMF), otra lectura muestra los FPS del propio juego. Si el juego no revela qué fotogramas son reales, verás un guion.
+Powitanie i pożegnanie	Bienvenida y despedida
+Powitanie	Bienvenida
+Pożegnanie	Despedida
+Pokazuj przy starcie	Mostrar al iniciar
+Pokazuj przy zamykaniu	Mostrar al cerrar
+Powitanie przy starcie	Bienvenida al iniciar
+Pożegnanie przy zamykaniu	Despedida al cerrar
+Czas na ekranie	Tiempo en pantalla
+Odtwórz na ekranie	Reproducir en la pantalla
+Wygląd, napisy i czas zmienisz w głównym oknie, w folderze Start i koniec.	El aspecto, los textos y la duración se cambian en la ventana principal, en la carpeta Inicio y fin.
+WITAJ	HOLA
+NA RAZIE	HASTA LUEGO
+System aktywny	Sistema activo
+Łącze zamknięte	Enlace cerrado
+AUXEL	AUXEL
+Start i koniec	Inicio y fin
+start i koniec	inicio y fin
+start	inicio
+koniec	fin
+Mój ekran	Mi pantalla
+Powitanie lub pożegnanie	Bienvenida o despedida
+Na wzór powitania	A partir de la bienvenida
+Na wzór pożegnania	A partir de la despedida
+Skopiuj do Start i koniec	Copiar a Inicio y fin
+Na start i na koniec działa po jednym motywie. Włączenie tego zastępuje poprzedni.	Hay un tema para el inicio y otro para el fin. Al activar este se sustituye el anterior.
+Przy wyłączaniu komputera Windows daje programom tylko kilka sekund, więc pożegnanie może trwać krócej.	Al apagar el ordenador, Windows da a los programas solo unos segundos, así que la despedida puede durar menos.
+Obraz w tle przesyła się do 3 s, dlatego lepiej sprawdza się jednolite tło.	Una imagen de fondo tarda hasta 3 s en enviarse, por eso conviene un fondo liso.
+INICJACJA POŁĄCZENIA	INICIANDO
+NEURONOWEGO...	ENLACE NEURONAL...
+WYPINANIE	DESCONECTANDO
+Z SIECI...	DE LA RED...
+Synchronizacja	Sincronizando
+Zrywanie połączenia	Cerrando el enlace
+Ekran nie odpowiada.	La pantalla no responde.
+Program ekranu: fabryczny.	Firmware de la pantalla: de fábrica.
+Program ekranu: Auxel 	Firmware de la pantalla: Auxel 
+, nie rozpoznał wyświetlacza.	, no reconoce el panel.
+Ekran ma program Auxel, ale nie rozpoznał wyświetlacza. Otwórz Ustawienia i wybierz „Rozpoznaj wyświetlacz”.	La pantalla tiene el firmware de Auxel, pero no reconoce el panel. Abre Ajustes y elige «Reconocer panel».
+Rozpoznaję wyświetlacz, próba 	Reconociendo el panel, intento 
+Ekran czeka na nowy program. Aby wrócić, odłącz go i podłącz.	La pantalla espera un firmware nuevo. Para volver, desconéctala y conéctala.
+Rozpoznaj wyświetlacz	Reconocer panel
+Ekran zniknie z systemu i będzie czekał na nowy program. Aby wrócić do obecnego, odłącz go i podłącz.\n\nPrzejść w tryb wgrywania?	La pantalla desaparecerá del sistema y esperará un firmware nuevo. Para volver al actual, desconéctala y conéctala.\n\n¿Pasar al modo de instalación?
+Odwrócone kolory	Colores invertidos
+Zamiana czerwonego z niebieskim	Intercambiar rojo y azul
+Odbicie lustrzane	Imagen en espejo
+Barwy: zestaw 	Juego de colores 
+Własny program ekranu	Firmware propio de la pantalla
+Ekran nie jest połączony	La pantalla no está conectada
+To nieobowiązkowe. Auxel w pełni obsługuje fabryczny program. Nasz przyjmuje skompresowany obraz, więc zmiana motywu trwa ułamek sekundy zamiast około dwóch sekund.	Es opcional. Auxel es totalmente compatible con el firmware de fábrica. El nuestro acepta imágenes comprimidas, así que cambiar de tema tarda una fracción de segundo en vez de unos dos segundos.
+Robisz to na własne ryzyko	Lo haces por tu cuenta y riesgo
+Fabryczny program znika na zawsze. Nie da się go wcześniej skopiować z układu, a my nie mamy pliku, z którego można by go przywrócić.	El firmware de fábrica desaparece para siempre. No se puede copiar antes del chip y no tenemos un archivo para restaurarlo.
+Zły układ, inna płytka albo przerwane wgrywanie mogą zostawić ekran niedziałający. Możesz też stracić gwarancję, a program producenta może przestać działać z ekranem. Autorzy Auxela nie odpowiadają za uszkodzenia.	Un chip equivocado, otra placa o una instalación interrumpida pueden dejar la pantalla inservible. También puedes perder la garantía, y el programa del fabricante puede dejar de funcionar con ella. Los autores de Auxel no se responsabilizan de los daños.
+Czy Twój ekran pasuje	¿Es compatible tu pantalla?
+Ekran przedstawia się jako 	La pantalla se identifica como 
+, tak samo jak ten, na którym to sprawdziliśmy. 	, igual que la que usamos para comprobarlo. 
+, inaczej niż ten, na którym to sprawdziliśmy. 	, distinta de la que usamos para comprobarlo. 
+To za mało, żeby mieć pewność, bo pod tą samą nazwą sprzedawane są różne płytki. Otwórz obudowę i porównaj z naszym zdjęciem:	Eso no basta para estar seguro, porque con el mismo nombre se venden placas distintas. Abre la carcasa y compara con nuestra foto:
+• napis na największym układzie U1 to CH552T,\n• na płytce jest napis Turing Smart Screen i dwa gniazda USB-C,\n• rozkład elementów jest taki sam.	• el chip más grande, U1, lleva escrito CH552T,\n• en la placa pone Turing Smart Screen y hay dos conectores USB-C,\n• los componentes están colocados igual.
+Inny układ, na przykład CH552G, CH551, CH554 albo inna firma: nie wgrywaj. Sprawdziliśmy to na jednej płytce, z wyświetlaczem ILI9488. Wyślij nam ostre zdjęcia płytki z przodu i z tyłu i poczekaj na odpowiedź.	Si el chip es otro, por ejemplo CH552G, CH551, CH554 o de otra marca, no lo instales. Lo hemos comprobado en una sola placa, con panel ILI9488. Envíanos fotos nítidas de la placa por delante y por detrás y espera la respuesta.
+Możesz wgrać nowszy program, numer 	Puedes instalar un firmware más nuevo, número 
+To najnowsza wersja. Nic nie musisz robić.	Es la última versión. No tienes que hacer nada.
+Jak wgrać	Cómo instalarlo
+W WCHISPStudio wybierz CH55x, CH552, USB. Jako Object File1 wskaż zapisany plik i zostaw Download Cfg Pin na P3.6. Zaznacz Automatic Download When Device Connect.	En WCHISPStudio elige CH55x, CH552, USB. En Object File1 indica el archivo guardado y deja Download Cfg Pin en P3.6. Marca Automatic Download When Device Connect.
+Zapisz plik programu.	Guarda el archivo del firmware.
+Kliknij niżej „Przejdź w tryb wgrywania” i poczekaj na Succeed.	Pulsa abajo «Pasar al modo de instalación» y espera a que ponga Succeed.
+Odznacz automatyczne wgrywanie, odłącz ekran i podłącz go ponownie.	Desmarca la instalación automática, desconecta la pantalla y vuelve a conectarla.
+Przeczytaj całą instrukcję ze zdjęciem płytki. Za pierwszym razem trzeba otworzyć obudowę i na sekundę dotknąć przewodem dwóch miejsc.	Lee las instrucciones completas con la foto de la placa. La primera vez hay que abrir la carcasa y tocar dos puntos con un cable durante un segundo.
+Odłącz ekran, złóż go, podłącz i uruchom Auxel. Sam rozpozna program i wyświetlacz. Nie odinstalowuj WCHISPStudio, bo Auxel użyje jego sterownika przy aktualizacjach.	Desconecta la pantalla, móntala, conéctala e inicia Auxel. Reconocerá solo el firmware y el panel. No desinstales WCHISPStudio, porque Auxel usará su controlador en las actualizaciones.
+Instrukcja ze zdjęciem	Instrucciones con foto
+Pobierz WCHISPStudio	Descargar WCHISPStudio
+Zapisz plik programu…	Guardar el firmware…
+Sprawdziłem płytkę i robię to na własne ryzyko	He comprobado la placa y lo hago por mi cuenta y riesgo
+Przejdź w tryb wgrywania	Pasar al modo de instalación
+Zamknij	Cerrar
+Nie udało się zapisać pliku: 	No se pudo guardar el archivo: 
+Własny program ekranu…	Firmware propio de la pantalla…
+Sprawdź program	Comprobar firmware
+Wgraj program numer 	Instalar firmware número 
+Gdyby to nie zadziałało	Si no funciona
+Auxel skasuje program w ekranie i wgra nowy. Zajmie to kilka sekund. Nie odłączaj wtedy ekranu.\n\nRobisz to na własne ryzyko. Zaczynamy?	Auxel borrará el firmware de la pantalla e instalará el nuevo. Tardará unos segundos. No desconectes la pantalla mientras tanto.\n\nLo haces por tu cuenta y riesgo. ¿Empezamos?
+Ekran nie jest połączony.	La pantalla no está conectada.
+Wgrywam nowy program ekranu…	Instalando el firmware nuevo…
+Ekran jest zajęty i nie przyjął polecenia.	La pantalla está ocupada y no ha aceptado la orden.
+Sprawdzam plik	Comprobando el archivo
+Przełączam ekran w tryb wgrywania	Pasando la pantalla al modo de instalación
+Łączę się z układem	Conectando con el chip
+Sprawdzam, czy to właściwy układ	Comprobando que es el chip correcto
+Kasuję stary program	Borrando el firmware antiguo
+Zapisuję nowy program	Escribiendo el firmware nuevo
+Porównuję zapis z plikiem	Comparando con el archivo
+Uruchamiam ekran	Iniciando la pantalla
+Czekam, aż zgłosi się nowy program	Esperando a que responda el firmware nuevo
+Wgrywanie programu ekranu	Instalación del firmware
+Spróbuj ponownie	Reintentar
+Skopiowano	Copiado
+Otwórz raport	Abrir informe
+Nie odłączaj ekranu i nie usypiaj komputera.	No desconectes la pantalla ni suspendas el ordenador.
+Ekran nie zgłosił się po wgraniu.	La pantalla no ha respondido tras la instalación.
+Ekran zgłasza inny numer programu: 	La pantalla indica otro número de firmware: 
+Program odpowiada, ale obraz się nie pojawił: 	El firmware responde, pero no aparece la imagen: 
+Nowy program jest zapisany i sprawdzony. Odłącz ekran na kilka sekund i podłącz go ponownie.	El firmware nuevo está escrito y comprobado. Desconecta la pantalla unos segundos y vuelve a conectarla.
+Stary program jest już skasowany, a nowy nie zapisał się do końca. Nie odłączaj ekranu i kliknij „Spróbuj ponownie”. Jeśli to nie pomoże, użyj WCHISPStudio.	El firmware antiguo ya está borrado y el nuevo no se ha escrito del todo. No desconectes la pantalla y pulsa «Reintentar». Si no sirve, usa WCHISPStudio.
+Niczego nie skasowano, stary program nadal jest w ekranie. Odłącz ekran i podłącz go ponownie.	No se ha borrado nada, el firmware antiguo sigue en la pantalla. Desconéctala y vuelve a conectarla.
+Gotowe. W ekranie działa program numer 	Listo. La pantalla usa el firmware número 
+Rozmowa z układem się nie udała: 	Ha fallado la comunicación con el chip: 
+To nie jest CH552, tylko układ 	No es un CH552, sino el chip 
+Nieznana wersja trybu wgrywania: 	Versión desconocida del modo de instalación: 
+Ekran jest w trybie wgrywania, ale używa innego sterownika: 	La pantalla está en modo de instalación, pero usa otro controlador: 
+Ekran nie zgłosił się w trybie wgrywania.	La pantalla no ha respondido en modo de instalación.
+Przywróć pewną wersję, numer 	Volver a la versión probada, número 
+Auxel skasuje program w ekranie i wgra wersję 	Auxel borrará el firmware de la pantalla e instalará la versión 
+. Zajmie to kilka sekund. Nie odłączaj wtedy ekranu. Jeśli nowa wersja zawiedzie, Auxel sam przywróci starszą, sprawdzoną.\n\nRobisz to na własne ryzyko. Zaczynamy?	. Tardará unos segundos. No desconectes la pantalla mientras tanto. Si la versión nueva falla, Auxel restaurará por sí solo la anterior, ya probada.\n\nLo haces por tu cuenta y riesgo. ¿Empezamos?
+Ekran czeka na program. Otwórz Ustawienia, żeby dokończyć wgrywanie.	La pantalla espera el firmware. Abre Ajustes para terminar la instalación.
+Niczego nie skasowano. Odłącz ekran i podłącz go ponownie.	No se ha borrado nada. Desconecta la pantalla y vuelve a conectarla.
+Nowy program zawiódł, więc Auxel przywrócił sprawdzoną wersję 	El firmware nuevo ha fallado y Auxel ha restaurado la versión probada 
+. Ekran działa.	. La pantalla funciona.
+Powód: 	Motivo: 
+Program jest zapisany i sprawdzony, ale ekran nie odpowiada. Odłącz go na kilka sekund, podłącz i spróbuj ponownie.	El firmware está escrito y comprobado, pero la pantalla no responde. Desconéctala unos segundos, conéctala e inténtalo de nuevo.
+W ekranie nie ma teraz działającego programu. Nie odłączaj go i kliknij „Spróbuj ponownie”. Jeśli to nie pomoże, użyj WCHISPStudio.	La pantalla no tiene ahora un firmware que funcione. No la desconectes y pulsa «Reintentar». Si no sirve, usa WCHISPStudio.
+Nowy program zawiódł. Przywracam sprawdzoną wersję. Nie odłączaj ekranu.	El firmware nuevo ha fallado. Restaurando la versión probada. No desconectes la pantalla.
+Nowy program nie odpowiada. Ekran powinien sam przejść w tryb wgrywania, to potrwa do minuty. Nie odłączaj go.	El firmware nuevo no responde. La pantalla debería pasar sola al modo de instalación; tardará hasta un minuto. No la desconectes.
+Przerwano.	Cancelado.
+Teraz wprowadź ekran w tryb wgrywania, tak jak w instrukcji: przytrzymaj przewód i podłącz kabel do komputera. Auxel czeka 5 minut i sam zrobi resztę.	Pon ahora la pantalla en modo de instalación como dicen las instrucciones: mantén el cable en contacto y conecta el USB al ordenador. Auxel espera 5 minutos y hará el resto.
+Odłącz oba kable, wepnij taśmę wyświetlacza i podłącz ekran. Auxel sam rozpozna wyświetlacz, to potrwa do dwóch minut.	Desconecta los dos cables, enchufa la cinta del panel y conecta la pantalla. Auxel reconocerá el panel solo; tardará hasta dos minutos.
+Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zacznie czekać.	Marca abajo tu conformidad y pulsa «Instalar en la pantalla». Auxel empezará a esperar.
+Wprowadź ekran w tryb wgrywania według instrukcji. Resztę Auxel zrobi sam.	Pon la pantalla en modo de instalación según las instrucciones. Auxel hará el resto.
+Odłącz ekran, złóż go i podłącz. Auxel sam rozpozna wyświetlacz.	Desconecta la pantalla, móntala y conéctala. Auxel reconocerá el panel solo.
+Wgraj do ekranu	Instalar en la pantalla
+Ekran czeka na program	La pantalla espera el firmware
+. Obudowy nie trzeba otwierać. Zajmie to kilka sekund.	. No hace falta abrir la carcasa. Tardará unos segundos.
+Podstawowe	Básico
+Zaawansowane	Avanzado
+Temperatura i FPS	Temperatura y FPS
+Program ekranu	Firmware de la pantalla
+Diagnostyka	Diagnóstico
+O aplikacji	Acerca de
+Połączony	Conectada
+jeszcze nieznany	aún desconocido
+fabryczny	de fábrica
+Ekran czeka na wgranie programu.	La pantalla espera que instales el firmware.
+Dokończ wgrywanie…	Terminar la instalación…
+Program w ekranie działa, ale nie rozpoznał wyświetlacza.	El firmware de la pantalla funciona, pero no reconoce el panel.
+Jest nowsza wersja programu ekranu. Obudowy nie trzeba otwierać.	Hay un firmware más nuevo. No hace falta abrir la carcasa.
+Zobacz, co zrobić…	Ver qué hacer…
+Gdy obraz jest przesunięty albo pocięty	Si la imagen sale desplazada o cortada
+Zamaluj ekran przed zmianą motywu	Pintar la pantalla antes de cambiar de tema
+Teraz: 	Ahora: 
+Niektóre gry z ochroną przed oszustwami blokują pomiar. Wtedy zobaczysz kreskę.	Algunos juegos con protección antitrampas bloquean la medición. Entonces verás un guion.
+Klatki liczy dołączony program PresentMon firmy Intel. Czyta zdarzenia Windows i nie zmienia nic w grze.	Los fotogramas los cuenta PresentMon, un programa de Intel incluido. Lee eventos de Windows y no cambia nada en el juego.
+Motywy, odczyty i powiadomienia na małym ekranie USB.	Temas, lecturas y notificaciones en una pequeña pantalla USB.
+Projekt	Proyecto
+Auxel jest darmowy i ma otwarty kod (GPL-3.0).	Auxel es gratuito y de código abierto (GPL-3.0).
+Strona projektu	Página del proyecto
+Zgłoś problem	Informar de un problema
+Licencje	Licencias
+W ekranie działa	La pantalla usa
+, jest nowszy: 	, hay uno más nuevo: 
+Fabryczny program możesz zastąpić naszym. Jest dużo szybszy, ale zmiana jest nieodwracalna i robisz ją na własne ryzyko. Najpierw przeczytaj opis.	Puedes sustituir el firmware de fábrica por el nuestro. Es mucho más rápido, pero el cambio es irreversible y corre por tu cuenta y riesgo. Lee antes la descripción.
+Kolory i obraz	Colores e imagen
+Zmień tylko wtedy, gdy obraz ma złe barwy albo jest odbity. Ekran zapamięta wybór.	Cámbialo solo si los colores son incorrectos o la imagen sale en espejo. La pantalla recordará la elección.
+Zestaw barw	Juego de colores
+Zmierz łącze	Medir la conexión
+Dziennik	Registro
+Otwórz dziennik	Abrir registro
+Folder z plikami	Carpeta de archivos
+Raport zawiera powyższe dane i koniec dziennika. Nic nie jest nigdzie wysyłane, możesz go wkleić do zgłoszenia.	El informe contiene los datos de arriba y el final del registro. No se envía a ningún sitio; puedes pegarlo en tu aviso.
+Stan	Estado
+start: 	iniciada por: 
+Gniazdo USB	Puerto USB
+Szybkość łącza	Velocidad de la conexión
+około 	unos 
+Ostatnia zmiana motywu	Último cambio de tema
+Połączony od	Conectada desde hace
+Połączeń w tej sesji	Conexiones en esta sesión
+Wysłano	Enviado
+Auxel działa od	Auxel funciona desde hace
+Pamięć	Memoria
+polecenie	orden
+zasilanie	alimentación
+strażnik	vigilante
+nóżka RST	pin RST
+Jasność	Brillo
+Wskaźnik	Indicador
+Widmo dźwięku	Espectro de sonido
+Zapisz zestaw do pliku…	Guardar conjunto en un archivo…
+Ten plik nie jest zestawem Auxela.	Este archivo no es un conjunto de Auxel.
+Gotowy zestaw: 	Conjunto listo: 
+Wczytaj zestaw z pliku…	Cargar conjunto de un archivo…
+Wklej	Pegar
+Kopiuj	Copiar
+Wytnij	Cortar
+Kopiuj wygląd	Copiar aspecto
+Wklej wygląd	Pegar aspecto
+Zablokuj położenie	Bloquear posición
+Bez wejścia	Sin entrada
+Pojawianie	Aparecer
+Wjazd z lewej	Entrar por la izquierda
+Wjazd z prawej	Entrar por la derecha
+Wjazd z dołu	Entrar por abajo
+Wjazd z góry	Entrar por arriba
+Powiększenie	Ampliar
+Odsłanianie	Revelar
+Wskaźnik: 	Indicador: 
+Tło z kolorów okładki	Fondo con colores de la portada
+Wejście motywu	Entrada del tema
+Czas ruchu	Duración
+Odstęp między elementami	Intervalo entre elementos
+Kolejność	Orden
+Warstwami	Por capas
+Z góry na dół	De arriba abajo
+Od lewej do prawej	De izquierda a derecha
+Pokaż wejście	Ver la entrada
+Zagra po każdej zmianie motywu. Pojedynczy element może mieć własne wejście.	Se verá tras cada cambio de tema. Cada elemento puede tener su propia entrada.
+Animacje są ograniczone w Ustawieniach, w zakładce Animacje.	Las animaciones están limitadas en Ajustes, en la pestaña Animaciones.
+Wyrównaj do siebie	Alinear entre sí
+Wyrównaj do ekranu	Alinear con la pantalla
+Góra	Arriba
+Dół	Abajo
+Równe odstępy	Espacios iguales
+W poziomie	En horizontal
+W pionie	En vertical
+Płynne dochodzenie do wartości	Cambio suave del valor
+Od razu	Al instante
+Przewijanie	Rodar
+Klapki	Paletas
+Przenikanie	Fundido
+Płynne liczenie	Conteo suave
+Zmiana cyfr	Cambio de cifras
+Czas zmiany	Duración del cambio
+Płytka pod każdą cyfrą	Placa bajo cada cifra
+Płytka	Placa
+Przy ostrzeżeniu	Al avisar
+Tylko kolor	Solo color
+Pulsuje	Late
+Miga	Parpadea
+Zmienia kolory na przemian	Alterna los colores
+Tempo	Ritmo
+Bez ruchu	Sin movimiento
+Płynący wzór	Patrón que fluye
+Biegnące światło	Luz que corre
+Błysk	Destello
+Oddychanie	Respiración
+Żywa pogoda	Tiempo animado
+Ruch	Movimiento
+Czas jednego cyklu	Duración del ciclo
+Długość światła	Longitud de la luz
+Szerokość błysku	Anchura del destello
+Siła	Intensidad
+W przeciwną stronę	Sentido contrario
+Kolor światła	Color de la luz
+Przesuwaj wykres płynnie	Desplazar el gráfico suavemente
+Zmienia cały wykres wiele razy na sekundę, więc na fabrycznym programie ekranu może szarpać.	Cambia todo el gráfico muchas veces por segundo, así que con el firmware de fábrica puede ir a tirones.
+Wejście elementu	Entrada del elemento
+Jak w motywie	Como en el tema
+Dodatkowe opóźnienie	Retraso adicional
+Gdy odczyt jest wysoki	Cuando la lectura es alta
+Gdy odczyt jest niski	Cuando la lectura es baja
+Gdy gra muzyka	Cuando suena música
+Gdy nic nie gra	Cuando no suena nada
+Podczas gry	Mientras juegas
+Poza grą	Fuera del juego
+Poniżej	Por debajo de
+Na podglądzie ukryty element jest przygaszony, na ekranie znika całkiem.	En la vista previa el elemento oculto se ve atenuado; en la pantalla desaparece.
+Jeden kolor	Un solo color
+Przejście w poziomie	Degradado horizontal
+Przejście na długości	Degradado a lo largo
+Zależnie od wartości	Según el valor
+Przejście w pionie	Degradado vertical
+Koniec	Fin
+Bez koloru środkowego	Sin color intermedio
+Data i godzina (rrrr-mm-dd gg:mm)	Fecha y hora (aaaa-mm-dd hh:mm)
+Pokazuj	Mostrar
+Dni i godziny	Días y horas
+Same dni	Solo días
+Godziny, minuty, sekundy	Horas, minutos, segundos
+Druga linia	Segunda línea
+Trzecia linia	Tercera línea
+Rodzaj wykresu	Tipo de gráfico
+Linia z wypełnieniem	Línea con relleno
+Sama linia	Solo línea
+Słupki	Barras
+Grubość linii	Grosor de línea
+Zakres	Rango
+Wygląd wskaźnika	Aspecto del indicador
+Łuk i wskazówka	Arco y aguja
+Podziałka i wskazówka	Escala y aguja
+Sam łuk	Solo arco
+Wygląd	Aspecto
+Słupki od środka	Barras desde el centro
+Fala	Onda
+Diody	Ledes
+Liczba pasm	Número de bandas
+Czułość	Sensibilidad
+Opadające szczyty	Picos descendentes
+Szczyty	Picos
+Pokazuje dźwięk, który gra na głośnikach lub słuchawkach. Nic nie jest nagrywane.	Muestra el sonido que sale por los altavoces o auriculares. No se graba nada.
+Pisanie na maszynie	Máquina de escribir
+Odszyfrowywanie	Descifrado
+Czas na znak	Tiempo por carácter
+Powtarzaj co (0 = tylko nowy tekst)	Repetir cada (0 = solo texto nuevo)
+Siatka w perspektywie	Cuadrícula en perspectiva
+Wskazówka	Aguja
+Bez koloru z okładki	Sin color de la portada
+Główny kolor okładki	Color principal de la portada
+Drugi kolor okładki	Segundo color de la portada
+Ciemny kolor okładki	Color oscuro de la portada
+Rozpiętość łuku	Amplitud del arco
+Cień i obrys	Sombra y contorno
+Cień	Sombra
+Obrys	Contorno
+Kiedy widać	Cuándo se ve
+Zablokowany element zaznaczysz tylko z listy elementów motywu.	Un elemento bloqueado solo se selecciona en la lista de elementos del tema.
+Animacje	Animaciones
+Noc i bezczynność	Noche e inactividad
+Odczyty i jednostki	Lecturas y unidades
+Własne dane i historia	Datos propios e historial
+Skróty klawiszowe	Atajos de teclado
+Jasność nocą	Brillo nocturno
+Dotyczy wszystkich motywów. Konkretne animacje ustawiasz w edytorze, w części Ruch przy elemencie.	Vale para todos los temas. Cada animación se ajusta en el editor, en Movimiento.
+Wyłączone	Desactivadas
+Oszczędne	Moderadas
+Wszystkie	Todas
+Nic się nie rusza, wartości zmieniają się od razu.	Nada se mueve, los valores cambian al instante.
+Zostają płynne wartości, zmiana cyfr i ostrzeżenia. Ozdoby stoją.	Quedan los valores suaves, el cambio de cifras y los avisos. Los adornos no se mueven.
+Działa wszystko, co ustawisz w motywie.	Funciona todo lo que ajustes en el tema.
+Oszczędzaj procesor podczas gry	Ahorrar procesador al jugar
+Gdy grasz, ozdoby stoją, a ekran odświeża się najwyżej 6 razy na sekundę.	Mientras juegas, los adornos se detienen y la pantalla se actualiza como máximo 6 veces por segundo.
+Najwięcej klatek na sekundę	Máximo de FPS
+Więcej klatek to płynniejszy ruch i większe obciążenie procesora. Duże elementy i tak ogranicza szybkość kabla.	Más fotogramas dan un movimiento más fluido y más carga del procesador. A los elementos grandes los limita la velocidad del cable.
+Zmieniaj jasność o wybranych godzinach	Cambiar el brillo a ciertas horas
+Od godziny	Desde las
+Do godziny	Hasta las
+Gdy odejdziesz od komputera	Cuando te alejas del ordenador
+Po zablokowaniu Windows	Al bloquear Windows
+Po czasie bez ruchu	Tras un tiempo sin actividad
+nigdy	nunca
+Co wtedy zrobić	Qué hacer entonces
+zgaś	apagar
+Nie wygaszaj, gdy gra muzyka, film albo gra	No apagar si hay música, película o juego
+Ekran wraca najdalej sekundę po ruchu myszą albo odblokowaniu Windows.	La pantalla vuelve como mucho un segundo después de mover el ratón o desbloquear Windows.
+Kliknij pole i naciśnij klawisze, na przykład Ctrl + Alt + strzałka. Skróty działają w każdym programie. Esc czyści skrót.	Haz clic en el campo y pulsa las teclas, por ejemplo Ctrl + Alt + flecha. Los atajos funcionan en cualquier programa. Esc borra el atajo.
+brak	ninguno
+Ten skrót zajmuje już inny program. Wybierz inny.	Ese atajo ya lo usa otro programa. Elige otro.
+Naciśnij klawisze…	Pulsa las teclas…
+Własne odczyty	Lecturas propias
+Liczba albo tekst z pliku na dysku lub z adresu w sieci. W edytorze znajdziesz je w grupie Własne.	Un número o texto de un archivo o de una dirección de red. En el editor están en el grupo Propias.
+Własne	Propias
+Zmień	Cambiar
+Dodaj odczyt…	Añadir lectura…
+Historia odczytów	Historial de lecturas
+Zapisuj odczyty do pliku CSV	Guardar lecturas en un archivo CSV
+Wybrane odczyty: 	Lecturas elegidas: 
+Otwórz folder	Abrir carpeta
+Zapis co	Guardar cada
+Usuwaj starsze niż	Eliminar las anteriores a
+ dni	 días
+Jeden plik na dzień, otworzysz go w Excelu. Temperatury są zawsze w °C.	Un archivo por día, se abre en Excel. Las temperaturas están siempre en °C.
+Ping	Ping
+Adres do sprawdzania	Dirección que comprobar
+Kopia zapisana.	Copia guardada.
+Wczytać kopię? Zastąpi obecne ustawienia i motywy, a Auxel uruchomi się ponownie. Obecne pliki zostaną odłożone w folderze programu.	¿Cargar la copia? Sustituirá los ajustes y temas actuales, y Auxel se reiniciará. Los archivos actuales se guardarán en la carpeta del programa.
+Ten plik nie jest kopią Auxela.	Este archivo no es una copia de Auxel.
+Jednostki	Unidades
+Temperatura w °F	Temperatura en °F
+Wiatr w milach na godzinę	Viento en millas por hora
+Progi ostrzeżeń w edytorze podajesz zawsze w °C.	Los umbrales de aviso del editor se indican siempre en °C.
+Kopia zapasowa	Copia de seguridad
+Ustawienia, zestawy i wszystkie Twoje motywy w jednym pliku.	Ajustes, conjuntos y todos tus temas en un solo archivo.
+Zapisz kopię…	Guardar copia…
+Wczytaj kopię…	Cargar copia…
+Mój odczyt	Mi lectura
+Własny odczyt	Lectura propia
+Plik albo adres http	Archivo o dirección http
+Co wyjąć z treści (puste = pierwsza liczba)	Qué extraer (vacío = primer número)
+Dla JSON podaj ścieżkę, np. dane.lista[0].cena. Dla zwykłego tekstu wyrażenie między ukośnikami, np. /Kurs: ([0-9.]+)/	Para JSON indica la ruta, p. ej. dane.lista[0].cena. Para texto normal, una expresión entre barras, p. ej. /Kurs: ([0-9.]+)/
+Jednostka	Unidad
+Najwyższa wartość	Valor máximo
+Odczyt co (s)	Leer cada (s)
+To jest tekst, nie liczba	Es texto, no un número
+Pokazuj jedno miejsce po przecinku	Mostrar un decimal
+Sprawdź	Probar
+Nic nie pasuje do wzoru.	Nada coincide con el patrón.
+Nie ma tu liczby: 	Aquí no hay ningún número: 
+Odczytano: 	Leído: 
+Zapisz	Guardar
+Podaj nazwę i plik albo adres.	Indica un nombre y un archivo o dirección.
+Wentylatory	Ventiladores
+Wentylator karty	Ventilador de la gráfica
+Wentylator procesora	Ventilador del procesador
+Wentylator obudowy	Ventilador de la caja
+Baterie	Baterías
+Najsłabsza bateria Bluetooth	Batería Bluetooth más baja
+Nazwa tego urządzenia	Nombre de ese dispositivo
+Słuchawki	Auriculares
+Bateria laptopa	Batería del portátil
+Odliczanie do daty	Cuenta atrás hasta una fecha
+6 d 2 godz.	6 d 2 h
+Zmierzch	Crepúsculo
+Laguna	Laguna
+Zachód	Atardecer
+Grafit	Grafito
+Zielony	Verde
+Bursztynowy	Ámbar
+Niebieski	Azul
+Biały	Blanco
+Pomarańczowy	Naranja
+Fioletowy	Morado
+Miętowy	Menta
+Szkło	Cristal
+Szkło: gra	Cristal: juego
+Szkło: muzyka	Cristal: música
+Szkło: pogoda	Cristal: tiempo
+Szkło: wiadomości	Cristal: mensajes
+Szkło: noc	Cristal: noche
+Terminal	Terminal
+Terminal: gra	Terminal: juego
+Terminal: muzyka	Terminal: música
+Terminal: pogoda	Terminal: tiempo
+Terminal: wiadomości	Terminal: mensajes
+Terminal: noc	Terminal: noche
+Synthwave	Synthwave
+Synthwave: gra	Synthwave: juego
+Synthwave: muzyka	Synthwave: música
+Synthwave: pogoda	Synthwave: tiempo
+Synthwave: wiadomości	Synthwave: mensajes
+Synthwave: noc	Synthwave: noche
+Moc	Potencia
+Zegary	Relojes
+Zegary: gra	Relojes: juego
+Zegary: muzyka	Relojes: música
+Zegary: pogoda	Relojes: tiempo
+Zegary: wiadomości	Relojes: mensajes
+Zegary: noc	Relojes: noche
+Szkło: wzór	Cristal: modelo
+Terminal: wzór	Terminal: modelo
+Synthwave: wzór	Synthwave: modelo
+Zegary: wzór	Relojes: modelo
+Następny motyw	Tema siguiente
+Poprzedni motyw	Tema anterior
+Zgaś lub zapal ekran	Apagar o encender la pantalla
+Włącz lub wyłącz przełączanie zestawu	Activar o desactivar el cambio del conjunto
+Zestaw Auxela|*.auxelset	Conjunto de Auxel|*.auxelset
+Kopia Auxela|*.zip	Copia de Auxel|*.zip
+Płynąca siatka w tle	Cuadrícula de fondo en movimiento
+Tak samo w całym zestawie	Igual en todo el conjunto
+Siatka zajmuje dużo łącza. Bez jej ruchu widmo dźwięku jest płynniejsze.	La cuadrícula ocupa gran parte de la conexión. Sin su movimiento, el espectro va más fluido.
+Inny kolor…	Otro color…
+Własny	Propio
+Linia	Línea
+Koło	Círculo
+Kształt	Forma
+Zaznaczono: 	Seleccionados: 
+Klocek	Bloque
+Zmiany dotyczą wszystkich naraz	Los cambios afectan a todos a la vez
+Elementów: 	Elementos: 
+Cały motyw	Tema completo
+Odczyty	Lecturas
+Układ	Disposición
+Elementy	Elementos
+Motyw pamięta osobno oba układy, więc zmiany w jednym nie psują drugiego.	El tema recuerda las dos disposiciones por separado, así que cambiar una no afecta a la otra.
+Ułóż ten układ od nowa	Rehacer esta disposición
+Obraz w tle	Imagen de fondo
+Paleta motywu	Paleta del tema
+Zmiana koloru tutaj przemaluje wszystko, co go używa.	Cambiar un color aquí repinta todo lo que lo usa.
+Przejście koloru w tle	Degradado de fondo
+Gotowe palety	Paletas listas
+Usuń paletę	Eliminar paleta
+Zapisz obecną paletę…	Guardar la paleta actual…
+Nazwa palety	Nombre de la paleta
+Własną paletę usuniesz prawym przyciskiem myszy.	Una paleta propia se elimina con el botón derecho.
+Elementy motywu	Elementos del tema
+Kliknij nazwę, żeby zaznaczyć. Oko ukrywa element na ekranie, kłódka chroni przed przesunięciem. Wyżej na liście znaczy bliżej wierzchu.	Haz clic en el nombre para seleccionar. El ojo oculta el elemento en la pantalla, el candado evita moverlo. Más arriba en la lista es más al frente.
+Motyw jest pusty. Dodaj element albo gotowy klocek przyciskami pod podglądem.	El tema está vacío. Añade un elemento o un bloque listo con los botones bajo la vista previa.
+Tekst	Texto
+Dodatkowe linie	Líneas adicionales
+Pokazuje ostatnie	Muestra los últimos
+Dźwięk	Sonido
+Ostrzeżenie	Aviso
+Dodatkowo	Además
+Kształt niczego nie odczytuje. Wygląd ustawisz w zakładce Wygląd.	Una forma no lee ningún dato. Su aspecto se ajusta en la pestaña Aspecto.
+Ten element sam wie, co pokazać. Wygląd ustawisz w zakładce Wygląd.	Este elemento ya sabe qué mostrar. Su aspecto se ajusta en la pestaña Aspecto.
+Kolor linii	Color de línea
+Rodzaj	Tipo
+Wygląd widma	Aspecto del espectro
+Pismo	Letra
+Podział na części (0 = ciągły)	División en partes (0 = continuo)
+Kółko z liczbą	Círculo con número
+Kolor z okładki utworu	Color de la portada
+Nie	No
+Płytki pod cyframi	Placas bajo las cifras
+Kolor cienia	Color de la sombra
+Kolor obrysu	Color del contorno
+Przezroczystość	Transparencia
+Rogi	Esquinas
+Proste	Rectas
+Okrągłe	Redondas
+Ścięte	Cortadas
+Przejście kolorów	Degradado
+Kolor w środku	Color intermedio
+Zmiana wartości	Cambio de valor
+Efekt napisu	Efecto de texto
+Ciągły ruch	Movimiento continuo
+Poniżej wartości	Por debajo de
+Ukryj na ekranie	Ocultar en la pantalla
+Element	Elemento
+Nazwa na liście	Nombre en la lista
+Cały klocek	Bloque completo
+Wyjmij z klocka	Sacar del bloque
+Warstwa	Capa
+Wyżej	Subir
+Niżej	Bajar
+Kolory użyte w zaznaczeniu. Zmiana obejmie wszystkie miejsca, w których dany kolor występuje.	Colores usados en la selección. El cambio afecta a todos los sitios donde aparece ese color.
+tło	fondo
+Różne	Varios
+Mniejsze napisy	Texto más pequeño
+Większe napisy	Texto más grande
+Krycie elementów	Opacidad de los elementos
+W zaznaczeniu nie ma żadnych odczytów.	En la selección no hay lecturas.
+Podzespół	Componente
+Zmienia wszystkie odczyty i podpis naraz.	Cambia a la vez todas las lecturas y el rótulo.
+Wejście elementów	Entrada de los elementos
+Rozdziel na elementy	Separar en elementos
+Połącz w klocek	Unir en un bloque
+Zapisz jako klocek…	Guardar como bloque…
+Dwuklik na podglądzie wybiera jeden element z klocka.	Un doble clic en la vista previa elige un elemento del bloque.
+Klocek przesuwa się i skaluje w całości. Zapisany dodasz potem do każdego motywu.	El bloque se mueve y escala entero. Si lo guardas, podrás añadirlo a cualquier tema.
+Nazwa klocka	Nombre del bloque
+Mój klocek	Mi bloque
+Zapisano. Klocek znajdziesz w Gotowych klockach, w dziale Moje klocki.	Guardado. Encontrarás el bloque en Bloques listos, en Mis bloques.
+Gotowe klocki	Bloques listos
+Gotowe klocki…	Bloques listos…
+Wczytaj z pliku…	Cargar de un archivo…
+Ten plik nie jest klockiem Auxela.	Este archivo no es un bloque de Auxel.
+Zaznacz elementy w edytorze i wybierz „Zapisz jako klocek”. Prawy przycisk na klocku: zapis do pliku i usuwanie.	Selecciona elementos en el editor y elige «Guardar como bloque». Clic derecho en un bloque: guardar en archivo o eliminar.
+Tło trafia pod Twoje elementy i jest zablokowane. Odblokujesz je na liście elementów motywu.	El fondo queda debajo de tus elementos y bloqueado. Puedes desbloquearlo en la lista de elementos del tema.
+Kliknij klocek, żeby dodać go do motywu. Przejmie jego kolory, a każdą część zmienisz osobno.	Haz clic en un bloque para añadirlo al tema. Tomará sus colores y podrás cambiar cada parte por separado.
+Dodaj do motywu	Añadir al tema
+Zapisz do pliku…	Guardar en un archivo…
+Usuń klocek	Eliminar bloque
+Usunąć klocek? Motywy, w których już jest, zostaną bez zmian.	¿Eliminar el bloque? Los temas que ya lo tienen no cambiarán.
+Kreator motywu	Asistente de temas
+Kreator motywu…	Asistente de temas…
+Wybierz styl	Elige un estilo
+Co ma pokazywać	Qué debe mostrar
+Utwórz motyw	Crear tema
+Wybierz przynajmniej jedną rzecz albo zacznij od samego tła.	Elige al menos una cosa o empieza solo con el fondo.
+To dużo jak na taki mały ekran. Najczytelniej jest z 3–6 rzeczami.	Es mucho para una pantalla tan pequeña. Lo más legible es de 3 a 6 cosas.
+To tylko punkt wyjścia. Potem przesuniesz i zmienisz wszystko w edytorze.	Es solo un punto de partida. Después podrás mover y cambiar todo en el editor.
+Liczba	Número
+Czas i pogoda	Hora y tiempo
+Zegar cyfrowy	Reloj digital
+Zegar ze wskazówkami	Reloj de agujas
+Data	Fecha
+Odliczanie	Cuenta atrás
+Temperatura na dworze	Temperatura exterior
+Tekst i obraz	Texto e imagen
+Drugi	Segundo
+Trzeci	Tercero
+Opis	Rótulo
+Tło na dole	Fondo inferior
+Płyta	Tarjeta
+Podzespoły	Componentes
+Tła i ozdoby	Fondos y adornos
+Moje klocki	Mis bloques
+Prosty	Sencillo
+Zegar z datą	Reloj con fecha
+Zegar klapkowy	Reloj de paletas
+Pogoda teraz	Tiempo ahora
+Prognoza na 3 dni	Pronóstico de 3 días
+Duży odczyt karty	Lectura grande de la gráfica
+Pierścień z temperaturą	Anillo con temperatura
+Pobieranie i wysyłanie	Descarga y subida
+Lista odczytów	Lista de lecturas
+Wykres z podpisem	Gráfico con rótulo
+Dwie linie na wykresie	Gráfico de dos líneas
+Łuk z temperaturą	Arco con temperatura
+Pasek odczytów	Franja de lecturas
+Trzy aplikacje	Tres aplicaciones
+Zachód słońca i siatka	Atardecer y cuadrícula
+Płynąca siatka	Cuadrícula en movimiento
+Ramka i linie kineskopu	Marco y líneas de tubo
+Kolorowe światła	Luces de colores
+Szklana karta	Tarjeta de cristal
+Neon	Neón
+Klocek Auxela|*.auxelpart	Bloque de Auxel|*.auxelpart
+Obróć tak cały zestaw	Girar así todo el conjunto
+Dzień dobry	Buenos días
+Dobry wieczór	Buenas noches
+wszystkie pozostałe motywy	todos los demás temas
+motywy bez własnego stylu	temas sin estilo propio
+Bez pożegnania	Sin despedida
+Bez powitania	Sin bienvenida
+Pokazuj na start	Mostrar al inicio
+Pokazuj na koniec	Mostrar al final
+Koniec zestawu	Fin del conjunto
+Start zestawu	Inicio del conjunto
+Domyślnie	Predeterminado
+Wszystkie, które nie mają własnego	Todos los que no tienen el suyo
+Zestawy	Conjuntos
+Gdzie się pokazuje	Dónde se muestra
+Na koniec	Al final
+Na start	Al inicio
+Nigdzie, wybierz…	En ningún sitio, elige…
+Miejsc: 	Lugares: 
+Pożegnania są teraz wyłączone w Ustawieniach.	Las despedidas están desactivadas en Ajustes.
+Powitania są teraz wyłączone w Ustawieniach.	Las bienvenidas están desactivadas en Ajustes.
+Co pokazać przy uruchomieniu i zamykaniu Auxela, gdy na ekranie jest ten motyw.	Qué mostrar al iniciar y cerrar Auxel cuando este tema está en la pantalla.
+Dopasowane do stylu motywu	Adaptado al estilo del tema
+To ustawienie wspólne. Motyw lub zestaw może mieć własne: w głównym oknie, w zakładce Motyw, w dziale Start i koniec.	Este ajuste es común. Un tema o conjunto puede tener el suyo: en la ventana principal, pestaña Tema, sección Inicio y fin.
+Start i koniec tego zestawu	Inicio y fin de este conjunto
+PRZEGRZANIE	SOBRECALENTADO
+Kontrolka przegrzania	Testigo de sobrecalentamiento
+Powitanie zależne od pory dnia	Saludo según la hora
+Postęp powitania	Progreso de la bienvenida
+Czas, który został	Tiempo restante
+Do zobaczenia	Hasta pronto
+Szkło: start	Cristal: inicio
+Szkło: koniec	Cristal: fin
+Terminal: start	Terminal: inicio
+Terminal: koniec	Terminal: fin
+Synthwave: start	Synthwave: inicio
+Synthwave: koniec	Synthwave: fin
+Zegary: start	Relojes: inicio
+Zegary: koniec	Relojes: fin
+Odczuwalna	Sensación
+Słuchaj	Escuchar
+Programu, który gra muzykę	El programa que reproduce música
+Całego komputera	Todo el ordenador
+Nie udało się wydzielić dźwięku tego programu, więc widmo słucha całego komputera. Spróbuj wskazać program z listy.	No se pudo separar el sonido de ese programa, así que el espectro escucha todo el ordenador. Prueba a elegir el programa en la lista.
+Teraz słucham: 	Escuchando ahora: 
+W przeglądarce słychać wszystkie karty naraz, bo Windows nie rozdziela kart. Nic nie jest nagrywane.	En el navegador se oyen todas las pestañas a la vez, porque Windows no las separa. No se graba nada.
+Program	Programa
+program go nie podaje	el programa no lo indica
+jest	disponible
+program jej nie podaje	el programa no la indica
+Gdy gra kilka programów naraz	Cuando suenan varios programas a la vez
+Pokazuj ten, który ruszył ostatnio	Mostrar el último que empezó
+Pierwszeństwo: 	Prioridad: 
+Z których programów brać muzykę	De qué programas tomar la música
+Włącz muzykę w dowolnym programie, a pojawi się tutaj.	Pon música en cualquier programa y aparecerá aquí.
+Lista sama się uzupełnia, gdy muzykę włączy nowy program. Przeglądarka liczy się jako jeden program, niezależnie od strony.	La lista se completa sola cuando un programa nuevo reproduce música. El navegador cuenta como un solo programa, sea cual sea la página.
+Dodatkowe dane	Datos adicionales
+Opóźnienie internetu (ping)	Retardo de Internet (ping)
+Ile milisekund zajmuje odpowiedź z internetu. Im mniej, tym lepiej, zwłaszcza w grach. Na ekran dodasz to w edytorze: odczyt Ping w grupie Dysk i sieć.	Cuántos milisegundos tarda la respuesta de Internet. Cuantos menos, mejor, sobre todo en juegos. Se añade en el editor: lectura Ping del grupo Disco y red.
+brak odpowiedzi	sin respuesta
+Kogo pytać	A quién preguntar
+1.1.1.1 to szybki, publiczny serwer, dobry na początek. Możesz wpisać adres serwera swojej gry.	1.1.1.1 es un servidor público y rápido, bueno para empezar. Puedes poner la dirección del servidor de tu juego.
+Zapisywanie odczytów do pliku	Guardar lecturas en un archivo
+Auxel notuje np. temperatury i obciążenie, a Ty otwierasz to później w Excelu. Przydaje się, żeby sprawdzić, co działo się podczas gry.	Auxel anota, p. ej., temperaturas y carga, y tú lo abres después en Excel. Sirve para ver qué pasó mientras jugabas.
+Zapisuj odczyty	Guardar lecturas
+Co zapisywać: 	Qué guardar: 
+Jeden plik na każdy dzień. Temperatury są zawsze w °C.	Un archivo por día. Las temperaturas están siempre en °C.
+Własna liczba lub tekst na ekranie	Número o texto propio en la pantalla
+Pokaż coś, czego Auxel sam nie zna, np. kurs euro, cenę bitcoina albo tekst z pliku. Podajesz adres strony lub plik, a Auxel sam odświeża wartość. Dodane odczyty znajdziesz w edytorze w grupie Własne.	Muestra algo que Auxel no conoce, p. ej. el cambio del euro, el precio del bitcoin o un texto de un archivo. Indicas una dirección o un archivo y Auxel actualiza el valor. Las lecturas añadidas están en el editor, en el grupo Propias.
+Dodaj własny odczyt…	Añadir lectura propia…
+Auxel wejdzie pod podany adres albo otworzy plik, wyjmie z niego wartość i pokaże ją na ekranie. Najłatwiej zacząć od przykładu.	Auxel visitará la dirección o abrirá el archivo, extraerá el valor y lo mostrará en la pantalla. Lo más fácil es empezar con un ejemplo.
+Miejsca po przecinku: 	Decimales: 
+Wstaw przykład	Insertar un ejemplo
+Kurs euro w złotych (NBP)	Euro en eslotis polacos (NBP)
+Kurs euro	Cambio del euro
+Kurs dolara w złotych (NBP)	Dólar en eslotis polacos (NBP)
+Kurs dolara	Cambio del dólar
+Cena bitcoina w dolarach (Coinbase)	Precio del bitcoin en dólares (Coinbase)
+Nazwa, pod którą znajdziesz go w edytorze	Nombre con el que lo verás en el editor
+Skąd: adres strony (http) albo plik na dysku	Origen: dirección web (http) o archivo del disco
+Wybierz plik…	Elegir archivo…
+Który fragment (puste = pierwsza liczba)	Qué fragmento (vacío = primer número)
+Potrzebne tylko, gdy strona podaje wiele danych naraz. Dla JSON wpisz ścieżkę, np. dane.lista[0].cena. Dla zwykłego tekstu wyrażenie między ukośnikami, np. /Kurs: ([0-9.]+)/	Solo hace falta si la página da muchos datos a la vez. Para JSON escribe la ruta, p. ej. dane.lista[0].cena. Para texto normal, una expresión entre barras, p. ej. /Kurs: ([0-9.]+)/
+Pełny pasek przy	Barra llena con
+Odświeżaj co (s)	Actualizar cada (s)
+Pokaż jako tekst, nie liczbę	Mostrar como texto, no como número
+Nie znaleziono takiego fragmentu.	No se ha encontrado ese fragmento.
+Mierzę: porcje po 	Midiendo: bloques de 
+Cały obraz motywu wchodzi w 	La imagen completa del tema tarda 
+Zapisałem najszybsze ustawienie.	He guardado el ajuste más rápido.
+Zacięcia w środku obrazu	Bloqueos a mitad de la imagen
+naprawione: 	reparados: 
+Nowy program dodaje: szybszą zmianę obrazu, gaśnięcie bez komputera, logo zaraz po włączeniu prądu i płynną jasność.	El firmware nuevo añade: cambio de imagen más rápido, apagado sin ordenador, logotipo nada más dar corriente y brillo gradual.
+Co ekran robi sam	Lo que la pantalla hace sola
+Nigdy	Nunca
+ min	 min
+Gaśnij, gdy komputer zamilknie na	Apagarse si el ordenador calla durante
+Chroni matrycę przed śladami, gdy Windows się zawiesi albo zamkniesz Auxela, a ekran dalej ma prąd.	Protege el panel de marcas si Windows se cuelga o cierras Auxel y la pantalla sigue con corriente.
+Logo zaraz po włączeniu prądu	Logotipo nada más dar corriente
+Płynna zmiana jasności	Cambio gradual del brillo
+od razu	al instante
+Logo Auxela	Logotipo de Auxel
+Napis Auxela	Rótulo de Auxel
+Program numer 6 ma tylko nowe logo po włączeniu prądu. Poza tym działa tak samo.	El firmware número 6 solo trae un logotipo nuevo al dar corriente. Por lo demás funciona igual.
+Auxel: wzór	Auxel: modelo
+Auxel: gra	Auxel: juego
+Auxel: muzyka	Auxel: música
+Auxel: pogoda	Auxel: tiempo
+Auxel: wiadomości	Auxel: mensajes
+Auxel: noc	Auxel: noche
+Auxel: start	Auxel: inicio
+Auxel: koniec	Auxel: fin
+Morela	Albaricoque
+Orchidea	Orquídea
+Turkus	Turquesa
+Srebrny	Plata
+Ścieżka	Trazo
+Linia z zagięciem	Línea con quiebro
+Ścieżka z zagięciem	Trazo con quiebro
+Pochylenie	Inclinación
+Z dołu w prawo	De abajo a la derecha
+Z góry w prawo	De arriba a la derecha
+Z dołu w lewo	De abajo a la izquierda
+Z góry w lewo	De arriba a la izquierda
+Kolory z motywu	Colores del tema
+Kolor główny	Color principal
+Kolor jasny	Color claro
+Bez zagięcia	Sin quiebro
+Kierunek	Dirección
+Dopasowanie kolorów	Ajuste de colores
+Patrz na ekran na wprost i ustaw mu zwykłą jasność. Wzorem jest Twój monitor, więc wynik będzie do niego podobny.	Mira la pantalla de frente y ponle un brillo normal. El modelo es tu monitor, así que el resultado se parecerá a él.
+Wstecz	Atrás
+Pomiń ten kolor	Omitir este color
+Poniżej jest wzór. Które pole na ekranie jest do niego najbardziej podobne?	Abajo está el modelo. ¿Qué cuadro de la pantalla se le parece más?
+Teraz różnice są mniejsze. Które pole jest najbliżej wzoru?	Ahora las diferencias son menores. ¿Qué cuadro se acerca más al modelo?
+Gdy kolory na ekranie różnią się od tych na monitorze, na przykład czerwony wygląda na różowy. Działa z każdym programem ekranu i nie zmienia motywów.	Para cuando los colores de la pantalla difieren de los del monitor, por ejemplo si el rojo parece rosa. Funciona con cualquier firmware y no cambia los temas.
+Dopasuj krok po kroku…	Ajustar paso a paso…
+Przywróć zwykłe kolory	Restaurar los colores normales
+Używaj korekcji	Usar la corrección
+Wyłącz na chwilę, żeby porównać obraz przed zmianą i po niej.	Desactívala un momento para comparar la imagen antes y después.
+Wzór do porównania	Muestra para comparar
+Pokaż ten wzór na ekranie	Mostrar esta muestra en la pantalla
+bez zmian	sin cambios
+Odcienie	Tonos
+Jasny czerwony	Rojo claro
+Ciemny czerwony	Rojo oscuro
+róż	rosa
+pomarańcz	naranja
+żółty	amarillo
+turkus	turquesa
+fiolet	violeta
+Jasność i nasycenie	Brillo y saturación
+Ciemne odcienie	Tonos oscuros
+ciemniej	más oscuro
+jaśniej	más claro
+Nasycenie	Saturación
+Siła czerwonego	Intensidad del rojo
+Siła zielonego	Intensidad del verde
+Siła niebieskiego	Intensidad del azul
+Gdy szarości są niebieskie, zmniejsz siłę niebieskiego. Gdy żółte, zmniejsz czerwony i zielony.	Si los grises salen azules, baja el azul. Si salen amarillos, baja el rojo y el verde.
+Zestaw barw matrycy	Juego de colores del panel
+Pięć gotowych ustawień samej matrycy. Wybierz najładniejsze, zanim zaczniesz dopasowywać kolory.	Cinco ajustes listos del propio panel. Elige el mejor antes de ajustar los colores.
+Gdy na czarnym tle widać cienie poprzednich motywów. Zwykle to pamięć obrazu matrycy: część śladów znika po odświeżeniu, część może zostać na stałe.	Para cuando sobre negro se ven sombras de temas anteriores. Suele ser la memoria de imagen del panel: parte desaparece al refrescarlo y parte puede quedarse para siempre.
+Odświeżanie matrycy	Refresco del panel
+Zostało	Queda
+Przerwij	Interrumpir
+Ekran zmienia kolory co 2 do 5 sekund. Możesz zamknąć to okno i odejść.	La pantalla cambia de color cada 2 a 5 segundos. Puedes cerrar esta ventana e irte.
+Ekran przez wybrany czas pokazuje na zmianę biel, czerń i czyste barwy, przygaszony. Zacznij od 15 minut, najlepiej gdy odchodzisz od komputera.	Durante el tiempo elegido la pantalla alterna blanco, negro y colores puros, con poco brillo. Empieza con 15 minutos, mejor cuando te alejes del ordenador.
+ godz.	 h
+Zapobieganie	Prevención
+Przesuwaj obraz o piksel co	Desplazar la imagen un píxel cada
+Przesunięcia prawie nie widać, a krawędzie napisów nie stoją wciąż w tym samym miejscu. Pomaga też zmiana motywów w zestawie i niższa jasność.	El desplazamiento casi no se nota, pero los bordes del texto no están siempre en el mismo sitio. También ayudan cambiar de tema en el conjunto y bajar el brillo.
+Napięcie matrycy (VCOM)	Tensión del panel (VCOM)
+Źle dobrane napięcie zostawia ślady i miganie. Włącz wzór i znajdź położenie suwaka, przy którym zielone pasy migoczą najmniej. Zmiana działa od razu, a dopóki jej nie zapamiętasz, znika po odłączeniu ekranu.	Una tensión mal elegida deja marcas y parpadeo. Activa la muestra y busca la posición en la que las franjas verdes parpadeen menos. El cambio es inmediato y, si no lo guardas, se pierde al desconectar la pantalla.
+Pokaż migoczący wzór na ekranie	Mostrar la muestra de parpadeo en la pantalla
+Napięcie	Tensión
+W ekranie zapisane	Guardado en la pantalla
+fabryczne	de fábrica
+Zapamiętaj w ekranie	Guardar en la pantalla
+Wróć do fabrycznego	Volver al de fábrica
+Kolory ekranu	Colores de la pantalla
+Ślady na ekranie	Marcas en la pantalla
+Ułożenie obrazu i barw	Orden de imagen y colores
+Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Kolory ekranu.	Cámbialo solo si la imagen sale en espejo o los colores están intercambiados. La pantalla recordará la elección. Los tonos se corrigen en Colores de la pantalla.
+Szary	Gris
+Dalej	Siguiente
+Zacznij od zera	Empezar de cero
+Krok	Paso
+z	de
+Przed zmianą	Antes
+Po zmianie	Después
+Ślady	Marcas
+Ogólne	General
+Punkt wyjścia	Punto de partida
+Wybierz numer, przy którym ekran jest najbardziej podobny do obrazka. Drobne różnice poprawisz w następnych krokach.	Elige el número con el que la pantalla se parezca más a la imagen. Las pequeñas diferencias se corrigen en los pasos siguientes.
+Szary na ekranie ma nie wpadać w żaden kolor.	El gris de la pantalla no debe tirar a ningún color.
+chłodniejszy	más frío
+cieplejszy	más cálido
+zieleńszy	más verde
+bardziej różowy	más rosado
+Wszystkie cztery pasy mają być widoczne, najniższy ledwo.	Deben verse las cuatro franjas, la de abajo apenas.
+ciemniejsze	más oscuros
+jaśniejsze	más claros
+bardziej pomarańczowy	más naranja
+bardziej żółty	más amarillo
+bardziej turkusowy	más turquesa
+bardziej fioletowy	más violeta
+Pastele	Pasteles
+Górny pas to morela z logo Auxela. Ustaw, jak mocne mają być kolory.	La franja superior es el albaricoque del logotipo de Auxel. Ajusta la intensidad de los colores.
+bledsze	más pálidos
+żywsze	más vivos
+Porównaj i zapisz	Comparar y guardar
+Ten sam obrazek jest teraz na ekranie. Przełączaj i sprawdź, czy jest lepiej.	La misma imagen está ahora en la pantalla. Alterna y comprueba si ha mejorado.
+Przesuwaj suwak, aż kolor na ekranie będzie taki sam jak wzór poniżej.	Mueve el control hasta que el color de la pantalla sea igual al modelo de abajo.
+Filmy w przeglądarce (YouTube, Twitch i inne)	Vídeos en el navegador (YouTube, Twitch y otros)
+Pomijaj	Omitir
+Gdy nie gra muzyka	Cuando no suena música
+Traktuj jak muzykę	Tratar como música
+Na ekranie jest tylko muzyka, także YouTube Music. Filmy i Shorts jej nie zasłaniają.	En la pantalla solo aparece música, también YouTube Music. Los vídeos y Shorts no la tapan.
+Film pojawi się na ekranie tylko wtedy, gdy nic innego nie gra.	Un vídeo solo aparecerá si no suena nada más.
+Auxel nie odróżnia filmów od muzyki.	Auxel no distingue vídeos de música.
+Ostatnio w przeglądarce	Lo último en el navegador
+Rozpoznane jako	Reconocido como
+film	vídeo
+muzyka	música
+To jednak muzyka	En realidad es música
+To jednak film	En realidad es un vídeo
+Zapomnij poprawki	Olvidar las correcciones
+Poprawka dotyczy wszystkiego, co ma tego samego wykonawcę albo kanał.	La corrección vale para todo lo que tenga el mismo artista o canal.
+Twoja poprawka	tu corrección
+odtwarzacz muzyki	reproductor de música
+strona z muzyką	sitio de música
+strona z filmami	sitio de vídeos
+kanał z muzyką	canal de música
+ma album	tiene álbum
+kwadratowa okładka	portada cuadrada
+okładka w kształcie filmu	portada con forma de vídeo
+za mało danych	faltan datos
+Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Ekran, w zakładce Kolory.	Cámbialo solo si la imagen sale en espejo o los colores están intercambiados. La pantalla recordará la elección. Los tonos se corrigen en Pantalla, pestaña Colores.
+Auxel wgrywa program sam i ma już potrzebny sterownik. Jeśli Windows zapyta o zgodę na instalację, wybierz „Tak”.	Auxel instala el firmware por sí solo y ya incluye el controlador. Si Windows pide permiso para instalarlo, elige «Sí».
+Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zainstaluje sterownik (Windows zapyta o zgodę) i zacznie czekać.	Marca abajo tu conformidad y pulsa «Instalar en la pantalla». Auxel instalará el controlador (Windows pedirá permiso) y empezará a esperar.
+Deszcz i mgła	Lluvia y niebla
+Przelot	Paso volando
+Rusza później o	Empieza más tarde
+Kształt rysuje się, chwilę stoi i znika tą samą drogą. Kilka kształtów z różnym opóźnieniem leci jeden za drugim.	La forma se dibuja, se queda un momento y desaparece por el mismo camino. Varias formas con distinto retraso pasan una tras otra.
+Napisy obok ikony	Texto junto al icono
+Napisy pod ikoną	Texto bajo el icono
+Nic nowego	Nada nuevo
+W ekranie nie ma teraz działającego programu. Nie odłączaj go.	La pantalla no tiene ahora un firmware que funcione. No la desconectes.
+Niczego nie skasowano.	No se ha borrado nada.
+Ekran jest w trybie wgrywania, ale Windows nie podłączył do niego sterownika. Kliknij „Spróbuj ponownie”.	La pantalla está en modo de instalación, pero Windows no le ha asignado el controlador. Pulsa «Reintentar».
+Ekran jest w trybie wgrywania, ale nie da się z nim połączyć. Jeśli masz otwarte WCHISPStudio, zamknij je i spróbuj ponownie.	La pantalla está en modo de instalación, pero no se puede conectar con ella. Si tienes abierto WCHISPStudio, ciérralo e inténtalo de nuevo.
+Windows jeszcze nie skończył instalować sterownika. Poczekaj chwilę i kliknij „Spróbuj ponownie”.	Windows aún no ha terminado de instalar el controlador. Espera un momento y pulsa «Reintentar».
+Windows nie dostał zgody na instalację sterownika. Kliknij „Spróbuj ponownie” i wybierz „Tak”.	Windows no recibió permiso para instalar el controlador. Pulsa «Reintentar» y elige «Sí».
+Nie udało się zainstalować sterownika do wgrywania. Kod błędu: 	No se pudo instalar el controlador de instalación. Código de error: 
+Obciążenie	Carga
+Procesor i karta obok siebie	Procesador y gráfica lado a lado
+Śnieg ma kolor deszczu.	La nieve usa el color de la lluvia.
+Wyślij zdjęcia płytki	Enviar fotos de la placa
+Sprawdzaj długość utworu w internecie	Comprobar la duración en Internet
+YouTube Music czasem podaje zły czas. Auxel poprawia go sam, ale długości nie zawsze jest pewien i wtedy jej nie pokazuje. Po włączeniu sprawdza ją w katalogu Apple, wysyłając tam tytuł i wykonawcę.	YouTube Music a veces da un tiempo erróneo. Auxel lo corrige solo, pero no siempre está seguro de la duración y entonces no la muestra. Si lo activas, la busca en el catálogo de Apple, enviando el título y el artista.
+Biegnie	Corre
+Ciemny	Oscuro
+Droga	Camino
+Duże piksele, jak na starej konsoli	Píxeles grandes, de consola antigua
+Gdzie stoi	Dónde está
+Idzie razem z odczytem	Avanza con la lectura
+Im wyższy ten odczyt, tym szybciej biegnie	Cuanto más alta la lectura, más rápido corre
+Jasny	Claro
+Krajobraz z pogodą	Paisaje con el tiempo
+Macha	Saluda
+Macha przy nowej wiadomości	Saluda al llegar un mensaje
+Najjaśniejszy	El más claro
+Otoczenie	Entorno
+Patrzy w lewo	Mira a la izquierda
+Piksele	Píxeles
+Poci się, gdy jest gorąco	Suda cuando hace calor
+Przegrzanie	Sobrecalentamiento
+Policzki, szalik	Mejillas, bufanda
+Sam decyduje	Decide solo
+Sam stworek	Solo la criatura
+Schodki	Escalones
+Stoi	Quieto
+Stworek	Criatura
+Tańczy	Baila
+Tańczy, gdy gra muzyka	Baila cuando suena música
+Tylko cztery kolory	Solo cuatro colores
+Wielkość piksela	Tamaño del píxel
+Wielkość schodków	Tamaño de los escalones
+Wypełnienie chmury	Relleno de la nube
+Zachowanie	Comportamiento
+Zasypia w nocy	Se duerme por la noche
+Śpi	Duerme
+Śpi do godziny	Duerme hasta las
+Śpi od godziny	Duerme desde las
+Średni	Medio
+Listek	Hoja
+Truskawka	Fresa
+Jagoda	Arándano
+Miód	Miel
+Piksele: wzór	Píxeles: modelo
+Piksele: gra	Píxeles: juego
+Piksele: muzyka	Píxeles: música
+Piksele: pogoda	Píxeles: tiempo
+Piksele: wiadomości	Píxeles: mensajes
+Piksele: noc	Píxeles: noche
+Piksele: start	Píxeles: inicio
+Piksele: koniec	Píxeles: fin
+PA PA!	¡ADIÓS!
+Stworek w krajobrazie	Criatura en el paisaje
+Stworek na drodze	Criatura en el camino
+Autostrada	Autopista
+Budynki	Edificios
+Czerwone okna przy przeciążeniu	Ventanas rojas con mucha carga
+Dach	Azotea
+Co zagęszcza ruch	Qué aumenta el tráfico
+Co zapala okna	Qué enciende las ventanas
+Koniec drogi	Final de la calle
+Liczba wieżowców	Número de rascacielos
+Miasto z lotu ptaka	Ciudad desde el aire
+Neonowy szyld	Letrero de neón
+Niebo	Cielo
+Niebo i ruch	Cielo y tráfico
+Okna	Ventanas
+Okna i latarnie	Ventanas y farolas
+Panorama miasta	Panorama de la ciudad
+Pora dnia	Momento del día
+Prawa dzielnica	Barrio derecho
+Prawdziwa pogoda	Tiempo real
+Samochody	Coches
+Samochody i samolot	Coches y avión
+Taka jak teraz	Como ahora
+Taki sam odczyt	La misma lectura
+Tylne światła	Luces traseras
+Widok	Vista
+Wieżowce grające z muzyką	Rascacielos al ritmo de la música
+Woda na dole	Agua abajo
+Wschód i zachód słońca	Amanecer y atardecer
+Zapala się od lewej do prawej	Se enciende de izquierda a derecha
+Łuna	Resplandor
+Ściana budynku	Pared del edificio
+Środkowa dzielnica	Barrio central
+Światła ostrzegawcze	Luces de aviso
+Metropolia	Metrópolis
+Miasto: wzór	Ciudad: modelo
+Miasto: gra	Ciudad: juego
+Miasto: muzyka	Ciudad: música
+Miasto: pogoda	Ciudad: tiempo
+Miasto: wiadomości	Ciudad: mensajes
+Miasto: noc	Ciudad: noche
+Miasto: start	Ciudad: inicio
+Miasto: koniec	Ciudad: fin
+W dzień	De día
+W nocy	De noche
+następny utwór z kolejki	siguiente canción de la cola
+Jak często skacze	Con qué frecuencia salta
+Sam dobiera	Elige solo
+Rzadziej	Menos
+Na każde uderzenie	En cada golpe
+Opóźnienie skoku	Retraso del salto
+Muzyka z innej karty	Música de otra pestaña
+teledysk	videoclip
+Styl tańca	Estilo de baile
+Dobiera do muzyki	Según la música
+Skacze	Salta
+Buja się	Se balancea
+Macha głową	Agita la cabeza
+Kosmos	Espacio
+Lot w nadświetlnej	Vuelo superlumínico
+Scena w kantynie	Escenario de la cantina
+Stół z hologramem	Mesa con holograma
+Ściana statku	Pared de la nave
+Start statku	Despegue de la nave
+Liczba świateł	Número de luces
+Co rozpędza statek	Qué acelera la nave
+Co unosi statek	Qué eleva la nave
+Co zapala lampki	Qué enciende las luces
+Kadłub i lampki	Casco y luces
+Pora dnia na planecie	Momento del día en el planeta
+Świt	Amanecer
+Przelatujące statki	Naves que pasan
+Środek obrazu	Centro de la imagen
+Czerwony alarm, gdy jest gorąco	Alarma roja con calor
+Silniki i lampki	Motores y luces
+Światła	Luces
+Lampki	Pilotos
+Hologram	Holograma
+Światła, drugi kolor	Luces, 2.º color
+Planeta	Planeta
+Ściany	Paredes
+Kadłub	Casco
+Alarm	Alarma
+Rdza	Óxido
+Lód	Hielo
+Radar	Radar
+Mgławica	Nebulosa
+Kosmos: wzór	Espacio: modelo
+Kosmos: gra	Espacio: juego
+Kosmos: muzyka	Espacio: música
+Kosmos: pogoda	Espacio: tiempo
+Kosmos: wiadomości	Espacio: mensajes
+Kosmos: noc	Espacio: noche
+Kosmos: start	Espacio: inicio
+Kosmos: koniec	Espacio: fin
+Konsola statku	Consola de la nave
+Grubość obudowy	Grosor de la carcasa
+Skręcona w stronę	Girada hacia
+Prosto	Recta
+Linie na ekranie	Líneas en la pantalla
+Obudowa	Carcasa
+Poświata ekranu	Brillo de la pantalla
+Przyciski na pulpicie	Botones del panel
+Nazwa z powiadomień, np. Viber	Nombre en las notificaciones, p. ej. Viber
+Messenger działa dziś przez przeglądarkę, więc włącz w niej powiadomienia dla facebook.com.	Messenger funciona hoy en el navegador, así que activa en él las notificaciones de facebook.com.
+Możesz zamknąć okno WhatsAppa. Nie wybieraj tylko „Zakończ” przy zegarze, bo wtedy wiadomości nie dochodzą.	Puedes cerrar la ventana de WhatsApp. Pero no elijas «Salir» junto al reloj, porque entonces no llegan los mensajes.
+W Telegramie włącz systemowe powiadomienia Windows: Ustawienia, Powiadomienia i dźwięki. Własnych dymków Telegrama Auxel nie widzi.	En Telegram activa las notificaciones de Windows: Ajustes, Notificaciones y sonidos. Auxel no ve los avisos propios de Telegram.
+Nie sprawdziliśmy tej aplikacji na żywo. Jeśli wiadomości się nie liczą, kliknij „Nie działa? Sprawdź, co widzę”.	No hemos probado esta aplicación en vivo. Si no se cuentan los mensajes, pulsa «¿No funciona? Mira lo que veo».
+Teams zgłasza też spotkania i reakcje, więc liczba może być większa niż liczba wiadomości.	Teams avisa también de reuniones y reacciones, así que el número puede ser mayor que el de mensajes.
+Brakuje składnika Windows: WebView2	Falta un componente de Windows: WebView2
+Zaloguj się, żeby połączyć	Inicia sesión para conectar
+Łączę się…	Conectando…
+Połączony, sprawdzony o 	Conectado, comprobado a las 
+Wstrzymany na czas gry	En pausa mientras juegas
+Zatrzymany: Facebook otworzył rozmowę	Detenido: Facebook ha abierto una conversación
+Nie udało się odczytać strony	No se pudo leer la página
+Wyłączony	Desactivado
+Logowanie do Facebooka	Inicio de sesión en Facebook
+Zaloguj się jak zwykle. Hasło wpisujesz na stronie Facebooka, Auxel go nie odczytuje.	Inicia sesión como siempre. La contraseña se escribe en la página de Facebook y Auxel no la lee.
+Nie udało się otworzyć strony.	No se pudo abrir la página.
+Zalogowano. Kliknij Gotowe.	Sesión iniciada. Pulsa Listo.
+Z mojej listy: 	De mi lista: 
+To miejsce zajmuje komunikator z Twojej listy.	Este lugar lo ocupa una aplicación de tu lista.
+Zmień listę	Cambiar la lista
+Puste miejsce	Lugar vacío
+niżej: liczone, ale poza motywami	debajo: se cuentan, pero no salen en los temas
+Zaloguj	Iniciar sesión
+Połącz	Conectar
+Brak dostępu do powiadomień Windows	Sin acceso a las notificaciones de Windows
+Działa, ostatnia wiadomość o 	Funciona, último mensaje a las 
+Włącz w nim powiadomienia Windows	Activa en ella las notificaciones de Windows
+Czeka na pierwszą wiadomość	Espera el primer mensaje
+Pokaż jak	Ver cómo
+Dostęp do powiadomień Windows działa	El acceso a las notificaciones de Windows funciona
+Twoje komunikatory	Tus aplicaciones de mensajes
+Lista jest pusta, więc motywy nie pokażą wiadomości.	La lista está vacía, así que los temas no mostrarán mensajes.
+Motywy pokazują trzy pierwsze. Przeciągnij, żeby zmienić kolejność.	Los temas muestran las tres primeras. Arrastra para cambiar el orden.
+Dodaj komunikator	Añadir aplicación
+Domyślne dla języka	Predeterminadas del idioma
+Nie ma Twojej aplikacji? Dodaj w edytorze element Wiadomości, wybierz „Inna aplikacja” i wpisz jej nazwę.	¿No está tu aplicación? Añade en el editor el elemento Mensajes, elige «Otra aplicación» y escribe su nombre.
+Prywatność	Privacidad
+Pokazuj nadawcę na ekranie	Mostrar el remitente en la pantalla
+Treści wiadomości Auxel nie pokazuje i nie zapisuje.	Auxel no muestra ni guarda el contenido de los mensajes.
+Połączenie z Messengerem	Conexión con Messenger
+Skąd brać wiadomości	De dónde tomar los mensajes
+Powiadomienia przeglądarki	Notificaciones del navegador
+Facebook w tle	Facebook en segundo plano
+Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.	Funciona si en el navegador hay una pestaña de Facebook abierta con permiso para notificar. Sin iniciar sesión en Auxel.
+Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.	Funciona sin el navegador abierto. Auxel solo lee las conversaciones sin leer y sus remitentes; no abre ninguna.
+To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	Es una versión de prueba. Tus amigos pueden verte activo y Facebook puede pedir que confirmes el inicio de sesión.
+Konto	Cuenta
+Usuwam dane…	Eliminando datos…
+Pobierz z Microsoft	Descargar de Microsoft
+Zaloguj się	Iniciar sesión
+Wyloguj i usuń dane	Cerrar sesión y eliminar datos
+Hasło wpisujesz na stronie Facebooka. Auxel go nie odczytuje i nie zapisuje.	La contraseña se escribe en la página de Facebook. Auxel no la lee ni la guarda.
+Strona sama weszła w rozmowę, więc Auxel przerwał, żeby nikt nie zobaczył „Wyświetlono”. Skopiuj raport i prześlij go autorowi.	La página entró sola en una conversación, así que Auxel se detuvo para que nadie vea «Visto». Copia el informe y envíaselo al autor.
+Jak często sprawdzać	Cada cuánto comprobar
+Cały czas	Todo el tiempo
+Co 5 minut	Cada 5 minutos
+Co 15 minut	Cada 15 minutos
+Pamięć RAM zajęta podczas sprawdzania: 	Memoria RAM usada al comprobar: 
+Wstrzymaj podczas gry	Pausar mientras juegas
+Wyłączony w Ustawieniach, więc się nie liczy.	Desactivado en Ajustes, así que no cuenta.
+Zmień połączenie	Cambiar la conexión
+Nie ma go na Twojej liście w Ustawieniach.	No está en tu lista de Ajustes.
+Dodaj do moich komunikatorów	Añadir a mis aplicaciones
+Włącz	Activar
+Ile dokładnie u Ciebie, pokaże się tu po sprawdzeniu.	La cifra exacta en tu equipo aparecerá aquí tras comprobar.
+Strona Facebooka zajmuje zwykle około 400 MB RAM, ale tylko w chwili sprawdzania. Potem Auxel ją zamyka i pamięć jest znowu wolna.	La página de Facebook suele ocupar unos 400 MB de RAM, pero solo mientras comprueba. Después Auxel la cierra y la memoria queda libre.
+Masz mało RAM-u, na przykład 8 GB? Wybierz „Powiadomienia przeglądarki”. Jeśli i tak trzymasz tam otwartego Facebooka, Auxel nie zajmie nic dodatkowo.	¿Tienes poca RAM, por ejemplo 8 GB? Elige «Notificaciones del navegador». Si ya tienes Facebook abierto allí, Auxel no ocupará nada más.
+Motyw, który jest teraz na ekranie, nie pokazuje wiadomości.	El tema que está en la pantalla no muestra mensajes.
+Zestaw sam przełączy ekran na wiadomości, gdy coś przyjdzie, a potem wróci do tego motywu.	El conjunto pasará solo a los mensajes cuando llegue algo y luego volverá a este tema.
+Włącz zestaw 	Activar el conjunto 
+Wybierz motyw z wiadomościami albo dodaj do tego element Wiadomości.	Elige un tema con mensajes o añade a este el elemento Mensajes.
+Najdokładniej: wiadomość widać po kilku sekundach i każda liczy się osobno. Strona Facebooka zajmuje jednak zwykle około 400 MB RAM bez przerwy.	Lo más exacto: el mensaje se ve a los pocos segundos y cada uno cuenta por separado. A cambio, la página de Facebook suele ocupar unos 400 MB de RAM todo el tiempo.
+Kilka wiadomości od jednej osoby między sprawdzeniami liczy się jako jedna.	Varios mensajes de una persona entre dos comprobaciones cuentan como uno.
+Własna figura	Forma propia
+Gotowy kształt	Forma lista
+Edytuj punkty	Editar puntos
+Zakończ edycję punktów	Terminar la edición de puntos
+Edycję punktów włączysz też dwuklikiem w figurę.	También puedes editar los puntos con un doble clic en la forma.
+Przeciągnij punkt, żeby go przesunąć. Dwuklik w krawędź dodaje nowy w tym miejscu, a mały plus dokładnie w połowie. Dwuklik w punkt zmienia róg ostry na okrągły.	Arrastra un punto para moverlo. Un doble clic en el borde añade uno nuevo allí, y el pequeño signo más, justo en la mitad. Un doble clic en un punto cambia la esquina de recta a redonda.
+Kliknij bok, żeby go zaznaczyć i podzielić na pół.	Haz clic en un lado para seleccionarlo y dividirlo por la mitad.
+Dodaj punkt w tym miejscu	Añadir un punto aquí
+Podziel bok na pół	Dividir el lado por la mitad
+Zaokrąglenie tego rogu	Redondeo de esta esquina
+Usuń ten punkt	Eliminar este punto
+Zaokrąglenie wszystkich rogów	Redondeo de todas las esquinas
+Odbij w poziomie	Voltear en horizontal
+Odbij w pionie	Voltear en vertical
+Obróć o 90°	Girar 90°
+Grubość obrysu	Grosor del contorno
+Trójkąt	Triángulo
+Romb	Rombo
+Trapez	Trapecio
+Równoległobok	Paralelogramo
+Pięciokąt	Pentágono
+Sześciokąt	Hexágono
+Ośmiokąt	Octágono
+Gwiazda	Estrella
+Strzałka	Flecha
+Grot	Galón
+Krzyż	Cruz
+Błyskawica	Rayo
+Serce	Corazón
+Kropla	Gota
+Dymek	Bocadillo
+Herb	Escudo
+Samochód	Coche
+Maski	Máscaras
+Wytnij kształt	Recortar la forma
+Część wspólna	Intersección
+Pokaż wnętrze	Mostrar el interior
+Zdejmij maskę	Quitar máscara
+Zmień kształt	Cambiar forma
+Dodaj maskę	Añadir máscara
+Nowa figura	Nueva forma
+Maska to figura, która pokazuje albo wycina część elementu.	Una máscara es una forma que muestra o recorta parte del elemento.
+Maski działają po kolei, od góry: każda dodaje, wycina albo zostawia część wspólną.	Las máscaras actúan por orden, desde arriba: cada una añade, recorta o deja la intersección.
+Aby przesuwać element razem z maską, zaznacz oba i wybierz „Połącz w klocek”.	Para mover el elemento junto con la máscara, selecciona ambos y elige «Unir en un bloque».
+Figura jako maska	Forma como máscara
+Wybierz elementy	Elegir elementos
+Różnie	Varios
+Ukryj figurę, zostaw samą maskę	Ocultar la forma, dejar solo la máscara
+Gumka: kasuj wszystko pod spodem	Borrador: borra todo lo que hay debajo
+Figura robi dziurę aż do tła motywu we wszystkim, co leży pod nią na liście warstw.	La forma abre un agujero hasta el fondo del tema en todo lo que está debajo en la lista de capas.
+Miękka krawędź	Borde suave
+Pokaż tylko wnętrze figury	Mostrar solo el interior de la forma
+Wytnij kształt figury	Recortar con la forma
+Zostaw część wspólną z figurą	Dejar la intersección con la forma
+Zaznaczona figura stanie się maską dla pozostałych elementów.	La forma seleccionada será la máscara de los demás elementos.
+Przesuń wyżej	Mover hacia arriba
+Motywy	Temas
+Warstwy	Capas
+Rozdziel	Separar
+Maska	Máscara
+Maska: 	Máscara: 
+Gumka	Borrador
+Tło motywu	Fondo del tema
+Ustawienia całego motywu	Ajustes de todo el tema
+Przeciągnij wiersz, żeby zmienić kolejność albo włożyć go do klocka. Dwuklik zmienia nazwę.	Arrastra una fila para cambiar el orden o meterla en un bloque. Un doble clic cambia el nombre.
+Zaznacz jeden element albo figurę razem z elementami	Selecciona un elemento o una forma junto con elementos
+W klocek	Agrupar
+Szerokość	Anchura
+Wysokość	Altura
+Do lewej	A la izquierda
+Do środka w poziomie	Centrar en horizontal
+Do prawej	A la derecha
+Do góry	Arriba
+Do środka w pionie	Centrar en vertical
+Do dołu	Abajo
+Równe odstępy w poziomie	Espacios horizontales iguales
+Równe odstępy w pionie	Espacios verticales iguales
+Zaznacz cały klocek	Seleccionar todo el bloque
+Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka.	Haz clic en un elemento para cambiarlo. Ctrl y clic selecciona varios.
+Powiększenie podglądu. Kółko myszy zmienia je pod kursorem, środkowy przycisk przesuwa.	Ampliación de la vista previa. La rueda la cambia bajo el cursor y el botón central desplaza.
+Narysuj figurę	Dibujar una forma
+Narysuj linię	Dibujar una línea
+Wybuch	Explosión
+Chmurka	Nube
+Wzór wypełnienia	Trama de relleno
+Bez wzoru	Sin trama
+Kropki (raster)	Puntos (trama)
+Ukośne kreski	Rayas diagonales
+Promienie do środka	Rayos hacia el centro
+Smugi pędu	Líneas de velocidad
+Odstęp linii	Separación de líneas
+Wielkość wzoru	Tamaño de la trama
+Gęstość	Densidad
+Zanikanie	Desvanecido
+W prawo	Hacia la derecha
+W lewo	Hacia la izquierda
+W dół	Hacia abajo
+W górę	Hacia arriba
+Liczba ramion	Número de puntas
+Głębokość ramion	Profundidad de las puntas
+Otwarta linia	Línea abierta
+Obrót	Giro
+Obrót w stopniach	Giro en grados
+Klikaj punkty albo rysuj, przeciągając. Enter kończy, Backspace cofa, Esc anuluje.	Haz clic para poner puntos o arrastra para dibujar. Enter termina, Retroceso deshace, Esc cancela.
+Kadr	Encuadre
+Zakończ kadrowanie	Terminar el encuadre
+Kadruj na podglądzie	Encuadrar en la vista previa
+Dwuklik w obraz robi to samo. Przeciąganie przesuwa obraz w ramce, kółko go powiększa.	Un doble clic en la imagen hace lo mismo. Al arrastrar se mueve la imagen en el marco y la rueda la amplía.
+Powiększenie obrazu	Ampliación de la imagen
+Cały obraz	Imagen completa
+Przeciągaj obraz w ramce, kółko go powiększa. Esc kończy.	Arrastra la imagen en el marco, la rueda la amplía. Esc termina.
+Tak	Sí
+OK	Aceptar
+Dodaj pierwszy element przyciskami pod podglądem albo upuść tu obraz.	Añade el primer elemento con los botones bajo la vista previa o suelta aquí una imagen.
+Nie udało się wczytać pliku: 	No se pudo cargar el archivo: 
+Cały ekran w oknie	Pantalla completa en la ventana
+Przyciągaj do krawędzi i równych odstępów	Ajustar a bordes y espacios iguales
+Skróty i gesty	Atajos y gestos
+Zaznacz pod kursorem	Seleccionar bajo el cursor
+Barwy obrazu	Colores de la imagen
+Rozjaśnienie	Aclarado
+Kontrast	Contraste
+Zabarwienie	Tinte
+Kolor zabarwienia	Color del tinte
+Barwy oryginału	Colores originales
+Cień i poświata	Sombra y resplandor
+Poświata	Resplandor
+Przesunięcie	Desplazamiento
+Rozmycie	Desenfoque
+Mysz	Ratón
+Dwuklik w napis	Doble clic en texto
+poprawia tekst na miejscu	lo edita en el sitio
+Dwuklik w figurę	Doble clic en forma
+pokazuje jej punkty	muestra sus puntos
+Dwuklik w obraz	Doble clic en imagen
+kadruje go	la encuadra
+Dwuklik w klocek	Doble clic en bloque
+zaznacza jeden element	selecciona un elemento
+Alt + przeciąganie	Alt + arrastrar
+robi kopię	hace una copia
+Shift + przeciąganie	Shift + arrastrar
+rusza tylko w jednej osi	mueve en un solo eje
+Ctrl + przeciąganie	Ctrl + arrastrar
+wyłącza przyciąganie	desactiva el ajuste
+Alt + uchwyt ramki	Alt + tirador del marco
+zachowuje proporcje	mantiene las proporciones
+Kółko myszy	Rueda del ratón
+powiększa podgląd	amplía la vista previa
+Spacja + przeciąganie	Espacio + arrastrar
+przesuwa powiększony podgląd	desplaza la vista ampliada
+Upuszczenie pliku	Soltar un archivo
+dodaje obraz, motyw lub zestaw	añade imagen, tema o conjunto
+Klawisze	Teclas
+cofa i ponawia	deshace y rehace
+kopiuje, wycina, wkleja, także obraz	copia, corta y pega, también imágenes
+kopiuje i wkleja sam wygląd	copia y pega solo el aspecto
+powiela zaznaczenie	duplica la selección
+łączy w klocek	une en un bloque
+rozdziela klocek	separa el bloque
+zaznacza wszystko	selecciona todo
+Strzałki	Flechas
+przesuwają o 1 px, z Shiftem o 10 px	mueven 1 px, con Shift 10 px
+usuwa element albo punkt	elimina un elemento o un punto
+rysuje figurę albo linię	dibuja una forma o una línea
+kończy bieżącą czynność	termina la acción actual
+Przycisk „Zmień kształt” pokazuje punkty maski.	El botón «Cambiar forma» muestra los puntos de la máscara.
+Maska rusza się razem z elementem	La máscara se mueve con el elemento
+Wstaw obraz do figury	Insertar una imagen en la forma
+Powiększenie, siatka i przyciąganie	Ampliación, cuadrícula y ajuste
+Enter zaczyna nowy wiersz. Tekst poprawisz też dwuklikiem na podglądzie.	Enter empieza una línea nueva. También puedes editar el texto con doble clic en la vista previa.
+Odstęp między literami	Espacio entre letras
+Wielkie litery	Mayúsculas
+Dopasuj ramkę do napisu	Ajustar el marco al texto

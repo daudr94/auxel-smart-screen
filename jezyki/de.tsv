@@ -1,0 +1,1741 @@
+Aplikacja	App
+Próbna wiadomość	Testnachricht
+Windows nie udostępnił powiadomień.	Windows hat die Benachrichtigungen nicht bereitgestellt.
+Windows blokuje dostęp do powiadomień.	Windows blockiert den Zugriff auf Benachrichtigungen.
+Noc	Nacht
+Kokpit	Cockpit
+Dwie liczby	Zwei Zahlen
+Kartka z kalendarza	Kalenderblatt
+Teraz gra	Läuft gerade
+Pogoda	Wetter
+Wykresy	Diagramme
+Wieża (pionowy)	Turm (Hochformat)
+Ramka na zdjęcia	Fotorahmen
+Procesor	Prozessor
+Karta	Grafik
+Karta graficzna	Grafikkarte
+Dysk	Laufwerk
+Pobieranie	Download
+Wysyłanie	Upload
+Anna w #projekt	Anna in #projekt
+Ekran się restartuje…	Bildschirm startet neu…
+Połączenie zerwane, łączę ponownie…	Verbindung getrennt, verbinde neu…
+To ekran XuanFang (rev. B). Ten program obsługuje ekrany Turing 3.5".	Das ist ein XuanFang-Bildschirm (Rev. B). Dieses Programm unterstützt Turing-3,5"-Bildschirme.
+Nie widzę ekranu. Podłącz go kablem USB.	Kein Bildschirm. USB-Kabel anschließen.
+Port 	Port 
+ zajmuje inny program. Zamknij program Turing Smart Screen (także przy zegarze).	 wird von einem anderen Programm benutzt. Beende Turing Smart Screen (auch neben der Uhr).
+Nie mogę otworzyć 	Kann nicht geöffnet werden: 
+Nie mogę ponownie otworzyć 	Kann nicht erneut geöffnet werden: 
+Najpierw podłącz ekran.	Schließe zuerst den Bildschirm an.
+Mierzę, to potrwa do minuty…	Messung läuft, das dauert bis zu einer Minute…
+Mierzę: większe paczki…	Messung: größere Pakete…
+Mierzę: bez RTS/CTS…	Messung: ohne RTS/CTS…
+Mierzę: wyższa prędkość portu…	Messung: höhere Portgeschwindigkeit…
+Ekran przyjmuje 	Der Bildschirm schafft 
+ KB/s, cały obraz w 	 KB/s, ein ganzes Bild in 
+ s. 	 s. 
+Znalazłem szybsze ustawienie (+	Schnellere Einstellung gefunden (+
+%) i je włączyłem.	%) und eingeschaltet.
+Obecne ustawienie jest najszybsze.	Die jetzige Einstellung ist die schnellste.
+Test się nie udał, wracam do poprzednich ustawień.	Der Test ist fehlgeschlagen, die alten Einstellungen gelten wieder.
+{0} d {1} godz.	{0} T {1} Std.
+{0} godz. {1} min	{0} Std. {1} Min.
+Nic nie gra	Es läuft nichts
+Nie udało się pobrać pogody	Wetter konnte nicht geladen werden
+śr.	Mi.
+niedz.	So.
+pon.	Mo.
+wt.	Di.
+czw.	Do.
+pt.	Fr.
+sob.	Sa.
+Bezchmurnie	Klar
+Słonecznie	Sonnig
+Prawie bezchmurnie	Meist klar
+Lekkie zachmurzenie	Leicht bewölkt
+Pochmurno	Bedeckt
+Mgła	Nebel
+Mżawka	Nieselregen
+Marznąca mżawka	Gefrierender Niesel
+Lekki deszcz	Leichter Regen
+Deszcz	Regen
+Mocny deszcz	Starker Regen
+Marznący deszcz	Gefrierender Regen
+Lekki śnieg	Leichter Schneefall
+Śnieg	Schnee
+Mocny śnieg	Starker Schneefall
+Ziarnisty śnieg	Schneegriesel
+Przelotny deszcz	Schauer
+Ulewa	Platzregen
+Przelotny śnieg	Schneeschauer
+Burza	Gewitter
+Poprzednie uruchomienie Auxela nie odpowiada. Zakończyć je i uruchomić program od nowa?	Der vorige Auxel-Start reagiert nicht. Beenden und das Programm neu starten?
+Auxel musi się zamknąć przez błąd.	Auxel muss wegen eines Fehlers beendet werden.
+Wystąpił błąd, ale Auxel działa dalej.	Ein Fehler ist aufgetreten, aber Auxel läuft weiter.
+\nNaciśnij Ctrl+C, aby skopiować tę wiadomość.\n\n	\nMit Strg+C kopierst du diese Meldung.\n\n
+Auxel – błąd	Auxel – Fehler
+Masz najnowszą wersję 	Du hast die neueste Version 
+Repozytorium z aktualizacjami jeszcze nie istnieje.	Das Repository mit den Updates gibt es noch nicht.
+Nie mogę sprawdzić. Brak połączenia z GitHubem.	Prüfung nicht möglich. Keine Verbindung zu GitHub.
+Opis nowej wersji jest nieprawidłowy.	Die Beschreibung der neuen Version ist fehlerhaft.
+Nowa wersja Auxela 	Neue Auxel-Version 
+Kliknij, aby zobaczyć zmiany i zaktualizować.	Klicke, um die Änderungen zu sehen und zu aktualisieren.
+Nowa wersja jest gotowa. Uruchom Auxel ponownie.	Die neue Version ist bereit. Starte Auxel neu.
+Otwórz Auxel	Auxel öffnen
+Motyw	Design
+Zaktualizuj do 	Aktualisieren auf 
+Zakończ	Beenden
+Auxel działa dalej	Auxel läuft weiter
+Znajdziesz go przy zegarze. Aby go wyłączyć, kliknij ikonę prawym przyciskiem i wybierz „Zakończ”.	Du findest es neben der Uhr. Zum Beenden klicke mit rechts auf das Symbol und wähle „Beenden“.
+Sterownik jest zainstalowany. Uruchom ponownie komputer, żeby zobaczyć temperaturę procesora.	Der Treiber ist installiert. Starte den Computer neu, um die Prozessortemperatur zu sehen.
+Nie udało się zainstalować sterownika PawnIO. Reszta programu działa normalnie.\nSzczegóły są w Ustawieniach, w dzienniku błędów.	Der PawnIO-Treiber konnte nicht installiert werden. Der Rest des Programms läuft normal.\nEinzelheiten stehen in den Einstellungen im Fehlerprotokoll.
+Nie udało się włączyć temperatury procesora.\n	Die Prozessortemperatur konnte nicht eingeschaltet werden.\n
+Ustawienia	Einstellungen
+Nowy motyw	Neues Design
+Więcej	Mehr
+Dodaj:	Hinzufügen:
+Wartość	Wert
+Pasek	Balken
+Pierścień	Ring
+Wykres	Diagramm
+Zegar	Uhr
+Tarcza	Zifferblatt
+Kalendarz	Kalender
+Okładka	Cover
+Obraz lub GIF	Bild oder GIF
+Napis	Text
+Wiadomości	Nachrichten
+Prostokąt	Rechteck
+Cofnij	Rückgängig
+Ponów	Wiederholen
+Przywróć oryginał	Original wiederherstellen
+Jasność 	Helligkeit 
+Ekran połączony (	Bildschirm verbunden (
+Szukam ekranu…	Suche Bildschirm…
+Pusty, poziomy	Leer, Querformat
+Pusty, pionowy	Leer, Hochformat
+Mój motyw	Mein Design
+Kopia bieżącego motywu	Kopie des aktuellen Designs
+ (kopia)	 (Kopie)
+Powiel motyw	Design duplizieren
+Zapisz motyw do pliku…	Design in Datei speichern…
+Motyw Auxela|*.auxel;*.ekranik	Auxel-Design|*.auxel;*.ekranik
+Nie udało się zapisać pliku.\n	Die Datei konnte nicht gespeichert werden.\n
+Wczytaj motyw z pliku…	Design aus Datei laden…
+Ten plik nie jest motywem Auxela.	Diese Datei ist kein Auxel-Design.
+Usuń motyw	Design löschen
+Usunąć motyw „	Design löschen: „
+”? Tego nie da się cofnąć.	“? Das lässt sich nicht rückgängig machen.
+Zgrupuj	Gruppieren
+Rozgrupuj	Gruppierung aufheben
+Powiel	Duplizieren
+Na wierzch	Nach vorn
+Pod spód	Nach hinten
+Usuń	Löschen
+Wybierz folder ze zdjęciami	Fotoordner wählen
+Obrazy i animacje|*.jpg;*.jpeg;*.png;*.bmp;*.gif	Bilder und Animationen|*.jpg;*.jpeg;*.png;*.bmp;*.gif
+Napis: 	Text: 
+Pasek: 	Balken: 
+Pierścień: 	Ring: 
+Wykres: 	Diagramm: 
+Wiadomości: 	Nachrichten: 
+Tarcza zegara	Zifferblatt
+Ikona pogody	Wettersymbol
+Okładka albumu	Albumcover
+Obraz	Bild
+Nazwa	Name
+Ułożenie ekranu	Bildschirmausrichtung
+Poziomo	Querformat
+Pionowo	Hochformat
+Obróć o 180°	Um 180° drehen
+Tło	Hintergrund
+Kolor	Farbe
+Przejście	Verlauf
+Bez przejścia koloru	Kein Farbverlauf
+Wybierz obraz lub GIF	Bild oder GIF wählen
+Przyciemnienie	Abdunkeln
+Usuń obraz tła	Hintergrundbild entfernen
+Pełnoekranowa animacja odświeża się wolno, bo ekran ma powolne łącze. Mniejszy GIF jako element będzie płynniejszy.	Eine bildschirmfüllende Animation läuft langsam, weil der Bildschirm eine langsame Verbindung hat. Ein kleineres GIF als Element läuft flüssiger.
+Elementy (kliknij, aby zaznaczyć)	Elemente (zum Auswählen klicken)
+Grupa	Gruppe
+Zaznaczono 	Ausgewählt: 
+Przesuwaj i skaluj całość myszą. Dwuklik na podglądzie wybiera jeden element z grupy.	Verschiebe und skaliere alles mit der Maus. Ein Doppelklick in der Vorschau wählt ein Element der Gruppe.
+Możesz je razem przesuwać i skalować. Grupa zapamięta, że należą do siebie.	Du kannst sie gemeinsam verschieben und skalieren. Die Gruppe merkt sich, dass sie zusammengehören.
+Alt przy przeciąganiu kropki zachowuje proporcje.	Alt beim Ziehen eines Punkts behält die Proportionen bei.
+Elementy (kliknij, aby zmienić jeden)	Elemente (klicken, um eines zu ändern)
+Treść	Inhalt
+Co pokazuje	Was angezeigt wird
+Wybierz	Wählen
+Włącz ten odczyt w Ustawieniach, jednym przyciskiem.	Schalte diesen Messwert mit einem Klick in den Einstellungen ein.
+Teraz	Jetzt
+Jutro	Morgen
+Za 2 dni	In 2 Tagen
+Za 3 dni	In 3 Tagen
+Dzień	Tag
+Plik lub folder	Datei oder Ordner
+Folder zdjęć	Fotoordner
+Zmiana zdjęcia co	Foto wechseln alle
+Czcionka	Schriftart
+Wielkość	Größe
+Pokazuj po kawałku	Abschnittsweise zeigen
+Przewijaj płynnie	Weich scrollen
+Utnij	Abschneiden
+Gdy tekst się nie mieści	Wenn der Text nicht passt
+Wyrównanie	Ausrichtung
+Lewo	Links
+Środek	Mitte
+Prawo	Rechts
+Kolory	Farben
+Chmura	Wolke
+Główny	Hauptfarbe
+Słońce	Sonne
+Siatka	Raster
+Dodatkowy	Zweitfarbe
+Sekundnik	Sekundenzeiger
+Dziś i niedziele	Heute, Sonntage
+Pokaż jednostkę	Einheit anzeigen
+Grubość	Stärke
+Zaokrąglenie	Eckenradius
+Ostrzegaj kolorem	Mit Farbe warnen
+Od	Ab
+Krycie elementu	Deckkraft des Elements
+Położenie i rozmiar	Position und Größe
+Szer.	Breite
+Wys.	Höhe
+Alt przy przeciąganiu kropki zachowuje proporcje. Ctrl i kliknięcie zaznacza kilka elementów.	Alt beim Ziehen eines Punkts behält die Proportionen bei. Strg+Klick wählt mehrere Elemente aus.
+Cała grupa	Ganze Gruppe
+Wyjmij z grupy	Aus Gruppe nehmen
+Inna aplikacja	Andere App
+Zawsze	Immer
+Gdy są nieprzeczytane	Bei ungelesenen
+Tylko przez chwilę	Nur kurz
+Kiedy pokazywać	Wann anzeigen
+Znika po	Verschwindet nach
+ s	 s
+Pokaż nadawcę	Absender anzeigen
+Kółko	Kreis
+Napisy	Texte
+Ikona	Symbol
+Własny obrazek	Eigenes Bild
+Domyślna	Standard
+Liczy wiadomości, które przyszły, odkąd ostatnio otwierałeś aplikację.	Zählt Nachrichten, die seit dem letzten Öffnen der App angekommen sind.
+Pokaż próbną wiadomość	Testnachricht zeigen
+Nie działa? Sprawdź, co widzę	Geht nicht? Sieh nach, was ich sehe
+ Włącz dostęp aplikacji do powiadomień.	 Schalte den App-Zugriff auf Benachrichtigungen ein.
+Otwórz ustawienia Windows	Windows-Einstellungen öffnen
+Co widzi Auxel	Was Auxel sieht
+Poproś kogoś o wiadomość i patrz na listę. Jeśli się pojawi, ale nie jest liczona jako 	Bitte jemanden um eine Nachricht und beobachte die Liste. Wenn sie erscheint, aber nicht zählt als 
+, kliknij przycisk obok niej.	, klicke auf die Schaltfläche daneben.
+Kopiuj raport	Bericht kopieren
+Gotowe	Fertig
+Czekam na odpowiedź Windows…	Warte auf Windows…
+Dostęp do powiadomień działa. W centrum powiadomień: 	Der Zugriff auf Benachrichtigungen klappt. Im Info-Center: 
+Nowych: 	Neu: 
+Na razie nic. Jeśli wiadomość przyszła, a powiadomienie Windows nie wyskoczyło w rogu ekranu, trzeba je włączyć w przeglądarce i w Windows.	Noch nichts. Wenn eine Nachricht kam, aber keine Windows-Benachrichtigung in der Ecke erschien, musst du sie im Browser und in Windows einschalten.
+Nieznana aplikacja	Unbekannte App
+Licz jako 	Zählen als 
+Przestań liczyć	Nicht mehr zählen
+liczone	wird gezählt
+Szukaj miasta	Stadt suchen
+Dane z serwisu Open-Meteo. Program wysyła tam tylko nazwę wyszukiwanego miasta i jego współrzędne.	Daten von Open-Meteo. Das Programm sendet dorthin nur den Namen der gesuchten Stadt und ihre Koordinaten.
+Uruchamianie	Start
+Uruchamiaj razem z Windows	Mit Windows starten
+Nie udało się zmienić tego ustawienia. Uruchom program jako administrator i spróbuj ponownie.	Diese Einstellung konnte nicht geändert werden. Starte das Programm als Administrator und versuche es erneut.
+Aktualizacje	Updates
+Sprawdzaj nowe wersje automatycznie	Automatisch nach neuen Versionen suchen
+Sprawdź teraz	Jetzt suchen
+Sprawdzam…	Suche…
+Jest nowa wersja.	Es gibt eine neue Version.
+Temperatura procesora	Prozessortemperatur
+Włączona. Auxel działa jako administrator, bo Windows tego wymaga.	Eingeschaltet. Auxel läuft als Administrator, weil Windows das verlangt.
+Wyłącz od następnego uruchomienia	Ab dem nächsten Start ausschalten
+Wyłączona od następnego uruchomienia. Sterownik PawnIO usuniesz w Ustawieniach Windows, w sekcji Aplikacje.	Ab dem nächsten Start ausgeschaltet. Den PawnIO-Treiber entfernst du in den Windows-Einstellungen unter Apps.
+Do jej odczytu potrzebny jest sterownik PawnIO. Jeden przycisk zainstaluje go i uruchomi Auxel ponownie jako administrator. Windows zapyta o zgodę.	Dafür wird der PawnIO-Treiber benötigt. Ein Klick installiert ihn und startet Auxel als Administrator neu. Windows fragt nach deiner Zustimmung.
+Włącz temperaturę procesora	Prozessortemperatur einschalten
+Odczyty karty graficznej są wyłączone, bo przy poprzednim uruchomieniu nie dokończyły się poprawnie.	Die Messwerte der Grafikkarte sind aus, weil sie beim letzten Start nicht richtig beendet wurden.
+Spróbuj ponownie po restarcie programu	Nach dem Neustart erneut versuchen
+Ekran	Bildschirm
+Port: wykrywaj sam	Port: automatisch
+Port: 	Port: 
+Wykrywaj sam	Automatisch
+Zrestartuj ekran	Bildschirm neu starten
+ KB/s.	 KB/s.
+Szybka zmiana motywu	Schneller Designwechsel
+Bardzo ciemne tła jako czerń (najszybciej)	Sehr dunkle Hintergründe als Schwarz (am schnellsten)
+Sprawdź ponownie, czy ekran to obsługuje	Erneut prüfen, ob der Bildschirm das kann
+Włącz szybką zmianę motywu	Schnellen Designwechsel einschalten
+Ekran zamaluje się na chwilę na czarno i na biało, a program zapyta, czy to widać.	Der Bildschirm wird kurz schwarz und weiß, und das Programm fragt, ob du es siehst.
+Dziennik jest pusty. Program nie zapisał żadnych błędów.	Das Protokoll ist leer. Das Programm hat keine Fehler vermerkt.
+Spójrz na ekran Turing.\nCzy jest teraz CAŁY CZARNY, bez resztek obrazu?	Sieh auf den Turing-Bildschirm.\nIst er jetzt GANZ SCHWARZ, ohne Bildreste?
+A teraz: czy ekran jest CAŁY BIAŁY, bez resztek obrazu?	Und jetzt: Ist er GANZ WEISS, ohne Bildreste?
+Szukam…	Suche…
+Brak połączenia z serwisem pogodowym.	Keine Verbindung zum Wetterdienst.
+Nie znalazłem takiego miasta. Sprawdź pisownię.	Diese Stadt wurde nicht gefunden. Prüfe die Schreibweise.
+Obciążenie procesora	Prozessorlast
+Taktowanie procesora	Prozessortakt
+Pobór mocy procesora	Prozessorleistung
+Obciążenie karty	Grafiklast
+Temperatura karty	Grafiktemperatur
+Taktowanie karty	Grafiktakt
+Pobór mocy karty	Grafikleistung
+Zajęta pamięć karty	Belegter Grafikspeicher
+Zajęta pamięć karty (GB)	Belegter Grafikspeicher (GB)
+Pamięć RAM	Arbeitsspeicher
+RAM	RAM
+Zajęty RAM	RAM belegt
+Zajęty RAM (GB)	RAM belegt (GB)
+Wolny RAM (GB)	RAM frei (GB)
+Dysk i sieć	Laufwerk und Netzwerk
+Zajęty dysk C	Laufwerk C belegt
+Wolne miejsce na dysku C	Freier Platz auf Laufwerk C
+Czas	Zeit
+Godzina	Uhrzeit
+Sekundy	Sekunden
+Data (25 grudnia)	Datum (25. Dezember)
+Dzień tygodnia	Wochentag
+Dzień i data	Tag und Datum
+Czas pracy komputera	Laufzeit des Computers
+3 godz. 12 min	3 Std. 12 Min.
+Temperatura	Temperatur
+Temperatura odczuwalna	Gefühlte Temperatur
+Opis pogody	Wetterbeschreibung
+Miasto	Stadt
+Warszawa	Warschau
+Wiatr	Wind
+Wilgotność	Feuchte
+Prognoza	Vorhersage
+Najwyższa dziś	Höchstwert heute
+Najniższa dziś	Tiefstwert heute
+Nazwa dnia: dziś	Tagesname: heute
+Najwyższa jutro	Höchstwert morgen
+Najniższa jutro	Tiefstwert morgen
+Nazwa dnia: jutro	Tagesname: morgen
+Najwyższa za 2 dni	Höchstwert in 2 Tagen
+Najniższa za 2 dni	Tiefstwert in 2 Tagen
+Nazwa dnia: za 2 dni	Tagesname: in 2 Tagen
+Najwyższa za 3 dni	Höchstwert in 3 Tagen
+Najniższa za 3 dni	Tiefstwert in 3 Tagen
+Nazwa dnia: za 3 dni	Tagesname: in 3 Tagen
+Muzyka	Musik
+Tytuł	Titel
+Nocny pociąg	Nachtzug
+Wykonawca	Interpret
+Przykładowy Zespół	Beispielband
+Postęp utworu	Titelfortschritt
+Czas utworu	Titelzeit
+Pipeta	Pipette
+Krycie	Deckkraft
+W tym motywie	In diesem Design
+Ostatnio używane	Zuletzt verwendet
+Paleta	Palette
+Anuluj	Abbrechen
+Nadawca	Absender
+Nowa wiadomość	Neue Nachricht
+pn	Mo
+wt	Di
+śr	Mi
+cz	Do
+pt	Fr
+sb	Sa
+nd	So
+Plik jest za duży	Die Datei ist zu groß
+Pobrany plik jest uszkodzony albo niepełny. Nic nie zmieniłem.	Die geladene Datei ist beschädigt oder unvollständig. Es wurde nichts geändert.
+Pobrany plik to nie ta wersja programu. Nic nie zmieniłem.	Die geladene Datei ist eine andere Programmversion. Es wurde nichts geändert.
+Aktualizacja Auxela	Auxel-Update
+Jest nowa wersja 	Neue Version verfügbar: 
+Masz 	Du hast 
+. Motywy i ustawienia zostaną.	. Designs und Einstellungen bleiben erhalten.
+Pomiń tę wersję	Überspringen
+Później	Später
+Zaktualizuj	Aktualisieren
+Pobieram…	Wird geladen…
+Pobieram… 	Wird geladen… 
+Nie mogę zapisać pliku w folderze programu. Przenieś Auxel.exe na przykład do Dokumentów i spróbuj ponownie.	Im Programmordner kann nicht gespeichert werden. Verschiebe Auxel.exe zum Beispiel nach Dokumente und versuche es erneut.
+Nie udało się pobrać nowej wersji. Sprawdź internet i spróbuj ponownie.	Die neue Version konnte nicht geladen werden. Prüfe die Internetverbindung und versuche es erneut.
+Format godziny	Zeitformat
+Pokaż AM/PM	AM/PM anzeigen
+Neonowe miasto	Neonstadt
+Żółty	Gelb
+Czerwony	Rot
+Turkusowy	Türkis
+Różowy	Rosa
+Wariant kolorów	Farbvariante
+Efekt	Effekt
+Brak	Keine
+Neonowa poświata	Neonschein
+Rozszczepienie barw	Farbversatz
+Zakłócenia	Störungen
+Zakłócenia co	Störung alle
+Wypełnienie	Füllung
+Pełne	Voll
+Ramka	Rahmen
+Pasy ostrzegawcze	Warnstreifen
+Linie	Linien
+Pasy	Streifen
+Liczba klocków (0 = ciągły)	Anzahl Segmente (0 = durchgehend)
+Ścięte rogi	Abgeschrägte Ecken
+Wielkość ścięcia	Größe der Schräge
+Razem z innymi elementami	Zusammen mit anderen Elementen
+Gra muzyka	Musik läuft
+ od 	 von 
+ na wierzchu	 im Vordergrund
+ działa	 läuft
+dni robocze	Werktage
+weekend	Wochenende
+Automatyka wyłączona	Automatik aus
+Zestaw motywów	Design-Set
+Przełączaj automatycznie	Automatisch wechseln
+Dodaj motyw z warunkiem	Design mit Bedingung
+Usuń zestaw	Set löschen
+Teraz nic nie pasuje, więc motyw się nie zmieni.	Gerade passt nichts, also bleibt das Design gleich.
+Teraz pasuje: 	Passt gerade: 
+Uwaga: w zestawie są motywy poziome i pionowe. Ekran stoi w jednej pozycji, więc część będzie obrócona.	Achtung: Das Set enthält Designs im Quer- und Hochformat. Der Bildschirm steht nur in einer Lage, einige sind also gedreht.
+W pozostałych przypadkach	In allen anderen Fällen
+Zmień na	Wechseln zu
++ Motyw	+ Design
++ Warunek	+ Bedingung
+Na zmianę co 	Im Wechsel alle 
+wystarczy dowolny	eine genügt
+wymagane wszystkie	alle nötig
+Bez włączonego warunku ten motyw się nie pokaże.	Ohne aktive Bedingung wird dieses Design nicht gezeigt.
+Warunek	Bedingung
+Obciążenie lub temperatura	Last oder Temperatur
+Godziny i dni	Uhrzeiten und Tage
+Liczy się każdy odtwarzacz, który Windows pokazuje przy suwaku głośności, także film w przeglądarce.	Es zählt jeder Player, den Windows beim Lautstärkeregler zeigt, auch ein Video im Browser.
+Znika po pauzie dłuższej niż	Verschwindet nach einer Pause von mehr als
+Nigdy nie traktuj jako gry	Nie als Spiel behandeln
+Odczyt	Messwert
+Od wartości	Ab Wert
+Utrzymuje się przez	Hält an für
+Motyw znika, gdy wartość spadnie wyraźnie poniżej progu na 20 s.	Das Design verschwindet, wenn der Wert 20 s lang deutlich unter der Schwelle liegt.
+Tylko gdy jest na wierzchu	Nur wenn im Vordergrund
+Od i do, np. 22:00 i 7:00	Von und bis, z. B. 22:00 und 7:00
+Wpisz godzinę w postaci 22:00.	Gib die Uhrzeit als 22:00 ein.
+Dni	Tage
+Dowolna	Beliebig
+Pokazuj przez	Anzeigen für
+Usuń warunek	Bedingung löschen
+Teraz spełniony	Jetzt erfüllt
+Teraz niespełniony	Jetzt nicht erfüllt
+brak odczytu	kein Messwert
+Ostatnio na wierzchu: 	Zuletzt im Vordergrund: 
+To gra.	Das ist ein Spiel.
+To nie gra.	Das ist kein Spiel.
+ Karta: 	 Grafik: 
+, pełny ekran	, Vollbild
+, w oknie	, im Fenster
+Automatycznie	Automatisch
+Czeka, aż skończysz zmiany	Wartet, bis du fertig bearbeitet hast
+Nic nie pasuje	Nichts passt
+Na zmianę	Im Wechsel
+Praca, muzyka, granie	Arbeit, Musik, Spiele
+Mój zestaw	Mein Set
+Automatycznie: 	Automatisch: 
+Otwórz zestaw	Set öffnen
+Gotowy zestaw: praca, muzyka, granie	Fertiges Set: Arbeit, Musik, Spiele
+Nowy zestaw	Neues Set
+Pole z lewej włącza warunek, kliknięcie nazwy otwiera ustawienia. Zielona kropka: teraz spełniony.	Das Kästchen links schaltet die Bedingung ein, ein Klick auf den Namen öffnet die Einstellungen. Grüner Punkt: jetzt erfüllt.
+Gotowy zestaw: Neonowe miasto	Fertiges Set: Neonstadt
+Neon: gra	Neon: Spiel
+Neon: muzyka	Neon: Musik
+Neon: pogoda	Neon: Wetter
+VRAM	VRAM
+Motywów: 	Designs: 
+Kopia domyślnego	Kopie eines Standarddesigns
+Kopia z Moich motywów	Kopie aus Meine Designs
+Usunąć zestaw i jego kopie motywów?	Set und seine Designkopien löschen?
+Motywy, które w nim zmieniałeś, trafią do folderu Moje motywy.	Designs, die du darin geändert hast, kommen in den Ordner Meine Designs.
+Motywy domyślne i Twoje własne zostaną.	Standarddesigns und deine eigenen bleiben erhalten.
+Moje motywy	Meine Designs
+Domyślne	Standard
+Skopiuj do zestawu	In ein Set kopieren
+Skopiuj do Moich motywów	In Meine Designs kopieren
+Neon: wzór	Neon: Vorlage
+Neon: wiadomości	Neon: Nachrichten
+Neon: noc	Neon: Nacht
+Pokaz	Vorführung
+Pokaz 	Vorführung 
+Zatrzymaj	Anhalten
+Przywróć wzór	Zurücksetzen
+Przywrócić wzór? Zmiany w nim przepadną.	Vorlage wiederherstellen? Änderungen daran gehen verloren.
+To wzór, który zawsze tu jest. Pokaz przejdzie po kolei przez wszystkie motywy. Powiel zrobi z niego Twój własny zestaw.	Diese Vorlage ist immer da. Die Vorführung zeigt alle Designs nacheinander. Mit Duplizieren machst du daraus dein eigenes Set.
+ lub 	 oder 
+Działają w tle	Laufen im Hintergrund
+Gotowe. Zaloguj się ponownie do Windows	Fertig. Melde dich neu bei Windows an
+Gra jest uruchomiona	Ein Spiel läuft
+Gram w grę	Ich spiele
+Gry na tym komputerze	Spiele auf diesem PC
+Gry z tego komputera Auxel zna sam: ze Steama, Epic Games, GOG, Ubisoft, Xbox i z listy gier Windows. Inne rozpoznaje po pełnym ekranie i pracy karty graficznej.	Spiele auf diesem PC kennt Auxel von selbst: aus Steam, Epic Games, GOG, Ubisoft, Xbox und der Windows-Spieleliste. Andere erkennt es an Vollbild und Grafiklast.
+Klatki liczy dołączony program PresentMon firmy Intel. Czyta zdarzenia Windows i nie zmienia nic w grze. Niektóre gry z ochroną przed oszustwami mogą go zablokować, wtedy zobaczysz kreskę.	Die Bilder zählt das mitgelieferte Programm PresentMon von Intel. Es liest Windows-Ereignisse und ändert nichts im Spiel. Manche Spiele mit Cheat-Schutz blockieren es, dann siehst du einen Strich.
+Licznik FPS	FPS-Zähler
+Nie udało się. Spróbuj ponownie	Fehlgeschlagen. Versuche es erneut
+Obie listy działają we wszystkich zestawach.	Beide Listen gelten für alle Sets.
+Programy	Programme
+Programy z menu Start	Programme aus dem Startmenü
+Spoza listy	Nicht in der Liste
+Szukaj albo wpisz nazwę programu	Suchen oder Programmnamen eingeben
+Szukam programów…	Suche Programme…
+Tylko gdy gra jest na wierzchu	Nur wenn das Spiel im Vordergrund ist
+Uruchomione teraz	Läuft gerade
+Windows pozwala mierzyć klatki tylko wybranym kontom. Jeden przycisk doda Twoje, a Windows zapyta o zgodę. Zadziała po ponownym zalogowaniu do Windows.	Windows erlaubt die Bildmessung nur bestimmten Konten. Ein Klick fügt deines hinzu, Windows fragt nach Zustimmung. Es wirkt nach erneuter Windows-Anmeldung.
+Wskaż plik…	Datei wählen…
+Wybierz programy	Programme wählen
+Wybierz…	Wählen…
+Wybrane	Ausgewählt
+Wybrane programy	Ausgewählte Programme
+Wystarczy dowolny z zaznaczonych	Eines der ausgewählten genügt
+Włącz licznik FPS	FPS-Zähler einschalten
+Zawsze traktuj jako grę	Immer als Spiel behandeln
+Zaznaczone: 	Ausgewählt: 
+działa	läuft
+Gry	Spiele
+Najwolniejszy 1% klatek (1% low)	Langsamstes 1 % der Bilder (1% low)
+FPS ze wszystkimi klatkami	FPS mit allen Bildern
+FPS bez wygenerowanych klatek	FPS ohne generierte Bilder
+Generowanie klatek (np. ×2)	Bildgenerierung (z. B. ×2)
+Gotowy. Dodaj do motywu odczyt z grupy Gry. Pomiar rusza sam, gdy grasz.	Bereit. Füge dem Design einen Messwert aus der Gruppe Spiele hinzu. Die Messung startet beim Spielen von selbst.
+Przy generowaniu klatek (DLSS, FSR, XeSS, AFMF) osobny odczyt pokazuje FPS samej gry. Gdy gra nie zdradza, które klatki są prawdziwe, widać w nim kreskę.	Bei Bildgenerierung (DLSS, FSR, XeSS, AFMF) zeigt ein eigener Messwert die FPS des Spiels selbst. Verrät das Spiel nicht, welche Bilder echt sind, erscheint ein Strich.
+Powitanie i pożegnanie	Begrüßung und Abschied
+Powitanie	Begrüßung
+Pożegnanie	Abschied
+Pokazuj przy starcie	Beim Start zeigen
+Pokazuj przy zamykaniu	Beim Beenden zeigen
+Powitanie przy starcie	Begrüßung beim Start
+Pożegnanie przy zamykaniu	Abschied beim Beenden
+Czas na ekranie	Anzeigedauer
+Odtwórz na ekranie	Auf dem Bildschirm abspielen
+Wygląd, napisy i czas zmienisz w głównym oknie, w folderze Start i koniec.	Aussehen, Texte und Dauer änderst du im Hauptfenster im Ordner Start und Ende.
+WITAJ	HALLO
+NA RAZIE	BIS BALD
+System aktywny	System aktiv
+Łącze zamknięte	Verbindung beendet
+AUXEL	AUXEL
+Start i koniec	Start und Ende
+start i koniec	Start und Ende
+start	Start
+koniec	Ende
+Mój ekran	Mein Bildschirm
+Powitanie lub pożegnanie	Begrüßung oder Abschied
+Na wzór powitania	Nach dem Muster der Begrüßung
+Na wzór pożegnania	Nach dem Muster des Abschieds
+Skopiuj do Start i koniec	Nach Start und Ende kopieren
+Na start i na koniec działa po jednym motywie. Włączenie tego zastępuje poprzedni.	Für Start und Ende gilt je ein Design. Dieses einzuschalten ersetzt das bisherige.
+Przy wyłączaniu komputera Windows daje programom tylko kilka sekund, więc pożegnanie może trwać krócej.	Beim Herunterfahren gibt Windows Programmen nur wenige Sekunden, der Abschied kann also kürzer sein.
+Obraz w tle przesyła się do 3 s, dlatego lepiej sprawdza się jednolite tło.	Ein Hintergrundbild braucht bis zu 3 s, daher eignet sich ein einfarbiger Hintergrund besser.
+INICJACJA POŁĄCZENIA	INITIALISIERE
+NEURONOWEGO...	NEURO-LINK...
+WYPINANIE	TRENNE
+Z SIECI...	VOM NETZ...
+Synchronizacja	Synchronisierung
+Zrywanie połączenia	Trenne Verbindung
+Ekran nie odpowiada.	Der Bildschirm antwortet nicht.
+Program ekranu: fabryczny.	Bildschirm-Firmware: ab Werk.
+Program ekranu: Auxel 	Bildschirm-Firmware: Auxel 
+, nie rozpoznał wyświetlacza.	, Display nicht erkannt.
+Ekran ma program Auxel, ale nie rozpoznał wyświetlacza. Otwórz Ustawienia i wybierz „Rozpoznaj wyświetlacz”.	Der Bildschirm hat die Auxel-Firmware, erkennt aber das Display nicht. Öffne die Einstellungen und wähle „Display erkennen“.
+Rozpoznaję wyświetlacz, próba 	Display wird erkannt, Versuch 
+Ekran czeka na nowy program. Aby wrócić, odłącz go i podłącz.	Der Bildschirm wartet auf neue Firmware. Zum Zurückkehren trenne ihn und schließe ihn wieder an.
+Rozpoznaj wyświetlacz	Display erkennen
+Ekran zniknie z systemu i będzie czekał na nowy program. Aby wrócić do obecnego, odłącz go i podłącz.\n\nPrzejść w tryb wgrywania?	Der Bildschirm verschwindet aus dem System und wartet auf neue Firmware. Um zur jetzigen zurückzukehren, trenne ihn und schließe ihn wieder an.\n\nIn den Installationsmodus wechseln?
+Odwrócone kolory	Invertierte Farben
+Zamiana czerwonego z niebieskim	Rot und Blau tauschen
+Odbicie lustrzane	Gespiegelt
+Barwy: zestaw 	Farbsatz 
+Własny program ekranu	Eigene Bildschirm-Firmware
+Ekran nie jest połączony	Der Bildschirm ist nicht verbunden
+To nieobowiązkowe. Auxel w pełni obsługuje fabryczny program. Nasz przyjmuje skompresowany obraz, więc zmiana motywu trwa ułamek sekundy zamiast około dwóch sekund.	Das ist freiwillig. Auxel unterstützt die Werksfirmware vollständig. Unsere nimmt komprimierte Bilder an, dadurch dauert ein Designwechsel den Bruchteil einer Sekunde statt rund zwei Sekunden.
+Robisz to na własne ryzyko	Du tust das auf eigene Gefahr
+Fabryczny program znika na zawsze. Nie da się go wcześniej skopiować z układu, a my nie mamy pliku, z którego można by go przywrócić.	Die Werksfirmware ist danach für immer weg. Sie lässt sich vorher nicht aus dem Chip kopieren, und wir haben keine Datei zum Wiederherstellen.
+Zły układ, inna płytka albo przerwane wgrywanie mogą zostawić ekran niedziałający. Możesz też stracić gwarancję, a program producenta może przestać działać z ekranem. Autorzy Auxela nie odpowiadają za uszkodzenia.	Ein falscher Chip, eine andere Platine oder ein abgebrochener Vorgang kann den Bildschirm unbrauchbar machen. Du kannst auch die Garantie verlieren, und das Herstellerprogramm funktioniert eventuell nicht mehr. Die Autoren von Auxel haften nicht für Schäden.
+Czy Twój ekran pasuje	Passt dein Bildschirm
+Ekran przedstawia się jako 	Der Bildschirm meldet sich als 
+, tak samo jak ten, na którym to sprawdziliśmy. 	, genau wie der, an dem wir es geprüft haben. 
+, inaczej niż ten, na którym to sprawdziliśmy. 	, anders als der, an dem wir es geprüft haben. 
+To za mało, żeby mieć pewność, bo pod tą samą nazwą sprzedawane są różne płytki. Otwórz obudowę i porównaj z naszym zdjęciem:	Das reicht nicht für Sicherheit, denn unter demselben Namen werden verschiedene Platinen verkauft. Öffne das Gehäuse und vergleiche mit unserem Foto:
+• napis na największym układzie U1 to CH552T,\n• na płytce jest napis Turing Smart Screen i dwa gniazda USB-C,\n• rozkład elementów jest taki sam.	• der größte Chip U1 trägt die Aufschrift CH552T,\n• auf der Platine stehen Turing Smart Screen und zwei USB-C-Buchsen,\n• die Bauteile sind gleich angeordnet.
+Inny układ, na przykład CH552G, CH551, CH554 albo inna firma: nie wgrywaj. Sprawdziliśmy to na jednej płytce, z wyświetlaczem ILI9488. Wyślij nam ostre zdjęcia płytki z przodu i z tyłu i poczekaj na odpowiedź.	Ein anderer Chip, etwa CH552G, CH551, CH554 oder eine andere Marke: nicht installieren. Geprüft haben wir es an einer Platine mit ILI9488-Display. Schick uns scharfe Fotos der Platine von vorn und hinten und warte auf Antwort.
+Możesz wgrać nowszy program, numer 	Du kannst neuere Firmware installieren, Nummer 
+To najnowsza wersja. Nic nie musisz robić.	Das ist die neueste Version. Du musst nichts tun.
+Jak wgrać	So wird installiert
+W WCHISPStudio wybierz CH55x, CH552, USB. Jako Object File1 wskaż zapisany plik i zostaw Download Cfg Pin na P3.6. Zaznacz Automatic Download When Device Connect.	Wähle in WCHISPStudio CH55x, CH552, USB. Gib als Object File1 die gespeicherte Datei an und lass Download Cfg Pin auf P3.6. Setze ein Häkchen bei Automatic Download When Device Connect.
+Zapisz plik programu.	Speichere die Firmware-Datei.
+Kliknij niżej „Przejdź w tryb wgrywania” i poczekaj na Succeed.	Klicke unten auf „In den Installationsmodus wechseln“ und warte auf Succeed.
+Odznacz automatyczne wgrywanie, odłącz ekran i podłącz go ponownie.	Schalte die automatische Installation ab, trenne den Bildschirm und schließe ihn wieder an.
+Przeczytaj całą instrukcję ze zdjęciem płytki. Za pierwszym razem trzeba otworzyć obudowę i na sekundę dotknąć przewodem dwóch miejsc.	Lies die ganze Anleitung mit dem Foto der Platine. Beim ersten Mal musst du das Gehäuse öffnen und mit einem Draht kurz zwei Punkte berühren.
+Odłącz ekran, złóż go, podłącz i uruchom Auxel. Sam rozpozna program i wyświetlacz. Nie odinstalowuj WCHISPStudio, bo Auxel użyje jego sterownika przy aktualizacjach.	Trenne den Bildschirm, baue ihn zusammen, schließe ihn an und starte Auxel. Es erkennt Firmware und Display selbst. Deinstalliere WCHISPStudio nicht, denn Auxel nutzt dessen Treiber für Updates.
+Instrukcja ze zdjęciem	Anleitung mit Foto
+Pobierz WCHISPStudio	WCHISPStudio laden
+Zapisz plik programu…	Firmware-Datei speichern…
+Sprawdziłem płytkę i robię to na własne ryzyko	Platine geprüft, ich handle auf eigene Gefahr
+Przejdź w tryb wgrywania	In den Installationsmodus wechseln
+Zamknij	Schließen
+Nie udało się zapisać pliku: 	Datei konnte nicht gespeichert werden: 
+Własny program ekranu…	Eigene Bildschirm-Firmware…
+Sprawdź program	Firmware prüfen
+Wgraj program numer 	Firmware installieren, Nummer 
+Gdyby to nie zadziałało	Falls es nicht klappt
+Auxel skasuje program w ekranie i wgra nowy. Zajmie to kilka sekund. Nie odłączaj wtedy ekranu.\n\nRobisz to na własne ryzyko. Zaczynamy?	Auxel löscht die Firmware des Bildschirms und installiert die neue. Das dauert einige Sekunden. Trenne den Bildschirm dabei nicht.\n\nDu tust das auf eigene Gefahr. Starten?
+Ekran nie jest połączony.	Der Bildschirm ist nicht verbunden.
+Wgrywam nowy program ekranu…	Neue Bildschirm-Firmware wird installiert…
+Ekran jest zajęty i nie przyjął polecenia.	Der Bildschirm ist beschäftigt und hat den Befehl nicht angenommen.
+Sprawdzam plik	Datei wird geprüft
+Przełączam ekran w tryb wgrywania	Bildschirm wechselt in den Installationsmodus
+Łączę się z układem	Verbindung zum Chip
+Sprawdzam, czy to właściwy układ	Prüfung, ob es der richtige Chip ist
+Kasuję stary program	Alte Firmware wird gelöscht
+Zapisuję nowy program	Neue Firmware wird geschrieben
+Porównuję zapis z plikiem	Vergleich mit der Datei
+Uruchamiam ekran	Bildschirm wird gestartet
+Czekam, aż zgłosi się nowy program	Warten, bis sich die neue Firmware meldet
+Wgrywanie programu ekranu	Bildschirm-Firmware installieren
+Spróbuj ponownie	Erneut versuchen
+Skopiowano	Kopiert
+Otwórz raport	Bericht öffnen
+Nie odłączaj ekranu i nie usypiaj komputera.	Trenne den Bildschirm nicht und lass den Computer nicht in den Energiesparmodus.
+Ekran nie zgłosił się po wgraniu.	Der Bildschirm hat sich nach der Installation nicht gemeldet.
+Ekran zgłasza inny numer programu: 	Der Bildschirm meldet eine andere Firmware-Nummer: 
+Program odpowiada, ale obraz się nie pojawił: 	Die Firmware antwortet, aber es erscheint kein Bild: 
+Nowy program jest zapisany i sprawdzony. Odłącz ekran na kilka sekund i podłącz go ponownie.	Die neue Firmware ist geschrieben und geprüft. Trenne den Bildschirm für einige Sekunden und schließe ihn wieder an.
+Stary program jest już skasowany, a nowy nie zapisał się do końca. Nie odłączaj ekranu i kliknij „Spróbuj ponownie”. Jeśli to nie pomoże, użyj WCHISPStudio.	Die alte Firmware ist schon gelöscht, die neue wurde nicht vollständig geschrieben. Trenne den Bildschirm nicht und klicke auf „Erneut versuchen“. Hilft das nicht, nimm WCHISPStudio.
+Niczego nie skasowano, stary program nadal jest w ekranie. Odłącz ekran i podłącz go ponownie.	Es wurde nichts gelöscht, die alte Firmware ist noch im Bildschirm. Trenne ihn und schließe ihn wieder an.
+Gotowe. W ekranie działa program numer 	Fertig. Im Bildschirm läuft Firmware Nummer 
+Rozmowa z układem się nie udała: 	Die Verständigung mit dem Chip ist fehlgeschlagen: 
+To nie jest CH552, tylko układ 	Das ist kein CH552, sondern Chip 
+Nieznana wersja trybu wgrywania: 	Unbekannte Version des Installationsmodus: 
+Ekran jest w trybie wgrywania, ale używa innego sterownika: 	Der Bildschirm ist im Installationsmodus, nutzt aber einen anderen Treiber: 
+Ekran nie zgłosił się w trybie wgrywania.	Der Bildschirm hat sich im Installationsmodus nicht gemeldet.
+Przywróć pewną wersję, numer 	Bewährte Version wiederherstellen, Nummer 
+Auxel skasuje program w ekranie i wgra wersję 	Auxel löscht die Firmware des Bildschirms und installiert Version 
+. Zajmie to kilka sekund. Nie odłączaj wtedy ekranu. Jeśli nowa wersja zawiedzie, Auxel sam przywróci starszą, sprawdzoną.\n\nRobisz to na własne ryzyko. Zaczynamy?	. Das dauert einige Sekunden. Trenne den Bildschirm dabei nicht. Falls die neue Version versagt, stellt Auxel selbst die ältere, bewährte wieder her.\n\nDu tust das auf eigene Gefahr. Starten?
+Ekran czeka na program. Otwórz Ustawienia, żeby dokończyć wgrywanie.	Der Bildschirm wartet auf Firmware. Öffne die Einstellungen, um die Installation abzuschließen.
+Niczego nie skasowano. Odłącz ekran i podłącz go ponownie.	Es wurde nichts gelöscht. Trenne den Bildschirm und schließe ihn wieder an.
+Nowy program zawiódł, więc Auxel przywrócił sprawdzoną wersję 	Die neue Firmware hat versagt, also hat Auxel die bewährte Version wiederhergestellt: 
+. Ekran działa.	. Der Bildschirm funktioniert.
+Powód: 	Grund: 
+Program jest zapisany i sprawdzony, ale ekran nie odpowiada. Odłącz go na kilka sekund, podłącz i spróbuj ponownie.	Die Firmware ist geschrieben und geprüft, aber der Bildschirm antwortet nicht. Trenne ihn für einige Sekunden, schließe ihn an und versuche es erneut.
+W ekranie nie ma teraz działającego programu. Nie odłączaj go i kliknij „Spróbuj ponownie”. Jeśli to nie pomoże, użyj WCHISPStudio.	Im Bildschirm ist gerade keine funktionierende Firmware. Trenne ihn nicht und klicke auf „Erneut versuchen“. Hilft das nicht, nimm WCHISPStudio.
+Nowy program zawiódł. Przywracam sprawdzoną wersję. Nie odłączaj ekranu.	Die neue Firmware hat versagt. Die bewährte Version wird wiederhergestellt. Trenne den Bildschirm nicht.
+Nowy program nie odpowiada. Ekran powinien sam przejść w tryb wgrywania, to potrwa do minuty. Nie odłączaj go.	Die neue Firmware antwortet nicht. Der Bildschirm sollte von selbst in den Installationsmodus wechseln, das dauert bis zu einer Minute. Trenne ihn nicht.
+Przerwano.	Abgebrochen.
+Teraz wprowadź ekran w tryb wgrywania, tak jak w instrukcji: przytrzymaj przewód i podłącz kabel do komputera. Auxel czeka 5 minut i sam zrobi resztę.	Bringe den Bildschirm jetzt wie in der Anleitung in den Installationsmodus: Halte den Draht und stecke das Kabel in den Computer. Auxel wartet 5 Minuten und erledigt den Rest.
+Odłącz oba kable, wepnij taśmę wyświetlacza i podłącz ekran. Auxel sam rozpozna wyświetlacz, to potrwa do dwóch minut.	Trenne beide Kabel, stecke das Flachkabel des Displays ein und schließe den Bildschirm an. Auxel erkennt das Display selbst, das dauert bis zu zwei Minuten.
+Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zacznie czekać.	Stimme unten zu und klicke auf „Auf den Bildschirm laden“. Auxel beginnt zu warten.
+Wprowadź ekran w tryb wgrywania według instrukcji. Resztę Auxel zrobi sam.	Bringe den Bildschirm nach Anleitung in den Installationsmodus. Den Rest erledigt Auxel.
+Odłącz ekran, złóż go i podłącz. Auxel sam rozpozna wyświetlacz.	Trenne den Bildschirm, baue ihn zusammen und schließe ihn an. Auxel erkennt das Display selbst.
+Wgraj do ekranu	Auf den Bildschirm laden
+Ekran czeka na program	Der Bildschirm wartet auf Firmware
+. Obudowy nie trzeba otwierać. Zajmie to kilka sekund.	. Das Gehäuse bleibt zu. Es dauert einige Sekunden.
+Podstawowe	Grundlegend
+Zaawansowane	Erweitert
+Temperatura i FPS	Temperatur und FPS
+Program ekranu	Bildschirm-Firmware
+Diagnostyka	Diagnose
+O aplikacji	Über Auxel
+Połączony	Verbunden
+jeszcze nieznany	noch unbekannt
+fabryczny	ab Werk
+Ekran czeka na wgranie programu.	Der Bildschirm wartet auf die Firmware.
+Dokończ wgrywanie…	Installation abschließen…
+Program w ekranie działa, ale nie rozpoznał wyświetlacza.	Die Firmware läuft, erkennt aber das Display nicht.
+Jest nowsza wersja programu ekranu. Obudowy nie trzeba otwierać.	Es gibt neuere Bildschirm-Firmware. Das Gehäuse bleibt zu.
+Zobacz, co zrobić…	Was ist zu tun?…
+Gdy obraz jest przesunięty albo pocięty	Wenn das Bild verschoben oder zerschnitten ist
+Zamaluj ekran przed zmianą motywu	Bildschirm vor dem Designwechsel übermalen
+Teraz: 	Jetzt: 
+Niektóre gry z ochroną przed oszustwami blokują pomiar. Wtedy zobaczysz kreskę.	Manche Spiele mit Cheat-Schutz blockieren die Messung. Dann siehst du einen Strich.
+Klatki liczy dołączony program PresentMon firmy Intel. Czyta zdarzenia Windows i nie zmienia nic w grze.	Die Bilder zählt das mitgelieferte Programm PresentMon von Intel. Es liest Windows-Ereignisse und ändert nichts im Spiel.
+Motywy, odczyty i powiadomienia na małym ekranie USB.	Designs, Messwerte und Nachrichten auf dem kleinen USB-Bildschirm.
+Projekt	Projekt
+Auxel jest darmowy i ma otwarty kod (GPL-3.0).	Auxel ist kostenlos und quelloffen (GPL-3.0).
+Strona projektu	Projektseite
+Zgłoś problem	Problem melden
+Licencje	Lizenzen
+W ekranie działa	Im Bildschirm läuft
+, jest nowszy: 	, neuer ist: 
+Fabryczny program możesz zastąpić naszym. Jest dużo szybszy, ale zmiana jest nieodwracalna i robisz ją na własne ryzyko. Najpierw przeczytaj opis.	Du kannst die Werksfirmware durch unsere ersetzen. Sie ist viel schneller, aber der Wechsel ist endgültig und geschieht auf eigene Gefahr. Lies zuerst die Beschreibung.
+Kolory i obraz	Farben und Bild
+Zmień tylko wtedy, gdy obraz ma złe barwy albo jest odbity. Ekran zapamięta wybór.	Ändere das nur, wenn die Farben falsch sind oder das Bild gespiegelt ist. Der Bildschirm merkt sich die Wahl.
+Zestaw barw	Farbsatz
+Zmierz łącze	Verbindung messen
+Dziennik	Protokoll
+Otwórz dziennik	Protokoll öffnen
+Folder z plikami	Dateiordner
+Raport zawiera powyższe dane i koniec dziennika. Nic nie jest nigdzie wysyłane, możesz go wkleić do zgłoszenia.	Der Bericht enthält die Angaben oben und das Ende des Protokolls. Es wird nichts verschickt, du kannst ihn in deine Meldung einfügen.
+Stan	Status
+start: 	Start durch: 
+Gniazdo USB	USB-Anschluss
+Szybkość łącza	Verbindungstempo
+około 	etwa 
+Ostatnia zmiana motywu	Letzter Designwechsel
+Połączony od	Verbunden seit
+Połączeń w tej sesji	Verbindungen (Sitzung)
+Wysłano	Gesendet
+Auxel działa od	Auxel läuft seit
+Pamięć	Speicher
+polecenie	Befehl
+zasilanie	Strom
+strażnik	Watchdog
+nóżka RST	RST-Pin
+Jasność	Helligkeit
+Wskaźnik	Anzeige
+Widmo dźwięku	Klangspektrum
+Zapisz zestaw do pliku…	Set in Datei speichern…
+Ten plik nie jest zestawem Auxela.	Diese Datei ist kein Auxel-Set.
+Gotowy zestaw: 	Fertiges Set: 
+Wczytaj zestaw z pliku…	Set aus Datei laden…
+Wklej	Einfügen
+Kopiuj	Kopieren
+Wytnij	Ausschneiden
+Kopiuj wygląd	Aussehen kopieren
+Wklej wygląd	Aussehen einfügen
+Zablokuj położenie	Position sperren
+Bez wejścia	Kein Auftritt
+Pojawianie	Einblenden
+Wjazd z lewej	Von links einfahren
+Wjazd z prawej	Von rechts einfahren
+Wjazd z dołu	Von unten einfahren
+Wjazd z góry	Von oben einfahren
+Powiększenie	Vergrößern
+Odsłanianie	Aufdecken
+Wskaźnik: 	Anzeige: 
+Tło z kolorów okładki	Hintergrund in Coverfarben
+Wejście motywu	Auftritt des Designs
+Czas ruchu	Dauer der Bewegung
+Odstęp między elementami	Abstand zwischen Elementen
+Kolejność	Reihenfolge
+Warstwami	Nach Ebenen
+Z góry na dół	Von oben nach unten
+Od lewej do prawej	Von links nach rechts
+Pokaż wejście	Auftritt zeigen
+Zagra po każdej zmianie motywu. Pojedynczy element może mieć własne wejście.	Läuft nach jedem Designwechsel. Ein einzelnes Element kann einen eigenen Auftritt haben.
+Animacje są ograniczone w Ustawieniach, w zakładce Animacje.	Animationen sind in den Einstellungen unter Animationen eingeschränkt.
+Wyrównaj do siebie	Aneinander ausrichten
+Wyrównaj do ekranu	Am Bildschirm ausrichten
+Góra	Oben
+Dół	Unten
+Równe odstępy	Gleiche Abstände
+W poziomie	Waagerecht
+W pionie	Senkrecht
+Płynne dochodzenie do wartości	Werte weich ändern
+Od razu	Sofort
+Przewijanie	Rollen
+Klapki	Klappen
+Przenikanie	Überblenden
+Płynne liczenie	Hochzählen
+Zmiana cyfr	Ziffernwechsel
+Czas zmiany	Dauer des Wechsels
+Płytka pod każdą cyfrą	Kachel unter jeder Ziffer
+Płytka	Kachel
+Przy ostrzeżeniu	Bei Warnung
+Tylko kolor	Nur Farbe
+Pulsuje	Pulsiert
+Miga	Blinkt
+Zmienia kolory na przemian	Farben wechseln sich ab
+Tempo	Tempo
+Bez ruchu	Ohne Bewegung
+Płynący wzór	Fließendes Muster
+Biegnące światło	Lauflicht
+Błysk	Glanz
+Oddychanie	Atmen
+Żywa pogoda	Lebendiges Wetter
+Ruch	Bewegung
+Czas jednego cyklu	Dauer eines Zyklus
+Długość światła	Länge des Lichts
+Szerokość błysku	Breite des Glanzes
+Siła	Intensität
+W przeciwną stronę	Gegenrichtung
+Kolor światła	Lichtfarbe
+Przesuwaj wykres płynnie	Diagramm weich scrollen
+Zmienia cały wykres wiele razy na sekundę, więc na fabrycznym programie ekranu może szarpać.	Ändert das ganze Diagramm mehrmals pro Sekunde und kann daher mit der Werksfirmware ruckeln.
+Wejście elementu	Auftritt des Elements
+Jak w motywie	Wie im Design
+Dodatkowe opóźnienie	Zusätzliche Verzögerung
+Gdy odczyt jest wysoki	Wenn der Messwert hoch ist
+Gdy odczyt jest niski	Wenn der Messwert niedrig ist
+Gdy gra muzyka	Wenn Musik läuft
+Gdy nic nie gra	Wenn nichts läuft
+Podczas gry	Beim Spielen
+Poza grą	Außerhalb von Spielen
+Poniżej	Unter
+Na podglądzie ukryty element jest przygaszony, na ekranie znika całkiem.	In der Vorschau ist ein verstecktes Element abgedunkelt, auf dem Bildschirm verschwindet es ganz.
+Jeden kolor	Eine Farbe
+Przejście w poziomie	Waagerechter Verlauf
+Przejście na długości	Verlauf entlang der Länge
+Zależnie od wartości	Je nach Wert
+Przejście w pionie	Senkrechter Verlauf
+Koniec	Ende
+Bez koloru środkowego	Ohne mittlere Farbe
+Data i godzina (rrrr-mm-dd gg:mm)	Datum und Uhrzeit (JJJJ-MM-TT hh:mm)
+Pokazuj	Anzeigen
+Dni i godziny	Tage und Stunden
+Same dni	Nur Tage
+Godziny, minuty, sekundy	Stunden, Minuten, Sekunden
+Druga linia	Zweite Linie
+Trzecia linia	Dritte Linie
+Rodzaj wykresu	Diagrammart
+Linia z wypełnieniem	Gefüllte Linie
+Sama linia	Nur Linie
+Słupki	Säulen
+Grubość linii	Linienstärke
+Zakres	Bereich
+Wygląd wskaźnika	Aussehen der Anzeige
+Łuk i wskazówka	Bogen und Zeiger
+Podziałka i wskazówka	Skala und Zeiger
+Sam łuk	Nur Bogen
+Wygląd	Aussehen
+Słupki od środka	Säulen von der Mitte
+Fala	Welle
+Diody	LEDs
+Liczba pasm	Anzahl der Bänder
+Czułość	Empfindlichkeit
+Opadające szczyty	Fallende Spitzen
+Szczyty	Spitzen
+Pokazuje dźwięk, który gra na głośnikach lub słuchawkach. Nic nie jest nagrywane.	Zeigt den Ton, der über Lautsprecher oder Kopfhörer läuft. Es wird nichts aufgenommen.
+Pisanie na maszynie	Schreibmaschine
+Odszyfrowywanie	Entschlüsseln
+Czas na znak	Zeit pro Zeichen
+Powtarzaj co (0 = tylko nowy tekst)	Wiederholen alle (0 = nur neuer Text)
+Siatka w perspektywie	Perspektivisches Raster
+Wskazówka	Zeiger
+Bez koloru z okładki	Ohne Coverfarbe
+Główny kolor okładki	Hauptfarbe des Covers
+Drugi kolor okładki	Zweite Coverfarbe
+Ciemny kolor okładki	Dunkle Coverfarbe
+Rozpiętość łuku	Bogenweite
+Cień i obrys	Schatten und Kontur
+Cień	Schatten
+Obrys	Kontur
+Kiedy widać	Wann sichtbar
+Zablokowany element zaznaczysz tylko z listy elementów motywu.	Ein gesperrtes Element wählst du nur in der Elementliste des Designs aus.
+Animacje	Animationen
+Noc i bezczynność	Nacht und Leerlauf
+Odczyty i jednostki	Messwerte und Einheiten
+Własne dane i historia	Eigene Daten und Verlauf
+Skróty klawiszowe	Tastenkürzel
+Jasność nocą	Helligkeit bei Nacht
+Dotyczy wszystkich motywów. Konkretne animacje ustawiasz w edytorze, w części Ruch przy elemencie.	Gilt für alle Designs. Einzelne Animationen stellst du im Editor beim Element unter Bewegung ein.
+Wyłączone	Aus
+Oszczędne	Sparsam
+Wszystkie	Alle
+Nic się nie rusza, wartości zmieniają się od razu.	Nichts bewegt sich, Werte ändern sich sofort.
+Zostają płynne wartości, zmiana cyfr i ostrzeżenia. Ozdoby stoją.	Weiche Werte, Ziffernwechsel und Warnungen bleiben. Verzierungen stehen still.
+Działa wszystko, co ustawisz w motywie.	Alles, was du im Design einstellst, bewegt sich.
+Oszczędzaj procesor podczas gry	Prozessor beim Spielen schonen
+Gdy grasz, ozdoby stoją, a ekran odświeża się najwyżej 6 razy na sekundę.	Beim Spielen stehen Verzierungen still, und der Bildschirm wird höchstens 6-mal pro Sekunde aktualisiert.
+Najwięcej klatek na sekundę	Maximale Bilder pro Sekunde
+Więcej klatek to płynniejszy ruch i większe obciążenie procesora. Duże elementy i tak ogranicza szybkość kabla.	Mehr Bilder bedeuten weichere Bewegung und mehr Prozessorlast. Große Elemente begrenzt ohnehin das Kabeltempo.
+Zmieniaj jasność o wybranych godzinach	Helligkeit zu bestimmten Zeiten ändern
+Od godziny	Von
+Do godziny	Bis
+Gdy odejdziesz od komputera	Wenn du den Computer verlässt
+Po zablokowaniu Windows	Nach dem Sperren von Windows
+Po czasie bez ruchu	Nach Zeit ohne Eingabe
+nigdy	nie
+Co wtedy zrobić	Was dann passiert
+zgaś	ausschalten
+Nie wygaszaj, gdy gra muzyka, film albo gra	Nicht ausschalten bei Musik, Film oder Spiel
+Ekran wraca najdalej sekundę po ruchu myszą albo odblokowaniu Windows.	Der Bildschirm kommt spätestens eine Sekunde nach Mausbewegung oder Entsperren zurück.
+Kliknij pole i naciśnij klawisze, na przykład Ctrl + Alt + strzałka. Skróty działają w każdym programie. Esc czyści skrót.	Klicke ins Feld und drücke Tasten, zum Beispiel Strg + Alt + Pfeil. Die Kürzel gelten in jedem Programm. Esc löscht das Kürzel.
+brak	keines
+Ten skrót zajmuje już inny program. Wybierz inny.	Dieses Kürzel nutzt schon ein anderes Programm. Wähle ein anderes.
+Naciśnij klawisze…	Tasten drücken…
+Własne odczyty	Eigene Messwerte
+Liczba albo tekst z pliku na dysku lub z adresu w sieci. W edytorze znajdziesz je w grupie Własne.	Eine Zahl oder ein Text aus einer Datei oder einer Netzadresse. Im Editor findest du sie in der Gruppe Eigene.
+Własne	Eigene
+Zmień	Ändern
+Dodaj odczyt…	Messwert hinzufügen…
+Historia odczytów	Verlauf der Messwerte
+Zapisuj odczyty do pliku CSV	Messwerte in CSV-Datei schreiben
+Wybrane odczyty: 	Ausgewählte Messwerte: 
+Otwórz folder	Ordner öffnen
+Zapis co	Speichern alle
+Usuwaj starsze niż	Löschen, wenn älter als
+ dni	 Tage
+Jeden plik na dzień, otworzysz go w Excelu. Temperatury są zawsze w °C.	Eine Datei pro Tag, du kannst sie in Excel öffnen. Temperaturen stehen immer in °C.
+Ping	Ping
+Adres do sprawdzania	Zu prüfende Adresse
+Kopia zapisana.	Sicherung gespeichert.
+Wczytać kopię? Zastąpi obecne ustawienia i motywy, a Auxel uruchomi się ponownie. Obecne pliki zostaną odłożone w folderze programu.	Sicherung laden? Sie ersetzt die jetzigen Einstellungen und Designs, und Auxel startet neu. Die jetzigen Dateien werden im Programmordner aufbewahrt.
+Ten plik nie jest kopią Auxela.	Diese Datei ist keine Auxel-Sicherung.
+Jednostki	Einheiten
+Temperatura w °F	Temperatur in °F
+Wiatr w milach na godzinę	Wind in Meilen pro Stunde
+Progi ostrzeżeń w edytorze podajesz zawsze w °C.	Warnschwellen gibst du im Editor immer in °C an.
+Kopia zapasowa	Sicherung
+Ustawienia, zestawy i wszystkie Twoje motywy w jednym pliku.	Einstellungen, Sets und alle deine Designs in einer Datei.
+Zapisz kopię…	Sicherung speichern…
+Wczytaj kopię…	Sicherung laden…
+Mój odczyt	Mein Messwert
+Własny odczyt	Eigener Messwert
+Plik albo adres http	Datei oder http-Adresse
+Co wyjąć z treści (puste = pierwsza liczba)	Was entnommen wird (leer = erste Zahl)
+Dla JSON podaj ścieżkę, np. dane.lista[0].cena. Dla zwykłego tekstu wyrażenie między ukośnikami, np. /Kurs: ([0-9.]+)/	Für JSON gib den Pfad an, z. B. dane.lista[0].cena. Für normalen Text einen Ausdruck zwischen Schrägstrichen, z. B. /Kurs: ([0-9.]+)/
+Jednostka	Einheit
+Najwyższa wartość	Höchster Wert
+Odczyt co (s)	Abfrage alle (s)
+To jest tekst, nie liczba	Das ist Text, keine Zahl
+Pokazuj jedno miejsce po przecinku	Eine Nachkommastelle anzeigen
+Sprawdź	Testen
+Nic nie pasuje do wzoru.	Nichts passt zum Muster.
+Nie ma tu liczby: 	Hier ist keine Zahl: 
+Odczytano: 	Gelesen: 
+Zapisz	Speichern
+Podaj nazwę i plik albo adres.	Gib einen Namen und eine Datei oder Adresse an.
+Wentylatory	Lüfter
+Wentylator karty	Grafikkartenlüfter
+Wentylator procesora	Prozessorlüfter
+Wentylator obudowy	Gehäuselüfter
+Baterie	Akkus
+Najsłabsza bateria Bluetooth	Schwächster Bluetooth-Akku
+Nazwa tego urządzenia	Name dieses Geräts
+Słuchawki	Kopfhörer
+Bateria laptopa	Laptop-Akku
+Odliczanie do daty	Countdown bis zum Datum
+6 d 2 godz.	6 T 2 Std.
+Zmierzch	Dämmerung
+Laguna	Lagune
+Zachód	Sonnenuntergang
+Grafit	Graphit
+Zielony	Grün
+Bursztynowy	Bernstein
+Niebieski	Blau
+Biały	Weiß
+Pomarańczowy	Orange
+Fioletowy	Violett
+Miętowy	Mint
+Szkło	Glas
+Szkło: gra	Glas: Spiel
+Szkło: muzyka	Glas: Musik
+Szkło: pogoda	Glas: Wetter
+Szkło: wiadomości	Glas: Nachrichten
+Szkło: noc	Glas: Nacht
+Terminal	Terminal
+Terminal: gra	Terminal: Spiel
+Terminal: muzyka	Terminal: Musik
+Terminal: pogoda	Terminal: Wetter
+Terminal: wiadomości	Terminal: Nachrichten
+Terminal: noc	Terminal: Nacht
+Synthwave	Synthwave
+Synthwave: gra	Synthwave: Spiel
+Synthwave: muzyka	Synthwave: Musik
+Synthwave: pogoda	Synthwave: Wetter
+Synthwave: wiadomości	Synthwave: Nachrichten
+Synthwave: noc	Synthwave: Nacht
+Moc	Leistung
+Zegary	Instrumente
+Zegary: gra	Instrumente: Spiel
+Zegary: muzyka	Instrumente: Musik
+Zegary: pogoda	Instrumente: Wetter
+Zegary: wiadomości	Instrumente: Nachrichten
+Zegary: noc	Instrumente: Nacht
+Szkło: wzór	Glas: Vorlage
+Terminal: wzór	Terminal: Vorlage
+Synthwave: wzór	Synthwave: Vorlage
+Zegary: wzór	Instrumente: Vorlage
+Następny motyw	Nächstes Design
+Poprzedni motyw	Voriges Design
+Zgaś lub zapal ekran	Bildschirm aus- oder einschalten
+Włącz lub wyłącz przełączanie zestawu	Setwechsel ein- oder ausschalten
+Zestaw Auxela|*.auxelset	Auxel-Set|*.auxelset
+Kopia Auxela|*.zip	Auxel-Sicherung|*.zip
+Płynąca siatka w tle	Bewegtes Hintergrundraster
+Tak samo w całym zestawie	Für das ganze Set übernehmen
+Siatka zajmuje dużo łącza. Bez jej ruchu widmo dźwięku jest płynniejsze.	Das Raster belegt viel Bandbreite. Steht es still, läuft das Klangspektrum weicher.
+Inny kolor…	Andere Farbe…
+Własny	Eigene
+Linia	Linie
+Koło	Kreis
+Kształt	Form
+Zaznaczono: 	Ausgewählt: 
+Klocek	Baustein
+Zmiany dotyczą wszystkich naraz	Änderungen gelten für alle zugleich
+Elementów: 	Elemente: 
+Cały motyw	Ganzes Design
+Odczyty	Messwerte
+Układ	Anordnung
+Elementy	Elemente
+Motyw pamięta osobno oba układy, więc zmiany w jednym nie psują drugiego.	Das Design merkt sich beide Anordnungen getrennt, Änderungen an einer stören die andere nicht.
+Ułóż ten układ od nowa	Diese Anordnung neu aufbauen
+Obraz w tle	Hintergrundbild
+Paleta motywu	Farbpalette des Designs
+Zmiana koloru tutaj przemaluje wszystko, co go używa.	Eine Farbänderung hier färbt alles um, was sie nutzt.
+Przejście koloru w tle	Farbverlauf im Hintergrund
+Gotowe palety	Fertige Paletten
+Usuń paletę	Palette löschen
+Zapisz obecną paletę…	Aktuelle Palette speichern…
+Nazwa palety	Name der Palette
+Własną paletę usuniesz prawym przyciskiem myszy.	Eine eigene Palette löschst du mit der rechten Maustaste.
+Elementy motywu	Elemente des Designs
+Kliknij nazwę, żeby zaznaczyć. Oko ukrywa element na ekranie, kłódka chroni przed przesunięciem. Wyżej na liście znaczy bliżej wierzchu.	Klicke auf den Namen, um auszuwählen. Das Auge blendet das Element auf dem Bildschirm aus, das Schloss schützt vor Verschieben. Weiter oben in der Liste heißt weiter vorn.
+Motyw jest pusty. Dodaj element albo gotowy klocek przyciskami pod podglądem.	Das Design ist leer. Füge mit den Schaltflächen unter der Vorschau ein Element oder einen fertigen Baustein hinzu.
+Tekst	Text
+Dodatkowe linie	Zusätzliche Linien
+Pokazuje ostatnie	Zeigt die letzten
+Dźwięk	Ton
+Ostrzeżenie	Warnung
+Dodatkowo	Zusätzlich
+Kształt niczego nie odczytuje. Wygląd ustawisz w zakładce Wygląd.	Eine Form misst nichts. Ihr Aussehen stellst du unter Aussehen ein.
+Ten element sam wie, co pokazać. Wygląd ustawisz w zakładce Wygląd.	Dieses Element weiß selbst, was es zeigt. Sein Aussehen stellst du unter Aussehen ein.
+Kolor linii	Linienfarbe
+Rodzaj	Art
+Wygląd widma	Aussehen des Spektrums
+Pismo	Schrift
+Podział na części (0 = ciągły)	Unterteilung (0 = durchgehend)
+Kółko z liczbą	Zahl im Kreis
+Kolor z okładki utworu	Farbe aus dem Albumcover
+Nie	Nein
+Płytki pod cyframi	Kacheln unter Ziffern
+Kolor cienia	Schattenfarbe
+Kolor obrysu	Konturfarbe
+Przezroczystość	Transparenz
+Rogi	Ecken
+Proste	Gerade
+Okrągłe	Rund
+Ścięte	Schräg
+Przejście kolorów	Farbverlauf
+Kolor w środku	Mittlere Farbe
+Zmiana wartości	Wertänderung
+Efekt napisu	Texteffekt
+Ciągły ruch	Dauerbewegung
+Poniżej wartości	Unter Wert
+Ukryj na ekranie	Auf dem Bildschirm verstecken
+Element	Element
+Nazwa na liście	Name in der Liste
+Cały klocek	Ganzer Baustein
+Wyjmij z klocka	Aus Baustein nehmen
+Warstwa	Ebene
+Wyżej	Höher
+Niżej	Tiefer
+Kolory użyte w zaznaczeniu. Zmiana obejmie wszystkie miejsca, w których dany kolor występuje.	Farben in der Auswahl. Eine Änderung gilt überall, wo die Farbe vorkommt.
+tło	Hintergrund
+Różne	Verschieden
+Mniejsze napisy	Kleinere Schrift
+Większe napisy	Größere Schrift
+Krycie elementów	Deckkraft der Elemente
+W zaznaczeniu nie ma żadnych odczytów.	In der Auswahl gibt es keine Messwerte.
+Podzespół	Komponente
+Zmienia wszystkie odczyty i podpis naraz.	Ändert alle Messwerte und die Beschriftung zugleich.
+Wejście elementów	Auftritt der Elemente
+Rozdziel na elementy	In Elemente aufteilen
+Połącz w klocek	Zu Baustein verbinden
+Zapisz jako klocek…	Als Baustein speichern…
+Dwuklik na podglądzie wybiera jeden element z klocka.	Ein Doppelklick in der Vorschau wählt ein Element des Bausteins.
+Klocek przesuwa się i skaluje w całości. Zapisany dodasz potem do każdego motywu.	Ein Baustein wird als Ganzes verschoben und skaliert. Gespeichert kannst du ihn jedem Design hinzufügen.
+Nazwa klocka	Name des Bausteins
+Mój klocek	Mein Baustein
+Zapisano. Klocek znajdziesz w Gotowych klockach, w dziale Moje klocki.	Gespeichert. Du findest den Baustein unter Fertige Bausteine bei Meine Bausteine.
+Gotowe klocki	Fertige Bausteine
+Gotowe klocki…	Fertige Bausteine…
+Wczytaj z pliku…	Aus Datei laden…
+Ten plik nie jest klockiem Auxela.	Diese Datei ist kein Auxel-Baustein.
+Zaznacz elementy w edytorze i wybierz „Zapisz jako klocek”. Prawy przycisk na klocku: zapis do pliku i usuwanie.	Wähle im Editor Elemente aus und dann „Als Baustein speichern“. Rechtsklick auf einen Baustein: in Datei speichern oder löschen.
+Tło trafia pod Twoje elementy i jest zablokowane. Odblokujesz je na liście elementów motywu.	Der Hintergrund kommt unter deine Elemente und ist gesperrt. Entsperren kannst du ihn in der Elementliste.
+Kliknij klocek, żeby dodać go do motywu. Przejmie jego kolory, a każdą część zmienisz osobno.	Klicke auf einen Baustein, um ihn hinzuzufügen. Er übernimmt die Farben des Designs, jeden Teil änderst du einzeln.
+Dodaj do motywu	Zum Design hinzufügen
+Zapisz do pliku…	In Datei speichern…
+Usuń klocek	Baustein löschen
+Usunąć klocek? Motywy, w których już jest, zostaną bez zmian.	Baustein löschen? Designs, die ihn schon enthalten, bleiben unverändert.
+Kreator motywu	Design-Assistent
+Kreator motywu…	Design-Assistent…
+Wybierz styl	Stil wählen
+Co ma pokazywać	Was angezeigt werden soll
+Utwórz motyw	Design erstellen
+Wybierz przynajmniej jedną rzecz albo zacznij od samego tła.	Wähle mindestens eine Sache oder beginne nur mit dem Hintergrund.
+To dużo jak na taki mały ekran. Najczytelniej jest z 3–6 rzeczami.	Das ist viel für so einen kleinen Bildschirm. Am besten lesbar sind 3–6 Dinge.
+To tylko punkt wyjścia. Potem przesuniesz i zmienisz wszystko w edytorze.	Das ist nur ein Ausgangspunkt. Danach verschiebst und änderst du alles im Editor.
+Liczba	Zahl
+Czas i pogoda	Zeit und Wetter
+Zegar cyfrowy	Digitaluhr
+Zegar ze wskazówkami	Zeigeruhr
+Data	Datum
+Odliczanie	Countdown
+Temperatura na dworze	Außentemperatur
+Tekst i obraz	Text und Bild
+Drugi	Zweite
+Trzeci	Dritte
+Opis	Beschriftung
+Tło na dole	Hintergrund unten
+Płyta	Fläche
+Podzespoły	Komponenten
+Tła i ozdoby	Hintergründe und Deko
+Moje klocki	Meine Bausteine
+Prosty	Schlicht
+Zegar z datą	Uhr mit Datum
+Zegar klapkowy	Klappuhr
+Pogoda teraz	Wetter jetzt
+Prognoza na 3 dni	3-Tage-Vorhersage
+Duży odczyt karty	Großer Grafikwert
+Pierścień z temperaturą	Ring mit Temperatur
+Pobieranie i wysyłanie	Download und Upload
+Lista odczytów	Liste der Messwerte
+Wykres z podpisem	Diagramm mit Beschriftung
+Dwie linie na wykresie	Zwei Linien im Diagramm
+Łuk z temperaturą	Bogen mit Temperatur
+Pasek odczytów	Leiste mit Messwerten
+Trzy aplikacje	Drei Apps
+Zachód słońca i siatka	Sonnenuntergang und Raster
+Płynąca siatka	Bewegtes Raster
+Ramka i linie kineskopu	Rahmen und Röhrenlinien
+Kolorowe światła	Farbige Lichter
+Szklana karta	Glaskarte
+Neon	Neon
+Klocek Auxela|*.auxelpart	Auxel-Baustein|*.auxelpart
+Obróć tak cały zestaw	Ganzes Set so drehen
+Dzień dobry	Guten Tag
+Dobry wieczór	Guten Abend
+wszystkie pozostałe motywy	alle übrigen Designs
+motywy bez własnego stylu	Designs ohne eigenen Stil
+Bez pożegnania	Kein Abschied
+Bez powitania	Keine Begrüßung
+Pokazuj na start	Beim Start zeigen
+Pokazuj na koniec	Am Ende zeigen
+Koniec zestawu	Ende des Sets
+Start zestawu	Start des Sets
+Domyślnie	Standard
+Wszystkie, które nie mają własnego	Alle, die keinen eigenen haben
+Zestawy	Sets
+Gdzie się pokazuje	Wo es erscheint
+Na koniec	Am Ende
+Na start	Beim Start
+Nigdzie, wybierz…	Nirgends, wähle…
+Miejsc: 	Orte: 
+Pożegnania są teraz wyłączone w Ustawieniach.	Der Abschied ist gerade in den Einstellungen ausgeschaltet.
+Powitania są teraz wyłączone w Ustawieniach.	Die Begrüßung ist gerade in den Einstellungen ausgeschaltet.
+Co pokazać przy uruchomieniu i zamykaniu Auxela, gdy na ekranie jest ten motyw.	Was beim Starten und Beenden von Auxel erscheint, wenn dieses Design aktiv ist.
+Dopasowane do stylu motywu	Passend zum Stil des Designs
+To ustawienie wspólne. Motyw lub zestaw może mieć własne: w głównym oknie, w zakładce Motyw, w dziale Start i koniec.	Das ist die gemeinsame Einstellung. Ein Design oder Set kann eigene haben: im Hauptfenster unter Design, Abschnitt Start und Ende.
+Start i koniec tego zestawu	Start und Ende dieses Sets
+PRZEGRZANIE	ÜBERHITZUNG
+Kontrolka przegrzania	Überhitzungsleuchte
+Powitanie zależne od pory dnia	Begrüßung nach Tageszeit
+Postęp powitania	Fortschritt der Begrüßung
+Czas, który został	Verbleibende Zeit
+Do zobaczenia	Bis bald
+Szkło: start	Glas: Start
+Szkło: koniec	Glas: Ende
+Terminal: start	Terminal: Start
+Terminal: koniec	Terminal: Ende
+Synthwave: start	Synthwave: Start
+Synthwave: koniec	Synthwave: Ende
+Zegary: start	Instrumente: Start
+Zegary: koniec	Instrumente: Ende
+Odczuwalna	Gefühlt
+Słuchaj	Höre auf
+Programu, który gra muzykę	Das Programm, das Musik spielt
+Całego komputera	Den ganzen Computer
+Nie udało się wydzielić dźwięku tego programu, więc widmo słucha całego komputera. Spróbuj wskazać program z listy.	Der Ton dieses Programms ließ sich nicht trennen, daher hört das Spektrum auf den ganzen Computer. Wähle das Programm aus der Liste.
+Teraz słucham: 	Höre gerade auf: 
+W przeglądarce słychać wszystkie karty naraz, bo Windows nie rozdziela kart. Nic nie jest nagrywane.	Im Browser sind alle Tabs zugleich zu hören, weil Windows sie nicht trennt. Es wird nichts aufgenommen.
+Program	Programm
+program go nie podaje	vom Programm nicht angegeben
+jest	vorhanden
+program jej nie podaje	vom Programm nicht angegeben
+Gdy gra kilka programów naraz	Wenn mehrere Programme spielen
+Pokazuj ten, który ruszył ostatnio	Das zuletzt gestartete zeigen
+Pierwszeństwo: 	Vorrang: 
+Z których programów brać muzykę	Aus welchen Programmen Musik kommt
+Włącz muzykę w dowolnym programie, a pojawi się tutaj.	Spiele in einem Programm Musik ab, dann erscheint es hier.
+Lista sama się uzupełnia, gdy muzykę włączy nowy program. Przeglądarka liczy się jako jeden program, niezależnie od strony.	Die Liste ergänzt sich, wenn ein neues Programm Musik spielt. Der Browser zählt als ein Programm, egal auf welcher Seite.
+Dodatkowe dane	Zusätzliche Daten
+Opóźnienie internetu (ping)	Internetverzögerung (Ping)
+Ile milisekund zajmuje odpowiedź z internetu. Im mniej, tym lepiej, zwłaszcza w grach. Na ekran dodasz to w edytorze: odczyt Ping w grupie Dysk i sieć.	Wie viele Millisekunden eine Antwort aus dem Internet braucht. Je weniger, desto besser, vor allem in Spielen. Im Editor fügst du es über den Messwert Ping in der Gruppe Laufwerk und Netzwerk hinzu.
+brak odpowiedzi	keine Antwort
+Kogo pytać	Gefragter Server
+1.1.1.1 to szybki, publiczny serwer, dobry na początek. Możesz wpisać adres serwera swojej gry.	1.1.1.1 ist ein schneller öffentlicher Server, gut für den Anfang. Du kannst auch die Serveradresse deines Spiels eintragen.
+Zapisywanie odczytów do pliku	Messwerte in Datei schreiben
+Auxel notuje np. temperatury i obciążenie, a Ty otwierasz to później w Excelu. Przydaje się, żeby sprawdzić, co działo się podczas gry.	Auxel notiert z. B. Temperaturen und Last, und du öffnest es später in Excel. So siehst du, was beim Spielen passiert ist.
+Zapisuj odczyty	Messwerte speichern
+Co zapisywać: 	Was gespeichert wird: 
+Jeden plik na każdy dzień. Temperatury są zawsze w °C.	Eine Datei pro Tag. Temperaturen stehen immer in °C.
+Własna liczba lub tekst na ekranie	Eigene Zahl oder eigener Text auf dem Bildschirm
+Pokaż coś, czego Auxel sam nie zna, np. kurs euro, cenę bitcoina albo tekst z pliku. Podajesz adres strony lub plik, a Auxel sam odświeża wartość. Dodane odczyty znajdziesz w edytorze w grupie Własne.	Zeige etwas, das Auxel nicht kennt, z. B. einen Wechselkurs, den Bitcoin-Preis oder Text aus einer Datei. Du gibst eine Adresse oder Datei an, Auxel aktualisiert den Wert selbst. Im Editor findest du sie in der Gruppe Eigene.
+Dodaj własny odczyt…	Eigenen Messwert hinzufügen…
+Auxel wejdzie pod podany adres albo otworzy plik, wyjmie z niego wartość i pokaże ją na ekranie. Najłatwiej zacząć od przykładu.	Auxel ruft die Adresse ab oder öffnet die Datei, entnimmt den Wert und zeigt ihn auf dem Bildschirm. Am einfachsten beginnst du mit einem Beispiel.
+Miejsca po przecinku: 	Nachkommastellen: 
+Wstaw przykład	Beispiel einfügen
+Kurs euro w złotych (NBP)	Euro in polnischen Złoty (NBP)
+Kurs euro	Eurokurs
+Kurs dolara w złotych (NBP)	US-Dollar in polnischen Złoty (NBP)
+Kurs dolara	Dollarkurs
+Cena bitcoina w dolarach (Coinbase)	Bitcoin-Preis in Dollar (Coinbase)
+Nazwa, pod którą znajdziesz go w edytorze	Name, unter dem du ihn im Editor findest
+Skąd: adres strony (http) albo plik na dysku	Quelle: Internetadresse (http) oder Datei
+Wybierz plik…	Datei wählen…
+Który fragment (puste = pierwsza liczba)	Welcher Teil (leer = erste Zahl)
+Potrzebne tylko, gdy strona podaje wiele danych naraz. Dla JSON wpisz ścieżkę, np. dane.lista[0].cena. Dla zwykłego tekstu wyrażenie między ukośnikami, np. /Kurs: ([0-9.]+)/	Nur nötig, wenn die Seite viele Daten auf einmal liefert. Für JSON gib den Pfad an, z. B. dane.lista[0].cena. Für normalen Text einen Ausdruck zwischen Schrägstrichen, z. B. /Kurs: ([0-9.]+)/
+Pełny pasek przy	Voller Balken bei
+Odświeżaj co (s)	Aktualisieren alle (s)
+Pokaż jako tekst, nie liczbę	Als Text zeigen, nicht als Zahl
+Nie znaleziono takiego fragmentu.	So ein Teil wurde nicht gefunden.
+Mierzę: porcje po 	Messung: Blöcke von 
+Cały obraz motywu wchodzi w 	Ein ganzes Designbild braucht 
+Zapisałem najszybsze ustawienie.	Die schnellste Einstellung ist gespeichert.
+Zacięcia w środku obrazu	Aussetzer mitten im Bild
+naprawione: 	behoben: 
+Nowy program dodaje: szybszą zmianę obrazu, gaśnięcie bez komputera, logo zaraz po włączeniu prądu i płynną jasność.	Die neue Firmware bringt: schnelleren Bildwechsel, Abschalten ohne Computer, Logo direkt nach dem Einschalten und weiche Helligkeit.
+Co ekran robi sam	Was der Bildschirm von selbst tut
+Nigdy	Nie
+ min	 Min.
+Gaśnij, gdy komputer zamilknie na	Ausschalten, wenn der Computer schweigt seit
+Chroni matrycę przed śladami, gdy Windows się zawiesi albo zamkniesz Auxela, a ekran dalej ma prąd.	Schützt das Panel vor Spuren, wenn Windows hängt oder Auxel beendet ist, der Bildschirm aber Strom hat.
+Logo zaraz po włączeniu prądu	Logo direkt nach dem Einschalten
+Płynna zmiana jasności	Weiche Helligkeitsänderung
+od razu	sofort
+Logo Auxela	Auxel-Logo
+Napis Auxela	Auxel-Schriftzug
+Program numer 6 ma tylko nowe logo po włączeniu prądu. Poza tym działa tak samo.	Firmware Nummer 6 hat nur ein neues Logo nach dem Einschalten. Sonst arbeitet sie gleich.
+Auxel: wzór	Auxel: Vorlage
+Auxel: gra	Auxel: Spiel
+Auxel: muzyka	Auxel: Musik
+Auxel: pogoda	Auxel: Wetter
+Auxel: wiadomości	Auxel: Nachrichten
+Auxel: noc	Auxel: Nacht
+Auxel: start	Auxel: Start
+Auxel: koniec	Auxel: Ende
+Morela	Aprikose
+Orchidea	Orchidee
+Turkus	Türkis
+Srebrny	Silber
+Ścieżka	Pfad
+Linia z zagięciem	Geknickte Linie
+Ścieżka z zagięciem	Geknickter Pfad
+Pochylenie	Neigung
+Z dołu w prawo	Von unten nach rechts
+Z góry w prawo	Von oben nach rechts
+Z dołu w lewo	Von unten nach links
+Z góry w lewo	Von oben nach links
+Kolory z motywu	Farben aus dem Design
+Kolor główny	Hauptfarbe
+Kolor jasny	Helle Farbe
+Bez zagięcia	Ohne Knick
+Kierunek	Richtung
+Dopasowanie kolorów	Farbabgleich
+Patrz na ekran na wprost i ustaw mu zwykłą jasność. Wzorem jest Twój monitor, więc wynik będzie do niego podobny.	Sieh gerade auf den Bildschirm und stelle normale Helligkeit ein. Vorbild ist dein Monitor, das Ergebnis wird ihm also ähneln.
+Wstecz	Zurück
+Pomiń ten kolor	Diese Farbe überspringen
+Poniżej jest wzór. Które pole na ekranie jest do niego najbardziej podobne?	Unten ist das Vorbild. Welches Feld auf dem Bildschirm ähnelt ihm am meisten?
+Teraz różnice są mniejsze. Które pole jest najbliżej wzoru?	Jetzt sind die Unterschiede kleiner. Welches Feld kommt dem Vorbild am nächsten?
+Gdy kolory na ekranie różnią się od tych na monitorze, na przykład czerwony wygląda na różowy. Działa z każdym programem ekranu i nie zmienia motywów.	Wenn die Farben vom Monitor abweichen, etwa Rot wie Rosa aussieht. Geht mit jeder Firmware und ändert keine Designs.
+Dopasuj krok po kroku…	Schritt für Schritt abgleichen…
+Przywróć zwykłe kolory	Normale Farben wiederherstellen
+Używaj korekcji	Korrektur verwenden
+Wyłącz na chwilę, żeby porównać obraz przed zmianą i po niej.	Schalte kurz aus, um das Bild vorher und nachher zu vergleichen.
+Wzór do porównania	Vergleichsmuster
+Pokaż ten wzór na ekranie	Dieses Muster auf dem Bildschirm zeigen
+bez zmian	unverändert
+Odcienie	Farbtöne
+Jasny czerwony	Helles Rot
+Ciemny czerwony	Dunkles Rot
+róż	Rosa
+pomarańcz	Orange
+żółty	Gelb
+turkus	Türkis
+fiolet	Violett
+Jasność i nasycenie	Helligkeit und Sättigung
+Ciemne odcienie	Dunkle Töne
+ciemniej	dunkler
+jaśniej	heller
+Nasycenie	Sättigung
+Siła czerwonego	Stärke von Rot
+Siła zielonego	Stärke von Grün
+Siła niebieskiego	Stärke von Blau
+Gdy szarości są niebieskie, zmniejsz siłę niebieskiego. Gdy żółte, zmniejsz czerwony i zielony.	Sind Grautöne bläulich, verringere Blau. Sind sie gelblich, verringere Rot und Grün.
+Zestaw barw matrycy	Farbsatz des Panels
+Pięć gotowych ustawień samej matrycy. Wybierz najładniejsze, zanim zaczniesz dopasowywać kolory.	Fünf fertige Einstellungen des Panels selbst. Wähle die schönste, bevor du Farben abgleichst.
+Gdy na czarnym tle widać cienie poprzednich motywów. Zwykle to pamięć obrazu matrycy: część śladów znika po odświeżeniu, część może zostać na stałe.	Wenn auf Schwarz Schatten früherer Designs zu sehen sind. Meist ist das der Nachbild-Effekt des Panels: Ein Teil verschwindet nach dem Auffrischen, ein Teil kann bleiben.
+Odświeżanie matrycy	Panel auffrischen
+Zostało	Verbleibend
+Przerwij	Abbrechen
+Ekran zmienia kolory co 2 do 5 sekund. Możesz zamknąć to okno i odejść.	Der Bildschirm wechselt alle 2 bis 5 Sekunden die Farbe. Du kannst dieses Fenster schließen und weggehen.
+Ekran przez wybrany czas pokazuje na zmianę biel, czerń i czyste barwy, przygaszony. Zacznij od 15 minut, najlepiej gdy odchodzisz od komputera.	Der Bildschirm zeigt für die gewählte Zeit gedimmt abwechselnd Weiß, Schwarz und reine Farben. Beginne mit 15 Minuten, am besten wenn du weggehst.
+ godz.	 Std.
+Zapobieganie	Vorbeugung
+Przesuwaj obraz o piksel co	Bild um ein Pixel verschieben alle
+Przesunięcia prawie nie widać, a krawędzie napisów nie stoją wciąż w tym samym miejscu. Pomaga też zmiana motywów w zestawie i niższa jasność.	Die Verschiebung sieht man kaum, aber Textkanten stehen nicht ständig an derselben Stelle. Auch Designwechsel im Set und weniger Helligkeit helfen.
+Napięcie matrycy (VCOM)	Panelspannung (VCOM)
+Źle dobrane napięcie zostawia ślady i miganie. Włącz wzór i znajdź położenie suwaka, przy którym zielone pasy migoczą najmniej. Zmiana działa od razu, a dopóki jej nie zapamiętasz, znika po odłączeniu ekranu.	Eine falsche Spannung hinterlässt Spuren und Flimmern. Schalte das Muster ein und suche die Reglerstellung, bei der die grünen Streifen am wenigsten flimmern. Es wirkt sofort und verschwindet beim Trennen, solange du es nicht speicherst.
+Pokaż migoczący wzór na ekranie	Flimmermuster auf dem Bildschirm zeigen
+Napięcie	Spannung
+W ekranie zapisane	Im Bildschirm gespeichert
+fabryczne	Werkswert
+Zapamiętaj w ekranie	Im Bildschirm speichern
+Wróć do fabrycznego	Werkswert wiederherstellen
+Kolory ekranu	Bildschirmfarben
+Ślady na ekranie	Spuren auf dem Bildschirm
+Ułożenie obrazu i barw	Bild- und Farbanordnung
+Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Kolory ekranu.	Ändere das nur bei gespiegeltem Bild oder vertauschten Farben. Der Bildschirm merkt sich die Wahl. Farbtöne korrigierst du unter Bildschirmfarben.
+Szary	Grau
+Dalej	Weiter
+Zacznij od zera	Von vorn beginnen
+Krok	Schritt
+z	von
+Przed zmianą	Vorher
+Po zmianie	Nachher
+Ślady	Spuren
+Ogólne	Allgemein
+Punkt wyjścia	Ausgangspunkt
+Wybierz numer, przy którym ekran jest najbardziej podobny do obrazka. Drobne różnice poprawisz w następnych krokach.	Wähle die Nummer, bei der der Bildschirm dem Bild am ähnlichsten ist. Kleine Unterschiede korrigierst du in den nächsten Schritten.
+Szary na ekranie ma nie wpadać w żaden kolor.	Grau soll auf dem Bildschirm keinen Farbstich haben.
+chłodniejszy	kühler
+cieplejszy	wärmer
+zieleńszy	grüner
+bardziej różowy	rosiger
+Wszystkie cztery pasy mają być widoczne, najniższy ledwo.	Alle vier Streifen sollen sichtbar sein, der unterste gerade noch.
+ciemniejsze	dunkler
+jaśniejsze	heller
+bardziej pomarańczowy	oranger
+bardziej żółty	gelber
+bardziej turkusowy	türkiser
+bardziej fioletowy	violetter
+Pastele	Pastelltöne
+Górny pas to morela z logo Auxela. Ustaw, jak mocne mają być kolory.	Der obere Streifen ist die Aprikose aus dem Auxel-Logo. Stelle ein, wie kräftig die Farben sein sollen.
+bledsze	blasser
+żywsze	kräftiger
+Porównaj i zapisz	Vergleichen und speichern
+Ten sam obrazek jest teraz na ekranie. Przełączaj i sprawdź, czy jest lepiej.	Dasselbe Bild ist jetzt auf dem Bildschirm. Schalte um und prüfe, ob es besser ist.
+Przesuwaj suwak, aż kolor na ekranie będzie taki sam jak wzór poniżej.	Bewege den Regler, bis die Farbe auf dem Bildschirm dem Vorbild unten gleicht.
+Filmy w przeglądarce (YouTube, Twitch i inne)	Videos im Browser (YouTube, Twitch und andere)
+Pomijaj	Ignorieren
+Gdy nie gra muzyka	Wenn keine Musik läuft
+Traktuj jak muzykę	Wie Musik behandeln
+Na ekranie jest tylko muzyka, także YouTube Music. Filmy i Shorts jej nie zasłaniają.	Auf dem Bildschirm ist nur Musik, auch YouTube Music. Videos und Shorts verdecken sie nicht.
+Film pojawi się na ekranie tylko wtedy, gdy nic innego nie gra.	Ein Video erscheint nur, wenn sonst nichts läuft.
+Auxel nie odróżnia filmów od muzyki.	Auxel unterscheidet nicht zwischen Videos und Musik.
+Ostatnio w przeglądarce	Zuletzt im Browser
+Rozpoznane jako	Erkannt als
+film	Video
+muzyka	Musik
+To jednak muzyka	Das ist doch Musik
+To jednak film	Das ist doch ein Video
+Zapomnij poprawki	Korrekturen vergessen
+Poprawka dotyczy wszystkiego, co ma tego samego wykonawcę albo kanał.	Die Korrektur gilt für alles mit demselben Interpreten oder Kanal.
+Twoja poprawka	deine Korrektur
+odtwarzacz muzyki	Musikplayer
+strona z muzyką	Musikseite
+strona z filmami	Videoseite
+kanał z muzyką	Musikkanal
+ma album	hat ein Album
+kwadratowa okładka	quadratisches Cover
+okładka w kształcie filmu	Cover im Videoformat
+za mało danych	zu wenig Daten
+Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Ekran, w zakładce Kolory.	Ändere das nur bei gespiegeltem Bild oder vertauschten Farben. Der Bildschirm merkt sich die Wahl. Farbtöne korrigierst du unter Bildschirm im Reiter Farben.
+Auxel wgrywa program sam i ma już potrzebny sterownik. Jeśli Windows zapyta o zgodę na instalację, wybierz „Tak”.	Auxel installiert die Firmware selbst und bringt den Treiber mit. Fragt Windows nach der Installation, wähle „Ja“.
+Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zainstaluje sterownik (Windows zapyta o zgodę) i zacznie czekać.	Stimme unten zu und klicke auf „Auf den Bildschirm laden“. Auxel installiert den Treiber (Windows fragt nach Zustimmung) und beginnt zu warten.
+Deszcz i mgła	Regen und Nebel
+Przelot	Durchflug
+Rusza później o	Startet später um
+Kształt rysuje się, chwilę stoi i znika tą samą drogą. Kilka kształtów z różnym opóźnieniem leci jeden za drugim.	Die Form zeichnet sich, steht kurz und verschwindet auf demselben Weg. Mehrere Formen mit verschiedener Verzögerung fliegen nacheinander.
+Napisy obok ikony	Text neben dem Symbol
+Napisy pod ikoną	Text unter dem Symbol
+Nic nowego	Nichts Neues
+W ekranie nie ma teraz działającego programu. Nie odłączaj go.	Im Bildschirm ist gerade keine funktionierende Firmware. Trenne ihn nicht.
+Niczego nie skasowano.	Es wurde nichts gelöscht.
+Ekran jest w trybie wgrywania, ale Windows nie podłączył do niego sterownika. Kliknij „Spróbuj ponownie”.	Der Bildschirm ist im Installationsmodus, aber Windows hat den Treiber nicht zugeordnet. Klicke auf „Erneut versuchen“.
+Ekran jest w trybie wgrywania, ale nie da się z nim połączyć. Jeśli masz otwarte WCHISPStudio, zamknij je i spróbuj ponownie.	Der Bildschirm ist im Installationsmodus, lässt sich aber nicht ansprechen. Ist WCHISPStudio offen, beende es und versuche es erneut.
+Windows jeszcze nie skończył instalować sterownika. Poczekaj chwilę i kliknij „Spróbuj ponownie”.	Windows installiert den Treiber noch. Warte kurz und klicke auf „Erneut versuchen“.
+Windows nie dostał zgody na instalację sterownika. Kliknij „Spróbuj ponownie” i wybierz „Tak”.	Die Treiberinstallation wurde nicht erlaubt. Klicke auf „Erneut versuchen“ und wähle „Ja“.
+Nie udało się zainstalować sterownika do wgrywania. Kod błędu: 	Der Installationstreiber konnte nicht installiert werden. Fehlercode: 
+Obciążenie	Last
+Procesor i karta obok siebie	Prozessor und Grafik nebeneinander
+Śnieg ma kolor deszczu.	Schnee hat die Farbe des Regens.
+Wyślij zdjęcia płytki	Fotos der Platine senden
+Sprawdzaj długość utworu w internecie	Titellänge im Internet prüfen
+YouTube Music czasem podaje zły czas. Auxel poprawia go sam, ale długości nie zawsze jest pewien i wtedy jej nie pokazuje. Po włączeniu sprawdza ją w katalogu Apple, wysyłając tam tytuł i wykonawcę.	YouTube Music meldet manchmal falsche Zeiten. Auxel korrigiert sie, ist sich bei der Länge aber nicht immer sicher und zeigt sie dann nicht. Eingeschaltet sucht es sie im Apple-Katalog und sendet dorthin Titel und Interpret.
+Biegnie	Rennt
+Ciemny	Dunkel
+Droga	Straße
+Duże piksele, jak na starej konsoli	Große Pixel wie bei alten Konsolen
+Gdzie stoi	Wo es steht
+Idzie razem z odczytem	Läuft mit dem Messwert mit
+Im wyższy ten odczyt, tym szybciej biegnie	Je höher der Wert, desto schneller
+Jasny	Hell
+Krajobraz z pogodą	Landschaft mit Wetter
+Macha	Winkt
+Macha przy nowej wiadomości	Winkt bei neuer Nachricht
+Najjaśniejszy	Am hellsten
+Otoczenie	Umgebung
+Patrzy w lewo	Schaut nach links
+Piksele	Pixel
+Poci się, gdy jest gorąco	Schwitzt bei Hitze
+Przegrzanie	Überhitzung
+Policzki, szalik	Wangen, Schal
+Sam decyduje	Entscheidet selbst
+Sam stworek	Nur das Wesen
+Schodki	Stufen
+Stoi	Steht
+Stworek	Wesen
+Tańczy	Tanzt
+Tańczy, gdy gra muzyka	Tanzt, wenn Musik läuft
+Tylko cztery kolory	Nur vier Farben
+Wielkość piksela	Pixelgröße
+Wielkość schodków	Stufengröße
+Wypełnienie chmury	Füllung der Wolke
+Zachowanie	Verhalten
+Zasypia w nocy	Schläft nachts ein
+Śpi	Schläft
+Śpi do godziny	Schläft bis
+Śpi od godziny	Schläft ab
+Średni	Mittel
+Listek	Blatt
+Truskawka	Erdbeere
+Jagoda	Heidelbeere
+Miód	Honig
+Piksele: wzór	Pixel: Vorlage
+Piksele: gra	Pixel: Spiel
+Piksele: muzyka	Pixel: Musik
+Piksele: pogoda	Pixel: Wetter
+Piksele: wiadomości	Pixel: Nachrichten
+Piksele: noc	Pixel: Nacht
+Piksele: start	Pixel: Start
+Piksele: koniec	Pixel: Ende
+PA PA!	TSCHÜSS
+Stworek w krajobrazie	Wesen in der Landschaft
+Stworek na drodze	Wesen auf der Straße
+Autostrada	Autobahn
+Budynki	Gebäude
+Czerwone okna przy przeciążeniu	Rote Fenster bei hoher Last
+Dach	Dach
+Co zagęszcza ruch	Was den Verkehr dichter macht
+Co zapala okna	Was die Fenster beleuchtet
+Koniec drogi	Ende der Straße
+Liczba wieżowców	Anzahl der Hochhäuser
+Miasto z lotu ptaka	Stadt von oben
+Neonowy szyld	Neonschild
+Niebo	Himmel
+Niebo i ruch	Himmel und Verkehr
+Okna	Fenster
+Okna i latarnie	Fenster und Laternen
+Panorama miasta	Skyline
+Pora dnia	Tageszeit
+Prawa dzielnica	Rechtes Viertel
+Prawdziwa pogoda	Echtes Wetter
+Samochody	Autos
+Samochody i samolot	Autos und Flugzeug
+Taka jak teraz	Wie gerade jetzt
+Taki sam odczyt	Derselbe Messwert
+Tylne światła	Rücklichter
+Widok	Ansicht
+Wieżowce grające z muzyką	Hochhäuser im Takt der Musik
+Woda na dole	Wasser unten
+Wschód i zachód słońca	Sonnenauf- und -untergang
+Zapala się od lewej do prawej	Leuchtet von links nach rechts auf
+Łuna	Lichtschein
+Ściana budynku	Hauswand
+Środkowa dzielnica	Mittleres Viertel
+Światła ostrzegawcze	Warnlichter
+Metropolia	Metropole
+Miasto: wzór	Stadt: Vorlage
+Miasto: gra	Stadt: Spiel
+Miasto: muzyka	Stadt: Musik
+Miasto: pogoda	Stadt: Wetter
+Miasto: wiadomości	Stadt: Nachrichten
+Miasto: noc	Stadt: Nacht
+Miasto: start	Stadt: Start
+Miasto: koniec	Stadt: Ende
+W dzień	Bei Tag
+W nocy	Bei Nacht
+następny utwór z kolejki	nächster Titel der Warteschlange
+Jak często skacze	Wie oft es springt
+Sam dobiera	Wählt selbst
+Rzadziej	Seltener
+Na każde uderzenie	Bei jedem Schlag
+Opóźnienie skoku	Sprungverzögerung
+Muzyka z innej karty	Musik aus einem anderen Tab
+teledysk	Musikvideo
+Styl tańca	Tanzstil
+Dobiera do muzyki	Passt sich der Musik an
+Skacze	Springt
+Buja się	Wippt
+Macha głową	Headbangt
+Kosmos	Weltraum
+Lot w nadświetlnej	Überlichtflug
+Scena w kantynie	Bühne in der Cantina
+Stół z hologramem	Tisch mit Hologramm
+Ściana statku	Schiffswand
+Start statku	Start des Schiffs
+Liczba świateł	Anzahl der Lichter
+Co rozpędza statek	Was das Schiff antreibt
+Co unosi statek	Was das Schiff anhebt
+Co zapala lampki	Was die Lämpchen einschaltet
+Kadłub i lampki	Rumpf und Lämpchen
+Pora dnia na planecie	Tageszeit auf dem Planeten
+Świt	Morgengrauen
+Przelatujące statki	Vorbeifliegende Schiffe
+Środek obrazu	Bildmitte
+Czerwony alarm, gdy jest gorąco	Roter Alarm bei Hitze
+Silniki i lampki	Triebwerke, Lämpchen
+Światła	Lichter
+Lampki	Lämpchen
+Hologram	Hologramm
+Światła, drugi kolor	Lichter, 2. Farbe
+Planeta	Planet
+Ściany	Wände
+Kadłub	Rumpf
+Alarm	Alarm
+Rdza	Rost
+Lód	Eis
+Radar	Radar
+Mgławica	Sternnebel
+Kosmos: wzór	Weltraum: Vorlage
+Kosmos: gra	Weltraum: Spiel
+Kosmos: muzyka	Weltraum: Musik
+Kosmos: pogoda	Weltraum: Wetter
+Kosmos: wiadomości	Weltraum: Nachrichten
+Kosmos: noc	Weltraum: Nacht
+Kosmos: start	Weltraum: Start
+Kosmos: koniec	Weltraum: Ende
+Konsola statku	Schiffskonsole
+Grubość obudowy	Gehäusestärke
+Skręcona w stronę	Gedreht nach
+Prosto	Gerade
+Linie na ekranie	Linien auf dem Schirm
+Obudowa	Gehäuse
+Poświata ekranu	Schirmleuchten
+Przyciski na pulpicie	Tasten auf dem Pult
+Nazwa z powiadomień, np. Viber	Name aus den Benachrichtigungen, z. B. Viber
+Messenger działa dziś przez przeglądarkę, więc włącz w niej powiadomienia dla facebook.com.	Messenger läuft heute im Browser, schalte dort also Benachrichtigungen für facebook.com ein.
+Możesz zamknąć okno WhatsAppa. Nie wybieraj tylko „Zakończ” przy zegarze, bo wtedy wiadomości nie dochodzą.	Du kannst das WhatsApp-Fenster schließen. Wähle nur nicht „Beenden“ neben der Uhr, sonst kommen keine Nachrichten an.
+W Telegramie włącz systemowe powiadomienia Windows: Ustawienia, Powiadomienia i dźwięki. Własnych dymków Telegrama Auxel nie widzi.	Schalte in Telegram die Windows-Benachrichtigungen ein: Einstellungen, Benachrichtigungen und Töne. Telegrams eigene Einblendungen sieht Auxel nicht.
+Nie sprawdziliśmy tej aplikacji na żywo. Jeśli wiadomości się nie liczą, kliknij „Nie działa? Sprawdź, co widzę”.	Diese App haben wir nicht live geprüft. Werden Nachrichten nicht gezählt, klicke auf „Geht nicht? Sieh nach, was ich sehe“.
+Teams zgłasza też spotkania i reakcje, więc liczba może być większa niż liczba wiadomości.	Teams meldet auch Besprechungen und Reaktionen, die Zahl kann also höher sein als die der Nachrichten.
+Brakuje składnika Windows: WebView2	Es fehlt eine Windows-Komponente: WebView2
+Zaloguj się, żeby połączyć	Zum Verbinden anmelden
+Łączę się…	Verbinde…
+Połączony, sprawdzony o 	Verbunden, geprüft um 
+Wstrzymany na czas gry	Während des Spiels angehalten
+Zatrzymany: Facebook otworzył rozmowę	Angehalten: Facebook hat einen Chat geöffnet
+Nie udało się odczytać strony	Seite konnte nicht gelesen werden
+Wyłączony	Aus
+Logowanie do Facebooka	Bei Facebook anmelden
+Zaloguj się jak zwykle. Hasło wpisujesz na stronie Facebooka, Auxel go nie odczytuje.	Melde dich wie gewohnt an. Das Passwort gibst du auf der Facebook-Seite ein, Auxel liest es nicht.
+Nie udało się otworzyć strony.	Die Seite konnte nicht geöffnet werden.
+Zalogowano. Kliknij Gotowe.	Angemeldet. Klicke auf Fertig.
+Z mojej listy: 	Aus meiner Liste: 
+To miejsce zajmuje komunikator z Twojej listy.	Dieser Platz zeigt einen Messenger aus deiner Liste.
+Zmień listę	Liste ändern
+Puste miejsce	Leerer Platz
+niżej: liczone, ale poza motywami	darunter: gezählt, aber nicht in Designs
+Zaloguj	Anmelden
+Połącz	Verbinden
+Brak dostępu do powiadomień Windows	Kein Zugriff auf Windows-Benachrichtigungen
+Działa, ostatnia wiadomość o 	Funktioniert, letzte Nachricht um 
+Włącz w nim powiadomienia Windows	Schalte dort Windows-Benachrichtigungen ein
+Czeka na pierwszą wiadomość	Wartet auf die erste Nachricht
+Pokaż jak	Zeig mir wie
+Dostęp do powiadomień Windows działa	Zugriff auf Windows-Benachrichtigungen klappt
+Twoje komunikatory	Deine Messenger
+Lista jest pusta, więc motywy nie pokażą wiadomości.	Die Liste ist leer, daher zeigen Designs keine Nachrichten.
+Motywy pokazują trzy pierwsze. Przeciągnij, żeby zmienić kolejność.	Designs zeigen die ersten drei. Ziehe, um die Reihenfolge zu ändern.
+Dodaj komunikator	Messenger hinzufügen
+Domyślne dla języka	Standard für die Sprache
+Nie ma Twojej aplikacji? Dodaj w edytorze element Wiadomości, wybierz „Inna aplikacja” i wpisz jej nazwę.	Deine App fehlt? Füge im Editor das Element Nachrichten hinzu, wähle „Andere App“ und gib ihren Namen ein.
+Prywatność	Datenschutz
+Pokazuj nadawcę na ekranie	Absender auf dem Bildschirm zeigen
+Treści wiadomości Auxel nie pokazuje i nie zapisuje.	Den Inhalt von Nachrichten zeigt und speichert Auxel nicht.
+Połączenie z Messengerem	Verbindung zu Messenger
+Skąd brać wiadomości	Woher die Nachrichten kommen
+Powiadomienia przeglądarki	Browser-Benachrichtigungen
+Facebook w tle	Facebook im Hintergrund
+Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.	Geht, wenn im Browser ein Facebook-Tab offen ist und die Seite Benachrichtigungen senden darf. Ohne Anmeldung in Auxel.
+Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.	Geht ohne offenen Browser. Auxel liest nur ungelesene Chats und Absender und öffnet keinen Chat.
+To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	Das ist eine Testversion. Freunde können dich als aktiv sehen, und Facebook kann eine Bestätigung der Anmeldung verlangen.
+Konto	Konto
+Usuwam dane…	Daten werden gelöscht…
+Pobierz z Microsoft	Von Microsoft laden
+Zaloguj się	Anmelden
+Wyloguj i usuń dane	Abmelden und Daten löschen
+Hasło wpisujesz na stronie Facebooka. Auxel go nie odczytuje i nie zapisuje.	Das Passwort gibst du auf der Facebook-Seite ein. Auxel liest und speichert es nicht.
+Strona sama weszła w rozmowę, więc Auxel przerwał, żeby nikt nie zobaczył „Wyświetlono”. Skopiuj raport i prześlij go autorowi.	Die Seite hat selbst einen Chat geöffnet, daher hat Auxel abgebrochen, damit niemand „Gesehen“ sieht. Kopiere den Bericht und sende ihn dem Autor.
+Jak często sprawdzać	Wie oft geprüft wird
+Cały czas	Ständig
+Co 5 minut	Alle 5 Minuten
+Co 15 minut	Alle 15 Minuten
+Pamięć RAM zajęta podczas sprawdzania: 	RAM-Bedarf beim Prüfen: 
+Wstrzymaj podczas gry	Beim Spielen anhalten
+Wyłączony w Ustawieniach, więc się nie liczy.	In den Einstellungen ausgeschaltet, zählt also nicht.
+Zmień połączenie	Verbindung ändern
+Nie ma go na Twojej liście w Ustawieniach.	Fehlt in deiner Liste in den Einstellungen.
+Dodaj do moich komunikatorów	Zu meinen Messengern hinzufügen
+Włącz	Einschalten
+Ile dokładnie u Ciebie, pokaże się tu po sprawdzeniu.	Der genaue Wert bei dir erscheint hier nach der Prüfung.
+Strona Facebooka zajmuje zwykle około 400 MB RAM, ale tylko w chwili sprawdzania. Potem Auxel ją zamyka i pamięć jest znowu wolna.	Die Facebook-Seite braucht meist rund 400 MB RAM, aber nur während der Prüfung. Danach schließt Auxel sie, und der Speicher ist wieder frei.
+Masz mało RAM-u, na przykład 8 GB? Wybierz „Powiadomienia przeglądarki”. Jeśli i tak trzymasz tam otwartego Facebooka, Auxel nie zajmie nic dodatkowo.	Wenig RAM, etwa 8 GB? Wähle „Browser-Benachrichtigungen“. Hast du Facebook dort ohnehin offen, braucht Auxel nichts zusätzlich.
+Motyw, który jest teraz na ekranie, nie pokazuje wiadomości.	Das Design auf dem Bildschirm zeigt keine Nachrichten.
+Zestaw sam przełączy ekran na wiadomości, gdy coś przyjdzie, a potem wróci do tego motywu.	Das Set wechselt bei neuen Nachrichten selbst dorthin und kehrt dann zu diesem Design zurück.
+Włącz zestaw 	Set einschalten: 
+Wybierz motyw z wiadomościami albo dodaj do tego element Wiadomości.	Wähle ein Design mit Nachrichten oder füge diesem das Element Nachrichten hinzu.
+Najdokładniej: wiadomość widać po kilku sekundach i każda liczy się osobno. Strona Facebooka zajmuje jednak zwykle około 400 MB RAM bez przerwy.	Am genauesten: Eine Nachricht erscheint nach wenigen Sekunden, und jede zählt einzeln. Die Facebook-Seite braucht dafür dauerhaft meist rund 400 MB RAM.
+Kilka wiadomości od jednej osoby między sprawdzeniami liczy się jako jedna.	Mehrere Nachrichten einer Person zwischen zwei Prüfungen zählen als eine.
+Własna figura	Eigene Form
+Gotowy kształt	Fertige Form
+Edytuj punkty	Punkte bearbeiten
+Zakończ edycję punktów	Punktbearbeitung beenden
+Edycję punktów włączysz też dwuklikiem w figurę.	Punkte bearbeitest du auch per Doppelklick auf die Form.
+Przeciągnij punkt, żeby go przesunąć. Dwuklik w krawędź dodaje nowy w tym miejscu, a mały plus dokładnie w połowie. Dwuklik w punkt zmienia róg ostry na okrągły.	Ziehe einen Punkt, um ihn zu verschieben. Ein Doppelklick auf die Kante fügt dort einen neuen ein, das kleine Plus genau in der Mitte. Ein Doppelklick auf einen Punkt macht die Ecke spitz oder rund.
+Kliknij bok, żeby go zaznaczyć i podzielić na pół.	Klicke auf eine Seite, um sie auszuwählen und zu halbieren.
+Dodaj punkt w tym miejscu	Hier Punkt hinzufügen
+Podziel bok na pół	Seite halbieren
+Zaokrąglenie tego rogu	Rundung dieser Ecke
+Usuń ten punkt	Diesen Punkt löschen
+Zaokrąglenie wszystkich rogów	Rundung aller Ecken
+Odbij w poziomie	Waagerecht spiegeln
+Odbij w pionie	Senkrecht spiegeln
+Obróć o 90°	Um 90° drehen
+Grubość obrysu	Konturstärke
+Trójkąt	Dreieck
+Romb	Raute
+Trapez	Trapez
+Równoległobok	Parallelogramm
+Pięciokąt	Fünfeck
+Sześciokąt	Sechseck
+Ośmiokąt	Achteck
+Gwiazda	Stern
+Strzałka	Pfeil
+Grot	Winkel
+Krzyż	Kreuz
+Błyskawica	Blitz
+Serce	Herz
+Kropla	Tropfen
+Dymek	Sprechblase
+Herb	Wappen
+Samochód	Auto
+Maski	Masken
+Wytnij kształt	Form ausschneiden
+Część wspólna	Schnittmenge
+Pokaż wnętrze	Inneres zeigen
+Zdejmij maskę	Maske entfernen
+Zmień kształt	Form ändern
+Dodaj maskę	Maske hinzufügen
+Nowa figura	Neue Form
+Maska to figura, która pokazuje albo wycina część elementu.	Eine Maske ist eine Form, die einen Teil des Elements zeigt oder ausschneidet.
+Maski działają po kolei, od góry: każda dodaje, wycina albo zostawia część wspólną.	Masken wirken der Reihe nach von oben: Jede fügt hinzu, schneidet aus oder lässt die Schnittmenge übrig.
+Aby przesuwać element razem z maską, zaznacz oba i wybierz „Połącz w klocek”.	Um ein Element samt Maske zu verschieben, wähle beide aus und dann „Zu Baustein verbinden“.
+Figura jako maska	Form als Maske
+Wybierz elementy	Elemente wählen
+Różnie	Verschieden
+Ukryj figurę, zostaw samą maskę	Form ausblenden, nur Maske behalten
+Gumka: kasuj wszystko pod spodem	Radierer: alles darunter löschen
+Figura robi dziurę aż do tła motywu we wszystkim, co leży pod nią na liście warstw.	Die Form stanzt ein Loch bis zum Hintergrund durch alles, was in der Ebenenliste darunter liegt.
+Miękka krawędź	Weiche Kante
+Pokaż tylko wnętrze figury	Nur das Innere der Form zeigen
+Wytnij kształt figury	Form ausschneiden
+Zostaw część wspólną z figurą	Schnittmenge mit der Form behalten
+Zaznaczona figura stanie się maską dla pozostałych elementów.	Die ausgewählte Form wird zur Maske der übrigen Elemente.
+Przesuń wyżej	Nach oben schieben
+Motywy	Designs
+Warstwy	Ebenen
+Rozdziel	Trennen
+Maska	Maske
+Maska: 	Maske: 
+Gumka	Radierer
+Tło motywu	Hintergrund
+Ustawienia całego motywu	Einstellungen des Designs
+Przeciągnij wiersz, żeby zmienić kolejność albo włożyć go do klocka. Dwuklik zmienia nazwę.	Ziehe eine Zeile, um die Reihenfolge zu ändern oder sie in einen Baustein zu legen. Ein Doppelklick ändert den Namen.
+Zaznacz jeden element albo figurę razem z elementami	Wähle ein Element oder eine Form zusammen mit Elementen
+W klocek	Baustein
+Szerokość	Breite
+Wysokość	Höhe
+Do lewej	Links ausrichten
+Do środka w poziomie	Waagerecht zentrieren
+Do prawej	Rechts ausrichten
+Do góry	Oben ausrichten
+Do środka w pionie	Senkrecht zentrieren
+Do dołu	Unten ausrichten
+Równe odstępy w poziomie	Gleiche waagerechte Abstände
+Równe odstępy w pionie	Gleiche senkrechte Abstände
+Zaznacz cały klocek	Ganzen Baustein auswählen
+Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka.	Klicke auf ein Element, um es zu ändern. Strg+Klick wählt mehrere aus.
+Powiększenie podglądu. Kółko myszy zmienia je pod kursorem, środkowy przycisk przesuwa.	Zoom der Vorschau. Das Mausrad ändert ihn unter dem Zeiger, die mittlere Taste verschiebt.
+Narysuj figurę	Form zeichnen
+Narysuj linię	Linie zeichnen
+Wybuch	Explosion
+Chmurka	Wölkchen
+Wzór wypełnienia	Füllmuster
+Bez wzoru	Ohne Muster
+Kropki (raster)	Punkte (Rasterfolie)
+Ukośne kreski	Schräge Striche
+Promienie do środka	Fokuslinien
+Smugi pędu	Speedlines
+Odstęp linii	Linienabstand
+Wielkość wzoru	Mustergröße
+Gęstość	Dichte
+Zanikanie	Ausblenden
+W prawo	Nach rechts
+W lewo	Nach links
+W dół	Nach unten
+W górę	Nach oben
+Liczba ramion	Anzahl der Zacken
+Głębokość ramion	Tiefe der Zacken
+Otwarta linia	Offene Linie
+Obrót	Winkel
+Obrót w stopniach	Drehung in Grad
+Klikaj punkty albo rysuj, przeciągając. Enter kończy, Backspace cofa, Esc anuluje.	Setze Punkte per Klick oder zeichne durch Ziehen. Enter beendet, Rücktaste nimmt zurück, Esc bricht ab.
+Kadr	Ausschnitt
+Zakończ kadrowanie	Zuschneiden beenden
+Kadruj na podglądzie	In der Vorschau zuschneiden
+Dwuklik w obraz robi to samo. Przeciąganie przesuwa obraz w ramce, kółko go powiększa.	Ein Doppelklick auf das Bild macht dasselbe. Ziehen verschiebt das Bild im Rahmen, das Mausrad vergrößert es.
+Powiększenie obrazu	Bildzoom
+Cały obraz	Ganzes Bild
+Przeciągaj obraz w ramce, kółko go powiększa. Esc kończy.	Ziehe das Bild im Rahmen, das Mausrad vergrößert es. Esc beendet.
+Tak	Ja
+OK	OK
+Dodaj pierwszy element przyciskami pod podglądem albo upuść tu obraz.	Füge mit den Schaltflächen unter der Vorschau das erste Element hinzu oder lege hier ein Bild ab.
+Nie udało się wczytać pliku: 	Datei konnte nicht geladen werden: 
+Cały ekran w oknie	Ganzer Bildschirm im Fenster
+Przyciągaj do krawędzi i równych odstępów	An Kanten und gleichen Abständen einrasten
+Skróty i gesty	Kürzel und Gesten
+Zaznacz pod kursorem	Unter dem Zeiger auswählen
+Barwy obrazu	Bildfarben
+Rozjaśnienie	Aufhellung
+Kontrast	Kontrast
+Zabarwienie	Tönung
+Kolor zabarwienia	Farbe der Tönung
+Barwy oryginału	Originalfarben
+Cień i poświata	Schatten und Schein
+Poświata	Schein
+Przesunięcie	Versatz
+Rozmycie	Weichzeichnung
+Mysz	Maus
+Dwuklik w napis	Doppelklick auf Text
+poprawia tekst na miejscu	bearbeitet ihn direkt
+Dwuklik w figurę	Doppelklick auf Form
+pokazuje jej punkty	zeigt ihre Punkte
+Dwuklik w obraz	Doppelklick auf Bild
+kadruje go	schneidet es zu
+Dwuklik w klocek	Doppelklick auf Baustein
+zaznacza jeden element	wählt ein Element aus
+Alt + przeciąganie	Alt + Ziehen
+robi kopię	erstellt eine Kopie
+Shift + przeciąganie	Umschalt + Ziehen
+rusza tylko w jednej osi	bewegt nur in einer Achse
+Ctrl + przeciąganie	Strg + Ziehen
+wyłącza przyciąganie	schaltet Einrasten aus
+Alt + uchwyt ramki	Alt + Rahmenpunkt
+zachowuje proporcje	behält die Proportionen
+Kółko myszy	Mausrad
+powiększa podgląd	zoomt die Vorschau
+Spacja + przeciąganie	Leertaste + Ziehen
+przesuwa powiększony podgląd	verschiebt die Vorschau
+Upuszczenie pliku	Datei ablegen
+dodaje obraz, motyw lub zestaw	fügt Bild, Design oder Set hinzu
+Klawisze	Tasten
+cofa i ponawia	rückgängig und wiederholen
+kopiuje, wycina, wkleja, także obraz	kopieren, ausschneiden, einfügen (auch Bild)
+kopiuje i wkleja sam wygląd	kopiert nur das Aussehen
+powiela zaznaczenie	dupliziert die Auswahl
+łączy w klocek	verbindet zu einem Baustein
+rozdziela klocek	teilt einen Baustein auf
+zaznacza wszystko	wählt alles aus
+Strzałki	Pfeiltasten
+przesuwają o 1 px, z Shiftem o 10 px	bewegen um 1 px, mit Umschalt 10 px
+usuwa element albo punkt	löscht ein Element oder einen Punkt
+rysuje figurę albo linię	zeichnet eine Form oder Linie
+kończy bieżącą czynność	beendet die aktuelle Aktion
+Przycisk „Zmień kształt” pokazuje punkty maski.	Die Schaltfläche „Form ändern“ zeigt die Punkte der Maske.
+Maska rusza się razem z elementem	Maske bewegt sich mit dem Element
+Wstaw obraz do figury	Bild in die Form einfügen
+Powiększenie, siatka i przyciąganie	Zoom, Raster und Einrasten
+Enter zaczyna nowy wiersz. Tekst poprawisz też dwuklikiem na podglądzie.	Enter beginnt eine neue Zeile. Du kannst den Text auch per Doppelklick in der Vorschau ändern.
+Odstęp między literami	Buchstabenabstand
+Wielkie litery	Großbuchstaben
+Dopasuj ramkę do napisu	Rahmen an Text anpassen

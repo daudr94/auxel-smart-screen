@@ -1,0 +1,1741 @@
+Aplikacja	アプリ
+Próbna wiadomość	テストメッセージ
+Windows nie udostępnił powiadomień.	Windowsから通知を取得できませんでした。
+Windows blokuje dostęp do powiadomień.	Windowsが通知へのアクセスをブロックしています。
+Noc	夜
+Kokpit	コックピット
+Dwie liczby	2つの数字
+Kartka z kalendarza	日めくり
+Teraz gra	再生中
+Pogoda	天気
+Wykresy	グラフ
+Wieża (pionowy)	タワー（縦）
+Ramka na zdjęcia	フォトフレーム
+Procesor	プロセッサ
+Karta	グラフィック
+Karta graficzna	グラフィックカード
+Dysk	ディスク
+Pobieranie	ダウンロード
+Wysyłanie	アップロード
+Anna w #projekt	#projectのAnna
+Ekran się restartuje…	画面を再起動しています…
+Połączenie zerwane, łączę ponownie…	接続が切れました。再接続しています…
+To ekran XuanFang (rev. B). Ten program obsługuje ekrany Turing 3.5".	これはXuanFang (rev. B) の画面です。このアプリはTuring 3.5インチ画面に対応しています。
+Nie widzę ekranu. Podłącz go kablem USB.	画面が見つかりません。USBで接続してください。
+Port 	ポート 
+ zajmuje inny program. Zamknij program Turing Smart Screen (także przy zegarze).	 は別のアプリが使用中です。Turing Smart Screenを（通知領域からも）終了してください。
+Nie mogę otworzyć 	開けません: 
+Nie mogę ponownie otworzyć 	再度開けません: 
+Najpierw podłącz ekran.	先に画面を接続してください。
+Mierzę, to potrwa do minuty…	計測中です。最大1分かかります…
+Mierzę: większe paczki…	計測中: 大きめのパケット…
+Mierzę: bez RTS/CTS…	計測中: RTS/CTSなし…
+Mierzę: wyższa prędkość portu…	計測中: ポート速度アップ…
+Ekran przyjmuje 	画面の受信速度: 
+ KB/s, cały obraz w 	 KB/s、全画面の更新: 
+ s. 	 秒。 
+Znalazłem szybsze ustawienie (+	より速い設定が見つかり (+
+%) i je włączyłem.	%)、有効にしました。
+Obecne ustawienie jest najszybsze.	現在の設定が最速です。
+Test się nie udał, wracam do poprzednich ustawień.	テストに失敗したため、以前の設定に戻します。
+{0} d {1} godz.	{0}日 {1}時間
+{0} godz. {1} min	{0}時間 {1}分
+Nic nie gra	再生していません
+Nie udało się pobrać pogody	天気を取得できませんでした
+śr.	水
+niedz.	日
+pon.	月
+wt.	火
+czw.	木
+pt.	金
+sob.	土
+Bezchmurnie	快晴
+Słonecznie	晴れ
+Prawie bezchmurnie	おおむね晴れ
+Lekkie zachmurzenie	晴れ時々曇り
+Pochmurno	曇り
+Mgła	霧
+Mżawka	霧雨
+Marznąca mżawka	着氷性の霧雨
+Lekki deszcz	小雨
+Deszcz	雨
+Mocny deszcz	大雨
+Marznący deszcz	着氷性の雨
+Lekki śnieg	小雪
+Śnieg	雪
+Mocny śnieg	大雪
+Ziarnisty śnieg	霧雪
+Przelotny deszcz	にわか雨
+Ulewa	豪雨
+Przelotny śnieg	にわか雪
+Burza	雷雨
+Poprzednie uruchomienie Auxela nie odpowiada. Zakończyć je i uruchomić program od nowa?	前回起動したAuxelが応答していません。終了して起動し直しますか？
+Auxel musi się zamknąć przez błąd.	エラーのためAuxelを終了します。
+Wystąpił błąd, ale Auxel działa dalej.	エラーが発生しましたが、Auxelは動作を続けます。
+\nNaciśnij Ctrl+C, aby skopiować tę wiadomość.\n\n	\nCtrl+Cでこのメッセージをコピーできます。\n\n
+Auxel – błąd	Auxel – エラー
+Masz najnowszą wersję 	最新バージョンです: 
+Repozytorium z aktualizacjami jeszcze nie istnieje.	アップデート用のリポジトリはまだありません。
+Nie mogę sprawdzić. Brak połączenia z GitHubem.	確認できません。GitHubに接続できません。
+Opis nowej wersji jest nieprawidłowy.	新しいバージョンの情報が正しくありません。
+Nowa wersja Auxela 	Auxelの新しいバージョン 
+Kliknij, aby zobaczyć zmiany i zaktualizować.	クリックすると変更点の確認と更新ができます。
+Nowa wersja jest gotowa. Uruchom Auxel ponownie.	新しいバージョンの準備ができました。Auxelを再起動してください。
+Otwórz Auxel	Auxelを開く
+Motyw	テーマ
+Zaktualizuj do 	更新: 
+Zakończ	終了
+Auxel działa dalej	Auxelは動作中です
+Znajdziesz go przy zegarze. Aby go wyłączyć, kliknij ikonę prawym przyciskiem i wybierz „Zakończ”.	通知領域にあります。終了するには、アイコンを右クリックして「終了」を選んでください。
+Sterownik jest zainstalowany. Uruchom ponownie komputer, żeby zobaczyć temperaturę procesora.	ドライバーをインストールしました。プロセッサ温度を表示するには、パソコンを再起動してください。
+Nie udało się zainstalować sterownika PawnIO. Reszta programu działa normalnie.\nSzczegóły są w Ustawieniach, w dzienniku błędów.	PawnIOドライバーをインストールできませんでした。ほかの機能は通常どおり使えます。\n詳しくは設定のエラーログをご覧ください。
+Nie udało się włączyć temperatury procesora.\n	プロセッサ温度を有効にできませんでした。\n
+Ustawienia	設定
+Nowy motyw	新しいテーマ
+Więcej	その他
+Dodaj:	追加:
+Wartość	値
+Pasek	バー
+Pierścień	リング
+Wykres	グラフ
+Zegar	時計
+Tarcza	文字盤
+Kalendarz	カレンダー
+Okładka	ジャケット
+Obraz lub GIF	画像またはGIF
+Napis	テキスト
+Wiadomości	メッセージ
+Prostokąt	長方形
+Cofnij	元に戻す
+Ponów	やり直す
+Przywróć oryginał	元の状態に戻す
+Jasność 	明るさ 
+Ekran połączony (	画面に接続しました (
+Szukam ekranu…	画面を探しています…
+Pusty, poziomy	空白（横）
+Pusty, pionowy	空白（縦）
+Mój motyw	マイテーマ
+Kopia bieżącego motywu	現在のテーマのコピー
+ (kopia)	 (コピー)
+Powiel motyw	テーマを複製
+Zapisz motyw do pliku…	テーマをファイルに保存…
+Motyw Auxela|*.auxel;*.ekranik	Auxelテーマ|*.auxel;*.ekranik
+Nie udało się zapisać pliku.\n	ファイルを保存できませんでした。\n
+Wczytaj motyw z pliku…	ファイルからテーマを読み込む…
+Ten plik nie jest motywem Auxela.	このファイルはAuxelのテーマではありません。
+Usuń motyw	テーマを削除
+Usunąć motyw „	テーマ「
+”? Tego nie da się cofnąć.	」を削除しますか？この操作は元に戻せません。
+Zgrupuj	グループ化
+Rozgrupuj	グループ解除
+Powiel	複製
+Na wierzch	最前面へ
+Pod spód	最背面へ
+Usuń	削除
+Wybierz folder ze zdjęciami	写真フォルダーを選択
+Obrazy i animacje|*.jpg;*.jpeg;*.png;*.bmp;*.gif	画像とアニメーション|*.jpg;*.jpeg;*.png;*.bmp;*.gif
+Napis: 	テキスト: 
+Pasek: 	バー: 
+Pierścień: 	リング: 
+Wykres: 	グラフ: 
+Wiadomości: 	メッセージ: 
+Tarcza zegara	時計の文字盤
+Ikona pogody	天気アイコン
+Okładka albumu	アルバムジャケット
+Obraz	画像
+Nazwa	名前
+Ułożenie ekranu	画面の向き
+Poziomo	横
+Pionowo	縦
+Obróć o 180°	180°回転
+Tło	背景
+Kolor	色
+Przejście	グラデーション
+Bez przejścia koloru	グラデーションなし
+Wybierz obraz lub GIF	画像またはGIFを選択
+Przyciemnienie	暗くする
+Usuń obraz tła	背景画像を削除
+Pełnoekranowa animacja odświeża się wolno, bo ekran ma powolne łącze. Mniejszy GIF jako element będzie płynniejszy.	画面との通信が遅いため、全画面アニメーションの更新は遅くなります。小さめのGIFを要素として置くと滑らかになります。
+Elementy (kliknij, aby zaznaczyć)	要素（クリックで選択）
+Grupa	グループ
+Zaznaczono 	選択中: 
+Przesuwaj i skaluj całość myszą. Dwuklik na podglądzie wybiera jeden element z grupy.	マウスで全体を移動・拡大縮小できます。プレビューでダブルクリックすると、グループ内の要素を1つ選べます。
+Możesz je razem przesuwać i skalować. Grupa zapamięta, że należą do siebie.	まとめて移動・拡大縮小できます。グループにすると、ひとまとまりとして記憶されます。
+Alt przy przeciąganiu kropki zachowuje proporcje.	Altを押しながらハンドルをドラッグすると、比率を保ちます。
+Elementy (kliknij, aby zmienić jeden)	要素（クリックして個別に変更）
+Treść	内容
+Co pokazuje	表示する内容
+Wybierz	選択
+Włącz ten odczyt w Ustawieniach, jednym przyciskiem.	この計測値は設定のボタン1つで有効にできます。
+Teraz	現在
+Jutro	明日
+Za 2 dni	2日後
+Za 3 dni	3日後
+Dzień	日
+Plik lub folder	ファイルまたはフォルダー
+Folder zdjęć	写真フォルダー
+Zmiana zdjęcia co	写真の切り替え間隔
+Czcionka	フォント
+Wielkość	サイズ
+Pokazuj po kawałku	分けて表示
+Przewijaj płynnie	なめらかにスクロール
+Utnij	切り捨て
+Gdy tekst się nie mieści	テキストが収まらないとき
+Wyrównanie	配置
+Lewo	左
+Środek	中央
+Prawo	右
+Kolory	色
+Chmura	雲
+Główny	メイン
+Słońce	太陽
+Siatka	グリッド
+Dodatkowy	サブ
+Sekundnik	秒針
+Dziś i niedziele	今日と日曜日
+Pokaż jednostkę	単位を表示
+Grubość	太さ
+Zaokrąglenie	角の丸み
+Ostrzegaj kolorem	色で警告
+Od	開始
+Krycie elementu	要素の不透明度
+Położenie i rozmiar	位置とサイズ
+Szer.	幅
+Wys.	高さ
+Alt przy przeciąganiu kropki zachowuje proporcje. Ctrl i kliknięcie zaznacza kilka elementów.	Altを押しながらドラッグで比率を保持。Ctrl+クリックで複数の要素を選択できます。
+Cała grupa	グループ全体
+Wyjmij z grupy	グループから外す
+Inna aplikacja	別のアプリ
+Zawsze	常に
+Gdy są nieprzeczytane	未読があるとき
+Tylko przez chwilę	少しの間だけ
+Kiedy pokazywać	表示するとき
+Znika po	消えるまで
+ s	 秒
+Pokaż nadawcę	送信者を表示
+Kółko	バッジ
+Napisy	文字
+Ikona	アイコン
+Własny obrazek	自分の画像
+Domyślna	標準
+Liczy wiadomości, które przyszły, odkąd ostatnio otwierałeś aplikację.	最後にアプリを開いてから届いたメッセージを数えます。
+Pokaż próbną wiadomość	テストメッセージを表示
+Nie działa? Sprawdź, co widzę	動かない場合: 認識状況を見る
+ Włącz dostęp aplikacji do powiadomień.	 アプリの通知へのアクセスを有効にしてください。
+Otwórz ustawienia Windows	Windowsの設定を開く
+Co widzi Auxel	Auxelの認識状況
+Poproś kogoś o wiadomość i patrz na listę. Jeśli się pojawi, ale nie jest liczona jako 	誰かにメッセージを送ってもらい、一覧を見てください。表示されても数えられない場合の対象: 
+, kliknij przycisk obok niej.	、横のボタンをクリックしてください。
+Kopiuj raport	レポートをコピー
+Gotowe	完了
+Czekam na odpowiedź Windows…	Windowsの応答を待っています…
+Dostęp do powiadomień działa. W centrum powiadomień: 	通知へのアクセスは正常です。通知センター内: 
+Nowych: 	新着: 
+Na razie nic. Jeśli wiadomość przyszła, a powiadomienie Windows nie wyskoczyło w rogu ekranu, trzeba je włączyć w przeglądarce i w Windows.	まだ何もありません。メッセージが届いたのに画面の隅に通知が出ない場合は、ブラウザーとWindowsの両方で通知を有効にしてください。
+Nieznana aplikacja	不明なアプリ
+Licz jako 	次として数える: 
+Przestań liczyć	数えない
+liczone	カウント中
+Szukaj miasta	都市を検索
+Dane z serwisu Open-Meteo. Program wysyła tam tylko nazwę wyszukiwanego miasta i jego współrzędne.	データ提供: Open-Meteo。送信するのは検索した都市名とその座標だけです。
+Uruchamianie	起動
+Uruchamiaj razem z Windows	Windowsと同時に起動
+Nie udało się zmienić tego ustawienia. Uruchom program jako administrator i spróbuj ponownie.	この設定を変更できませんでした。管理者として実行し、もう一度お試しください。
+Aktualizacje	アップデート
+Sprawdzaj nowe wersje automatycznie	新しいバージョンを自動で確認
+Sprawdź teraz	今すぐ確認
+Sprawdzam…	確認しています…
+Jest nowa wersja.	新しいバージョンがあります。
+Temperatura procesora	プロセッサ温度
+Włączona. Auxel działa jako administrator, bo Windows tego wymaga.	有効です。Windowsの制約により、Auxelは管理者として動作しています。
+Wyłącz od następnego uruchomienia	次回の起動から無効にする
+Wyłączona od następnego uruchomienia. Sterownik PawnIO usuniesz w Ustawieniach Windows, w sekcji Aplikacje.	次回の起動から無効になります。PawnIOドライバーは、Windowsの設定の「アプリ」から削除できます。
+Do jej odczytu potrzebny jest sterownik PawnIO. Jeden przycisk zainstaluje go i uruchomi Auxel ponownie jako administrator. Windows zapyta o zgodę.	取得にはPawnIOドライバーが必要です。ボタン1つでインストールし、Auxelを管理者として再起動します。Windowsの確認画面が表示されます。
+Włącz temperaturę procesora	プロセッサ温度を有効にする
+Odczyty karty graficznej są wyłączone, bo przy poprzednim uruchomieniu nie dokończyły się poprawnie.	前回の起動時に正しく完了しなかったため、グラフィックカードの計測は無効になっています。
+Spróbuj ponownie po restarcie programu	アプリの再起動後に再試行
+Ekran	画面
+Port: wykrywaj sam	ポート: 自動
+Port: 	ポート: 
+Wykrywaj sam	自動検出
+Zrestartuj ekran	画面を再起動
+ KB/s.	 KB/s。
+Szybka zmiana motywu	テーマの高速切り替え
+Bardzo ciemne tła jako czerń (najszybciej)	とても暗い背景を黒にする（最速）
+Sprawdź ponownie, czy ekran to obsługuje	画面が対応しているか再確認
+Włącz szybką zmianę motywu	テーマの高速切り替えを有効にする
+Ekran zamaluje się na chwilę na czarno i na biało, a program zapyta, czy to widać.	画面が一瞬黒と白になり、見えたかどうかを確認します。
+Dziennik jest pusty. Program nie zapisał żadnych błędów.	ログは空です。エラーは記録されていません。
+Spójrz na ekran Turing.\nCzy jest teraz CAŁY CZARNY, bez resztek obrazu?	Turing画面を見てください。\n残像がなく、全体が真っ黒になっていますか？
+A teraz: czy ekran jest CAŁY BIAŁY, bez resztek obrazu?	次に、残像がなく、全体が真っ白になっていますか？
+Szukam…	検索中…
+Brak połączenia z serwisem pogodowym.	天気サービスに接続できません。
+Nie znalazłem takiego miasta. Sprawdź pisownię.	都市が見つかりません。つづりを確認してください。
+Obciążenie procesora	プロセッサ使用率
+Taktowanie procesora	プロセッサのクロック
+Pobór mocy procesora	プロセッサの消費電力
+Obciążenie karty	グラフィック使用率
+Temperatura karty	グラフィック温度
+Taktowanie karty	グラフィックのクロック
+Pobór mocy karty	グラフィックの消費電力
+Zajęta pamięć karty	使用中のVRAM
+Zajęta pamięć karty (GB)	使用中のVRAM (GB)
+Pamięć RAM	メモリ (RAM)
+RAM	RAM
+Zajęty RAM	使用中のRAM
+Zajęty RAM (GB)	使用中のRAM (GB)
+Wolny RAM (GB)	空きRAM (GB)
+Dysk i sieć	ディスクとネットワーク
+Zajęty dysk C	Cドライブ使用率
+Wolne miejsce na dysku C	Cドライブの空き容量
+Czas	時間
+Godzina	時刻
+Sekundy	秒
+Data (25 grudnia)	日付（12月25日）
+Dzień tygodnia	曜日
+Dzień i data	曜日と日付
+Czas pracy komputera	パソコンの稼働時間
+3 godz. 12 min	3時間 12分
+Temperatura	温度
+Temperatura odczuwalna	体感温度
+Opis pogody	天気の説明
+Miasto	都市
+Warszawa	ワルシャワ
+Wiatr	風
+Wilgotność	湿度
+Prognoza	予報
+Najwyższa dziś	今日の最高
+Najniższa dziś	今日の最低
+Nazwa dnia: dziś	曜日: 今日
+Najwyższa jutro	明日の最高
+Najniższa jutro	明日の最低
+Nazwa dnia: jutro	曜日: 明日
+Najwyższa za 2 dni	2日後の最高
+Najniższa za 2 dni	2日後の最低
+Nazwa dnia: za 2 dni	曜日: 2日後
+Najwyższa za 3 dni	3日後の最高
+Najniższa za 3 dni	3日後の最低
+Nazwa dnia: za 3 dni	曜日: 3日後
+Muzyka	音楽
+Tytuł	タイトル
+Nocny pociąg	夜行列車
+Wykonawca	アーティスト
+Przykładowy Zespół	サンプルバンド
+Postęp utworu	曲の進み具合
+Czas utworu	曲の時間
+Pipeta	スポイト
+Krycie	不透明度
+W tym motywie	このテーマの色
+Ostatnio używane	最近使った色
+Paleta	パレット
+Anuluj	キャンセル
+Nadawca	送信者
+Nowa wiadomość	新着メッセージ
+pn	月
+wt	火
+śr	水
+cz	木
+pt	金
+sb	土
+nd	日
+Plik jest za duży	ファイルが大きすぎます
+Pobrany plik jest uszkodzony albo niepełny. Nic nie zmieniłem.	ダウンロードしたファイルが破損しているか不完全です。何も変更していません。
+Pobrany plik to nie ta wersja programu. Nic nie zmieniłem.	ダウンロードしたファイルのバージョンが違います。何も変更していません。
+Aktualizacja Auxela	Auxelのアップデート
+Jest nowa wersja 	新しいバージョン: 
+Masz 	現在: 
+. Motywy i ustawienia zostaną.	。テーマと設定はそのまま残ります。
+Pomiń tę wersję	この版をスキップ
+Później	あとで
+Zaktualizuj	更新
+Pobieram…	ダウンロード中…
+Pobieram… 	ダウンロード中… 
+Nie mogę zapisać pliku w folderze programu. Przenieś Auxel.exe na przykład do Dokumentów i spróbuj ponownie.	アプリのフォルダーに保存できません。Auxel.exeを「ドキュメント」などに移動して、もう一度お試しください。
+Nie udało się pobrać nowej wersji. Sprawdź internet i spróbuj ponownie.	新しいバージョンをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。
+Format godziny	時刻の形式
+Pokaż AM/PM	AM/PMを表示
+Neonowe miasto	ネオンシティ
+Żółty	黄
+Czerwony	赤
+Turkusowy	ターコイズ
+Różowy	ピンク
+Wariant kolorów	カラーバリエーション
+Efekt	効果
+Brak	なし
+Neonowa poświata	ネオンの光
+Rozszczepienie barw	色ずれ
+Zakłócenia	グリッチ
+Zakłócenia co	グリッチの間隔
+Wypełnienie	塗りつぶし
+Pełne	ベタ塗り
+Ramka	枠
+Pasy ostrzegawcze	警告ストライプ
+Linie	線
+Pasy	ストライプ
+Liczba klocków (0 = ciągły)	区切りの数（0 = なし）
+Ścięte rogi	角をカット
+Wielkość ścięcia	カットの大きさ
+Razem z innymi elementami	ほかの要素と一緒に
+Gra muzyka	音楽の再生中
+ od 	 : 
+ na wierzchu	 が最前面
+ działa	 が起動中
+dni robocze	平日
+weekend	週末
+Automatyka wyłączona	自動切り替えオフ
+Zestaw motywów	テーマセット
+Przełączaj automatycznie	自動で切り替える
+Dodaj motyw z warunkiem	条件付きテーマを追加
+Usuń zestaw	セットを削除
+Teraz nic nie pasuje, więc motyw się nie zmieni.	現在は一致するものがないため、テーマは変わりません。
+Teraz pasuje: 	現在一致: 
+Uwaga: w zestawie są motywy poziome i pionowe. Ekran stoi w jednej pozycji, więc część będzie obrócona.	注意: このセットには横と縦のテーマが混在しています。画面の向きは固定なので、一部は回転して表示されます。
+W pozostałych przypadkach	それ以外の場合
+Zmień na	変更先:
++ Motyw	+ テーマ
++ Warunek	+ 条件
+Na zmianę co 	切り替え間隔: 
+wystarczy dowolny	どれか1つ
+wymagane wszystkie	すべて必要
+Bez włączonego warunku ten motyw się nie pokaże.	有効な条件がないと、このテーマは表示されません。
+Warunek	条件
+Obciążenie lub temperatura	負荷または温度
+Godziny i dni	時間帯と曜日
+Liczy się każdy odtwarzacz, który Windows pokazuje przy suwaku głośności, także film w przeglądarce.	Windowsの音量パネルに表示されるプレーヤーが対象です。ブラウザーの動画も含みます。
+Znika po pauzie dłuższej niż	一時停止がこれより長いと消える
+Nigdy nie traktuj jako gry	ゲームとして扱わない
+Odczyt	計測値
+Od wartości	しきい値
+Utrzymuje się przez	継続時間
+Motyw znika, gdy wartość spadnie wyraźnie poniżej progu na 20 s.	値がしきい値を大きく下回った状態が20秒続くと、テーマが消えます。
+Tylko gdy jest na wierzchu	最前面のときだけ
+Od i do, np. 22:00 i 7:00	開始と終了（例: 22:00と7:00）
+Wpisz godzinę w postaci 22:00.	時刻は22:00の形式で入力してください。
+Dni	曜日
+Dowolna	すべて
+Pokazuj przez	表示時間
+Usuń warunek	条件を削除
+Teraz spełniony	現在満たしています
+Teraz niespełniony	現在満たしていません
+brak odczytu	値なし
+Ostatnio na wierzchu: 	直前の最前面アプリ: 
+To gra.	ゲームです。
+To nie gra.	ゲームではありません。
+ Karta: 	 グラフィック: 
+, pełny ekran	、全画面
+, w oknie	、ウィンドウ
+Automatycznie	自動
+Czeka, aż skończysz zmiany	編集が終わるのを待っています
+Nic nie pasuje	一致なし
+Na zmianę	順番に表示
+Praca, muzyka, granie	仕事・音楽・ゲーム
+Mój zestaw	マイセット
+Automatycznie: 	自動: 
+Otwórz zestaw	セットを開く
+Gotowy zestaw: praca, muzyka, granie	既製セット: 仕事・音楽・ゲーム
+Nowy zestaw	新しいセット
+Pole z lewej włącza warunek, kliknięcie nazwy otwiera ustawienia. Zielona kropka: teraz spełniony.	左のチェックで条件を有効にし、名前をクリックすると設定が開きます。緑の点は成立中の印です。
+Gotowy zestaw: Neonowe miasto	既製セット: ネオンシティ
+Neon: gra	ネオン: ゲーム
+Neon: muzyka	ネオン: 音楽
+Neon: pogoda	ネオン: 天気
+VRAM	VRAM
+Motywów: 	テーマ数: 
+Kopia domyślnego	標準テーマのコピー
+Kopia z Moich motywów	マイテーマからコピー
+Usunąć zestaw i jego kopie motywów?	セットとそのテーマのコピーを削除しますか？
+Motywy, które w nim zmieniałeś, trafią do folderu Moje motywy.	セット内で変更したテーマは「マイテーマ」フォルダーに移動します。
+Motywy domyślne i Twoje własne zostaną.	標準テーマと自分のテーマはそのまま残ります。
+Moje motywy	マイテーマ
+Domyślne	標準
+Skopiuj do zestawu	セットにコピー
+Skopiuj do Moich motywów	マイテーマにコピー
+Neon: wzór	ネオン: 見本
+Neon: wiadomości	ネオン: メッセージ
+Neon: noc	ネオン: 夜
+Pokaz	デモ
+Pokaz 	デモ 
+Zatrzymaj	停止
+Przywróć wzór	見本を元に戻す
+Przywrócić wzór? Zmiany w nim przepadną.	見本を元に戻しますか？変更内容は失われます。
+To wzór, który zawsze tu jest. Pokaz przejdzie po kolei przez wszystkie motywy. Powiel zrobi z niego Twój własny zestaw.	これは常に用意されている見本です。デモでは全テーマを順番に表示します。複製すると自分のセットになります。
+ lub 	 または 
+Działają w tle	バックグラウンドで動作中
+Gotowe. Zaloguj się ponownie do Windows	完了。Windowsにサインインし直してください
+Gra jest uruchomiona	ゲームが起動中
+Gram w grę	ゲームのプレイ中
+Gry na tym komputerze	このパソコンのゲーム
+Gry z tego komputera Auxel zna sam: ze Steama, Epic Games, GOG, Ubisoft, Xbox i z listy gier Windows. Inne rozpoznaje po pełnym ekranie i pracy karty graficznej.	Steam、Epic Games、GOG、Ubisoft、Xbox、Windowsのゲーム一覧にあるゲームは自動で認識します。それ以外は全画面表示とグラフィックの負荷で判断します。
+Klatki liczy dołączony program PresentMon firmy Intel. Czyta zdarzenia Windows i nie zmienia nic w grze. Niektóre gry z ochroną przed oszustwami mogą go zablokować, wtedy zobaczysz kreskę.	フレーム数は付属のIntel製PresentMonで計測します。Windowsのイベントを読むだけで、ゲームには変更を加えません。チート対策のあるゲームではブロックされ、横線が表示されることがあります。
+Licznik FPS	FPSカウンター
+Nie udało się. Spróbuj ponownie	失敗しました。もう一度お試しください
+Obie listy działają we wszystkich zestawach.	どちらの一覧もすべてのセットに適用されます。
+Programy	アプリ
+Programy z menu Start	スタートメニューのアプリ
+Spoza listy	一覧にないもの
+Szukaj albo wpisz nazwę programu	検索またはアプリ名を入力
+Szukam programów…	アプリを検索中…
+Tylko gdy gra jest na wierzchu	ゲームが最前面のときだけ
+Uruchomione teraz	現在起動中
+Windows pozwala mierzyć klatki tylko wybranym kontom. Jeden przycisk doda Twoje, a Windows zapyta o zgodę. Zadziała po ponownym zalogowaniu do Windows.	Windowsでは特定のアカウントだけがフレームを計測できます。ボタン1つで自分のアカウントを追加でき、確認画面が表示されます。サインインし直すと有効になります。
+Wskaż plik…	ファイルを選択…
+Wybierz programy	アプリを選択
+Wybierz…	選択…
+Wybrane	選択済み
+Wybrane programy	選択したアプリ
+Wystarczy dowolny z zaznaczonych	選択したもののどれか1つ
+Włącz licznik FPS	FPSカウンターを有効にする
+Zawsze traktuj jako grę	常にゲームとして扱う
+Zaznaczone: 	選択数: 
+działa	起動中
+Gry	ゲーム
+Najwolniejszy 1% klatek (1% low)	最も遅い1%のフレーム (1% low)
+FPS ze wszystkimi klatkami	全フレームのFPS
+FPS bez wygenerowanych klatek	生成フレームを除くFPS
+Generowanie klatek (np. ×2)	フレーム生成（例: ×2）
+Gotowy. Dodaj do motywu odczyt z grupy Gry. Pomiar rusza sam, gdy grasz.	準備完了です。「ゲーム」グループの計測値をテーマに追加してください。プレイ中は自動で計測します。
+Przy generowaniu klatek (DLSS, FSR, XeSS, AFMF) osobny odczyt pokazuje FPS samej gry. Gdy gra nie zdradza, które klatki są prawdziwe, widać w nim kreskę.	フレーム生成（DLSS、FSR、XeSS、AFMF）の使用時は、ゲーム本来のFPSを別の計測値で表示します。実フレームを判別できないゲームでは横線になります。
+Powitanie i pożegnanie	起動画面と終了画面
+Powitanie	起動画面
+Pożegnanie	終了画面
+Pokazuj przy starcie	起動時に表示
+Pokazuj przy zamykaniu	終了時に表示
+Powitanie przy starcie	起動時の画面
+Pożegnanie przy zamykaniu	終了時の画面
+Czas na ekranie	表示時間
+Odtwórz na ekranie	画面で再生
+Wygląd, napisy i czas zmienisz w głównym oknie, w folderze Start i koniec.	見た目、文字、時間は、メイン画面の「起動と終了」フォルダーで変更できます。
+WITAJ	ようこそ
+NA RAZIE	またね
+System aktywny	システム起動
+Łącze zamknięte	接続終了
+AUXEL	AUXEL
+Start i koniec	起動と終了
+start i koniec	起動と終了
+start	起動
+koniec	終了
+Mój ekran	マイ画面
+Powitanie lub pożegnanie	起動画面または終了画面
+Na wzór powitania	起動画面をもとに作成
+Na wzór pożegnania	終了画面をもとに作成
+Skopiuj do Start i koniec	「起動と終了」にコピー
+Na start i na koniec działa po jednym motywie. Włączenie tego zastępuje poprzedni.	起動用と終了用はそれぞれ1つだけ有効です。これを有効にすると、前のものと入れ替わります。
+Przy wyłączaniu komputera Windows daje programom tylko kilka sekund, więc pożegnanie może trwać krócej.	シャットダウン時、Windowsがアプリに与える時間は数秒だけなので、終了画面が短くなることがあります。
+Obraz w tle przesyła się do 3 s, dlatego lepiej sprawdza się jednolite tło.	背景画像の転送には最大3秒かかるため、単色の背景がおすすめです。
+INICJACJA POŁĄCZENIA	ニューラル
+NEURONOWEGO...	リンク開始...
+WYPINANIE	ネットワーク
+Z SIECI...	切断中...
+Synchronizacja	同期中
+Zrywanie połączenia	接続を切断中
+Ekran nie odpowiada.	画面が応答しません。
+Program ekranu: fabryczny.	画面のファームウェア: 出荷時。
+Program ekranu: Auxel 	画面のファームウェア: Auxel 
+, nie rozpoznał wyświetlacza.	、表示パネルを認識できません。
+Ekran ma program Auxel, ale nie rozpoznał wyświetlacza. Otwórz Ustawienia i wybierz „Rozpoznaj wyświetlacz”.	画面にはAuxelのファームウェアが入っていますが、表示パネルを認識できません。設定を開いて「表示パネルを認識」を選んでください。
+Rozpoznaję wyświetlacz, próba 	表示パネルを認識中、試行 
+Ekran czeka na nowy program. Aby wrócić, odłącz go i podłącz.	画面は新しいファームウェアを待っています。元に戻すには、ケーブルを抜き差ししてください。
+Rozpoznaj wyświetlacz	表示パネルを認識
+Ekran zniknie z systemu i będzie czekał na nowy program. Aby wrócić do obecnego, odłącz go i podłącz.\n\nPrzejść w tryb wgrywania?	画面はシステムから見えなくなり、新しいファームウェアを待ちます。現在の状態に戻すには、ケーブルを抜き差ししてください。\n\n書き込みモードに切り替えますか？
+Odwrócone kolory	色を反転
+Zamiana czerwonego z niebieskim	赤と青を入れ替え
+Odbicie lustrzane	左右反転
+Barwy: zestaw 	カラーセット 
+Własny program ekranu	画面のカスタムファームウェア
+Ekran nie jest połączony	画面が接続されていません
+To nieobowiązkowe. Auxel w pełni obsługuje fabryczny program. Nasz przyjmuje skompresowany obraz, więc zmiana motywu trwa ułamek sekundy zamiast około dwóch sekund.	これは任意です。Auxelは出荷時のファームウェアにも完全対応しています。専用版は圧縮画像を受け取れるため、テーマの切り替えが約2秒から一瞬になります。
+Robisz to na własne ryzyko	自己責任で行ってください
+Fabryczny program znika na zawsze. Nie da się go wcześniej skopiować z układu, a my nie mamy pliku, z którego można by go przywrócić.	出荷時のファームウェアは完全に失われます。事前にチップから読み出すことはできず、復元用のファイルもありません。
+Zły układ, inna płytka albo przerwane wgrywanie mogą zostawić ekran niedziałający. Możesz też stracić gwarancję, a program producenta może przestać działać z ekranem. Autorzy Auxela nie odpowiadają za uszkodzenia.	チップや基板の違い、書き込みの中断により、画面が動かなくなることがあります。保証が無効になったり、メーカーのアプリが使えなくなったりする場合もあります。Auxelの作者は損害について責任を負いません。
+Czy Twój ekran pasuje	お使いの画面は対応しているか
+Ekran przedstawia się jako 	画面の識別名: 
+, tak samo jak ten, na którym to sprawdziliśmy. 	。動作確認した画面と同じです。 
+, inaczej niż ten, na którym to sprawdziliśmy. 	。動作確認した画面とは異なります。 
+To za mało, żeby mieć pewność, bo pod tą samą nazwą sprzedawane są różne płytki. Otwórz obudowę i porównaj z naszym zdjęciem:	同じ名前で異なる基板が販売されているため、これだけでは確実ではありません。ケースを開けて、写真と見比べてください:
+• napis na największym układzie U1 to CH552T,\n• na płytce jest napis Turing Smart Screen i dwa gniazda USB-C,\n• rozkład elementów jest taki sam.	• 最も大きいチップU1に「CH552T」と書かれている\n• 基板に「Turing Smart Screen」の文字とUSB-C端子が2つある\n• 部品の配置が同じ
+Inny układ, na przykład CH552G, CH551, CH554 albo inna firma: nie wgrywaj. Sprawdziliśmy to na jednej płytce, z wyświetlaczem ILI9488. Wyślij nam ostre zdjęcia płytki z przodu i z tyłu i poczekaj na odpowiedź.	CH552G、CH551、CH554や他社製など、別のチップの場合は書き込まないでください。確認済みなのはILI9488パネルの基板1種類だけです。基板の表と裏の鮮明な写真を送り、返事をお待ちください。
+Możesz wgrać nowszy program, numer 	新しいファームウェアを書き込めます。番号: 
+To najnowsza wersja. Nic nie musisz robić.	最新バージョンです。何もする必要はありません。
+Jak wgrać	書き込み方法
+W WCHISPStudio wybierz CH55x, CH552, USB. Jako Object File1 wskaż zapisany plik i zostaw Download Cfg Pin na P3.6. Zaznacz Automatic Download When Device Connect.	WCHISPStudioでCH55x、CH552、USBを選びます。Object File1に保存したファイルを指定し、Download Cfg PinはP3.6のままにします。Automatic Download When Device Connectにチェックを入れます。
+Zapisz plik programu.	ファームウェアのファイルを保存します。
+Kliknij niżej „Przejdź w tryb wgrywania” i poczekaj na Succeed.	下の「書き込みモードに切り替える」をクリックし、Succeedと表示されるまで待ちます。
+Odznacz automatyczne wgrywanie, odłącz ekran i podłącz go ponownie.	自動書き込みのチェックを外し、画面のケーブルを抜き差しします。
+Przeczytaj całą instrukcję ze zdjęciem płytki. Za pierwszym razem trzeba otworzyć obudowę i na sekundę dotknąć przewodem dwóch miejsc.	基板の写真付き手順をすべて読んでください。初回はケースを開け、2か所をリード線で1秒ほど触れさせる必要があります。
+Odłącz ekran, złóż go, podłącz i uruchom Auxel. Sam rozpozna program i wyświetlacz. Nie odinstalowuj WCHISPStudio, bo Auxel użyje jego sterownika przy aktualizacjach.	画面を外して組み立て直し、接続してAuxelを起動します。ファームウェアと表示パネルは自動で認識します。更新時にドライバーを使うため、WCHISPStudioはアンインストールしないでください。
+Instrukcja ze zdjęciem	写真付きの手順
+Pobierz WCHISPStudio	WCHISPStudioを入手
+Zapisz plik programu…	ファームウェアを保存…
+Sprawdziłem płytkę i robię to na własne ryzyko	基板を確認しました。自己責任で行います
+Przejdź w tryb wgrywania	書き込みモードに切り替える
+Zamknij	閉じる
+Nie udało się zapisać pliku: 	ファイルを保存できませんでした: 
+Własny program ekranu…	画面のカスタムファームウェア…
+Sprawdź program	ファームウェアを確認
+Wgraj program numer 	ファームウェアを書き込む: 番号 
+Gdyby to nie zadziałało	うまくいかない場合
+Auxel skasuje program w ekranie i wgra nowy. Zajmie to kilka sekund. Nie odłączaj wtedy ekranu.\n\nRobisz to na własne ryzyko. Zaczynamy?	画面のファームウェアを消去し、新しいものを書き込みます。数秒かかります。その間は画面を外さないでください。\n\n自己責任で行ってください。始めますか？
+Ekran nie jest połączony.	画面が接続されていません。
+Wgrywam nowy program ekranu…	新しいファームウェアを書き込み中…
+Ekran jest zajęty i nie przyjął polecenia.	画面が使用中のため、コマンドを受け付けませんでした。
+Sprawdzam plik	ファイルを確認
+Przełączam ekran w tryb wgrywania	画面を書き込みモードに切り替え
+Łączę się z układem	チップに接続
+Sprawdzam, czy to właściwy układ	正しいチップか確認
+Kasuję stary program	古いファームウェアを消去
+Zapisuję nowy program	新しいファームウェアを書き込み
+Porównuję zapis z plikiem	書き込み内容をファイルと照合
+Uruchamiam ekran	画面を起動
+Czekam, aż zgłosi się nowy program	新しいファームウェアの応答を待機
+Wgrywanie programu ekranu	ファームウェアの書き込み
+Spróbuj ponownie	再試行
+Skopiowano	コピーしました
+Otwórz raport	レポートを開く
+Nie odłączaj ekranu i nie usypiaj komputera.	画面を外したり、パソコンをスリープさせたりしないでください。
+Ekran nie zgłosił się po wgraniu.	書き込み後、画面が応答しませんでした。
+Ekran zgłasza inny numer programu: 	画面が別のファームウェア番号を返しました: 
+Program odpowiada, ale obraz się nie pojawił: 	ファームウェアは応答しますが、映像が表示されません: 
+Nowy program jest zapisany i sprawdzony. Odłącz ekran na kilka sekund i podłącz go ponownie.	新しいファームウェアの書き込みと確認が完了しました。画面を数秒間外してから、もう一度接続してください。
+Stary program jest już skasowany, a nowy nie zapisał się do końca. Nie odłączaj ekranu i kliknij „Spróbuj ponownie”. Jeśli to nie pomoże, użyj WCHISPStudio.	古いファームウェアは消去済みですが、新しいものの書き込みが完了していません。画面を外さずに「再試行」をクリックしてください。解決しない場合はWCHISPStudioをお使いください。
+Niczego nie skasowano, stary program nadal jest w ekranie. Odłącz ekran i podłącz go ponownie.	何も消去されておらず、古いファームウェアが残っています。画面のケーブルを抜き差ししてください。
+Gotowe. W ekranie działa program numer 	完了しました。動作中のファームウェア番号: 
+Rozmowa z układem się nie udała: 	チップとの通信に失敗しました: 
+To nie jest CH552, tylko układ 	CH552ではありません。検出したチップ: 
+Nieznana wersja trybu wgrywania: 	不明な書き込みモードのバージョン: 
+Ekran jest w trybie wgrywania, ale używa innego sterownika: 	画面は書き込みモードですが、別のドライバーが使われています: 
+Ekran nie zgłosił się w trybie wgrywania.	書き込みモードで画面が応答しませんでした。
+Przywróć pewną wersję, numer 	動作確認済みの版に戻す: 番号 
+Auxel skasuje program w ekranie i wgra wersję 	画面のファームウェアを消去し、次のバージョンを書き込みます: 
+. Zajmie to kilka sekund. Nie odłączaj wtedy ekranu. Jeśli nowa wersja zawiedzie, Auxel sam przywróci starszą, sprawdzoną.\n\nRobisz to na własne ryzyko. Zaczynamy?	。数秒かかります。その間は画面を外さないでください。新しい版で問題が起きた場合は、動作確認済みの旧版を自動で復元します。\n\n自己責任で行ってください。始めますか？
+Ekran czeka na program. Otwórz Ustawienia, żeby dokończyć wgrywanie.	画面がファームウェアを待っています。設定を開いて書き込みを完了してください。
+Niczego nie skasowano. Odłącz ekran i podłącz go ponownie.	何も消去されていません。画面のケーブルを抜き差ししてください。
+Nowy program zawiódł, więc Auxel przywrócił sprawdzoną wersję 	新しいファームウェアで問題が起きたため、動作確認済みの版を復元しました: 
+. Ekran działa.	。画面は動作しています。
+Powód: 	理由: 
+Program jest zapisany i sprawdzony, ale ekran nie odpowiada. Odłącz go na kilka sekund, podłącz i spróbuj ponownie.	書き込みと確認は完了しましたが、画面が応答しません。数秒間外してから接続し、もう一度お試しください。
+W ekranie nie ma teraz działającego programu. Nie odłączaj go i kliknij „Spróbuj ponownie”. Jeśli to nie pomoże, użyj WCHISPStudio.	画面には動作するファームウェアがありません。画面を外さずに「再試行」をクリックしてください。解決しない場合はWCHISPStudioをお使いください。
+Nowy program zawiódł. Przywracam sprawdzoną wersję. Nie odłączaj ekranu.	新しいファームウェアで問題が起きました。動作確認済みの版を復元しています。画面を外さないでください。
+Nowy program nie odpowiada. Ekran powinien sam przejść w tryb wgrywania, to potrwa do minuty. Nie odłączaj go.	新しいファームウェアが応答しません。画面は最大1分で自動的に書き込みモードになります。外さないでください。
+Przerwano.	中止しました。
+Teraz wprowadź ekran w tryb wgrywania, tak jak w instrukcji: przytrzymaj przewód i podłącz kabel do komputera. Auxel czeka 5 minut i sam zrobi resztę.	手順に従って画面を書き込みモードにしてください。リード線を当てたまま、ケーブルをパソコンに接続します。Auxelは5分間待機し、残りは自動で行います。
+Odłącz oba kable, wepnij taśmę wyświetlacza i podłącz ekran. Auxel sam rozpozna wyświetlacz, to potrwa do dwóch minut.	両方のケーブルを抜き、表示パネルのフラットケーブルを差し込んでから画面を接続します。表示パネルは最大2分で自動認識されます。
+Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zacznie czekać.	下の同意にチェックを入れ、「画面に書き込む」をクリックします。Auxelが待機を始めます。
+Wprowadź ekran w tryb wgrywania według instrukcji. Resztę Auxel zrobi sam.	手順に従って画面を書き込みモードにします。残りはAuxelが自動で行います。
+Odłącz ekran, złóż go i podłącz. Auxel sam rozpozna wyświetlacz.	画面を外して組み立て直し、接続します。表示パネルは自動で認識されます。
+Wgraj do ekranu	画面に書き込む
+Ekran czeka na program	画面がファームウェアを待っています
+. Obudowy nie trzeba otwierać. Zajmie to kilka sekund.	。ケースを開ける必要はありません。数秒で終わります。
+Podstawowe	基本
+Zaawansowane	詳細
+Temperatura i FPS	温度とFPS
+Program ekranu	画面のファームウェア
+Diagnostyka	診断
+O aplikacji	アプリについて
+Połączony	接続済み
+jeszcze nieznany	まだ不明
+fabryczny	出荷時
+Ekran czeka na wgranie programu.	画面がファームウェアの書き込みを待っています。
+Dokończ wgrywanie…	書き込みを完了…
+Program w ekranie działa, ale nie rozpoznał wyświetlacza.	ファームウェアは動作していますが、表示パネルを認識していません。
+Jest nowsza wersja programu ekranu. Obudowy nie trzeba otwierać.	新しいファームウェアがあります。ケースを開ける必要はありません。
+Zobacz, co zrobić…	対処方法を見る…
+Gdy obraz jest przesunięty albo pocięty	映像がずれたり途切れたりする場合
+Zamaluj ekran przed zmianą motywu	テーマの切り替え前に画面を塗りつぶす
+Teraz: 	現在: 
+Niektóre gry z ochroną przed oszustwami blokują pomiar. Wtedy zobaczysz kreskę.	チート対策のあるゲームでは計測がブロックされ、横線が表示されることがあります。
+Klatki liczy dołączony program PresentMon firmy Intel. Czyta zdarzenia Windows i nie zmienia nic w grze.	フレーム数は付属のIntel製PresentMonで計測します。Windowsのイベントを読むだけで、ゲームには変更を加えません。
+Motywy, odczyty i powiadomienia na małym ekranie USB.	小さなUSB画面にテーマ、計測値、通知を表示します。
+Projekt	プロジェクト
+Auxel jest darmowy i ma otwarty kod (GPL-3.0).	Auxelは無料のオープンソースソフトウェアです (GPL-3.0)。
+Strona projektu	プロジェクトページ
+Zgłoś problem	問題を報告
+Licencje	ライセンス
+W ekranie działa	動作中:
+, jest nowszy: 	、新しい版: 
+Fabryczny program możesz zastąpić naszym. Jest dużo szybszy, ale zmiana jest nieodwracalna i robisz ją na własne ryzyko. Najpierw przeczytaj opis.	出荷時のファームウェアを専用版に置き換えられます。大幅に高速になりますが、元には戻せず、自己責任となります。先に説明をお読みください。
+Kolory i obraz	色と映像
+Zmień tylko wtedy, gdy obraz ma złe barwy albo jest odbity. Ekran zapamięta wybór.	色がおかしい場合や映像が反転している場合だけ変更してください。選択内容は画面に記憶されます。
+Zestaw barw	カラーセット
+Zmierz łącze	接続速度を計測
+Dziennik	ログ
+Otwórz dziennik	ログを開く
+Folder z plikami	データフォルダー
+Raport zawiera powyższe dane i koniec dziennika. Nic nie jest nigdzie wysyłane, możesz go wkleić do zgłoszenia.	レポートには上記の情報とログの末尾が含まれます。どこにも送信されないので、報告に貼り付けて使えます。
+Stan	状態
+start: 	起動要因: 
+Gniazdo USB	USBポート
+Szybkość łącza	通信速度
+około 	約 
+Ostatnia zmiana motywu	前回のテーマ切り替え
+Połączony od	接続時間
+Połączeń w tej sesji	今回の接続回数
+Wysłano	送信量
+Auxel działa od	Auxelの稼働時間
+Pamięć	メモリ
+polecenie	コマンド
+zasilanie	電源
+strażnik	ウォッチドッグ
+nóżka RST	RSTピン
+Jasność	明るさ
+Wskaźnik	メーター
+Widmo dźwięku	音のスペクトラム
+Zapisz zestaw do pliku…	セットをファイルに保存…
+Ten plik nie jest zestawem Auxela.	このファイルはAuxelのセットではありません。
+Gotowy zestaw: 	既製セット: 
+Wczytaj zestaw z pliku…	ファイルからセットを読み込む…
+Wklej	貼り付け
+Kopiuj	コピー
+Wytnij	切り取り
+Kopiuj wygląd	外観をコピー
+Wklej wygląd	外観を貼り付け
+Zablokuj położenie	位置をロック
+Bez wejścia	登場効果なし
+Pojawianie	フェードイン
+Wjazd z lewej	左から登場
+Wjazd z prawej	右から登場
+Wjazd z dołu	下から登場
+Wjazd z góry	上から登場
+Powiększenie	拡大
+Odsłanianie	ワイプ
+Wskaźnik: 	メーター: 
+Tło z kolorów okładki	ジャケットの色を背景に
+Wejście motywu	テーマの登場効果
+Czas ruchu	動きの長さ
+Odstęp między elementami	要素ごとの間隔
+Kolejność	順序
+Warstwami	レイヤー順
+Z góry na dół	上から下へ
+Od lewej do prawej	左から右へ
+Pokaż wejście	登場効果を再生
+Zagra po każdej zmianie motywu. Pojedynczy element może mieć własne wejście.	テーマが変わるたびに再生されます。要素ごとに個別の登場効果も設定できます。
+Animacje są ograniczone w Ustawieniach, w zakładce Animacje.	アニメーションは設定の「アニメーション」タブで制限されています。
+Wyrównaj do siebie	互いに揃える
+Wyrównaj do ekranu	画面に揃える
+Góra	上
+Dół	下
+Równe odstępy	等間隔
+W poziomie	横方向
+W pionie	縦方向
+Płynne dochodzenie do wartości	値をなめらかに変化
+Od razu	即時
+Przewijanie	ロール
+Klapki	フラップ
+Przenikanie	クロスフェード
+Płynne liczenie	カウント
+Zmiana cyfr	数字の切り替え
+Czas zmiany	切り替え時間
+Płytka pod każdą cyfrą	数字ごとのタイル
+Płytka	タイル
+Przy ostrzeżeniu	警告時
+Tylko kolor	色だけ
+Pulsuje	鼓動
+Miga	点滅
+Zmienia kolory na przemian	色を交互に切り替え
+Tempo	テンポ
+Bez ruchu	動きなし
+Płynący wzór	流れる模様
+Biegnące światło	流れる光
+Błysk	きらめき
+Oddychanie	ゆっくり明滅
+Żywa pogoda	動く天気
+Ruch	動き
+Czas jednego cyklu	1周の時間
+Długość światła	光の長さ
+Szerokość błysku	きらめきの幅
+Siła	強さ
+W przeciwną stronę	逆方向
+Kolor światła	光の色
+Przesuwaj wykres płynnie	グラフをなめらかに流す
+Zmienia cały wykres wiele razy na sekundę, więc na fabrycznym programie ekranu może szarpać.	グラフ全体を毎秒何度も更新するため、出荷時のファームウェアではカクつくことがあります。
+Wejście elementu	要素の登場効果
+Jak w motywie	テーマと同じ
+Dodatkowe opóźnienie	追加の遅延
+Gdy odczyt jest wysoki	値が高いとき
+Gdy odczyt jest niski	値が低いとき
+Gdy gra muzyka	音楽の再生中
+Gdy nic nie gra	何も再生していないとき
+Podczas gry	ゲーム中
+Poza grą	ゲーム以外のとき
+Poniżej	下限
+Na podglądzie ukryty element jest przygaszony, na ekranie znika całkiem.	非表示の要素はプレビューでは薄く表示され、画面では完全に消えます。
+Jeden kolor	単色
+Przejście w poziomie	横方向のグラデーション
+Przejście na długości	長さに沿ったグラデーション
+Zależnie od wartości	値に応じて
+Przejście w pionie	縦方向のグラデーション
+Koniec	終わり
+Bez koloru środkowego	中間色なし
+Data i godzina (rrrr-mm-dd gg:mm)	日時 (yyyy-mm-dd hh:mm)
+Pokazuj	表示
+Dni i godziny	日と時間
+Same dni	日数だけ
+Godziny, minuty, sekundy	時間、分、秒
+Druga linia	2本目の線
+Trzecia linia	3本目の線
+Rodzaj wykresu	グラフの種類
+Linia z wypełnieniem	塗りつぶし線
+Sama linia	線だけ
+Słupki	棒
+Grubość linii	線の太さ
+Zakres	範囲
+Wygląd wskaźnika	メーターの外観
+Łuk i wskazówka	円弧と針
+Podziałka i wskazówka	目盛りと針
+Sam łuk	円弧だけ
+Wygląd	外観
+Słupki od środka	中央からの棒
+Fala	波形
+Diody	LED
+Liczba pasm	帯域の数
+Czułość	感度
+Opadające szczyty	落ちるピーク
+Szczyty	ピーク
+Pokazuje dźwięk, który gra na głośnikach lub słuchawkach. Nic nie jest nagrywane.	スピーカーやヘッドホンで再生中の音を表示します。録音はしません。
+Pisanie na maszynie	タイプライター
+Odszyfrowywanie	暗号解読
+Czas na znak	1文字の時間
+Powtarzaj co (0 = tylko nowy tekst)	繰り返し間隔（0 = 新しい文字のみ）
+Siatka w perspektywie	遠近グリッド
+Wskazówka	針
+Bez koloru z okładki	ジャケットの色なし
+Główny kolor okładki	ジャケットのメイン色
+Drugi kolor okładki	ジャケットの2番目の色
+Ciemny kolor okładki	ジャケットの暗い色
+Rozpiętość łuku	円弧の角度
+Cień i obrys	影と縁取り
+Cień	影
+Obrys	縁取り
+Kiedy widać	表示条件
+Zablokowany element zaznaczysz tylko z listy elementów motywu.	ロックした要素は、テーマの要素一覧からのみ選択できます。
+Animacje	アニメーション
+Noc i bezczynność	夜間と無操作時
+Odczyty i jednostki	計測値と単位
+Własne dane i historia	独自データと履歴
+Skróty klawiszowe	ショートカットキー
+Jasność nocą	夜間の明るさ
+Dotyczy wszystkich motywów. Konkretne animacje ustawiasz w edytorze, w części Ruch przy elemencie.	すべてのテーマに適用されます。個別のアニメーションは、エディターの要素の「動き」で設定します。
+Wyłączone	オフ
+Oszczędne	控えめ
+Wszystkie	すべて
+Nic się nie rusza, wartości zmieniają się od razu.	動きはなく、値はすぐに切り替わります。
+Zostają płynne wartości, zmiana cyfr i ostrzeżenia. Ozdoby stoją.	値の変化、数字の切り替え、警告は動きます。装飾は止まります。
+Działa wszystko, co ustawisz w motywie.	テーマで設定したものがすべて動きます。
+Oszczędzaj procesor podczas gry	ゲーム中はプロセッサの負荷を抑える
+Gdy grasz, ozdoby stoją, a ekran odświeża się najwyżej 6 razy na sekundę.	ゲーム中は装飾が止まり、画面の更新は毎秒6回までになります。
+Najwięcej klatek na sekundę	最大フレームレート
+Więcej klatek to płynniejszy ruch i większe obciążenie procesora. Duże elementy i tak ogranicza szybkość kabla.	フレームが多いほど滑らかですが、プロセッサの負荷も増えます。大きな要素はケーブルの速度で制限されます。
+Zmieniaj jasność o wybranych godzinach	指定した時間帯に明るさを変える
+Od godziny	開始時刻
+Do godziny	終了時刻
+Gdy odejdziesz od komputera	パソコンから離れたとき
+Po zablokowaniu Windows	Windowsのロック後
+Po czasie bez ruchu	無操作時間
+nigdy	しない
+Co wtedy zrobić	そのときの動作
+zgaś	消灯
+Nie wygaszaj, gdy gra muzyka, film albo gra	音楽、動画、ゲームの間は消さない
+Ekran wraca najdalej sekundę po ruchu myszą albo odblokowaniu Windows.	マウス操作やロック解除から1秒以内に画面が戻ります。
+Kliknij pole i naciśnij klawisze, na przykład Ctrl + Alt + strzałka. Skróty działają w każdym programie. Esc czyści skrót.	欄をクリックし、Ctrl + Alt + 矢印などのキーを押してください。どのアプリでも使えます。Escで消去します。
+brak	なし
+Ten skrót zajmuje już inny program. Wybierz inny.	このショートカットは別のアプリが使用中です。別のキーを選んでください。
+Naciśnij klawisze…	キーを押してください…
+Własne odczyty	独自の計測値
+Liczba albo tekst z pliku na dysku lub z adresu w sieci. W edytorze znajdziesz je w grupie Własne.	ファイルやネット上のアドレスから取得した数値やテキストです。エディターの「独自」グループにあります。
+Własne	独自
+Zmień	変更
+Dodaj odczyt…	計測値を追加…
+Historia odczytów	計測値の履歴
+Zapisuj odczyty do pliku CSV	計測値をCSVファイルに保存
+Wybrane odczyty: 	選択した計測値: 
+Otwórz folder	フォルダーを開く
+Zapis co	保存間隔
+Usuwaj starsze niż	これより古いものを削除
+ dni	 日
+Jeden plik na dzień, otworzysz go w Excelu. Temperatury są zawsze w °C.	1日1ファイルで、Excelで開けます。温度は常に°Cです。
+Ping	Ping
+Adres do sprawdzania	確認するアドレス
+Kopia zapisana.	バックアップを保存しました。
+Wczytać kopię? Zastąpi obecne ustawienia i motywy, a Auxel uruchomi się ponownie. Obecne pliki zostaną odłożone w folderze programu.	バックアップを読み込みますか？現在の設定とテーマが置き換わり、Auxelが再起動します。現在のファイルはアプリのフォルダーに保管されます。
+Ten plik nie jest kopią Auxela.	このファイルはAuxelのバックアップではありません。
+Jednostki	単位
+Temperatura w °F	温度を°Fで表示
+Wiatr w milach na godzinę	風速をマイル毎時で表示
+Progi ostrzeżeń w edytorze podajesz zawsze w °C.	エディターの警告しきい値は常に°Cで入力します。
+Kopia zapasowa	バックアップ
+Ustawienia, zestawy i wszystkie Twoje motywy w jednym pliku.	設定、セット、すべてのテーマを1つのファイルに保存します。
+Zapisz kopię…	バックアップを保存…
+Wczytaj kopię…	バックアップを読み込む…
+Mój odczyt	マイ計測値
+Własny odczyt	独自の計測値
+Plik albo adres http	ファイルまたはhttpアドレス
+Co wyjąć z treści (puste = pierwsza liczba)	取り出す内容（空欄 = 最初の数値）
+Dla JSON podaj ścieżkę, np. dane.lista[0].cena. Dla zwykłego tekstu wyrażenie między ukośnikami, np. /Kurs: ([0-9.]+)/	JSONの場合はパスを入力します（例: dane.lista[0].cena）。通常のテキストはスラッシュで囲んだ正規表現を入力します（例: /Kurs: ([0-9.]+)/）
+Jednostka	単位
+Najwyższa wartość	最大値
+Odczyt co (s)	取得間隔（秒）
+To jest tekst, nie liczba	数値ではなくテキスト
+Pokazuj jedno miejsce po przecinku	小数点以下1桁を表示
+Sprawdź	テスト
+Nic nie pasuje do wzoru.	パターンに一致するものがありません。
+Nie ma tu liczby: 	数値がありません: 
+Odczytano: 	取得した値: 
+Zapisz	保存
+Podaj nazwę i plik albo adres.	名前と、ファイルまたはアドレスを入力してください。
+Wentylatory	ファン
+Wentylator karty	グラフィックカードのファン
+Wentylator procesora	プロセッサのファン
+Wentylator obudowy	ケースのファン
+Baterie	バッテリー
+Najsłabsza bateria Bluetooth	最も少ないBluetooth電池残量
+Nazwa tego urządzenia	そのデバイスの名前
+Słuchawki	ヘッドホン
+Bateria laptopa	ノートPCのバッテリー
+Odliczanie do daty	日付までのカウントダウン
+6 d 2 godz.	6日 2時間
+Zmierzch	夕暮れ
+Laguna	ラグーン
+Zachód	夕焼け
+Grafit	グラファイト
+Zielony	緑
+Bursztynowy	琥珀色
+Niebieski	青
+Biały	白
+Pomarańczowy	オレンジ
+Fioletowy	紫
+Miętowy	ミント
+Szkło	ガラス
+Szkło: gra	ガラス: ゲーム
+Szkło: muzyka	ガラス: 音楽
+Szkło: pogoda	ガラス: 天気
+Szkło: wiadomości	ガラス: メッセージ
+Szkło: noc	ガラス: 夜
+Terminal	ターミナル
+Terminal: gra	ターミナル: ゲーム
+Terminal: muzyka	ターミナル: 音楽
+Terminal: pogoda	ターミナル: 天気
+Terminal: wiadomości	ターミナル: メッセージ
+Terminal: noc	ターミナル: 夜
+Synthwave	Synthwave
+Synthwave: gra	Synthwave: ゲーム
+Synthwave: muzyka	Synthwave: 音楽
+Synthwave: pogoda	Synthwave: 天気
+Synthwave: wiadomości	Synthwave: メッセージ
+Synthwave: noc	Synthwave: 夜
+Moc	電力
+Zegary	計器
+Zegary: gra	計器: ゲーム
+Zegary: muzyka	計器: 音楽
+Zegary: pogoda	計器: 天気
+Zegary: wiadomości	計器: メッセージ
+Zegary: noc	計器: 夜
+Szkło: wzór	ガラス: 見本
+Terminal: wzór	ターミナル: 見本
+Synthwave: wzór	Synthwave: 見本
+Zegary: wzór	計器: 見本
+Następny motyw	次のテーマ
+Poprzedni motyw	前のテーマ
+Zgaś lub zapal ekran	画面のオン・オフ
+Włącz lub wyłącz przełączanie zestawu	セットの自動切り替えのオン・オフ
+Zestaw Auxela|*.auxelset	Auxelセット|*.auxelset
+Kopia Auxela|*.zip	Auxelバックアップ|*.zip
+Płynąca siatka w tle	流れる背景グリッド
+Tak samo w całym zestawie	セット全体に適用
+Siatka zajmuje dużo łącza. Bez jej ruchu widmo dźwięku jest płynniejsze.	グリッドは通信量を多く使います。動きを止めると、スペクトラムが滑らかになります。
+Inny kolor…	別の色…
+Własny	カスタム
+Linia	線
+Koło	円
+Kształt	図形
+Zaznaczono: 	選択中: 
+Klocek	ブロック
+Zmiany dotyczą wszystkich naraz	変更はすべてに適用されます
+Elementów: 	要素数: 
+Cały motyw	テーマ全体
+Odczyty	計測値
+Układ	レイアウト
+Elementy	要素
+Motyw pamięta osobno oba układy, więc zmiany w jednym nie psują drugiego.	2つのレイアウトは別々に記憶されるため、一方を変更しても他方に影響しません。
+Ułóż ten układ od nowa	このレイアウトを作り直す
+Obraz w tle	背景画像
+Paleta motywu	テーマのパレット
+Zmiana koloru tutaj przemaluje wszystko, co go używa.	ここで色を変えると、その色を使うすべての部分が変わります。
+Przejście koloru w tle	背景のグラデーション
+Gotowe palety	既製パレット
+Usuń paletę	パレットを削除
+Zapisz obecną paletę…	現在のパレットを保存…
+Nazwa palety	パレット名
+Własną paletę usuniesz prawym przyciskiem myszy.	自分のパレットは右クリックで削除できます。
+Elementy motywu	テーマの要素
+Kliknij nazwę, żeby zaznaczyć. Oko ukrywa element na ekranie, kłódka chroni przed przesunięciem. Wyżej na liście znaczy bliżej wierzchu.	名前をクリックすると選択できます。目のアイコンは画面での非表示、鍵のアイコンは移動の防止です。一覧の上にあるほど手前になります。
+Motyw jest pusty. Dodaj element albo gotowy klocek przyciskami pod podglądem.	テーマは空です。プレビューの下のボタンで要素や既製ブロックを追加してください。
+Tekst	テキスト
+Dodatkowe linie	追加の線
+Pokazuje ostatnie	表示する期間
+Dźwięk	音
+Ostrzeżenie	警告
+Dodatkowo	追加の効果
+Kształt niczego nie odczytuje. Wygląd ustawisz w zakładce Wygląd.	図形は値を表示しません。見た目は「外観」タブで設定します。
+Ten element sam wie, co pokazać. Wygląd ustawisz w zakładce Wygląd.	この要素の内容は自動で決まります。見た目は「外観」タブで設定します。
+Kolor linii	線の色
+Rodzaj	種類
+Wygląd widma	スペクトラムの外観
+Pismo	文字
+Podział na części (0 = ciągły)	分割数（0 = なし）
+Kółko z liczbą	数字バッジ
+Kolor z okładki utworu	ジャケットの色を使う
+Nie	いいえ
+Płytki pod cyframi	数字のタイル
+Kolor cienia	影の色
+Kolor obrysu	縁取りの色
+Przezroczystość	透明度
+Rogi	角
+Proste	直角
+Okrągłe	丸
+Ścięte	カット
+Przejście kolorów	グラデーション
+Kolor w środku	中間の色
+Zmiana wartości	値の変化
+Efekt napisu	文字の効果
+Ciągły ruch	連続した動き
+Poniżej wartości	この値より下
+Ukryj na ekranie	画面で非表示
+Element	要素
+Nazwa na liście	一覧での名前
+Cały klocek	ブロック全体
+Wyjmij z klocka	ブロックから外す
+Warstwa	レイヤー
+Wyżej	上へ
+Niżej	下へ
+Kolory użyte w zaznaczeniu. Zmiana obejmie wszystkie miejsca, w których dany kolor występuje.	選択範囲で使われている色です。変更すると、その色のすべての箇所に適用されます。
+tło	背景
+Różne	混在
+Mniejsze napisy	文字を小さく
+Większe napisy	文字を大きく
+Krycie elementów	要素の不透明度
+W zaznaczeniu nie ma żadnych odczytów.	選択範囲に計測値はありません。
+Podzespół	パーツ
+Zmienia wszystkie odczyty i podpis naraz.	すべての計測値とラベルをまとめて変更します。
+Wejście elementów	要素の登場効果
+Rozdziel na elementy	要素に分ける
+Połącz w klocek	ブロックにまとめる
+Zapisz jako klocek…	ブロックとして保存…
+Dwuklik na podglądzie wybiera jeden element z klocka.	プレビューでダブルクリックすると、ブロック内の要素を1つ選べます。
+Klocek przesuwa się i skaluje w całości. Zapisany dodasz potem do każdego motywu.	ブロックは全体で移動・拡大縮小します。保存すると、どのテーマにも追加できます。
+Nazwa klocka	ブロック名
+Mój klocek	マイブロック
+Zapisano. Klocek znajdziesz w Gotowych klockach, w dziale Moje klocki.	保存しました。「既製ブロック」の「マイブロック」にあります。
+Gotowe klocki	既製ブロック
+Gotowe klocki…	既製ブロック…
+Wczytaj z pliku…	ファイルから読み込む…
+Ten plik nie jest klockiem Auxela.	このファイルはAuxelのブロックではありません。
+Zaznacz elementy w edytorze i wybierz „Zapisz jako klocek”. Prawy przycisk na klocku: zapis do pliku i usuwanie.	エディターで要素を選び、「ブロックとして保存」を選んでください。ブロックを右クリックすると、ファイルへの保存や削除ができます。
+Tło trafia pod Twoje elementy i jest zablokowane. Odblokujesz je na liście elementów motywu.	背景は要素の下に配置され、ロックされます。テーマの要素一覧で解除できます。
+Kliknij klocek, żeby dodać go do motywu. Przejmie jego kolory, a każdą część zmienisz osobno.	ブロックをクリックするとテーマに追加されます。テーマの色が適用され、各部分は個別に変更できます。
+Dodaj do motywu	テーマに追加
+Zapisz do pliku…	ファイルに保存…
+Usuń klocek	ブロックを削除
+Usunąć klocek? Motywy, w których już jest, zostaną bez zmian.	ブロックを削除しますか？すでに使っているテーマは変わりません。
+Kreator motywu	テーマ作成ウィザード
+Kreator motywu…	テーマ作成ウィザード…
+Wybierz styl	スタイルを選択
+Co ma pokazywać	表示する内容
+Utwórz motyw	テーマを作成
+Wybierz przynajmniej jedną rzecz albo zacznij od samego tła.	1つ以上選ぶか、背景だけで始めてください。
+To dużo jak na taki mały ekran. Najczytelniej jest z 3–6 rzeczami.	小さな画面には多めです。3〜6個が最も見やすくなります。
+To tylko punkt wyjścia. Potem przesuniesz i zmienisz wszystko w edytorze.	これは出発点です。あとからエディターで自由に移動・変更できます。
+Liczba	数値
+Czas i pogoda	時刻と天気
+Zegar cyfrowy	デジタル時計
+Zegar ze wskazówkami	アナログ時計
+Data	日付
+Odliczanie	カウントダウン
+Temperatura na dworze	外の気温
+Tekst i obraz	テキストと画像
+Drugi	2番目
+Trzeci	3番目
+Opis	ラベル
+Tło na dole	背景（下）
+Płyta	カード
+Podzespoły	ハードウェア
+Tła i ozdoby	背景と装飾
+Moje klocki	マイブロック
+Prosty	シンプル
+Zegar z datą	日付付き時計
+Zegar klapkowy	パタパタ時計
+Pogoda teraz	現在の天気
+Prognoza na 3 dni	3日間の予報
+Duży odczyt karty	グラフィックの大きな数値
+Pierścień z temperaturą	温度付きリング
+Pobieranie i wysyłanie	下りと上り
+Lista odczytów	計測値の一覧
+Wykres z podpisem	ラベル付きグラフ
+Dwie linie na wykresie	2本線のグラフ
+Łuk z temperaturą	温度付き円弧
+Pasek odczytów	計測値の帯
+Trzy aplikacje	3つのアプリ
+Zachód słońca i siatka	夕日とグリッド
+Płynąca siatka	流れるグリッド
+Ramka i linie kineskopu	枠とブラウン管の走査線
+Kolorowe światła	カラフルな光
+Szklana karta	ガラスのカード
+Neon	ネオン
+Klocek Auxela|*.auxelpart	Auxelブロック|*.auxelpart
+Obróć tak cały zestaw	セット全体をこの向きにする
+Dzień dobry	こんにちは
+Dobry wieczór	こんばんは
+wszystkie pozostałe motywy	その他すべてのテーマ
+motywy bez własnego stylu	独自スタイルのないテーマ
+Bez pożegnania	終了画面なし
+Bez powitania	起動画面なし
+Pokazuj na start	起動時に表示
+Pokazuj na koniec	終了時に表示
+Koniec zestawu	セットの終了画面
+Start zestawu	セットの起動画面
+Domyślnie	標準
+Wszystkie, które nie mają własnego	個別設定のないものすべて
+Zestawy	セット
+Gdzie się pokazuje	表示する場所
+Na koniec	終了時
+Na start	起動時
+Nigdzie, wybierz…	なし（選択…）
+Miejsc: 	場所の数: 
+Pożegnania są teraz wyłączone w Ustawieniach.	終了画面は設定で無効になっています。
+Powitania są teraz wyłączone w Ustawieniach.	起動画面は設定で無効になっています。
+Co pokazać przy uruchomieniu i zamykaniu Auxela, gdy na ekranie jest ten motyw.	このテーマの表示中にAuxelを起動・終了したときの画面です。
+Dopasowane do stylu motywu	テーマのスタイルに合わせる
+To ustawienie wspólne. Motyw lub zestaw może mieć własne: w głównym oknie, w zakładce Motyw, w dziale Start i koniec.	これは共通の設定です。テーマやセットごとの設定は、メイン画面の「テーマ」タブの「起動と終了」で行います。
+Start i koniec tego zestawu	このセットの起動と終了
+PRZEGRZANIE	過熱
+Kontrolka przegrzania	過熱ランプ
+Powitanie zależne od pory dnia	時間帯に応じたあいさつ
+Postęp powitania	起動画面の進み具合
+Czas, który został	残り時間
+Do zobaczenia	またね
+Szkło: start	ガラス: 起動
+Szkło: koniec	ガラス: 終了
+Terminal: start	ターミナル: 起動
+Terminal: koniec	ターミナル: 終了
+Synthwave: start	Synthwave: 起動
+Synthwave: koniec	Synthwave: 終了
+Zegary: start	計器: 起動
+Zegary: koniec	計器: 終了
+Odczuwalna	体感
+Słuchaj	音の取得元
+Programu, który gra muzykę	音楽を再生中のアプリ
+Całego komputera	パソコン全体
+Nie udało się wydzielić dźwięku tego programu, więc widmo słucha całego komputera. Spróbuj wskazać program z listy.	このアプリの音を分離できなかったため、パソコン全体の音を使っています。一覧からアプリを選んでみてください。
+Teraz słucham: 	現在の取得元: 
+W przeglądarce słychać wszystkie karty naraz, bo Windows nie rozdziela kart. Nic nie jest nagrywane.	Windowsはタブを区別しないため、ブラウザーでは全タブの音が対象になります。録音はしません。
+Program	アプリ
+program go nie podaje	アプリから提供されません
+jest	あり
+program jej nie podaje	アプリから提供されません
+Gdy gra kilka programów naraz	複数のアプリが同時に再生中のとき
+Pokazuj ten, który ruszył ostatnio	最後に再生を始めたものを表示
+Pierwszeństwo: 	優先: 
+Z których programów brać muzykę	音楽を取得するアプリ
+Włącz muzykę w dowolnym programie, a pojawi się tutaj.	アプリで音楽を再生すると、ここに表示されます。
+Lista sama się uzupełnia, gdy muzykę włączy nowy program. Przeglądarka liczy się jako jeden program, niezależnie od strony.	新しいアプリで音楽を再生すると自動で追加されます。ブラウザーはサイトに関係なく1つのアプリとして扱います。
+Dodatkowe dane	追加データ
+Opóźnienie internetu (ping)	インターネットの遅延 (ping)
+Ile milisekund zajmuje odpowiedź z internetu. Im mniej, tym lepiej, zwłaszcza w grach. Na ekran dodasz to w edytorze: odczyt Ping w grupie Dysk i sieć.	インターネットからの応答にかかるミリ秒数です。特にゲームでは小さいほど快適です。エディターの「ディスクとネットワーク」グループの「Ping」で追加できます。
+brak odpowiedzi	応答なし
+Kogo pytać	確認先
+1.1.1.1 to szybki, publiczny serwer, dobry na początek. Możesz wpisać adres serwera swojej gry.	1.1.1.1は高速な公開サーバーで、最初の設定に適しています。ゲームのサーバーのアドレスも入力できます。
+Zapisywanie odczytów do pliku	計測値をファイルに保存
+Auxel notuje np. temperatury i obciążenie, a Ty otwierasz to później w Excelu. Przydaje się, żeby sprawdzić, co działo się podczas gry.	温度や負荷などを記録し、あとでExcelで開けます。ゲーム中の状態を確認するのに便利です。
+Zapisuj odczyty	計測値を保存
+Co zapisywać: 	保存する項目: 
+Jeden plik na każdy dzień. Temperatury są zawsze w °C.	1日1ファイルです。温度は常に°Cです。
+Własna liczba lub tekst na ekranie	独自の数値やテキストを画面に表示
+Pokaż coś, czego Auxel sam nie zna, np. kurs euro, cenę bitcoina albo tekst z pliku. Podajesz adres strony lub plik, a Auxel sam odświeża wartość. Dodane odczyty znajdziesz w edytorze w grupie Własne.	為替レート、ビットコイン価格、ファイル内のテキストなど、Auxelが標準で対応していない情報を表示できます。アドレスかファイルを指定すると、値は自動で更新されます。追加した計測値はエディターの「独自」グループにあります。
+Dodaj własny odczyt…	独自の計測値を追加…
+Auxel wejdzie pod podany adres albo otworzy plik, wyjmie z niego wartość i pokaże ją na ekranie. Najłatwiej zacząć od przykładu.	指定したアドレスやファイルから値を取り出し、画面に表示します。例から始めるのが簡単です。
+Miejsca po przecinku: 	小数点以下の桁数: 
+Wstaw przykład	例を挿入
+Kurs euro w złotych (NBP)	ユーロ/ポーランドズロチ (NBP)
+Kurs euro	ユーロ相場
+Kurs dolara w złotych (NBP)	米ドル/ポーランドズロチ (NBP)
+Kurs dolara	ドル相場
+Cena bitcoina w dolarach (Coinbase)	ビットコイン価格・米ドル (Coinbase)
+Nazwa, pod którą znajdziesz go w edytorze	エディターで表示される名前
+Skąd: adres strony (http) albo plik na dysku	取得元: Webアドレス (http) またはファイル
+Wybierz plik…	ファイルを選択…
+Który fragment (puste = pierwsza liczba)	取り出す部分（空欄 = 最初の数値）
+Potrzebne tylko, gdy strona podaje wiele danych naraz. Dla JSON wpisz ścieżkę, np. dane.lista[0].cena. Dla zwykłego tekstu wyrażenie między ukośnikami, np. /Kurs: ([0-9.]+)/	ページに多くのデータが含まれる場合だけ必要です。JSONはパス（例: dane.lista[0].cena）、通常のテキストはスラッシュで囲んだ正規表現（例: /Kurs: ([0-9.]+)/）を入力します。
+Pełny pasek przy	バーが満杯になる値
+Odświeżaj co (s)	更新間隔（秒）
+Pokaż jako tekst, nie liczbę	数値ではなくテキストとして表示
+Nie znaleziono takiego fragmentu.	該当する部分が見つかりません。
+Mierzę: porcje po 	計測中: 転送単位 
+Cały obraz motywu wchodzi w 	テーマ全体の表示にかかる時間: 
+Zapisałem najszybsze ustawienie.	最速の設定を保存しました。
+Zacięcia w środku obrazu	画像送信中の停止
+naprawione: 	復旧: 
+Nowy program dodaje: szybszą zmianę obrazu, gaśnięcie bez komputera, logo zaraz po włączeniu prądu i płynną jasność.	新しいファームウェアの追加機能: より速い画面切り替え、パソコン停止時の消灯、通電直後のロゴ表示、なめらかな明るさ変化。
+Co ekran robi sam	画面が自動で行うこと
+Nigdy	しない
+ min	 分
+Gaśnij, gdy komputer zamilknie na	パソコンの応答がないときに消灯するまで
+Chroni matrycę przed śladami, gdy Windows się zawiesi albo zamkniesz Auxela, a ekran dalej ma prąd.	Windowsの停止やAuxelの終了後も画面に電源が入っている場合に、焼き付きを防ぎます。
+Logo zaraz po włączeniu prądu	通電直後にロゴを表示
+Płynna zmiana jasności	明るさをなめらかに変化
+od razu	即時
+Logo Auxela	Auxelのロゴ
+Napis Auxela	Auxelのロゴタイプ
+Program numer 6 ma tylko nowe logo po włączeniu prądu. Poza tym działa tak samo.	ファームウェア6の変更点は、通電後の新しいロゴだけです。その他の動作は同じです。
+Auxel: wzór	Auxel: 見本
+Auxel: gra	Auxel: ゲーム
+Auxel: muzyka	Auxel: 音楽
+Auxel: pogoda	Auxel: 天気
+Auxel: wiadomości	Auxel: メッセージ
+Auxel: noc	Auxel: 夜
+Auxel: start	Auxel: 起動
+Auxel: koniec	Auxel: 終了
+Morela	アプリコット
+Orchidea	オーキッド
+Turkus	ターコイズ
+Srebrny	シルバー
+Ścieżka	パス
+Linia z zagięciem	折れ線
+Ścieżka z zagięciem	折れたパス
+Pochylenie	傾き
+Z dołu w prawo	下から右へ
+Z góry w prawo	上から右へ
+Z dołu w lewo	下から左へ
+Z góry w lewo	上から左へ
+Kolory z motywu	テーマの色
+Kolor główny	メインの色
+Kolor jasny	明るい色
+Bez zagięcia	折れなし
+Kierunek	方向
+Dopasowanie kolorów	色合わせ
+Patrz na ekran na wprost i ustaw mu zwykłą jasność. Wzorem jest Twój monitor, więc wynik będzie do niego podobny.	画面を正面から見て、普段の明るさにしてください。お使いのモニターが基準になります。
+Wstecz	戻る
+Pomiń ten kolor	この色をスキップ
+Poniżej jest wzór. Które pole na ekranie jest do niego najbardziej podobne?	下が見本です。画面のどのマスが最も近いですか？
+Teraz różnice są mniejsze. Które pole jest najbliżej wzoru?	違いが小さくなりました。見本に最も近いマスはどれですか？
+Gdy kolory na ekranie różnią się od tych na monitorze, na przykład czerwony wygląda na różowy. Działa z każdym programem ekranu i nie zmienia motywów.	赤がピンクに見えるなど、画面とモニターの色が違うときに使います。どのファームウェアでも使え、テーマは変更しません。
+Dopasuj krok po kroku…	手順に沿って調整…
+Przywróć zwykłe kolory	通常の色に戻す
+Używaj korekcji	補正を使う
+Wyłącz na chwilę, żeby porównać obraz przed zmianą i po niej.	一時的にオフにすると、補正前後を比べられます。
+Wzór do porównania	比較用の見本
+Pokaż ten wzór na ekranie	この見本を画面に表示
+bez zmian	変更なし
+Odcienie	色合い
+Jasny czerwony	明るい赤
+Ciemny czerwony	暗い赤
+róż	ピンク
+pomarańcz	オレンジ
+żółty	黄
+turkus	ターコイズ
+fiolet	紫
+Jasność i nasycenie	明るさと彩度
+Ciemne odcienie	暗い色調
+ciemniej	暗く
+jaśniej	明るく
+Nasycenie	彩度
+Siła czerwonego	赤の強さ
+Siła zielonego	緑の強さ
+Siła niebieskiego	青の強さ
+Gdy szarości są niebieskie, zmniejsz siłę niebieskiego. Gdy żółte, zmniejsz czerwony i zielony.	グレーが青っぽいときは青を、黄色っぽいときは赤と緑を弱めてください。
+Zestaw barw matrycy	パネルのカラーセット
+Pięć gotowych ustawień samej matrycy. Wybierz najładniejsze, zanim zaczniesz dopasowywać kolory.	パネル自体の既製設定が5つあります。色合わせの前に最もきれいなものを選んでください。
+Gdy na czarnym tle widać cienie poprzednich motywów. Zwykle to pamięć obrazu matrycy: część śladów znika po odświeżeniu, część może zostać na stałe.	黒い背景に以前のテーマの影が見えるときに使います。多くはパネルの残像で、リフレッシュで消えるものと、残るものがあります。
+Odświeżanie matrycy	パネルのリフレッシュ
+Zostało	残り
+Przerwij	中止
+Ekran zmienia kolory co 2 do 5 sekund. Możesz zamknąć to okno i odejść.	画面の色が2〜5秒ごとに変わります。このウィンドウを閉じて離れても大丈夫です。
+Ekran przez wybrany czas pokazuje na zmianę biel, czerń i czyste barwy, przygaszony. Zacznij od 15 minut, najlepiej gdy odchodzisz od komputera.	選んだ時間、暗めの明るさで白、黒、純色を交互に表示します。席を離れるときに、まず15分から試してください。
+ godz.	 時間
+Zapobieganie	予防
+Przesuwaj obraz o piksel co	画像を1ピクセルずらす間隔
+Przesunięcia prawie nie widać, a krawędzie napisów nie stoją wciąż w tym samym miejscu. Pomaga też zmiana motywów w zestawie i niższa jasność.	ずれはほとんど分かりませんが、文字の縁が同じ場所に留まらなくなります。セットでのテーマ切り替えや、明るさを下げるのも効果的です。
+Napięcie matrycy (VCOM)	パネル電圧 (VCOM)
+Źle dobrane napięcie zostawia ślady i miganie. Włącz wzór i znajdź położenie suwaka, przy którym zielone pasy migoczą najmniej. Zmiana działa od razu, a dopóki jej nie zapamiętasz, znika po odłączeniu ekranu.	電圧が合っていないと、残像やちらつきが出ます。パターンを表示し、緑の帯のちらつきが最も少ない位置を探してください。変更はすぐに反映され、保存しない限り画面を外すと元に戻ります。
+Pokaż migoczący wzór na ekranie	ちらつきパターンを画面に表示
+Napięcie	電圧
+W ekranie zapisane	画面に保存済み
+fabryczne	出荷時
+Zapamiętaj w ekranie	画面に保存
+Wróć do fabrycznego	出荷時に戻す
+Kolory ekranu	画面の色
+Ślady na ekranie	画面の残像
+Ułożenie obrazu i barw	映像と色の並び
+Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Kolory ekranu.	映像の反転や色の入れ替わりがある場合だけ変更してください。選択内容は画面に記憶されます。色合いは「画面の色」で調整できます。
+Szary	グレー
+Dalej	次へ
+Zacznij od zera	最初からやり直す
+Krok	手順
+z	/
+Przed zmianą	変更前
+Po zmianie	変更後
+Ślady	残像
+Ogólne	一般
+Punkt wyjścia	出発点
+Wybierz numer, przy którym ekran jest najbardziej podobny do obrazka. Drobne różnice poprawisz w następnych krokach.	画面が下の画像に最も近くなる番号を選んでください。細かな違いは次の手順で調整します。
+Szary na ekranie ma nie wpadać w żaden kolor.	画面のグレーに色味が付かないようにします。
+chłodniejszy	寒色寄り
+cieplejszy	暖色寄り
+zieleńszy	緑寄り
+bardziej różowy	ピンク寄り
+Wszystkie cztery pasy mają być widoczne, najniższy ledwo.	4本の帯がすべて見え、一番下がかろうじて見える状態にします。
+ciemniejsze	暗く
+jaśniejsze	明るく
+bardziej pomarańczowy	オレンジ寄り
+bardziej żółty	黄色寄り
+bardziej turkusowy	ターコイズ寄り
+bardziej fioletowy	紫寄り
+Pastele	パステル
+Górny pas to morela z logo Auxela. Ustaw, jak mocne mają być kolory.	一番上の帯はAuxelロゴのアプリコット色です。色の鮮やかさを調整してください。
+bledsze	淡く
+żywsze	鮮やかに
+Porównaj i zapisz	比較して保存
+Ten sam obrazek jest teraz na ekranie. Przełączaj i sprawdź, czy jest lepiej.	同じ画像が画面に表示されています。切り替えて、良くなったか確認してください。
+Przesuwaj suwak, aż kolor na ekranie będzie taki sam jak wzór poniżej.	画面の色が下の見本と同じになるまで、スライダーを動かしてください。
+Filmy w przeglądarce (YouTube, Twitch i inne)	ブラウザーの動画（YouTube、Twitchなど）
+Pomijaj	無視する
+Gdy nie gra muzyka	音楽の再生がないとき
+Traktuj jak muzykę	音楽として扱う
+Na ekranie jest tylko muzyka, także YouTube Music. Filmy i Shorts jej nie zasłaniają.	YouTube Musicを含む音楽だけを表示します。動画やショートに置き換わることはありません。
+Film pojawi się na ekranie tylko wtedy, gdy nic innego nie gra.	ほかに再生中のものがないときだけ、動画を表示します。
+Auxel nie odróżnia filmów od muzyki.	動画と音楽を区別しません。
+Ostatnio w przeglądarce	ブラウザーでの直前の再生
+Rozpoznane jako	判定
+film	動画
+muzyka	音楽
+To jednak muzyka	これは音楽です
+To jednak film	これは動画です
+Zapomnij poprawki	訂正を消去
+Poprawka dotyczy wszystkiego, co ma tego samego wykonawcę albo kanał.	訂正は、同じアーティストやチャンネルのすべてに適用されます。
+Twoja poprawka	あなたの訂正
+odtwarzacz muzyki	音楽プレーヤー
+strona z muzyką	音楽サイト
+strona z filmami	動画サイト
+kanał z muzyką	音楽チャンネル
+ma album	アルバム情報あり
+kwadratowa okładka	正方形のジャケット
+okładka w kształcie filmu	動画形式のサムネイル
+za mało danych	情報不足
+Zmień tylko wtedy, gdy obraz jest odbity albo barwy są zamienione. Ekran zapamięta wybór. Odcienie poprawisz na stronie Ekran, w zakładce Kolory.	映像の反転や色の入れ替わりがある場合だけ変更してください。選択内容は画面に記憶されます。色合いは「画面」ページの「色」タブで調整できます。
+Auxel wgrywa program sam i ma już potrzebny sterownik. Jeśli Windows zapyta o zgodę na instalację, wybierz „Tak”.	Auxelが自動で書き込みを行い、必要なドライバーも含まれています。Windowsの確認画面が出たら「はい」を選んでください。
+Zaznacz zgodę niżej i kliknij „Wgraj do ekranu”. Auxel zainstaluje sterownik (Windows zapyta o zgodę) i zacznie czekać.	下の同意にチェックを入れ、「画面に書き込む」をクリックします。ドライバーをインストールし（Windowsの確認画面が出ます）、待機を始めます。
+Deszcz i mgła	雨と霧
+Przelot	通過
+Rusza później o	開始の遅れ
+Kształt rysuje się, chwilę stoi i znika tą samą drogą. Kilka kształtów z różnym opóźnieniem leci jeden za drugim.	図形が描かれ、少し止まってから同じ経路で消えます。遅れを変えた複数の図形を並べると、次々に流れます。
+Napisy obok ikony	アイコンの横に文字
+Napisy pod ikoną	アイコンの下に文字
+Nic nowego	新着なし
+W ekranie nie ma teraz działającego programu. Nie odłączaj go.	画面には動作するファームウェアがありません。外さないでください。
+Niczego nie skasowano.	何も消去されていません。
+Ekran jest w trybie wgrywania, ale Windows nie podłączył do niego sterownika. Kliknij „Spróbuj ponownie”.	画面は書き込みモードですが、Windowsがドライバーを割り当てていません。「再試行」をクリックしてください。
+Ekran jest w trybie wgrywania, ale nie da się z nim połączyć. Jeśli masz otwarte WCHISPStudio, zamknij je i spróbuj ponownie.	画面は書き込みモードですが、接続できません。WCHISPStudioを開いている場合は、閉じてからもう一度お試しください。
+Windows jeszcze nie skończył instalować sterownika. Poczekaj chwilę i kliknij „Spróbuj ponownie”.	Windowsがドライバーをインストール中です。少し待ってから「再試行」をクリックしてください。
+Windows nie dostał zgody na instalację sterownika. Kliknij „Spróbuj ponownie” i wybierz „Tak”.	ドライバーのインストールが許可されませんでした。「再試行」をクリックし、「はい」を選んでください。
+Nie udało się zainstalować sterownika do wgrywania. Kod błędu: 	書き込み用ドライバーをインストールできませんでした。エラーコード: 
+Obciążenie	使用率
+Procesor i karta obok siebie	CPUとGPUを並べて表示
+Śnieg ma kolor deszczu.	雪は雨と同じ色になります。
+Wyślij zdjęcia płytki	基板の写真を送る
+Sprawdzaj długość utworu w internecie	曲の長さをインターネットで確認
+YouTube Music czasem podaje zły czas. Auxel poprawia go sam, ale długości nie zawsze jest pewien i wtedy jej nie pokazuje. Po włączeniu sprawdza ją w katalogu Apple, wysyłając tam tytuł i wykonawcę.	YouTube Musicは間違った時間を返すことがあります。Auxelが自動で補正しますが、長さが不確かなときは表示しません。有効にすると、曲名とアーティスト名を送信してAppleのカタログで確認します。
+Biegnie	走る
+Ciemny	暗い
+Droga	道
+Duże piksele, jak na starej konsoli	レトロゲーム風の大きなピクセル
+Gdzie stoi	立つ場所
+Idzie razem z odczytem	計測値に合わせて進む
+Im wyższy ten odczyt, tym szybciej biegnie	この値が高いほど速く走る
+Jasny	明るい
+Krajobraz z pogodą	天気のある風景
+Macha	手を振る
+Macha przy nowej wiadomości	新着メッセージで手を振る
+Najjaśniejszy	最も明るい
+Otoczenie	周囲
+Patrzy w lewo	左を向く
+Piksele	ピクセル
+Poci się, gdy jest gorąco	熱いと汗をかく
+Przegrzanie	過熱
+Policzki, szalik	ほお、マフラー
+Sam decyduje	おまかせ
+Sam stworek	キャラクターだけ
+Schodki	階段状
+Stoi	立つ
+Stworek	キャラクター
+Tańczy	踊る
+Tańczy, gdy gra muzyka	音楽の再生中に踊る
+Tylko cztery kolory	4色だけ
+Wielkość piksela	ピクセルの大きさ
+Wielkość schodków	段の大きさ
+Wypełnienie chmury	雲の塗り
+Zachowanie	行動
+Zasypia w nocy	夜は眠る
+Śpi	眠る
+Śpi do godziny	起きる時刻
+Śpi od godziny	眠る時刻
+Średni	中間
+Listek	リーフ
+Truskawka	いちご
+Jagoda	ブルーベリー
+Miód	はちみつ
+Piksele: wzór	ピクセル: 見本
+Piksele: gra	ピクセル: ゲーム
+Piksele: muzyka	ピクセル: 音楽
+Piksele: pogoda	ピクセル: 天気
+Piksele: wiadomości	ピクセル: メッセージ
+Piksele: noc	ピクセル: 夜
+Piksele: start	ピクセル: 起動
+Piksele: koniec	ピクセル: 終了
+PA PA!	またね！
+Stworek w krajobrazie	風景の中のキャラクター
+Stworek na drodze	道を歩くキャラクター
+Autostrada	高速道路
+Budynki	建物
+Czerwone okna przy przeciążeniu	高負荷で窓が赤くなる
+Dach	屋上
+Co zagęszcza ruch	交通量を増やす値
+Co zapala okna	窓を灯す値
+Koniec drogi	道の先
+Liczba wieżowców	高層ビルの数
+Miasto z lotu ptaka	上空から見た街
+Neonowy szyld	ネオン看板
+Niebo	空
+Niebo i ruch	空と交通
+Okna	窓
+Okna i latarnie	窓と街灯
+Panorama miasta	街のスカイライン
+Pora dnia	時間帯
+Prawa dzielnica	右の地区
+Prawdziwa pogoda	実際の天気
+Samochody	車
+Samochody i samolot	車と飛行機
+Taka jak teraz	現在と同じ
+Taki sam odczyt	同じ計測値
+Tylne światła	テールランプ
+Widok	眺め
+Wieżowce grające z muzyką	音楽に合わせて動くビル
+Woda na dole	下に水面
+Wschód i zachód słońca	日の出と日の入り
+Zapala się od lewej do prawej	左から右へ点灯
+Łuna	街明かり
+Ściana budynku	建物の壁
+Środkowa dzielnica	中央の地区
+Światła ostrzegawcze	警告灯
+Metropolia	メトロポリス
+Miasto: wzór	シティ: 見本
+Miasto: gra	シティ: ゲーム
+Miasto: muzyka	シティ: 音楽
+Miasto: pogoda	シティ: 天気
+Miasto: wiadomości	シティ: メッセージ
+Miasto: noc	シティ: 夜
+Miasto: start	シティ: 起動
+Miasto: koniec	シティ: 終了
+W dzień	昼
+W nocy	夜
+następny utwór z kolejki	キューの次の曲
+Jak często skacze	ジャンプの頻度
+Sam dobiera	おまかせ
+Rzadziej	少なめ
+Na każde uderzenie	拍ごと
+Opóźnienie skoku	ジャンプの遅れ
+Muzyka z innej karty	別のタブの音楽
+teledysk	ミュージックビデオ
+Styl tańca	踊り方
+Dobiera do muzyki	音楽に合わせる
+Skacze	跳ねる
+Buja się	体を揺らす
+Macha głową	頭を振る
+Kosmos	宇宙
+Lot w nadświetlnej	超光速飛行
+Scena w kantynie	酒場のステージ
+Stół z hologramem	ホログラムテーブル
+Ściana statku	宇宙船の壁
+Start statku	宇宙船の発進
+Liczba świateł	光の数
+Co rozpędza statek	宇宙船を加速する値
+Co unosi statek	宇宙船を浮かせる値
+Co zapala lampki	ランプを灯す値
+Kadłub i lampki	船体とランプ
+Pora dnia na planecie	惑星の時間帯
+Świt	夜明け
+Przelatujące statki	通り過ぎる宇宙船
+Środek obrazu	画像の中心
+Czerwony alarm, gdy jest gorąco	高温で赤色警報
+Silniki i lampki	エンジンとランプ
+Światła	光
+Lampki	ランプ
+Hologram	ホログラム
+Światła, drugi kolor	光（2色目）
+Planeta	惑星
+Ściany	壁
+Kadłub	船体
+Alarm	警報
+Rdza	さび
+Lód	氷
+Radar	レーダー
+Mgławica	星雲
+Kosmos: wzór	宇宙: 見本
+Kosmos: gra	宇宙: ゲーム
+Kosmos: muzyka	宇宙: 音楽
+Kosmos: pogoda	宇宙: 天気
+Kosmos: wiadomości	宇宙: メッセージ
+Kosmos: noc	宇宙: 夜
+Kosmos: start	宇宙: 起動
+Kosmos: koniec	宇宙: 終了
+Konsola statku	宇宙船のコンソール
+Grubość obudowy	外枠の厚さ
+Skręcona w stronę	向き
+Prosto	正面
+Linie na ekranie	画面の走査線
+Obudowa	外枠
+Poświata ekranu	画面の光
+Przyciski na pulpicie	操作パネルのボタン
+Nazwa z powiadomień, np. Viber	通知に表示される名前（例: Viber）
+Messenger działa dziś przez przeglądarkę, więc włącz w niej powiadomienia dla facebook.com.	Messengerは現在ブラウザーで動作するため、ブラウザーでfacebook.comの通知を有効にしてください。
+Możesz zamknąć okno WhatsAppa. Nie wybieraj tylko „Zakończ” przy zegarze, bo wtedy wiadomości nie dochodzą.	WhatsAppのウィンドウは閉じてもかまいません。ただし通知領域で「終了」を選ぶと、メッセージが届かなくなります。
+W Telegramie włącz systemowe powiadomienia Windows: Ustawienia, Powiadomienia i dźwięki. Własnych dymków Telegrama Auxel nie widzi.	Telegramの設定の「通知とサウンド」で、Windowsの通知を有効にしてください。Telegram独自のポップアップは認識できません。
+Nie sprawdziliśmy tej aplikacji na żywo. Jeśli wiadomości się nie liczą, kliknij „Nie działa? Sprawdź, co widzę”.	このアプリは実機で確認していません。メッセージが数えられない場合は「動かない場合: 認識状況を見る」をクリックしてください。
+Teams zgłasza też spotkania i reakcje, więc liczba może być większa niż liczba wiadomości.	Teamsは会議やリアクションも通知するため、実際のメッセージ数より多くなることがあります。
+Brakuje składnika Windows: WebView2	Windowsのコンポーネント「WebView2」がありません
+Zaloguj się, żeby połączyć	サインインして接続してください
+Łączę się…	接続中…
+Połączony, sprawdzony o 	接続済み、確認時刻 
+Wstrzymany na czas gry	ゲーム中のため一時停止
+Zatrzymany: Facebook otworzył rozmowę	停止: Facebookが会話を開きました
+Nie udało się odczytać strony	ページを読み取れませんでした
+Wyłączony	オフ
+Logowanie do Facebooka	Facebookにサインイン
+Zaloguj się jak zwykle. Hasło wpisujesz na stronie Facebooka, Auxel go nie odczytuje.	いつもどおりサインインしてください。パスワードはFacebookのページで入力し、Auxelは読み取りません。
+Nie udało się otworzyć strony.	ページを開けませんでした。
+Zalogowano. Kliknij Gotowe.	サインインしました。「完了」をクリックしてください。
+Z mojej listy: 	マイリストから: 
+To miejsce zajmuje komunikator z Twojej listy.	ここには、あなたの一覧にあるアプリが表示されます。
+Zmień listę	一覧を変更
+Puste miejsce	空き
+niżej: liczone, ale poza motywami	以下: 数えますがテーマには表示しません
+Zaloguj	サインイン
+Połącz	接続
+Brak dostępu do powiadomień Windows	Windowsの通知にアクセスできません
+Działa, ostatnia wiadomość o 	動作中、最後のメッセージ 
+Włącz w nim powiadomienia Windows	アプリ側でWindowsの通知を有効にしてください
+Czeka na pierwszą wiadomość	最初のメッセージを待っています
+Pokaż jak	方法を見る
+Dostęp do powiadomień Windows działa	Windowsの通知へのアクセスは正常です
+Twoje komunikatory	メッセージアプリ
+Lista jest pusta, więc motywy nie pokażą wiadomości.	一覧が空のため、テーマにメッセージは表示されません。
+Motywy pokazują trzy pierwsze. Przeciągnij, żeby zmienić kolejność.	テーマには上から3つが表示されます。ドラッグで順序を変更できます。
+Dodaj komunikator	アプリを追加
+Domyślne dla języka	この言語の標準に戻す
+Nie ma Twojej aplikacji? Dodaj w edytorze element Wiadomości, wybierz „Inna aplikacja” i wpisz jej nazwę.	お使いのアプリがない場合は、エディターで「メッセージ」要素を追加し、「別のアプリ」を選んで名前を入力してください。
+Prywatność	プライバシー
+Pokazuj nadawcę na ekranie	送信者を画面に表示
+Treści wiadomości Auxel nie pokazuje i nie zapisuje.	Auxelはメッセージの内容を表示も保存もしません。
+Połączenie z Messengerem	Messengerとの接続
+Skąd brać wiadomości	メッセージの取得元
+Powiadomienia przeglądarki	ブラウザーの通知
+Facebook w tle	バックグラウンドのFacebook
+Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.	ブラウザーでFacebookのタブを開き、通知を許可しておくと動作します。Auxelでのサインインは不要です。
+Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.	ブラウザーを開かなくても動作します。未読の会話と送信者だけを読み取り、会話は開きません。
+To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	これは試験版です。友達にオンラインと表示されたり、Facebookからサインインの確認を求められたりすることがあります。
+Konto	アカウント
+Usuwam dane…	データを削除中…
+Pobierz z Microsoft	Microsoftから入手
+Zaloguj się	サインイン
+Wyloguj i usuń dane	サインアウトしてデータを削除
+Hasło wpisujesz na stronie Facebooka. Auxel go nie odczytuje i nie zapisuje.	パスワードはFacebookのページで入力します。Auxelは読み取りも保存もしません。
+Strona sama weszła w rozmowę, więc Auxel przerwał, żeby nikt nie zobaczył „Wyświetlono”. Skopiuj raport i prześlij go autorowi.	ページが自動で会話を開いたため、「既読」が付かないように中止しました。レポートをコピーして作者に送ってください。
+Jak często sprawdzać	確認の頻度
+Cały czas	常時
+Co 5 minut	5分ごと
+Co 15 minut	15分ごと
+Pamięć RAM zajęta podczas sprawdzania: 	確認中のRAM使用量: 
+Wstrzymaj podczas gry	ゲーム中は一時停止
+Wyłączony w Ustawieniach, więc się nie liczy.	設定でオフになっているため、数えません。
+Zmień połączenie	接続を変更
+Nie ma go na Twojej liście w Ustawieniach.	設定の一覧にありません。
+Dodaj do moich komunikatorów	一覧に追加
+Włącz	有効にする
+Ile dokładnie u Ciebie, pokaże się tu po sprawdzeniu.	実際の使用量は、確認後にここへ表示されます。
+Strona Facebooka zajmuje zwykle około 400 MB RAM, ale tylko w chwili sprawdzania. Potem Auxel ją zamyka i pamięć jest znowu wolna.	Facebookのページは通常約400 MBのRAMを使いますが、確認中だけです。終わるとページを閉じ、メモリを解放します。
+Masz mało RAM-u, na przykład 8 GB? Wybierz „Powiadomienia przeglądarki”. Jeśli i tak trzymasz tam otwartego Facebooka, Auxel nie zajmie nic dodatkowo.	RAMが8 GBなど少ない場合は「ブラウザーの通知」を選んでください。すでにFacebookを開いていれば、追加のメモリは使いません。
+Motyw, który jest teraz na ekranie, nie pokazuje wiadomości.	現在表示中のテーマにはメッセージが表示されません。
+Zestaw sam przełączy ekran na wiadomości, gdy coś przyjdzie, a potem wróci do tego motywu.	新着があるとセットが自動でメッセージ画面に切り替え、その後このテーマに戻ります。
+Włącz zestaw 	セットを有効にする: 
+Wybierz motyw z wiadomościami albo dodaj do tego element Wiadomości.	メッセージ付きのテーマを選ぶか、このテーマに「メッセージ」要素を追加してください。
+Najdokładniej: wiadomość widać po kilku sekundach i każda liczy się osobno. Strona Facebooka zajmuje jednak zwykle około 400 MB RAM bez przerwy.	最も正確です。数秒で表示され、1件ずつ数えます。ただしFacebookのページが常に約400 MBのRAMを使います。
+Kilka wiadomości od jednej osoby między sprawdzeniami liczy się jako jedna.	確認の間に同じ人から届いた複数のメッセージは、1件として数えます。
+Własna figura	カスタム図形
+Gotowy kształt	既製の図形
+Edytuj punkty	頂点を編集
+Zakończ edycję punktów	頂点の編集を終了
+Edycję punktów włączysz też dwuklikiem w figurę.	図形をダブルクリックしても頂点を編集できます。
+Przeciągnij punkt, żeby go przesunąć. Dwuklik w krawędź dodaje nowy w tym miejscu, a mały plus dokładnie w połowie. Dwuklik w punkt zmienia róg ostry na okrągły.	頂点はドラッグで移動できます。辺をダブルクリックするとその位置に、小さなプラスをクリックするとちょうど中央に頂点を追加します。頂点をダブルクリックすると、角の鋭さと丸みが切り替わります。
+Kliknij bok, żeby go zaznaczyć i podzielić na pół.	辺をクリックすると選択でき、半分に分割できます。
+Dodaj punkt w tym miejscu	ここに頂点を追加
+Podziel bok na pół	辺を半分に分割
+Zaokrąglenie tego rogu	この角の丸み
+Usuń ten punkt	この頂点を削除
+Zaokrąglenie wszystkich rogów	すべての角の丸み
+Odbij w poziomie	左右反転
+Odbij w pionie	上下反転
+Obróć o 90°	90°回転
+Grubość obrysu	縁取りの太さ
+Trójkąt	三角形
+Romb	ひし形
+Trapez	台形
+Równoległobok	平行四辺形
+Pięciokąt	五角形
+Sześciokąt	六角形
+Ośmiokąt	八角形
+Gwiazda	星
+Strzałka	矢印
+Grot	山形矢印
+Krzyż	十字
+Błyskawica	稲妻
+Serce	ハート
+Kropla	しずく
+Dymek	吹き出し
+Herb	盾
+Samochód	車
+Maski	マスク
+Wytnij kształt	形を切り抜く
+Część wspólna	共通部分
+Pokaż wnętrze	内側を表示
+Zdejmij maskę	マスクを解除
+Zmień kształt	形を編集
+Dodaj maskę	マスクを追加
+Nowa figura	新しい図形
+Maska to figura, która pokazuje albo wycina część elementu.	マスクは、要素の一部を表示したり切り抜いたりする図形です。
+Maski działają po kolei, od góry: każda dodaje, wycina albo zostawia część wspólną.	マスクは上から順に、追加、切り抜き、共通部分の抽出を行います。
+Aby przesuwać element razem z maską, zaznacz oba i wybierz „Połącz w klocek”.	要素とマスクを一緒に動かすには、両方を選んで「ブロックにまとめる」を選んでください。
+Figura jako maska	図形をマスクにする
+Wybierz elementy	要素を選択
+Różnie	混在
+Ukryj figurę, zostaw samą maskę	図形を隠してマスクだけ残す
+Gumka: kasuj wszystko pod spodem	消しゴム: 下にあるものをすべて消す
+Figura robi dziurę aż do tła motywu we wszystkim, co leży pod nią na liście warstw.	レイヤー一覧で下にあるものすべてに、背景まで届く穴を開けます。
+Miękka krawędź	縁をぼかす
+Pokaż tylko wnętrze figury	図形の内側だけ表示
+Wytnij kształt figury	図形の形に切り抜く
+Zostaw część wspólną z figurą	図形と重なる部分を残す
+Zaznaczona figura stanie się maską dla pozostałych elementów.	選択した図形が、ほかの要素のマスクになります。
+Przesuń wyżej	上へ移動
+Motywy	テーマ
+Warstwy	レイヤー
+Rozdziel	解除
+Maska	マスク
+Maska: 	マスク: 
+Gumka	消しゴム
+Tło motywu	テーマの背景
+Ustawienia całego motywu	テーマ全体の設定
+Przeciągnij wiersz, żeby zmienić kolejność albo włożyć go do klocka. Dwuklik zmienia nazwę.	行をドラッグすると、順序の変更やブロックへの追加ができます。ダブルクリックで名前を変更できます。
+Zaznacz jeden element albo figurę razem z elementami	要素を1つ、または図形と要素を一緒に選択してください
+W klocek	まとめる
+Szerokość	幅
+Wysokość	高さ
+Do lewej	左揃え
+Do środka w poziomie	左右中央揃え
+Do prawej	右揃え
+Do góry	上揃え
+Do środka w pionie	上下中央揃え
+Do dołu	下揃え
+Równe odstępy w poziomie	左右を等間隔に
+Równe odstępy w pionie	上下を等間隔に
+Zaznacz cały klocek	ブロック全体を選択
+Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka.	要素をクリックして編集します。Ctrl+クリックで複数選択できます。
+Powiększenie podglądu. Kółko myszy zmienia je pod kursorem, środkowy przycisk przesuwa.	プレビューの拡大率です。ホイールで拡大縮小し、中央ボタンで移動します。
+Narysuj figurę	図形を描く
+Narysuj linię	線を描く
+Wybuch	爆発
+Chmurka	雲形
+Wzór wypełnienia	塗りの模様
+Bez wzoru	模様なし
+Kropki (raster)	ドット（スクリーントーン）
+Ukośne kreski	斜線
+Promienie do środka	集中線
+Smugi pędu	スピード線
+Odstęp linii	線の間隔
+Wielkość wzoru	模様の大きさ
+Gęstość	密度
+Zanikanie	フェード
+W prawo	右へ
+W lewo	左へ
+W dół	下へ
+W górę	上へ
+Liczba ramion	とがりの数
+Głębokość ramion	とがりの深さ
+Otwarta linia	開いた線
+Obrót	回転
+Obrót w stopniach	回転角度
+Klikaj punkty albo rysuj, przeciągając. Enter kończy, Backspace cofa, Esc anuluje.	クリックで点を置くか、ドラッグで描きます。Enterで完了、Backspaceで1つ戻し、Escで中止します。
+Kadr	トリミング
+Zakończ kadrowanie	トリミングを終了
+Kadruj na podglądzie	プレビューでトリミング
+Dwuklik w obraz robi to samo. Przeciąganie przesuwa obraz w ramce, kółko go powiększa.	画像のダブルクリックでも同じです。ドラッグで枠内の画像を動かし、ホイールで拡大します。
+Powiększenie obrazu	画像の拡大率
+Cały obraz	画像全体
+Przeciągaj obraz w ramce, kółko go powiększa. Esc kończy.	枠内で画像をドラッグし、ホイールで拡大します。Escで終了します。
+Tak	はい
+OK	OK
+Dodaj pierwszy element przyciskami pod podglądem albo upuść tu obraz.	プレビューの下のボタンで最初の要素を追加するか、ここに画像をドロップしてください。
+Nie udało się wczytać pliku: 	ファイルを読み込めませんでした: 
+Cały ekran w oknie	画面全体を表示
+Przyciągaj do krawędzi i równych odstępów	端と等間隔に吸着
+Skróty i gesty	ショートカットと操作
+Zaznacz pod kursorem	カーソルの下から選択
+Barwy obrazu	画像の色調
+Rozjaśnienie	明るさ
+Kontrast	コントラスト
+Zabarwienie	着色
+Kolor zabarwienia	着色の色
+Barwy oryginału	元の色に戻す
+Cień i poświata	影と光彩
+Poświata	光彩
+Przesunięcie	ずらし
+Rozmycie	ぼかし
+Mysz	マウス
+Dwuklik w napis	文字をダブルクリック
+poprawia tekst na miejscu	その場で編集
+Dwuklik w figurę	図形をダブルクリック
+pokazuje jej punkty	頂点を表示
+Dwuklik w obraz	画像をダブルクリック
+kadruje go	トリミング
+Dwuklik w klocek	ブロックをダブルクリック
+zaznacza jeden element	要素を1つ選択
+Alt + przeciąganie	Alt + ドラッグ
+robi kopię	コピーを作成
+Shift + przeciąganie	Shift + ドラッグ
+rusza tylko w jednej osi	一方向だけに移動
+Ctrl + przeciąganie	Ctrl + ドラッグ
+wyłącza przyciąganie	吸着を無効にする
+Alt + uchwyt ramki	Alt + 枠のハンドル
+zachowuje proporcje	比率を保つ
+Kółko myszy	マウスホイール
+powiększa podgląd	プレビューを拡大縮小
+Spacja + przeciąganie	スペース + ドラッグ
+przesuwa powiększony podgląd	拡大表示を移動
+Upuszczenie pliku	ファイルをドロップ
+dodaje obraz, motyw lub zestaw	画像、テーマ、セットを追加
+Klawisze	キー
+cofa i ponawia	元に戻す、やり直す
+kopiuje, wycina, wkleja, także obraz	コピー、切り取り、貼り付け（画像も可）
+kopiuje i wkleja sam wygląd	外観だけをコピー・貼り付け
+powiela zaznaczenie	選択範囲を複製
+łączy w klocek	ブロックにまとめる
+rozdziela klocek	ブロックを解除
+zaznacza wszystko	すべて選択
+Strzałki	矢印キー
+przesuwają o 1 px, z Shiftem o 10 px	1 px移動（Shiftで10 px）
+usuwa element albo punkt	要素または頂点を削除
+rysuje figurę albo linię	図形または線を描く
+kończy bieżącą czynność	現在の操作を終了
+Przycisk „Zmień kształt” pokazuje punkty maski.	「形を編集」ボタンでマスクの頂点を表示します。
+Maska rusza się razem z elementem	マスクを要素と一緒に動かす
+Wstaw obraz do figury	図形に画像を入れる
+Powiększenie, siatka i przyciąganie	拡大率、グリッド、吸着
+Enter zaczyna nowy wiersz. Tekst poprawisz też dwuklikiem na podglądzie.	Enterで改行します。プレビューの文字をダブルクリックしても編集できます。
+Odstęp między literami	文字間隔
+Wielkie litery	大文字
+Dopasuj ramkę do napisu	枠を文字に合わせる

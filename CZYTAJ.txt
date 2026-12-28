@@ -51,7 +51,7 @@ EDYTOR
 - Auxel: wzór to gotowy, domyślny zestaw, który jest zawsze na liście. Pod nim są kolejne: Neon, Piksele, Miasto, Kosmos, Szkło, Terminal, Synthwave i Zegary. Otwórz go i kliknij Pokaz, żeby zobaczyć wszystkie motywy po kolei.
 - Foldery: Domyślne, Moje motywy i zestawy. Zestaw ma własne kopie motywów, więc zmiany w nim nie ruszają oryginałów.
 - Kopia ustawień i motywów sprzed wersji 1.21 leży w %AppData%\Auxel\kopia-1.20.
-- Język (angielski, chiński, polski) wybierasz obok przycisku Ustawienia. Napisy, które wpiszesz sam, nie są tłumaczone.
+- Język (angielski, chiński, polski, niemiecki, hiszpański, japoński) wybierasz obok przycisku Ustawienia. Napisy, które wpiszesz sam, nie są tłumaczone.
 - W napisach i wiadomościach działają kolorowe emoji. W polu tekstowym wstawisz je klawiszami Windows i kropka.
 - Strzałki przesuwają o 1 piksel, z klawiszem Shift o 10. Delete usuwa.
 - Ctrl+C, Ctrl+X i Ctrl+V kopiują, wycinają i wklejają elementy, także do innego motywu. Ctrl+Shift+C i Ctrl+Shift+V przenoszą sam wygląd.
