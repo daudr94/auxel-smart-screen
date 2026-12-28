@@ -164,7 +164,7 @@ namespace Auxel
         public bool FaceOn, FaceGame = true; public int FaceEvery = 5; // Messenger w tle: co ile minut (0 = cały czas), przerwa podczas gry
         public bool AutoUpdate = true; public string SkipVersion = "";
         public bool CpuTemp; // włączona temperatura procesora = start jako administrator
-        public bool TrayHintShown; public int LeftW, RightW; // szerokość kolumn okna; 0 = domyślna
+        public bool TrayHintShown; public int LeftW, RightW; public List<string> Folds = new List<string>(); // szerokość kolumn okna; 0 = domyślna
         public int Motion = 2, MotionFps = 20; public bool MotionGame = true; // animacje: 0 wyłączone, 1 oszczędne, 2 pełne; limit klatek; oszczędzanie w grze
         public List<SavedPalette> Palettes = new List<SavedPalette>();
         public bool NightOn; public string NightFrom = "22:00", NightTo = "07:00"; public int NightBright = 20;

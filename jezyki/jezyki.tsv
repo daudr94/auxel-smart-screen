@@ -1633,3 +1633,15 @@ Ustawienia całego motywu	Settings of the whole theme	整个主题的设置
 Przeciągnij wiersz, żeby zmienić kolejność albo włożyć go do klocka. Dwuklik zmienia nazwę.	Drag a row to change the order or put it into a block. Double-click to rename.	拖动行可调整顺序或放入组件。双击可重命名。
 Zaznacz jeden element albo figurę razem z elementami	Select one element, or a shape together with elements	请选择一个元素，或同时选择图形和元素
 W klocek	Group	组合
+Szerokość	Width	宽度
+Wysokość	Height	高度
+Do lewej	Align left	左对齐
+Do środka w poziomie	Centre horizontally	水平居中
+Do prawej	Align right	右对齐
+Do góry	Align top	顶部对齐
+Do środka w pionie	Centre vertically	垂直居中
+Do dołu	Align bottom	底部对齐
+Równe odstępy w poziomie	Even horizontal spacing	水平等距
+Równe odstępy w pionie	Even vertical spacing	垂直等距
+Zaznacz cały klocek	Select the whole block	选择整个组件
+Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka.	Click an element to change it. Ctrl and click selects several.	点击元素即可修改。按住 Ctrl 点击可选择多个。

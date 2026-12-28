@@ -29,6 +29,7 @@ EDYTOR
 - Kosmos: element z listy Tekst i obraz, z widokami takimi jak kokpit, skok w nadświetlną, scena w barze i stół z hologramem. W zakładce Treść wybierasz odczyt, porę dnia na planecie, pogodę, przelatujące statki i temperaturę, od której włącza się czerwony alarm.
 - Własna figura: kształt z listy Tekst i obraz. Dwuklik w figurę włącza edycję punktów: przeciągasz punkty, dwuklikiem w krawędź dodajesz nowy w tym miejscu, a plusem dokładnie w połowie; kliknięty bok przesuniesz albo podzielisz na pół (także prawym przyciskiem), klawiszem Delete lub prawym przyciskiem usuwasz punkt, dwuklikiem w punkt zmieniasz róg ostry na okrągły. Strzałki przesuwają punkt o 1 px, z Shiftem o 10 px, a Esc kończy edycję. Gotowe kształty są w zakładce Wygląd.
 - Warstwy: zakładka nad listą motywów po lewej. Wierzch jest na górze, tło na dole. Przeciąganie zmienia kolejność, wkłada elementy do klocka i je wyjmuje. Figura upuszczona na element staje się jego maską. Dwuklik zmienia nazwę, oko ukrywa (przy masce ją wyłącza), kłódka blokuje położenie. Ctrl i Shift zaznaczają kilka wierszy.
+- Prawa kolumna: położenie, rozmiar i krycie są zawsze na górze. Rzadziej używane działy są zwinięte; kliknij nagłówek, żeby je rozwinąć. Dział, w którym coś ustawiono, rozwija się sam. Wyrównywanie i „Zapisz jako klocek” są nad podglądem, a kolejność, nazwa, ukrywanie i blokada w Warstwach i pod prawym przyciskiem.
 - Szerokość kolumn: przeciągnij uchwyt między kolumną a podglądem. Dwuklik w uchwyt przywraca szerokość domyślną.
 - Maski: zaznacz element i w zakładce Wygląd, w dziale Maski, wybierz „Dodaj maskę”. Figura pokaże tylko swoje wnętrze, wytnie swój kształt albo zostawi część wspólną z poprzednimi maskami. Można też zaznaczyć figurę razem z elementami i wybrać działanie z menu pod prawym przyciskiem. Gumka (w ustawieniach figury) kasuje wszystko pod spodem aż do tła. Miękka krawędź rozmywa brzeg maski.
 - Konsola statku: kształt z listy Tekst i obraz, obudowa ze starym monitorem. Połóż na niej dowolne odczyty. W zakładce Wygląd ustawisz grubość obudowy, skręcenie, linie na ekranie i kolory.
@@ -42,9 +43,9 @@ EDYTOR
 - W napisach i wiadomościach działają kolorowe emoji. W polu tekstowym wstawisz je klawiszami Windows i kropka.
 - Strzałki przesuwają o 1 piksel, z klawiszem Shift o 10. Delete usuwa.
 - Ctrl+C, Ctrl+X i Ctrl+V kopiują, wycinają i wklejają elementy, także do innego motywu. Ctrl+Shift+C i Ctrl+Shift+V przenoszą sam wygląd.
-- Panel po prawej ma cztery zakładki. Element: Treść, Wygląd, Ruch, Układ. Cały motyw: Motyw, Kolory, Ruch, Elementy.
+- Panel po prawej ma do trzech zakładek. Element: Treść, Wygląd, Ruch. Cały motyw: Motyw, Kolory, Ruch.
 - Kolory: zmiana koloru w palecie motywu przemalowuje wszystko, co go używa. Element może też mieć własny kolor.
-- Gotowe klocki: przycisk pod podglądem. Własny klocek zapiszesz w zakładce Układ po zaznaczeniu kilku elementów.
+- Gotowe klocki: przycisk pod podglądem. Własny klocek zapiszesz przyciskiem nad podglądem po zaznaczeniu elementów.
 - Kreator motywu: Nowy motyw > Kreator motywu.
 - Poziomo i pionowo: motyw pamięta oba układy osobno. "Ułóż ten układ od nowa" cofa zmiany tylko w bieżącym.
 - Kiedy widać: element może pokazywać się tylko podczas gry, przy muzyce albo gdy odczyt przekroczy próg.

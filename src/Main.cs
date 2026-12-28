@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.15.0.0")]
+[assembly: AssemblyVersion("3.16.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -675,7 +675,7 @@ namespace Auxel
             head.Controls.AddRange(new Control[] { status, lang, gear });
             head.Paint += (s, e) => { lock (Renderer.Gdi) { Ui.Quality(e.Graphics); using (var b = new SolidBrush(statusCol)) e.Graphics.FillEllipse(b, U(20), head.Height / 2f - U(4), U(9), U(9)); } };
             newBtn = new Btn(L.T("Nowy motyw"), NewTheme); more = new Btn(L.T("Więcej"), ThemeMenu) { Arrow = false };
-            left.Controls.AddRange(new Control[] { list, newBtn, more }); MakeLayers();
+            left.Controls.AddRange(new Control[] { list, newBtn, more }); into = right; MakeLayers();
 
             canvas = new Canvas { Data = app.View, Theme = T, Picked = BuildProps, Before = () => Snapshot(null), Moved = () => { ShowPos(); app.Edited(); Mark(); layerWait.Stop(); layerWait.Start(); }, Commit = () => { }, Context = ElementMenu };
             tools = new FlowLayoutPanel { BackColor = Ui.Bg, WrapContents = true };
@@ -690,7 +690,7 @@ namespace Auxel
             brText = new Lbl("", 15) { BackColor = Ui.Bg, Al = StringAlignment.Far };
             bright = new Slider(5, 100, app.Bright, v => { app.Bright = v; brText.Text = L.T("Jasność ") + v + "%"; }) { BackColor = Ui.Bg, Done = v => Store.Save(app.Cfg) };
             brText.Text = L.T("Jasność ") + app.Bright + "%";
-            mid.Controls.AddRange(new Control[] { canvas, tools, undo, redo, restore, brText, bright });
+            mid.Controls.AddRange(new Control[] { canvas, tools, undo, redo, restore, brText, bright }); MakeAligner();
             Controls.AddRange(new Control[] { head, left, hat, right, mid });
 
             tick.Interval = 1000; tick.Tick += (s, e) => { if (WindowState != FormWindowState.Minimized) { canvas.Invalidate(); ShowStatus(); } }; tick.Start();
@@ -707,7 +707,7 @@ namespace Auxel
         protected override void OnActivated(EventArgs e) { base.OnActivated(e); app.Focused(true); }
         protected override void OnDeactivate(EventArgs e) { base.OnDeactivate(e); app.Focused(false); }
         protected override void OnFormClosing(FormClosingEventArgs e) { Flush(); tick.Stop(); save.Stop(); base.OnFormClosing(e); }
-        protected override void Dispose(bool d) { if (d) { tick.Dispose(); save.Dispose(); propWait.Dispose(); layerWait.Dispose(); } base.Dispose(d); }
+        protected override void Dispose(bool d) { if (d) { tick.Dispose(); save.Dispose(); propWait.Dispose(); tips.Dispose(); layerWait.Dispose(); } base.Dispose(d); }
 
         /// Nowy element od razu w kolorach motywu: napisy, odczyty i kształty biorą kolor z palety.
         KeyValuePair<string, Action> New(string name, Func<Element> make)
@@ -730,11 +730,11 @@ namespace Auxel
             head.SetBounds(0, 0, W, hh); gear.SetBounds(W - gear.Width - U(12), U(9), gear.Width, U(32)); lang.SetBounds(gear.Location.X - lang.Width - U(4), U(9), lang.Width, U(32)); status.SetBounds(U(38), 0, lang.Location.X - U(48), hh);
             left.SetBounds(0, hh + 1, lw, H - hh - 1); gripL.SetBounds(lw, hh + 1, gw, H - hh - 1); gripR.SetBounds(W - rw - gw, hh + 1, gw, H - hh - 1); int top = U(42), foot = left.Height - U(44); bool th_ = tabLeft == 0; leftTabs.SetBounds(0, 0, lw, top); newBtn.SetBounds(U(14), foot, lw - U(36) - more.Width, U(32)); more.SetBounds(lw - U(14) - more.Width, foot, more.Width, U(32)); list.SetBounds(0, top, lw, left.Height - U(54) - top); layerBox.SetBounds(0, top, lw, left.Height - U(54) - top); FitLayers(layers.Rows.Count);
             newBtn.Visible = more.Visible = list.Visible = th_; var lb = new[] { joinBtn, maskBtn, copyBtn, dropBtn }; int bx = U(10), bg = U(6), at = bx; var lt = new[] { Math.Max(Ui.TextW(L.T("W klocek"), Ui.F(15)), Ui.TextW(L.T("Rozdziel"), Ui.F(15))), Ui.TextW(maskBtn.Text, Ui.F(15)), Ui.TextW(copyBtn.Text, Ui.F(15)), Ui.TextW(dropBtn.Text, Ui.F(15)) }; int spare = (lw - 2 * bx - 3 * bg - lt.Sum()) / 4; for (int i = 0; i < 4; i++) { lb[i].SetBounds(at, foot, lt[i] + spare, U(32)); at += lt[i] + spare + bg; lb[i].Visible = !th_; } layerBox.Visible = !th_;
-            hat.SetBounds(W - rw, hh + 1, rw, U(101)); right.SetBounds(W - rw, hh + 1 + U(101), rw, H - hh - 1 - U(101)); mid.SetBounds(lw + gw, hh + 1, W - lw - rw - 2 * gw, H - hh - 1);
+            if (hatH == 0) hatH = U(101); hat.SetBounds(W - rw, hh + 1, rw, hatH); PlaceSide(); mid.SetBounds(lw + gw, hh + 1, W - lw - rw - 2 * gw, H - hh - 1);
             int mw = mid.Width, mh = mid.Height, p = U(18); tools.Width = mw - 2 * p; int th = tools.GetPreferredSize(new Size(tools.Width, 0)).Height;
             int bar = mh - U(46); undo.SetBounds(p, bar, undo.Width, U(32)); redo.SetBounds(undo.Right + U(4), bar, redo.Width, U(32)); restore.SetBounds(redo.Right + U(4), bar, restore.Width, U(32));
             int sw = U(150); bright.SetBounds(mw - p - sw, bar + U(3), sw, U(26)); brText.SetBounds(bright.Left - U(112), bar, U(104), U(32));
-            tools.SetBounds(p, bar - th - U(4), tools.Width, th); canvas.SetBounds(0, 0, mw, tools.Top - U(2)); canvas.Invalidate();
+            tools.SetBounds(p, bar - th - U(4), tools.Width, th); canvas.SetBounds(0, U(46), mw, tools.Top - U(48)); canvas.Invalidate(); PlaceAligner();
         }
 
         void ShowStatus()
@@ -928,7 +928,7 @@ namespace Auxel
         {
             var m = new DarkMenu(); if (canvas.Sels.Count == 0) { if (clip.Count == 0) return; m.Item(L.T("Wklej"), Paste); m.Show(canvas, p); return; } if (CanGroup) m.Item(L.T("Połącz w klocek"), Join); if (CanUngroup) m.Item(L.T("Rozdziel na elementy"), Split); List<Element> mf, mr; if (MaskSplit(out mf, out mr)) { m.Item(L.T("Pokaż tylko wnętrze figury"), () => MaskPicked('+')); m.Item(L.T("Wytnij kształt figury"), () => MaskPicked('-')); m.Item(L.T("Zostaw część wspólną z figurą"), () => MaskPicked('*')); } if (canvas.Sels.Count > 0) m.Item(L.T("Zapisz jako klocek…"), SavePart); if (m.Items.Count > 0) m.Items.Add(new ToolStripSeparator());
             m.Item(L.T("Kopiuj"), () => CopyOut(false)); m.Item(L.T("Wytnij"), () => CopyOut(true)); if (clip.Count > 0) m.Item(L.T("Wklej"), Paste); if (canvas.Sel != null) m.Item(L.T("Kopiuj wygląd"), CopyLook); if (look != null) m.Item(L.T("Wklej wygląd"), PasteLook); m.Items.Add(new ToolStripSeparator());
-            m.Item(L.T("Powiel"), Clone); m.Item(L.T("Zablokuj położenie"), () => { Snapshot(null); bool v = !canvas.Sels.All(x => x.Locked); foreach (var x in canvas.Sels) x.Locked = v; Changed(); BuildProps(); }, canvas.Sels.All(x => x.Locked)); m.Item(L.T("Na wierzch"), () => Order(true)); m.Item(L.T("Pod spód"), () => Order(false)); m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Usuń"), Delete); m.Show(canvas, p);
+            m.Item(L.T("Powiel"), Clone); m.Item(L.T("Zablokuj położenie"), () => { Snapshot(null); bool v = !canvas.Sels.All(x => x.Locked); foreach (var x in canvas.Sels) x.Locked = v; Changed(); BuildProps(); }, canvas.Sels.All(x => x.Locked)); m.Item(L.T("Ukryj na ekranie"), () => { bool v = !canvas.Sels.All(x => x.Hidden); Do(() => { foreach (var x in canvas.Sels) x.Hidden = v; }); }, canvas.Sels.All(x => x.Hidden)); if (canvas.Sel != null) { var one = canvas.Sel; if (one.Group != 0) m.Item(L.T("Zaznacz cały klocek"), () => { canvas.Sels.Clear(); canvas.Sels.AddRange(canvas.Family(one)); BuildProps(); canvas.Invalidate(); }); } m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Wyżej"), () => Shift(1)); m.Item(L.T("Niżej"), () => Shift(-1)); m.Item(L.T("Na wierzch"), () => Order(true)); m.Item(L.T("Pod spód"), () => Order(false)); m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Usuń"), Delete); m.Show(canvas, p);
         }
         protected override bool ProcessCmdKey(ref Message msg, Keys k)
         {

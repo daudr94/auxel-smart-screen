@@ -132,12 +132,11 @@ namespace Auxel
         /// Nazwa gotowego kształtu, dopóki użytkownik go nie zmienił.
         static string Shape_(Element f) { for (int i = 0; i < Figure.Names.Length; i++) if (f.Dots == Figure.Ready(i)) return L.T(Figure.Names[i]); return L.T("Własna figura"); }
         string FigName(Element f) { if (!string.IsNullOrEmpty(f.Name)) return f.Name; string n = Shape_(f); var l = T.Items.Where(x => Figure.Is(x) && string.IsNullOrEmpty(x.Name) && Shape_(x) == n).ToList(); return n + (l.Count > 1 ? " " + (l.IndexOf(f) + 1) : ""); }
-        string LayerName(Element x) { return Figure.Is(x) ? FigName(x) : KindName(x); }
 
         /// Maski elementu: lista figur z działaniem i dodawanie.
         void MaskProps(Element e)
         {
-            Part_(L.T("Maski")); var l = Cutout.Of(T, e);
+            var l = Cutout.Of(T, e); Part_(L.T("Maski"), l.Count > 0);
             for (int i = 0; i < l.Count; i++)
             {
                 var u = l[i]; int n = i; var f = Cutout.Find(T, u.Key); Label(FigName(f));
@@ -160,7 +159,7 @@ namespace Auxel
         /// Figura jako maska dla innych i jako gumka.
         void MaskFor(Element f)
         {
-            Part_(L.T("Figura jako maska")); var l = Cutout.Under(T, f); var names = l.Select(KindName).ToList();
+            var l = Cutout.Under(T, f); Part_(L.T("Figura jako maska"), l.Count > 0 || f.Erase); var names = l.Select(KindName).ToList();
             Row(U(32), Drop(l.Count == 0 ? L.T("Wybierz elementy") : string.Join(", ", names.ToArray()), m => { for (int i = T.Items.Count - 1; i >= 0; i--) { var x = T.Items[i]; if (x == f) continue; bool on = l.Contains(x); m.Item(KindName(x), () => Do(() => { if (on) Cutout.Take(x, f.Key); else Cutout.Put(T, x, f, '+'); }), on); } }));
             if (l.Count > 0)
             {

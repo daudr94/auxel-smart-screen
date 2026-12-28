@@ -1,9 +1,9 @@
 {
-  "wersja": "3.15.0.0",
-  "plik": "Auxel-3.15.0.0.exe",
-  "sha256": "ece533f66c9751047c668c4a48553d934e9be66044d11d2386dee784a8777cb0",
-  "rozmiar": 15472640,
-  "zmiany": "Warstwy: nowa zakładka po lewej, z miniaturami, rozwijanymi klockami i maskami pod elementami. Przeciąganie zmienia kolejność, grupy i maski, a dwuklik nazwę. Lewą i prawą kolumnę można teraz rozciągać.",
-  "zmiany_en": "Layers: a new tab on the left with previews, expandable blocks and masks shown under their elements. Drag to change order, groups and masks; double-click to rename. The left and right columns can now be resized.",
-  "zmiany_zh": "图层：左侧新增选项卡，带预览、可展开的组件，蒙版显示在所属元素下方。拖动可更改顺序、分组和蒙版，双击可重命名。左右两栏现在可以调整宽度。"
+  "wersja": "3.16.0.0",
+  "plik": "Auxel-3.16.0.0.exe",
+  "sha256": "5bf580af2e8fd6010d2db1550ee7f02898e7c125aa7a83f942732b1830fbfded",
+  "rozmiar": 15476224,
+  "zmiany": "Porządek w prawej kolumnie: położenie, rozmiar i krycie zawsze na górze, mniej zakładek, rzadsze działy zwinięte. Wyrównywanie jest nad podglądem. Po zmianie ustawienia panel nie wraca już na początek.",
+  "zmiany_en": "A tidier right column: position, size and opacity always on top, fewer tabs, rarely used sections folded. Alignment is above the preview. The panel no longer jumps to the top after a change.",
+  "zmiany_zh": "右侧栏更整洁：位置、大小和不透明度始终在顶部，选项卡更少，不常用的部分已折叠。对齐工具位于预览上方。更改设置后面板不再跳回顶部。"
 }
