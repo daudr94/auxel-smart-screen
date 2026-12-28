@@ -1,9 +1,9 @@
 {
-  "wersja": "3.12.2.0",
-  "plik": "Auxel-3.12.2.0.exe",
-  "sha256": "14aa120eb02f10a5894307aaa2020601594181ca7d99a2f4866825ec604d555a",
-  "rozmiar": 15060480,
-  "zmiany": "Messenger w tle działa w trybie oszczędnym: bez karty graficznej, animacji i obrazów, żeby zajmował mniej pamięci. Okno połączenia pokazuje teraz dokładnie, ile pamięci RAM zajmuje.",
-  "zmiany_en": "Messenger in the background now runs in a low-memory mode: no graphics card, animations or images, to use less memory. The connection window now shows exactly how much RAM it uses.",
-  "zmiany_zh": "后台 Messenger 现以省内存模式运行：不使用显卡、动画和图片，以减少内存占用。连接窗口现在会准确显示占用的内存。"
+  "wersja": "3.12.3.0",
+  "plik": "Auxel-3.12.3.0.exe",
+  "sha256": "8b44628c0424ade8f50ee62533520fbf4ab0eff8b7c19349bd5232725f4a1339",
+  "rozmiar": 15063040,
+  "zmiany": "Okno połączenia z Messengerem wyjaśnia, ile pamięci RAM zajmuje sprawdzanie w tle i kiedy lepiej wybrać powiadomienia przeglądarki.",
+  "zmiany_en": "The Messenger connection window now explains how much RAM background checking uses and when browser notifications are the better choice.",
+  "zmiany_zh": "Messenger 连接窗口现在会说明后台检查占用多少内存，以及何时更适合使用浏览器通知。"
 }

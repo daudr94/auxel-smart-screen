@@ -1551,10 +1551,13 @@ Cały czas	All the time	持续
 Co 5 minut	Every 5 minutes	每 5 分钟
 Co 15 minut	Every 15 minutes	每 15 分钟
 Pamięć RAM zajęta podczas sprawdzania: 	RAM used while checking: 	检查时占用内存：
-Rzadziej = pamięć RAM zajęta tylko na chwilę.	Less often = RAM is used only for a moment.	频率越低，占用内存的时间越短。
 Wstrzymaj podczas gry	Pause while you play	游戏时暂停
 Wyłączony w Ustawieniach, więc się nie liczy.	Turned off in Settings, so it is not counted.	已在设置中关闭，因此不计数。
 Zmień połączenie	Change connection	更改连接
 Nie ma go na Twojej liście w Ustawieniach.	It is not on your list in Settings.	它不在设置中的列表里。
 Dodaj do moich komunikatorów	Add to my messaging apps	添加到我的通讯应用
 Włącz	Turn on	开启
+Ile dokładnie u Ciebie, pokaże się tu po sprawdzeniu.	The exact amount on your PC will show here after a check.	检查后，此处会显示您电脑上的实际占用量。
+Strona Facebooka zajmuje do około 800 MB RAM. Przy „Cały czas” ta pamięć jest zajęta bez przerwy.	The Facebook page takes up to about 800 MB of RAM. With “All the time” that memory is used constantly.	Facebook 页面最多占用约 800 MB 内存。选择“持续”时，内存会一直被占用。
+Strona Facebooka zajmuje do około 800 MB RAM, ale tylko w chwili sprawdzania. Potem Auxel ją zamyka i pamięć jest znowu wolna.	The Facebook page takes up to about 800 MB of RAM, but only while checking. Auxel then closes it and the memory is free again.	Facebook 页面最多占用约 800 MB 内存，但仅在检查时占用。之后 Auxel 会关闭页面并释放内存。
+Masz mało RAM-u, na przykład 8 GB? Wybierz „Powiadomienia przeglądarki”. Jeśli i tak trzymasz tam otwartego Facebooka, Auxel nie zajmie nic dodatkowo.	Short on RAM, for example 8 GB? Choose “Browser notifications”. If you keep Facebook open there anyway, Auxel uses nothing extra.	内存较小（例如 8 GB）？请选择“浏览器通知”。如果您本来就在浏览器中打开 Facebook，Auxel 不会额外占用内存。

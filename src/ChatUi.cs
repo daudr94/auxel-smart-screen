@@ -124,7 +124,11 @@ namespace Auxel
         }
         void Put(Control c, int h, int x = 0, int w = 0) { c.SetBounds(U(24) + x, y, w > 0 ? w : U(W), h); Controls.Add(c); }
         void Head(string s) { y += U(12); Put(new Lbl(s, 16, true) { Tint = Ui.Ink }, U(24)); y += U(30); }
-        void Note(string s) { var l = new Lbl(s, 14) { Wrap = true }; int h = l.Fit(U(W)); Put(l, h); y += h + U(8); }
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)] class Mem { public uint Size = 64, Load; public ulong Total, Free, PageTotal, PageFree, VirtTotal, VirtFree, Ext; }
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool GlobalMemoryStatusEx([System.Runtime.InteropServices.In, System.Runtime.InteropServices.Out] Mem m);
+        /// RAM komputera w GB; gdy nie wiadomo, dużo, żeby nie ostrzegać bez powodu.
+        static double Ram() { try { var m = new Mem(); return GlobalMemoryStatusEx(m) ? m.Total / 1073741824.0 : 99; } catch { return 99; } }
+        void Note(string s, bool strong = false) { var l = new Lbl(s, 14) { Wrap = true }; if (strong) l.Tint = Ui.Acc; int h = l.Fit(U(W)); Put(l, h); y += h + U(8); }
         void Choice(string[] n, int now, Action<int> set) { int w = (U(W) - U(8) * (n.Length - 1)) / n.Length; for (int i = 0; i < n.Length; i++) { int k = i; Put(new Btn(n[i], () => { set(k); Store.Save(app.Cfg); app.Face.Changed(); Later(); }) { Primary = now == i, Enabled = !working }, U(34), i * (w + U(8)), w); } y += U(44); }
         void Later() { if (IsHandleCreated && !IsDisposed) BeginInvoke((Action)(() => { if (!IsDisposed) Build(); })); }
         void Build()
@@ -138,8 +142,11 @@ namespace Auxel
             if (app.Face.Now == Face.Mode.Missing) Put(new Btn(L.T("Pobierz z Microsoft"), () => { try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://developer.microsoft.com/microsoft-edge/webview2/") { UseShellExecute = true }); } catch (Exception e) { Log.Add(e); } }), U(34), U(290), U(W - 290));
             else Put(new Btn(login ? L.T("Zaloguj się") : L.T("Wyloguj i usuń dane"), () => { if (login) SignIn(); else Forget(); }) { Primary = login, Enabled = !working }, U(34), U(290), U(W - 290)); y += U(42);
             Note(L.T("Hasło wpisujesz na stronie Facebooka. Auxel go nie odczytuje i nie zapisuje.")); if (app.Face.Now == Face.Mode.Stopped) Note(L.T("Strona sama weszła w rozmowę, więc Auxel przerwał, żeby nikt nie zobaczył „Wyświetlono”. Skopiuj raport i prześlij go autorowi."));
-            Head(L.T("Jak często sprawdzać")); int[] every = { 0, 5, 15 }; Choice(new[] { L.T("Cały czas"), L.T("Co 5 minut"), L.T("Co 15 minut") }, Math.Max(0, Array.IndexOf(every, c.FaceEvery)), v => c.FaceEvery = every[v]); var mem = new Lbl("", 14); Put(mem, U(22)); y += U(28);
-            live.Add(() => { string t = app.Face.Memory > 0 ? L.T("Pamięć RAM zajęta podczas sprawdzania: ") + app.Face.Memory / 1048576 + " MB" : L.T("Rzadziej = pamięć RAM zajęta tylko na chwilę."); if (mem.Text != t) mem.Text = t; });
+            Head(L.T("Jak często sprawdzać")); int[] every = { 0, 5, 15 }; Choice(new[] { L.T("Cały czas"), L.T("Co 5 minut"), L.T("Co 15 minut") }, Math.Max(0, Array.IndexOf(every, c.FaceEvery)), v => c.FaceEvery = every[v]);
+            Note(c.FaceEvery == 0 ? L.T("Strona Facebooka zajmuje do około 800 MB RAM. Przy „Cały czas” ta pamięć jest zajęta bez przerwy.") : L.T("Strona Facebooka zajmuje do około 800 MB RAM, ale tylko w chwili sprawdzania. Potem Auxel ją zamyka i pamięć jest znowu wolna."));
+            var mem = new Lbl("", 14); Put(mem, U(22)); y += U(28);
+            live.Add(() => { string t = app.Face.Memory > 0 ? L.T("Pamięć RAM zajęta podczas sprawdzania: ") + app.Face.Memory / 1048576 + " MB" : L.T("Ile dokładnie u Ciebie, pokaże się tu po sprawdzeniu."); if (mem.Text != t) mem.Text = t; });
+            Note(L.T("Masz mało RAM-u, na przykład 8 GB? Wybierz „Powiadomienia przeglądarki”. Jeśli i tak trzymasz tam otwartego Facebooka, Auxel nie zajmie nic dodatkowo."), Ram() < 8.6);
             var g = new Toggle(L.T("Wstrzymaj podczas gry"), c.FaceGame, v => { c.FaceGame = v; Store.Save(c); app.Face.Changed(); }); Put(g, U(32)); y += U(36); Finish();
         }
         void Finish()
