@@ -61,7 +61,7 @@ namespace Auxel
                     one.Items = r.Kind == LayerRow.Back ? new List<Element>() : t.Items.Where(e => r.Items.Contains(e) || figs.Contains(e)).Select(e => { var c = e.Copy(); if (r.Items.Contains(e)) { c.Hidden = false; c.Erase = false; } else c.Does |= Cutout.Only; c.Cond = 0; return c; }).ToList();
                     var paper = Color.FromArgb(255, Col.Parse(t.Back, Color.Black)); int strong; using (var q = Graphics.FromImage(full)) rend.Draw(q, one, MainForm.Demo); var from = new Rectangle(0, 0, t.Width, t.Height);
                     if (r.Kind != LayerRow.Back) {
-                        from = Ink(full, paper, out strong); if (strong > 0 && strong < 200) Boost(full, paper, 330.0 / strong); /* ciemny element na ciemnym tle */
+                        from = Ink(full, paper, out strong); if (strong > 0 && strong < 75) Boost(full, paper, 230.0 / strong); /* ciemny element na ciemnym tle */
                     }
                     if (from.Width < 1) { g.Clear(paper); return n; }
                     g.Clear(full.GetPixel(0, 0)); if (r.Kind != LayerRow.Back) g.Clear(paper);
@@ -74,8 +74,8 @@ namespace Auxel
         /// Wzmacnia ledwie widoczny element (np. ciemną płytę na ciemnym tle), żeby miniatura coś pokazywała.
         static void Boost(Bitmap b, Color back, double k)
         {
-            int w = b.Width, h = b.Height, sign = back.GetBrightness() < .5 ? 1 : -1; var row = new int[w]; var bits = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadWrite, PixelFormat.Format32bppPArgb); Func<int, int, int> F = (c, a) => Math.Max(0, Math.Min(255, a + (int)(Math.Abs(c - a) * k) * sign));
-            for (int y = 0; y < h; y++) { var p = IntPtr.Add(bits.Scan0, y * bits.Stride); Marshal.Copy(p, row, 0, w); for (int x = 0; x < w; x++) { int c = row[x]; row[x] = 255 << 24 | F(c >> 16 & 255, back.R) << 16 | F(c >> 8 & 255, back.G) << 8 | F(c & 255, back.B); } Marshal.Copy(row, 0, p, w); } b.UnlockBits(bits);
+            int w = b.Width, h = b.Height, sign = back.GetBrightness() < .5 ? 1 : -1, paper = (back.R * 3 + back.G * 6 + back.B) / 10; var row = new int[w]; var bits = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadWrite, PixelFormat.Format32bppPArgb); Func<int, int, int> F = (c, a) => Math.Max(0, Math.Min(255, a + (int)(Math.Abs(c - a) * k) * sign));
+            for (int y = 0; y < h; y++) { var p = IntPtr.Add(bits.Scan0, y * bits.Stride); Marshal.Copy(p, row, 0, w); for (int x = 0; x < w; x++) { int c = row[x], far = Math.Max(Math.Abs((c >> 16 & 255) - back.R), Math.Max(Math.Abs((c >> 8 & 255) - back.G), Math.Abs((c & 255) - back.B))), v = F(paper + far, paper); if (far < 3) continue; row[x] = 255 << 24 | v << 16 | v << 8 | v; } Marshal.Copy(row, 0, p, w); } b.UnlockBits(bits);
         }
         /// Prostokąt, w którym coś widać na tle.
         static Rectangle Ink(Bitmap b, Color back, out int most)
@@ -241,7 +241,7 @@ namespace Auxel
         void DropRow(LayerRow d, LayerSpot s)
         {
             if (d.Kind == LayerRow.Veil) { DropMask(d, s); return; } var move = new HashSet<Element>(d.Items); if (IsOn(d)) foreach (var x in canvas.Sels) move.Add(x); if (d.Kind == LayerRow.Block) foreach (var x in T.Items.Where(x => x.Group == d.Items[0].Group)) move.Add(x);
-            if (s.On != null && s.On.Kind == LayerRow.Item) { Do(() => { foreach (var f in move.Where(Figure.Is).ToList()) Cutout.Put(T, s.On.E, f, '+'); }); return; }
+            if (s.On != null && s.On.Kind == LayerRow.Item) { Do(() => { foreach (var f in move.Where(Figure.Is).ToList()) AsMask(s.On.E, f, '+'); }); return; }
             if (s.On != null) { int g = s.On.Items[0].Group; if (move.Any(x => x.Group == g)) return; Do(() => MoveTo(move, g, null, true)); return; }
             LayerRow to = s.Gap < layers.Rows.Count ? layers.Rows[s.Gap] : null; int into = 0; if (to != null && to.Kind != LayerRow.Back && to.Depth > 0) into = to.E.Group; else if (s.Deep) { int i = s.Gap - 1; while (i >= 0 && layers.Rows[i].Kind == LayerRow.Veil) i--; if (i >= 0 && layers.Rows[i].Depth > 0) { into = layers.Rows[i].E.Group; to = null; } }
             if (into != 0 && d.Kind == LayerRow.Block && d.Items[0].Group == into) return; int at = s.Gap; while (to != null && to.Kind != LayerRow.Back && to.Items.All(move.Contains)) { at++; to = at < layers.Rows.Count ? layers.Rows[at] : null; if (to != null && to.Kind == LayerRow.Veil) continue; if (to != null && into != 0 && (to.Kind == LayerRow.Back || to.Depth == 0)) to = null; }
@@ -257,6 +257,8 @@ namespace Auxel
             if (into != 0) foreach (var x in m) { x.Group = into; x.Block = name; } else foreach (var g in m.Where(x => x.Group != 0).GroupBy(x => x.Group).ToList()) if (rest.Any(x => x.Group == g.Key && !tied.Any(y => y.F == x))) foreach (var x in g) { x.Group = 0; x.Block = ""; }
             foreach (var x in tied) { x.F.Group = x.H[0].Group; x.F.Block = x.H[0].Block; } rest.InsertRange(at, m); T.Items.Clear(); T.Items.AddRange(rest); Tidy();
         }
+        /// Figura z samym wypełnieniem po pierwszym użyciu jako maska przestaje być rysowana. Obrys zostaje, bo bywa ramką.
+        void AsMask(Element e, Element f, char op) { bool first = Cutout.Under(T, f).Count == 0; Cutout.Put(T, e, f, op); if (first && (f.Does & Figure.Line) == 0) f.Does |= Cutout.Only; }
         void DropMask(LayerRow d, LayerSpot s)
         {
             if (s.On != null) { if (s.On.E == d.Host || s.On.E == d.E) return; Do(() => { Cutout.Take(d.Host, d.E.Key); Cutout.Put(T, s.On.E, d.E, d.Op); }); return; }

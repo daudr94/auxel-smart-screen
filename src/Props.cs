@@ -189,6 +189,8 @@ namespace Auxel
         }
         static string KindTitle(Element e) { switch (e.Kind) { case Kind.Text: return L.T("Napis"); case Kind.Value: return e.Source == "time" ? L.T("Zegar") : L.T("Wartość"); case Kind.Bar: return L.T("Pasek"); case Kind.Ring: return L.T("Pierścień"); case Kind.Chart: return L.T("Wykres"); case Kind.Gauge: return L.T("Wskaźnik"); case Kind.Notify: return L.T("Wiadomości"); case Kind.Panel: return L.T("Kształt"); case Kind.City: return L.T("Miasto"); case Kind.Space: return L.T("Kosmos"); default: return KindName(new Element { Kind = e.Kind }); } }
 
+        /// Przebudowany panel zabiera ze sobą fokus, a wtedy nie działałyby skróty klawiszowe. Oddajemy go podglądowi, o ile nikt teraz nie zmienia nazwy i nie chodzi po warstwach (Windows Forms samo wybierało pole X i to ono dostawało litery).
+        void BackToCanvas() { if (IsDisposed || layers.Focused || FocusedBox(left) != null || Form.ActiveForm != this && Path.DirectorySeparatorChar != '/') return; if (!canvas.Focused) canvas.Focus(); }
         void BuildProps()
         {
             // ta sama rzecz przebudowana po zmianie zostaje w tym samym miejscu przewinięcia
@@ -201,14 +203,14 @@ namespace Auxel
             if (many) { if (at == 0) ManyLook(); else if (at == 1) ManySource(); else ManyMotion(); }
             else if (e == null) { if (at == 0) ThemeMain(); else if (at == 1) ThemeColours(); else ThemeMotion(); }
             else { if (at == 0) OneContent(e); else if (at == 1) OneLook(e); else OneMotion(e); }
-            EndPart(); right.Controls.Add(new Ctl { Bounds = new Rectangle(0, py, 1, U(12)) }); right.ResumeLayout(); if (scroll > 0) right.AutoScrollPosition = new Point(0, scroll); PlaceAligner(); LookLayers(false);
+            EndPart(); right.Controls.Add(new Ctl { Bounds = new Rectangle(0, py, 1, U(12)) }); right.ResumeLayout(); if (scroll > 0) right.AutoScrollPosition = new Point(0, scroll); PlaceAligner(); BeginInvokeSafe(BackToCanvas); backWait.Stop(); backWait.Start(); LookLayers(false);
         }
 
         // ---------- cały motyw ----------
 
         void ThemeMain()
         {
-            if (T.Greeting) GreetProps(); Part_(L.T("Nazwa")); Row(U(32), new Field(T.Title, s => { Set("name", () => T.Name = s); foreach (var c in list.Controls.OfType<ThemeCard>()) c.Invalidate(); }));
+            if (T.Greeting) GreetProps(); Part_(L.T("Nazwa")); Row(U(32), new Field(T.Title, s => { Set("name", () => T.Name = s); var big_ = hat.Controls.OfType<Lbl>().FirstOrDefault(); if (big_ != null) { big_.Text = T.Title; big_.Invalidate(); } foreach (var c in list.Controls.OfType<ThemeCard>()) c.Invalidate(); }));
             Part_(L.T("Ułożenie ekranu")); Row(U(34), new Btn(L.T("Poziomo"), () => Turn(false)) { Primary = !T.Portrait }, new Btn(L.T("Pionowo"), () => Turn(true)) { Primary = T.Portrait }); Note(L.T("Motyw pamięta osobno oba układy, więc zmiany w jednym nie psują drugiego."));
             string set = App.FolderOf(T); if (!string.IsNullOrEmpty(set) && set != App.GreetFolder && app.InFolder(set).Any(t => t.Portrait != T.Portrait)) Row(U(32), new Btn(L.T("Obróć tak cały zestaw"), () => { Flush(); app.TurnSet(T); BuildProps(); }));
             if (T.Alt != null && T.Alt.Count > 0) Row(U(32), new Btn(L.T("Ułóż ten układ od nowa"), () => { Snapshot(null); Arrange.Again(T); canvas.Sels.Clear(); Changed(); BuildProps(); Arrange_(); }));
@@ -257,6 +259,7 @@ namespace Auxel
             if (k == Kind.WeatherIcon) { int n; int.TryParse(e.Source, out n); Part_(L.T("Dzień")); Pick(null, new[] { L.T("Teraz"), L.T("Jutro"), L.T("Za 2 dni"), L.T("Za 3 dni") }, n, v => e.Source = v.ToString()); }
             if (k == Kind.Notify) NotifyProps(e);
             if (k == Kind.Picture) { Part_(L.T("Plik lub folder")); if (e.Path != "") Note(Path.GetFileName(e.Path.TrimEnd('\\', '/'))); Row(U(32), new Btn(L.T("Obraz lub GIF"), () => PickImage(p => Do(() => e.Path = p), false)), new Btn(L.T("Folder zdjęć"), () => PickImage(p => Do(() => e.Path = p), true))); if (e.Path != "" && !Path.HasExtension(e.Path)) SlideRow(L.T("Zmiana zdjęcia co"), 5, 300, e.Seconds, s1, v => e.Seconds = v); }
+            CropProps(e);
             if (k == Kind.Spectrum) { Part_(L.T("Dźwięk")); SlideRow(L.T("Liczba pasm"), 4, 64, e.Segments > 0 ? e.Segments : 20, "", v => e.Segments = v); SlideRow(L.T("Czułość"), 30, 200, e.Gain, "%", v => e.Gain = v); HearPick(e); }
             if ((k == Kind.Text || k == Kind.Value) && (src == null || !src.IsNumber)) { Part_(L.T("Gdy tekst się nie mieści"), e.Overflow > 0); Pick(null, new[] { L.T("Pokazuj po kawałku"), L.T("Przewijaj płynnie"), L.T("Utnij") }, e.Overflow, v => e.Overflow = v); }
             if ((k == Kind.Value && src != null && src.IsNumber || num) && src != null && src.Max > 0)
@@ -323,7 +326,7 @@ namespace Auxel
 
         void FigureProps(Element e)
         {
-            Row(U(32), Drop(L.T("Gotowy kształt"), m => { for (int i = 0; i < Figure.Names.Length; i++) { int n = i; m.Item(L.T(Figure.Names[i]), () => { canvas.Node = canvas.Side = -1; Do(() => e.Dots = Figure.Ready(n)); }, e.Dots == Figure.Ready(n)); } }));
+            Row(U(32), Drop(L.T("Gotowy kształt"), m => { for (int i = 0; i < Figure.Names.Length; i++) { int n = i; m.Item(L.T(Figure.Names[i]), () => { canvas.Node = canvas.Side = -1; Do(() => { e.Dots = Figure.Ready(n); e.Does &= ~Figure.Open; if ((e.Does & 3) == 0) e.Does |= Figure.Fill; }); }, e.Dots == Figure.Ready(n)); } })); if (Figure.Spiky(e)) { SlideRow(L.T("Liczba ramion"), 3, 40, e.Arms, "", v => { e.Arms = v; e.Dots = Figure.Burst(v, e.Deep); }); SlideRow(L.T("Głębokość ramion"), 5, 95, e.Deep, "%", v => { e.Deep = v; e.Dots = Figure.Burst(e.Arms, v); }); }
             Row(U(34), new Btn(canvas.Points ? L.T("Zakończ edycję punktów") : L.T("Edytuj punkty"), () => { canvas.Points = !canvas.Points; BuildProps(); canvas.Invalidate(); canvas.Focus(); }) { Primary = canvas.Points });
             if (!canvas.Points) Note(L.T("Edycję punktów włączysz też dwuklikiem w figurę."));
             else
@@ -334,22 +337,22 @@ namespace Auxel
             }
             var all = Figure.Read(e.Dots); SlideRow(L.T("Zaokrąglenie wszystkich rogów"), 0, 100, (int)all.Average(d => d.Round), "%", v => Figure.Round(e, v));
             Row(U(32), new Btn(L.T("Odbij w poziomie"), () => Do(() => Figure.Mirror(e, true))), new Btn(L.T("Odbij w pionie"), () => Do(() => Figure.Mirror(e, false)))); Row(U(32), new Btn(L.T("Obróć o 90°"), () => Do(() => Figure.Turn(e))));
+            Flip(L.T("Otwarta linia"), Figure.IsOpen(e), v => { Bit(e, Figure.Open, v); if (!v && (e.Does & 3) == 0) Bit(e, Figure.Fill, true); }); if (Figure.IsOpen(e)) { SlideRow(L.T("Grubość linii"), 1, 40, e.Thickness, "px", v => e.Thickness = v); return; }
             Flip(L.T("Wypełnienie"), (e.Does & Figure.Fill) > 0, v => { Bit(e, Figure.Fill, v); if (!v) Bit(e, Figure.Line, true); }); Flip(L.T("Obrys"), (e.Does & Figure.Line) > 0, v => { Bit(e, Figure.Line, v); if (!v) Bit(e, Figure.Fill, true); }); if ((e.Does & Figure.Line) > 0) SlideRow(L.T("Grubość obrysu"), 1, 20, e.Thickness, "px", v => e.Thickness = v);
         }
 
         void OneLook(Element e)
         {
-            var k = e.Kind; bool text = k == Kind.Text || k == Kind.Value, num = Num(k); var src = Sources.Get(e.Source);
-            if (k == Kind.Panel) { Part_(L.T("Rodzaj")); Pick(null, new[] { L.T("Pełne"), L.T("Ramka"), L.T("Pasy ostrzegawcze"), L.T("Linie"), L.T("Siatka w perspektywie"), L.T("Konsola statku"), L.T("Własna figura") }, e.Style, v => { e.Style = v; if (v == 6) { e.Bend = 0; e.Does = Figure.Fill; e.Thickness = 3; if (e.Dots == "") e.Dots = Figure.Ready(5); } if (v == 1 && e.Thickness == 10) e.Thickness = 2; if (v == 5) { e.Thickness = 7; e.Bend = 0; } }); if (e.Style == 1) SlideRow(L.T("Grubość"), 1, 20, e.Thickness, "px", v => e.Thickness = v); if (e.Style == 5) { SlideRow(L.T("Grubość obudowy"), 3, 20, e.Thickness, "px", v => e.Thickness = v); Pick(L.T("Skręcona w stronę"), new[] { L.T("Prawo"), L.T("Prosto"), L.T("Lewo") }, Math.Min(2, e.Align), v => e.Align = v); Flip(L.T("Linie na ekranie"), (e.Does & Renderer.ConsoleLines) > 0, v => Bit(e, Renderer.ConsoleLines, v)); } if (e.Style == 6) FigureProps(e); }
+            var k = e.Kind; bool text = k == Kind.Text || k == Kind.Value, num = Num(k); var src = Sources.Get(e.Source); bool mask = Figure.Is(e) && !Figure.IsOpen(e) && (e.Erase || Cutout.Under(T, e).Count > 0); if (mask) MaskFor(e); /* figura, która już jest maską: najpierw jej ustawienia */
             if (k == Kind.Chart) { Part_(L.T("Rodzaj wykresu")); Pick(null, new[] { L.T("Linia z wypełnieniem"), L.T("Sama linia"), L.T("Słupki") }, e.Style, v => e.Style = v); if (e.Style < 2) SlideRow(L.T("Grubość linii"), 1, 8, e.Line, "px", v => e.Line = v); }
             if (k == Kind.Gauge) { Part_(L.T("Wygląd wskaźnika")); Pick(null, new[] { L.T("Łuk i wskazówka"), L.T("Podziałka i wskazówka"), L.T("Sam łuk") }, e.Style, v => e.Style = v); }
             if (k == Kind.Spectrum) { Part_(L.T("Wygląd widma")); Pick(null, new[] { L.T("Słupki"), L.T("Słupki od środka"), L.T("Fala"), L.T("Diody") }, e.Style, v => e.Style = v); if (e.Style == 2) SlideRow(L.T("Grubość linii"), 1, 8, e.Line, "px", v => e.Line = v); if (e.Style == 0 || e.Style == 3) Flip(L.T("Opadające szczyty"), e.Peaks, v => e.Peaks = v); }
             if (text || k == Kind.Calendar)
             {
-                Part_(L.T("Pismo")); Label(L.T("Czcionka")); Row(U(32), Drop(e.Font, m => { foreach (var f in Fonts.Names) { var x = f; m.Item(f, () => Do(() => e.Font = x), e.Font == f); } })); SlideRow(L.T("Wielkość"), 9, 180, e.Size, "px", v => { e.Size = v; if (text && e.H < v * 1.05) e.H = (int)(v * 1.05); ShowPos(); }); if (text) Pick(L.T("Wyrównanie"), new[] { L.T("Lewo"), L.T("Środek"), L.T("Prawo") }, e.Align, v => e.Align = v);
+                Part_(L.T("Pismo")); Label(L.T("Czcionka")); Row(U(32), Drop(e.Font, m => { foreach (var f in Fonts.Names) { var x = f; m.Item(f, () => Do(() => e.Font = x), e.Font == f).Font = Fonts.Get(f, U(16)); } })); SlideRow(L.T("Wielkość"), 9, 180, e.Size, "px", v => { e.Size = v; if (text && e.H < v * 1.05) e.H = (int)(v * 1.05); ShowPos(); }); if (text) Pick(L.T("Wyrównanie"), new[] { L.T("Lewo"), L.T("Środek"), L.T("Prawo") }, e.Align, v => e.Align = v);
             }
             if (k == Kind.Ring || k == Kind.Gauge) { Part_(L.T("Kształt")); SlideRow(L.T("Grubość"), 3, 40, e.Thickness, "px", v => e.Thickness = v); SlideRow(L.T("Rozpiętość łuku"), 60, 360, e.Sweep > 0 ? e.Sweep : k == Kind.Ring ? 270 : 180, "°", v => e.Sweep = v); SlideRow(L.T("Podział na części (0 = ciągły)"), 0, 60, e.Segments, "", v => e.Segments = v); }
-            if (k == Kind.Bar || k == Kind.Panel && e.Style < 4) BendProps(e);
+            if (k == Kind.Bar) BendProps(e);
             if (k == Kind.Picture && Builtin.Inner(e.Path)) { Part_(L.T("Kolory")); Flip(L.T("Kolory z motywu"), e.Color2 != Builtin.Plain, v => { Roles.SetLink(e, "Color", -1); Roles.SetLink(e, "Color2", -1); e.Color = "#FFFFFF"; e.Color2 = Builtin.Plain; if (v) { e.Color2 = "#FFFFFF"; Roles.Use(T, e, "Color", Roles.Main); Roles.Use(T, e, "Color2", Roles.Text); } }); if (e.Color2 != Builtin.Plain) { Colour(L.T("Kolor główny"), e, "Color"); Colour(L.T("Kolor jasny"), e, "Color2"); } }
             if (k == Kind.Bar) { SlideRow(L.T("Podział na części (0 = ciągły)"), 0, 60, e.Segments, "", v => e.Segments = v); }
             if (k == Kind.Space) { Part_(L.T("Kolory")); Colour(e.Style == 5 ? L.T("Silniki i lampki") : e.Style == 2 ? L.T("Światła") : L.T("Lampki"), e, "Color"); Colour(e.Style == 3 ? L.T("Hologram") : e.Style == 4 ? L.T("Łuna") : e.Style == 2 ? L.T("Światła, drugi kolor") : L.T("Planeta"), e, "Color2"); Colour(e.Style == 2 ? L.T("Ściany") : L.T("Kadłub"), e, "Color3"); if (e.Style < 3 || e.Style == 5) Colour(e.Style == 2 || e.Style == 5 ? L.T("Niebo") : L.T("Kosmos"), e, "Color4"); if (e.Style < 2) Colour(L.T("Alarm"), e, "WarnColor"); return; }
@@ -366,16 +369,19 @@ namespace Auxel
                 if (k == Kind.Notify) { Colour(L.T("Kółko z liczbą"), e, "WarnColor"); if (e.Sender && e.Style >= 2) Colour(e.Style == 3 ? L.T("Hologram") : L.T("Neon"), e, "Color3"); if (e.Sender) { Colour(L.T("Napisy"), e, "Color"); Colour(L.T("Tło"), e, "Color2"); } }
                 else
                 {
-                    bool fig = Figure.Is(e); if (!fig || (e.Does & Figure.Fill) > 0) Colour(k == Kind.WeatherIcon ? L.T("Chmura") : fig ? L.T("Wypełnienie") : num || k == Kind.Spectrum ? L.T("Wypełnienie") : k == Kind.Panel && e.Style == 5 ? L.T("Obudowa") : L.T("Kolor"), e, "Color"); if (!text && !(k == Kind.Panel && e.Style < 2) && (!fig || (e.Does & Figure.Line) > 0)) Colour(k == Kind.WeatherIcon ? L.T("Słońce") : fig ? L.T("Obrys") : k == Kind.Chart ? L.T("Siatka") : k == Kind.Panel && e.Style == 5 ? L.T("Poświata ekranu") : k == Kind.Panel && e.Style < 4 ? L.T("Pasy") : k == Kind.Calendar || k == Kind.Clock ? L.T("Dodatkowy") : L.T("Tło"), e, "Color2"); if (k == Kind.WeatherIcon) { Colour(L.T("Deszcz i mgła"), e, "Rain"); Note(L.T("Śnieg ma kolor deszczu.")); if (e.Pix > 0) Colour(L.T("Wypełnienie chmury"), e, "Color3"); }
+                    bool fig = Figure.Is(e), line = Figure.IsOpen(e); if (!fig || line || (e.Does & Figure.Fill) > 0) Colour(k == Kind.WeatherIcon ? L.T("Chmura") : line ? L.T("Kolor") : fig ? L.T("Wypełnienie") : num || k == Kind.Spectrum ? L.T("Wypełnienie") : k == Kind.Panel && e.Style == 5 ? L.T("Obudowa") : L.T("Kolor"), e, "Color"); if (!text && !(k == Kind.Panel && e.Style < 2) && (!fig || !line && (e.Does & Figure.Line) > 0)) Colour(k == Kind.WeatherIcon ? L.T("Słońce") : fig ? L.T("Obrys") : k == Kind.Chart ? L.T("Siatka") : k == Kind.Panel && e.Style == 5 ? L.T("Poświata ekranu") : k == Kind.Panel && e.Style < 4 ? L.T("Pasy") : k == Kind.Calendar || k == Kind.Clock ? L.T("Dodatkowy") : L.T("Tło"), e, "Color2"); if (k == Kind.WeatherIcon) { Colour(L.T("Deszcz i mgła"), e, "Rain"); Note(L.T("Śnieg ma kolor deszczu.")); if (e.Pix > 0) Colour(L.T("Wypełnienie chmury"), e, "Color3"); }
                     if (k == Kind.Clock || k == Kind.Calendar) Colour(k == Kind.Clock ? L.T("Sekundnik") : L.T("Dziś i niedziele"), e, "WarnColor"); if (k == Kind.Gauge && e.Style < 2) Colour(L.T("Wskazówka"), e, "Needle"); if (k == Kind.Spectrum && e.Peaks && (e.Style == 0 || e.Style == 3)) Colour(L.T("Szczyty"), e, "MoveColor");
                     if (text || num || k == Kind.Spectrum || k == Kind.Panel && e.Style < 2 || fig && (e.Does & Figure.Fill) > 0) GradProps(e, num || k == Kind.Value && src != null && src.IsNumber, text || k == Kind.Panel || k == Kind.Spectrum || k == Kind.Chart);
                     if (k != Kind.Cover && k != Kind.WeatherIcon) Pick(L.T("Kolor z okładki utworu"), new[] { L.T("Nie"), L.T("Główny kolor okładki"), L.T("Drugi kolor okładki"), L.T("Ciemny kolor okładki") }, e.CoverTint, v => e.CoverTint = v);
                 }
             }
+            if (k == Kind.Panel && (e.Style == 0 || Figure.Is(e))) ToneProps(e);
+            if (k == Kind.Panel) { Part_(L.T("Rodzaj")); Pick(null, new[] { L.T("Pełne"), L.T("Ramka"), L.T("Pasy ostrzegawcze"), L.T("Linie"), L.T("Siatka w perspektywie"), L.T("Konsola statku"), L.T("Własna figura") }, e.Style, v => { e.Style = v; if (v == 6) { e.Bend = 0; e.Does = Figure.Fill; e.Thickness = 3; if (e.Dots == "") e.Dots = Figure.Ready(5); } if (v == 1 && e.Thickness == 10) e.Thickness = 2; if (v == 5) { e.Thickness = 7; e.Bend = 0; } }); if (e.Style == 1) SlideRow(L.T("Grubość"), 1, 20, e.Thickness, "px", v => e.Thickness = v); if (e.Style == 5) { SlideRow(L.T("Grubość obudowy"), 3, 20, e.Thickness, "px", v => e.Thickness = v); Pick(L.T("Skręcona w stronę"), new[] { L.T("Prawo"), L.T("Prosto"), L.T("Lewo") }, Math.Min(2, e.Align), v => e.Align = v); Flip(L.T("Linie na ekranie"), (e.Does & Renderer.ConsoleLines) > 0, v => Bit(e, Renderer.ConsoleLines, v)); } if (e.Style == 6) FigureProps(e); }
+            if (k == Kind.Panel && e.Style < 4) BendProps(e);
             if (k == Kind.Panel || k == Kind.Picture || k == Kind.Cover || k == Kind.Bar || k == Kind.Spectrum && e.Style == 0 || k == Kind.Notify && e.Sender) if (!e.Bent && !Figure.Is(e)) Corners(e);
             if (k == Kind.Value) { Part_(L.T("Płytki pod cyframi"), e.Card != ""); Flip(L.T("Płytka pod każdą cyfrą"), e.Card != "", v => { e.Card = v ? "#2A2F36" : ""; Roles.SetLink(e, "Card", -1); if (v) { Roles.Use(T, e, "Card", Roles.Card); if (e.Radius == 0) e.Radius = 6; } }); if (e.Card != "") { Colour(L.T("Płytka"), e, "Card"); SlideRow(L.T("Zaokrąglenie"), 0, 40, e.Radius, "px", v => e.Radius = v); } }
             if (text) { Part_(L.T("Cień i obrys"), e.Shadow > 0 || e.Outline > 0); SlideRow(L.T("Cień"), 0, 12, e.Shadow, "px", v => e.Shadow = v); if (e.Shadow > 0) Colour(L.T("Kolor cienia"), e, "ShadowColor"); SlideRow(L.T("Obrys"), 0, 6, e.Outline, "px", v => e.Outline = v); if (e.Outline > 0) Colour(L.T("Kolor obrysu"), e, "OutlineColor"); }
-            if (Figure.Is(e)) MaskFor(e); MaskProps(e);
+            if (Figure.Is(e) && !Figure.IsOpen(e) && !mask) MaskFor(e); MaskProps(e);
             WhenPart(new List<Element> { e });
         }
         /// Pasek albo linia jako ścieżka: noga pod kątem, zagięcie i odcinek poziomy.
@@ -430,7 +436,7 @@ namespace Auxel
             if (f.Cond > 0) Note(L.T("Na podglądzie ukryty element jest przygaszony, na ekranie znika całkiem."));
         }
 
-        void ShowPos() { var s = canvas.Sel; if (s == null || nx == null) return; nx.Show(s.X); ny.Show(s.Y); nw.Show(s.W); nh.Show(s.H); }
+        void ShowPos() { var s = canvas.Sel; if (canvas.Sels.Count > 1 && nx != null) { var b = canvas.Bounds2; nx.Show(b.X); ny.Show(b.Y); return; } if (s == null || nx == null || nw == null) return; nx.Show(s.X); ny.Show(s.Y); nw.Show(s.W); nh.Show(s.H); if (na != null) na.Show(s.Angle); }
         /// Przesuwa zaznaczenie o jedną warstwę.
         void Shift(int d)
         {
@@ -444,7 +450,7 @@ namespace Auxel
             var l = Picks; var text = l.Where(e => e.Kind == Kind.Text || e.Kind == Kind.Value || e.Kind == Kind.Calendar).ToList(); if (l.Count == 0) return;
             Part_(L.T("Kolory")); Note(L.T("Kolory użyte w zaznaczeniu. Zmiana obejmie wszystkie miejsca, w których dany kolor występuje.")); var groups = Roles.Fields(l).Where(p => Roles.Get(p.Key, p.Value) != "").GroupBy(p => (Col.Parse(Roles.Get(p.Key, p.Value)).ToArgb() & 0xFFFFFF)).OrderByDescending(g => g.Count()).Take(8).ToList();
             foreach (var g in groups) { var at = g.ToArray(); var kinds = at.Select(p => p.Value == "WarnColor" ? L.T("Ostrzeżenie") : p.Value == "Needle" ? L.T("Wskazówka") : p.Value == "Color2" ? KindTitle(p.Key) + " (" + L.T("tło") + ")" : KindTitle(p.Key)).Distinct().ToList(); Colour(kinds[0] + (kinds.Count > 1 ? " +" + (kinds.Count - 1) : ""), at); }
-            if (text.Count > 0) { Part_(L.T("Pismo")); Label(L.T("Czcionka")); var fs = text.Select(e => e.Font).Distinct().ToList(); Row(U(32), Drop(fs.Count == 1 ? fs[0] : L.T("Różne"), m => { foreach (var f in Fonts.Names) { var x = f; m.Item(f, () => Do(() => { foreach (var e in text) e.Font = x; }), fs.Count == 1 && fs[0] == f); } })); Row(U(32), new Btn(L.T("Mniejsze napisy"), () => Do(() => { foreach (var e in text) e.Size = Math.Max(9, (int)Math.Round(e.Size * .92)); })), new Btn(L.T("Większe napisy"), () => Do(() => { foreach (var e in text) { e.Size = Math.Min(180, Math.Max(e.Size + 1, (int)Math.Round(e.Size * 1.08))); } }))); }
+            if (text.Count > 0) { Part_(L.T("Pismo")); Label(L.T("Czcionka")); var fs = text.Select(e => e.Font).Distinct().ToList(); Row(U(32), Drop(fs.Count == 1 ? fs[0] : L.T("Różne"), m => { foreach (var f in Fonts.Names) { var x = f; m.Item(f, () => Do(() => { foreach (var e in text) e.Font = x; }), fs.Count == 1 && fs[0] == f).Font = Fonts.Get(f, U(16)); } })); Row(U(32), new Btn(L.T("Mniejsze napisy"), () => Do(() => { foreach (var e in text) e.Size = Math.Max(9, (int)Math.Round(e.Size * .92)); })), new Btn(L.T("Większe napisy"), () => Do(() => { foreach (var e in text) { e.Size = Math.Min(180, Math.Max(e.Size + 1, (int)Math.Round(e.Size * 1.08))); } }))); }
             List<Element> mf, mr; if (MaskSplit(out mf, out mr)) { Part_(L.T("Maski")); Row(U(32), new Btn(L.T("Pokaż wnętrze"), () => MaskPicked('+')), new Btn(L.T("Wytnij kształt"), () => MaskPicked('-'))); Row(U(32), new Btn(L.T("Część wspólna"), () => MaskPicked('*'))); Note(L.T("Zaznaczona figura stanie się maską dla pozostałych elementów.")); }
             WhenPart(l);
         }

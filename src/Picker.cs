@@ -30,10 +30,11 @@ namespace Auxel
 
         public static string Hex(Color c) { return "#" + (c.ToArgb() & 0xFFFFFF).ToString("X6") + (c.A < 255 ? c.A.ToString("X2") : ""); }
         /// Zapis jak w sieci: RGB, RGBA, RRGGBB, RRGGBBAA, z # albo bez.
+        /// Bez skrótu #RGBA: w połowie wpisywania #RRGGBB czwarta cyfra ustawiałaby przezroczystość, która potem zostawała.
         public static bool TryHex(string s, int alpha, out Color c)
         {
             c = Color.Black; s = (s ?? "").Trim().TrimStart('#'); uint v;
-            if (s.Length == 3 || s.Length == 4) s = string.Concat(s.Select(x => new string(x, 2)));
+            if (s.Length == 3) s = string.Concat(s.Select(x => new string(x, 2)));
             if ((s.Length != 6 && s.Length != 8) || !uint.TryParse(s, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out v)) return false;
             if (s.Length == 6) v = v << 8 | (uint)alpha;
             c = Color.FromArgb((int)(v & 255), (int)(v >> 24), (int)(v >> 16 & 255), (int)(v >> 8 & 255)); return true;
@@ -187,7 +188,7 @@ namespace Auxel
             if (alpha) { al = new Strip { C = c, Alpha = true, Bounds = new Rectangle(x, y, w, U(22)), Changed = () => Push(null) }; Controls.Add(al); y += U(28); }
             y += U(4);
             cmp = new Compare { Old = start, New = start, Bounds = new Rectangle(x, y, U(64), U(32)), Back = () => Take(start), Cursor = Cursors.Hand }; Controls.Add(cmp);
-            hex = new Field(Hsva.Hex(start), s => { Color n; if (!quiet && Hsva.TryHex(s, start.A == 0 ? 255 : (int)Math.Round(c.A * 255), out n)) { Load(n); Push(hex); } }) { Bounds = new Rectangle(x + U(72), y, U(130), U(32)) }; Controls.Add(hex);
+            hex = new Field(Hsva.Hex(start), s => { Color n; if (!quiet && Hsva.TryHex(s, start.A == 0 ? 255 : (int)Math.Round(c.A * 255), out n)) { Load(n); Push(hex); } }) { Bounds = new Rectangle(x + U(72), y, U(130), U(32)), All = true }; Controls.Add(hex);
             hex.Box.LostFocus += (s, e) => hex.Put(Hsva.Hex(Result));
             Controls.Add(new Btn(L.T("Pipeta"), Pipette) { Bounds = new Rectangle(x + U(210), y, w - U(210), U(32)) }); y += U(40);
             int nw = alpha ? U(60) : (w - 2 * gap) / 3;

@@ -73,6 +73,7 @@ namespace Auxel
             Embedded("Saira", "AuxelWide.ttf");
             Embedded("Saira Light", "AuxelWideLight.ttf");
             Embedded("Saira Bold", "AuxelWideStrong.ttf");
+            Embedded("Bangers", "AuxelComic.ttf");
             Embedded("Pixel", "AuxelPixel.ttf");
             Embedded("Pixel Bold", "AuxelPixelStrong.ttf");
             foreach (var n in new[] { "Segoe UI", "Bahnschrift", "Consolas", "Georgia", "Impact" })
@@ -130,7 +131,7 @@ namespace Auxel
                 CityForget(); foreach (var p in pics.Values) if (p != null) p.Free();
                 pics.Clear();
                 if (back != null) back.Dispose();
-                if (layer != null) layer.Dispose(); if (veil != null) veil.Dispose(); veil = null; covers.Clear();
+                if (layer != null) layer.Dispose(); if (veil != null) veil.Dispose(); veil = null; covers.Clear(); foreach (var o in shots.Values) o.Dispose(); shots.Clear(); foreach (var o in tones.Values) o.Dispose(); tones.Clear();
                 back = layer = null; backKey = null;
             }
         }
@@ -220,7 +221,7 @@ namespace Auxel
                     var img = Image.FromStream(new MemoryStream(raw)); p = new Pic { Img = img };
                     Orient(img);
                     // duże zdjęcia zmniejszamy raz, żeby nie skalować ich co klatkę
-                    double k = Math.Max(960.0 / img.Width, 960.0 / img.Height);
+                    double k = Math.Max(1600.0 / img.Width, 1600.0 / img.Height);
                     if (k < 1)
                     {
                         var small = new Bitmap((int)(img.Width * k), (int)(img.Height * k), PixelFormat.Format32bppPArgb);
@@ -271,7 +272,7 @@ namespace Auxel
             var p = Load(f);
             if (p == null) return false;
             if (p.Anim != null) p.Anim.Seek((long)(DateTime.UtcNow - start).TotalMilliseconds);
-            if (e != null && e.Pix > 0) Mosaic(g, p.Img, r, e, 1, p.Anim != null); else Crop(g, p.Img, r);
+            if (e != null && e.Pix > 0) Mosaic(g, p.Img, r, e, 1, p.Anim != null); else if (e != null && p.Anim == null) Ready(g, f, p.Img, r, e); else if (e != null) Crop(g, p.Img, r, e); else Crop(g, p.Img, r);
             return true;
         }
 
@@ -283,6 +284,20 @@ namespace Auxel
             b = new Bitmap(Load(path).Img); for (int y = 0; y < b.Height; y++) for (int x = 0; x < b.Width; x++) { var p = b.GetPixel(x, y); if (p.A == 0) continue; var m = Col.Mix(ink, acc, Math.Max(0, Math.Min(1, (234 - p.B) / 86.0))); b.SetPixel(x, y, Color.FromArgb(p.A, m.R, m.G, m.B)); } return dyed[key] = b;
         }
 
+        /// Kadr obrazu w ramce elementu: część obrazu, którą widać.
+        public static RectangleF Part(Size img, int w, int h, Element e) { float k = Math.Max((float)w / img.Width, (float)h / img.Height) * Math.Max(100, e.Zoom) / 100f, pw = w / k, ph = h / k; return new RectangleF((img.Width - pw) * e.CropX / 1000f, (img.Height - ph) * e.CropY / 1000f, pw, ph); }
+        static void Crop(Graphics g, Image img, Rectangle r, Element e) { var q = Part(img.Size, r.Width, r.Height, e); g.DrawImage(img, r, q.X, q.Y, q.Width, q.Height, GraphicsUnit.Pixel); }
+        readonly Dictionary<string, Bitmap> shots = new Dictionary<string, Bitmap>();
+        /// Nieruchomy obraz skalujemy raz, a potem tylko kopiujemy.
+        void Ready(Graphics g, string file, Image img, Rectangle r, Element e)
+        {
+            string key = file + "|" + r.Width + "," + r.Height + "|" + e.Zoom + "," + e.CropX + "," + e.CropY; Bitmap b; if (!shots.TryGetValue(key, out b))
+            {
+                if (shots.Count > 14) { foreach (var o in shots.Values) o.Dispose(); shots.Clear(); } b = new Bitmap(r.Width, r.Height, PixelFormat.Format32bppPArgb); using (var q = Graphics.FromImage(b)) { q.InterpolationMode = InterpolationMode.HighQualityBicubic; q.PixelOffsetMode = PixelOffsetMode.Half; Crop(q, img, new Rectangle(0, 0, r.Width, r.Height), e); } shots[key] = b;
+            }
+            g.DrawImage(b, r, 0, 0, r.Width, r.Height, GraphicsUnit.Pixel);
+        }
+        public Size SizeOf(Element e) { lock (Gdi) { string f = Pick(e.Path, e.Seconds); var p = string.IsNullOrEmpty(f) ? null : Load(f); return p == null ? Size.Empty : p.Img.Size; } }
         static void Crop(Graphics g, Image img, Rectangle r)
         {
             float k = Math.Max((float)r.Width / img.Width, (float)r.Height / img.Height);
@@ -312,7 +327,7 @@ namespace Auxel
         }
         GraphicsPath Shape(RectangleF r, Element e)
         {
-            if (Figure.Is(e)) return Figure.Path(r, e.Dots); if (e.Bent) return Slice(r, e, 0, grown); if (e.Stair && e.Radius > 1) return Steps(r, e.Radius);
+            if (Figure.Is(e)) return Figure.Path(r, e.Dots, Figure.IsOpen(e)); if (e.Bent) return Slice(r, e, 0, grown); if (e.Stair && e.Radius > 1) return Steps(r, e.Radius);
             if (!e.Cut) return Round(r, e.Radius);
             float c = Math.Min(e.Radius, Math.Min(r.Width, r.Height) * .7f); var p = new GraphicsPath(); if (c < .5f) { p.AddRectangle(r); return p; }
             p.AddPolygon(new[] { new PointF(r.X + c, r.Y), new PointF(r.Right, r.Y), new PointF(r.Right, r.Bottom - c), new PointF(r.Right - c, r.Bottom), new PointF(r.X, r.Bottom), new PointF(r.X, r.Y + c) }); return p;
@@ -324,7 +339,7 @@ namespace Auxel
             if (e.Move == 6 && Live && Motion.Decor && e.Style != 1 && e.Style < 5) { Fly(g, e, c); return; }
             if (e.Style == 6)
             {
-                using (var p = Shape(r, e)) { if ((e.Does & Figure.Fill) > 0 && figPart != 2) using (var b = Ink(e, c, e.Rect)) g.FillPath(b, p); if ((e.Does & Figure.Line) > 0 && figPart != 1) using (var q = new Pen(c2, Math.Max(1, e.Thickness)) { LineJoin = LineJoin.Round }) g.DrawPath(q, p); } return;
+                using (var p = Shape(r, e)) if (Figure.IsOpen(e)) { using (var b = Ink(e, c, e.Rect)) using (var q = new Pen(b, Math.Max(1, e.Thickness)) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round }) g.DrawPath(q, p); } else { if ((e.Does & Figure.Fill) > 0 && figPart != 2) using (var b = Ink(e, c, e.Rect)) g.FillPath(b, p); if ((e.Does & Figure.Line) > 0 && figPart != 1) using (var q = new Pen(c2, Math.Max(1, e.Thickness)) { LineJoin = LineJoin.Round }) g.DrawPath(q, p); } return;
             }
             if (e.Style == 5) { ConsoleBox(g, e, c, c2); return; }
             if (e.Style == 1) { float th = Math.Max(1, Math.Min(e.Thickness, Math.Min(e.W, e.H) / 2f)); r.Inflate(-th / 2, -th / 2); using (var p = Shape(r, e)) using (var k = Ink(e, c, e.Rect)) using (var q = new Pen(k, th)) g.DrawPath(q, p); return; }

@@ -101,13 +101,13 @@ namespace Auxel
 
         public void ExportSet(ThemeSet s, string file)
         {
-            var p = new Pack { Set = s, Themes = InFolder(s.Id).Select(t => t.Copy()).ToList() }; foreach (var t in p.Themes) Store.PackPics(t); using (var o = File.Create(file)) new XmlSerializer(typeof(Pack)).Serialize(o, p);
+            var p = new Pack { Set = s, Themes = InFolder(s.Id).Select(t => t.Copy()).ToList() }; var once = new Dictionary<string, byte[]>(); foreach (var t in p.Themes) { Store.PackPics(t); foreach (var b in t.Pics) { byte[] had; if (once.TryGetValue(b.Name, out had)) { if (had.SequenceEqual(b.Data)) b.Data = null; } else once[b.Name] = b.Data; } } using (var o = File.Create(file)) new XmlSerializer(typeof(Pack)).Serialize(o, p);
         }
         public ThemeSet ImportSet(string file)
         {
             Pack p; try { using (var i = File.OpenRead(file)) p = (Pack)new XmlSerializer(typeof(Pack)).Deserialize(i); } catch (Exception e) { Log.Add(e); return null; } if (p == null || p.Set == null || p.Themes.Count == 0) return null;
-            var s = p.Set; bool stock = ThemeSet.IsStock(s.Id); string name = stock ? s.Title.Split(':', '：')[0] : s.Name; s.Id = Store.NewId(); s.Name = string.IsNullOrEmpty(name) ? L.T("Mój zestaw") : name; s.Stamp = ""; s.Closed = false; var map = new Dictionary<string, string>();
-            foreach (var t in p.Themes) { string id = Store.NewId(); map[t.Id] = id; t.Id = id; t.Folder = s.Id; t.BuiltIn = false; t.Touched = true; Store.UnpackPics(t); Themes.Add(t); Store.Save(t); }
+            var s = p.Set; bool stock = ThemeSet.IsStock(s.Id); string name = stock ? s.Title.Split(':', '：')[0] : s.Name; s.Id = Store.NewId(); s.Name = string.IsNullOrEmpty(name) ? L.T("Mój zestaw") : name; s.Stamp = ""; s.Closed = false; var map = new Dictionary<string, string>(); var pics = new Dictionary<string, string>();
+            foreach (var t in p.Themes) { string id = Store.NewId(); map[t.Id] = id; t.Id = id; t.Folder = s.Id; t.BuiltIn = false; t.Touched = true; Store.UnpackPics(t, pics); Themes.Add(t); Store.Save(t); }
             foreach (var c in s.All) c.Themes = c.Themes.Where(map.ContainsKey).Select(x => map[x]).ToList(); s.Cases.RemoveAll(c => c.Themes.Count == 0); int at = Sets.Sets.FindIndex(x => x.IsTemplate); Sets.Sets.Insert(at < 0 ? Sets.Sets.Count : at, s); SetsChanged(); return s;
         }
     }

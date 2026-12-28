@@ -68,6 +68,8 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 ![Custom shapes](obrazy/figury.png)
 
+**Drawing**: draw shapes and lines freehand or point by point, rotate and mirror anything, zoom the preview, crop pictures, and fill shapes with comic patterns such as dots, hatching, rays and speed lines.
+
 **Masks**: put any element inside a shape, cut a shape out of it, or keep only the overlap. Several masks can be combined on one element, an eraser shape removes everything below it, and edges can be soft:
 
 ![Masks](obrazy/maski.png)
@@ -131,6 +133,8 @@ Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Z
 **Własne figury**: wybierz gotowy kształt (gwiazda, strzałka, sześciokąt, tarcza i inne) albo narysuj swój, przeciągając punkty na podglądzie. Dodasz punkt w dowolnym miejscu krawędzi, podzielisz bok na pół, zaokrąglisz dowolny róg, a kolory, obrys, przezroczystość i animacje działają jak w innych elementach.
 
 ![Własne figury](obrazy/figury.png)
+
+**Rysowanie**: narysuj figurę lub linię odręcznie albo punkt po punkcie, obróć i odbij dowolny element, przybliż podgląd, przytnij obraz i wypełnij kształt komiksowym wzorem: kropkami, kreskami, promieniami lub smugami.
 
 **Maski**: schowaj dowolny element w figurze, wytnij z niego kształt albo zostaw samą część wspólną. Na jednym elemencie połączysz kilka masek, figura-gumka kasuje wszystko pod spodem, a krawędź może być miękka.
 

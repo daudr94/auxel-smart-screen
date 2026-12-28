@@ -29,7 +29,8 @@ namespace Auxel
             var g = e.Graphics; Ui.Quality(g); Ui.Box(g, new RectangleF(0, 0, Width, Height), Ui.U(5), Over ? Ui.Hover : Ui.Field); float k = Ui.S; var st = g.Save(); g.TranslateTransform(Width / 2f, Height / 2f); g.ScaleTransform(k, k); bool down = how >= 3 && how < 6 || how == 7; if (down) { g.RotateTransform(90); g.ScaleTransform(1, -1); }
             using (var bar = new SolidBrush(Ui.Ink)) using (var line = new SolidBrush(Ui.Acc))
             {
-                if (how >= 6) { g.FillRectangle(line, -9, -8, 1.6f, 16); g.FillRectangle(line, 7.4f, -8, 1.6f, 16); g.FillRectangle(bar, -2.5f, -5, 5, 10); }
+                if (how >= 8) { if (how == 9) g.RotateTransform(90); g.FillRectangle(line, -.8f, -9, 1.6f, 18); g.FillPolygon(bar, new[] { new PointF(-3, -6), new PointF(-3, 6), new PointF(-10, 6) }); using (var p = new Pen(Ui.Ink, 1.3f)) g.DrawPolygon(p, new[] { new PointF(3, -6), new PointF(3, 6), new PointF(10, 6) }); }
+                else if (how >= 6) { g.FillRectangle(line, -9, -8, 1.6f, 16); g.FillRectangle(line, 7.4f, -8, 1.6f, 16); g.FillRectangle(bar, -2.5f, -5, 5, 10); }
                 else { int w = how % 3; float x = w == 0 ? -8 : w == 1 ? -.8f : 6.4f; g.FillRectangle(line, x, -8, 1.6f, 16); Func<float, float> at = n => w == 0 ? -5 : w == 1 ? -n / 2 : 5 - n; g.FillRectangle(bar, at(12), -5.5f, 12, 4); g.FillRectangle(bar, at(7), 1.5f, 7, 4); }
             }
             g.Restore(st);
@@ -38,7 +39,7 @@ namespace Auxel
 
     public partial class MainForm
     {
-        Panel into; int foldAt = -1, foldY; readonly HashSet<string> stay = new HashSet<string>(); string sideKey; readonly ToolTip tips = new ToolTip(); readonly List<AlignBtn> aligns = new List<AlignBtn>(); Btn savePart; Lbl alignHint; int hatH;
+        NumField na; Panel into; int foldAt = -1, foldY; readonly HashSet<string> stay = new HashSet<string>(); string sideKey; readonly ToolTip tips = new ToolTip(); readonly List<AlignBtn> aligns = new List<AlignBtn>(); Btn savePart; Lbl alignHint; int hatH;
 
         /// Rzadziej używany dział: zwinięty, dopóki nic w nim nie ustawiono. on: coś jest ustawione.
         void Part_(string s, bool on)
@@ -58,7 +59,13 @@ namespace Auxel
             if (e != null && !many)
             {
                 nx = new NumField("X", e.X, -480, 480, v => Set("x", () => e.X = v)); ny = new NumField("Y", e.Y, -480, 480, v => Set("y", () => e.Y = v)); nw = new NumField(L.T("Szer."), e.W, 1, 960, v => Set("w", () => e.W = v)); nh = new NumField(L.T("Wys."), e.H, 1, 960, v => Set("h", () => e.H = v)); tips.SetToolTip(nw, L.T("Szerokość")); tips.SetToolTip(nh, L.T("Wysokość"));
-                if (PW >= U(370)) Row(U(30), nx, ny, nw, nh); else { Row(U(30), nx, ny); py -= U(2); Row(U(30), nw, nh); }
+                na = new NumField(L.T("Obrót"), e.Angle, -180, 180, v => Set("a", () => e.Angle = v)); tips.SetToolTip(na, L.T("Obrót w stopniach"));
+                if (PW >= U(470)) Row(U(30), nx, ny, na, nw, nh); else { Row(U(30), nx, ny, na); py -= U(2); Row(U(30), nw, nh); }
+            }
+            if (many)
+            {   // klocek albo kilka elementów: położenie całości
+                var b = canvas.Bounds2; Action<int, int> go2 = (x, y) => Set("xy", () => { var n = canvas.Bounds2; foreach (var q in canvas.Sels) { q.X += x == int.MinValue ? 0 : x - n.X; q.Y += y == int.MinValue ? 0 : y - n.Y; } });
+                nx = new NumField("X", b.X, -480, 480, v => go2(v, int.MinValue)); ny = new NumField("Y", b.Y, -480, 480, v => go2(int.MinValue, v)); Row(U(30), nx, ny);
             }
             if (any)
             {
@@ -74,14 +81,14 @@ namespace Auxel
 
         void MakeAligner()
         {
-            var n = new[] { L.T("Do lewej"), L.T("Do środka w poziomie"), L.T("Do prawej"), L.T("Do góry"), L.T("Do środka w pionie"), L.T("Do dołu"), L.T("Równe odstępy w poziomie"), L.T("Równe odstępy w pionie") };
-            for (int i = 0; i < 8; i++) { int k = i; var b = new AlignBtn(k, n[k], tips, () => { if (k < 6) Line(k); else Spread(k == 7); canvas.Focus(); }); aligns.Add(b); mid.Controls.Add(b); }
-            savePart = new Btn(L.T("Zapisz jako klocek…"), SavePart) { BackColor = Ui.Bg, Quiet = true }; mid.Controls.Add(savePart); alignHint = new Lbl(L.T("Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka."), 14) { BackColor = Ui.Bg }; mid.Controls.Add(alignHint);
+            var n = new[] { L.T("Do lewej"), L.T("Do środka w poziomie"), L.T("Do prawej"), L.T("Do góry"), L.T("Do środka w pionie"), L.T("Do dołu"), L.T("Równe odstępy w poziomie"), L.T("Równe odstępy w pionie"), L.T("Odbij w poziomie"), L.T("Odbij w pionie") };
+            for (int i = 0; i < 10; i++) { int k = i; var b = new AlignBtn(k, n[k], tips, () => { if (k < 6) Line(k); else if (k < 8) Spread(k == 7); else Mirror(k == 8); canvas.Focus(); }); aligns.Add(b); mid.Controls.Add(b); }
+            savePart = new Btn(L.T("Zapisz jako klocek…"), SavePart) { BackColor = Ui.Bg, Quiet = true }; mid.Controls.Add(savePart); alignHint = new Lbl(L.T("Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka."), 14) { BackColor = Ui.Bg }; mid.Controls.Add(alignHint); MakePen();
         }
         void PlaceAligner()
         {
-            if (alignHint == null) return; bool any = canvas.Sels.Count > 0; bool three = any && Units2().Count > 2; int x = U(18), y = U(12), w = U(34); for (int i = 0; i < 8; i++) { if (i == 3 || i == 6) x += U(8); aligns[i].SetBounds(x, y, w, U(30)); aligns[i].Visible = any && (i < 6 || three); if (i < 6 || three) x += w + U(4); }
-            savePart.SetBounds(mid.Width - U(18) - savePart.Width, y, savePart.Width, U(30)); savePart.Visible = any && x < savePart.Location.X; alignHint.SetBounds(U(20), y, mid.Width - U(40), U(30)); alignHint.Visible = !any;
+            if (alignHint == null) return; bool pencil = canvas.Drawing, any = canvas.Sels.Count > 0 && !pencil && !canvas.Cropping; pencil |= canvas.Cropping; bool three = any && CanGroup && Units2().Count > 2; /* wnętrza jednego klocka nie rozsuwamy */ int x = U(18), y = U(12), w = U(34); int zr = mid.Width - U(12); zoomBtn.Text = canvas.Zoom + "%"; zoomIn.SetBounds(zr -= U(30), y, U(30), U(30)); zoomBtn.SetBounds(zr -= U(58), y, U(58), U(30)); zoomOut.SetBounds(zr -= U(30), y, U(30), U(30)); foreach (int i in new[] { 0, 1, 2, 3, 4, 5, 8, 9, 6, 7 }) { bool show = i < 6 || i > 7 || three; if (i == 3 || i == 6 && three || i == 8) x += U(8); aligns[i].SetBounds(x, y, w, U(30)); aligns[i].Visible = any && show && x + w < zr; if (show) x += w + U(4); }
+            savePart.SetBounds(zr - U(4) - savePart.Width, y, savePart.Width, U(30)); savePart.Visible = any && x < savePart.Location.X; alignHint.Text = canvas.Cropping ? L.T("Przeciągaj obraz w ramce, kółko go powiększa. Esc kończy.") : pencil ? L.T("Klikaj punkty albo rysuj, przeciągając. Enter kończy, Backspace cofa, Esc anuluje.") : L.T("Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka."); alignHint.Tint = pencil ? Ui.Acc : Ui.Dim; alignHint.SetBounds(U(20), y, Math.Max(U(20), zr - U(24)), U(30)); alignHint.Visible = !any;
         }
     }
 }

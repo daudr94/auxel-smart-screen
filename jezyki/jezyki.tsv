@@ -1645,3 +1645,35 @@ Równe odstępy w poziomie	Even horizontal spacing	水平等距
 Równe odstępy w pionie	Even vertical spacing	垂直等距
 Zaznacz cały klocek	Select the whole block	选择整个组件
 Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka.	Click an element to change it. Ctrl and click selects several.	点击元素即可修改。按住 Ctrl 点击可选择多个。
+Powiększenie podglądu. Kółko myszy zmienia je pod kursorem, środkowy przycisk przesuwa.	Preview zoom. The mouse wheel zooms at the pointer, the middle button moves the view.	预览缩放。滚轮以光标为中心缩放，中键移动视图。
+Narysuj figurę	Draw a shape	绘制图形
+Narysuj linię	Draw a line	绘制线条
+Wybuch	Burst	爆炸形
+Chmurka	Cloud	云朵
+Wzór wypełnienia	Fill pattern	填充图案
+Bez wzoru	No pattern	无图案
+Kropki (raster)	Dots (screentone)	网点
+Ukośne kreski	Diagonal lines	斜线
+Promienie do środka	Focus lines	集中线
+Smugi pędu	Speed lines	速度线
+Odstęp linii	Line spacing	线条间距
+Wielkość wzoru	Pattern size	图案大小
+Gęstość	Density	密度
+Zanikanie	Fade	渐隐
+W prawo	To the right	向右
+W lewo	To the left	向左
+W dół	Down	向下
+W górę	Up	向上
+Liczba ramion	Number of points	角数
+Głębokość ramion	Point depth	角的深度
+Otwarta linia	Open line	开放线条
+Obrót	Angle	角度
+Obrót w stopniach	Rotation in degrees	旋转角度
+Klikaj punkty albo rysuj, przeciągając. Enter kończy, Backspace cofa, Esc anuluje.	Click points or drag to draw. Enter finishes, Backspace steps back, Esc cancels.	点击添加节点或拖动绘制。Enter 完成，Backspace 撤回，Esc 取消。
+Kadr	Crop	裁剪
+Zakończ kadrowanie	Finish cropping	完成裁剪
+Kadruj na podglądzie	Crop in the preview	在预览中裁剪
+Dwuklik w obraz robi to samo. Przeciąganie przesuwa obraz w ramce, kółko go powiększa.	Double-clicking the picture does the same. Drag to move the picture inside its frame, use the wheel to enlarge it.	双击图片也可裁剪。拖动可在框内移动图片，滚轮可放大。
+Powiększenie obrazu	Picture zoom	图片缩放
+Cały obraz	Whole picture	完整图片
+Przeciągaj obraz w ramce, kółko go powiększa. Esc kończy.	Drag the picture inside its frame, the wheel enlarges it. Esc finishes.	在框内拖动图片，滚轮放大。Esc 完成。

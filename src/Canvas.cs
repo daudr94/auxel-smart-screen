@@ -8,7 +8,7 @@ using System.Windows.Forms;
 namespace Auxel
 {
     /// Podgląd ekranu, na którym elementy przesuwa się i skaluje myszą.
-    public class Canvas : Ctl
+    public partial class Canvas : Ctl
     {
         public Theme Theme; public DataView Data;
         /// Zaznaczone elementy. Sel to jedyny zaznaczony element (null, gdy żaden albo kilka); przypisanie zaznacza całą jego grupę.
@@ -20,9 +20,9 @@ namespace Auxel
         // ---------- punkty figury ----------
 
         List<Element> hint; public void Hint(List<Element> l) { if (l == null && hint == null) return; hint = l; Invalidate(); }
-        Element pointed; const int Knot = 30; List<Peg> held; public int Node = -1, Side = -1; PointF? ghost;
+        Element pointed; const int Knot = 30; List<Peg> held; int added; public int Node = -1, Side = -1; PointF? ghost;
         /// Edycja punktów zaznaczonej figury. Kończy się sama, gdy zaznaczenie się zmieni.
-        public bool Points { get { return pointed != null && pointed == Sel && Figure.Is(pointed); } set { pointed = value && Figure.Is(Sel) ? Sel : null; Node = Side = -1; ghost = null; } }
+        public bool Points { get { return pointed != null && pointed == Sel && Figure.Is(pointed); } set { pointed = value && Figure.Is(Sel) ? Sel : null; if (pointed != null) Bake(pointed); Node = Side = -1; ghost = null; } }
         PointF Scr(Peg d) { return new PointF(O.X + (float)d.X * Z, O.Y + (float)d.Y * Z); }
         static Peg Half(List<Peg> l, int i) { var a = l[i]; var b = l[(i + 1) % l.Count]; return new Peg((a.X + b.X) / 2, (a.Y + b.Y) / 2); }
         static bool Near(PointF a, Point b, float d) { return (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y) <= d * d; }
@@ -46,7 +46,7 @@ namespace Auxel
         /// Dodaje punkt na boku: w części t jego długości, 0,5 = w połowie. Zaznacza nowy punkt albo zostawia zaznaczoną pierwszą połowę boku.
         public void Cut(int side, double t, bool keep)
         {
-            if (!Points) return; var l = Figure.Out(Sel); if (side < 0 || side >= l.Count || l.Count >= Figure.Most) return; Before(); Figure.Split(l, side, t); Figure.Put(Sel, l); Side = keep ? side : -1; Node = keep ? -1 : side + 1; ghost = null; Moved(); Commit(); Picked(); Invalidate();
+            if (!Points) return; var l = Figure.Out(Sel); if (side < 0 || side >= l.Count || l.Count >= Figure.Most) return; Before(); Figure.Split(l, side, t); Figure.Put(Sel, l); Side = keep ? side : -1; Node = keep ? -1 : side + 1; added = Environment.TickCount; ghost = null; Moved(); Commit(); Picked(); Invalidate();
         }
         void Hover(Point p)
         {
@@ -73,10 +73,10 @@ namespace Auxel
         bool KnotDown(MouseEventArgs e)
         {
             int k = KnotAt(e.Location); if (k < 0) return SideDown(e); Side = -1; ghost = null; var l = Figure.Out(Sel); if (e.Button == MouseButtons.Right) { if (k < l.Count) { Node = k; Picked(); Invalidate(); DropNode(); } return true; } if (e.Button != MouseButtons.Left) return true;
-            if (k >= l.Count) { int i = k - l.Count; Before(); Figure.Split(l, i, .5); Figure.Put(Sel, l); Node = i + 1; Moved(); moved = true; }
+            if (k >= l.Count) { int i = k - l.Count; Before(); Figure.Split(l, i, .5); Figure.Put(Sel, l); Node = i + 1; added = Environment.TickCount; Moved(); moved = true; }
             else
             {
-                bool twice = e.Clicks == 2 && Node == k; Node = k; moved = false; if (twice) { Before(); var d = l[k]; d.Round = d.Round > 0 ? 0 : 60; l[k] = d; Figure.Put(Sel, l); Moved(); Commit(); Picked(); Invalidate(); return true; }
+                bool twice = e.Clicks == 2 && Node == k && Environment.TickCount - added > 700; /* trzecie kliknięcie po dodaniu punktu niczego nie zaokrągla */ Node = k; moved = false; if (twice) { Before(); var d = l[k]; d.Round = d.Round > 0 ? 0 : 60; l[k] = d; Figure.Put(Sel, l); Moved(); Commit(); Picked(); Invalidate(); return true; }
             }
             held = Figure.Out(Sel); start = last = e.Location; mode = Knot; Picked(); Invalidate(); return true;
         }
@@ -125,8 +125,8 @@ namespace Auxel
         public int NextMs { get { return rend.NextMs; } }
         protected override void Dispose(bool d) { if (d) { rend.Dispose(); if (frame != null) frame.Dispose(); } base.Dispose(d); }
 
-        float Z { get { return Math.Max(.2f, Math.Min((Width - Ui.U(56)) / (float)Theme.Width, (Height - Ui.U(44)) / (float)Theme.Height)); } }
-        PointF O { get { return new PointF((float)Math.Round((Width - Theme.Width * Z) / 2), (float)Math.Round((Height - Theme.Height * Z) / 2)); } }
+        float Z { get { return Math.Max(.2f, Math.Min((Width - Ui.U(56)) / (float)Theme.Width, (Height - Ui.U(44)) / (float)Theme.Height)) * zoom; } }
+        PointF O { get { return new PointF((float)Math.Round((Width - Theme.Width * Z) / 2 + pan.X), (float)Math.Round((Height - Theme.Height * Z) / 2 + pan.Y)); } }
         RectangleF Scr(Rectangle r) { return new RectangleF(O.X + r.X * Z, O.Y + r.Y * Z, r.Width * Z, r.Height * Z); }
         Point Pt(Point p) { return new Point((int)Math.Floor((p.X - O.X) / Z), (int)Math.Floor((p.Y - O.Y) / Z)); }
 
@@ -141,7 +141,7 @@ namespace Auxel
             using (var f = Graphics.FromImage(frame)) rend.Draw(f, Theme, Data);
             Ui.Quality(g); var r = Scr(new Rectangle(0, 0, Theme.Width, Theme.Height)); float m = Ui.U(9);
             Ui.Box(g, new RectangleF(r.X - m, r.Y - m, r.Width + 2 * m, r.Height + 2 * m), Ui.U(9), Color.FromArgb(9, 10, 11));
-            g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.DrawImage(frame, r);
+            g.InterpolationMode = zoom > 2.5f ? InterpolationMode.NearestNeighbor : InterpolationMode.HighQualityBicubic; g.DrawImage(frame, r); if (pen != null) { DrawPen(g); return; }
             if (gx.Count + gy.Count > 0)
                 using (var p = new Pen(Ui.Acc, 1)) { foreach (int x in gx) g.DrawLine(p, O.X + x * Z, r.Y, O.X + x * Z, r.Bottom); foreach (int y in gy) g.DrawLine(p, r.X, O.Y + y * Z, r.Right, O.Y + y * Z); }
             if (mode == Band && moved)
@@ -149,15 +149,19 @@ namespace Auxel
                 var q = new RectangleF(band.X, band.Y, band.Width, band.Height);
                 using (var b = new SolidBrush(Color.FromArgb(36, Ui.Acc))) g.FillRectangle(b, q); using (var p = new Pen(Ui.Acc, 1)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height);
             }
-            if (hint != null) using (var p = new Pen(Color.FromArgb(230, Ui.Ink), 1.5f) { DashStyle = DashStyle.Dash }) foreach (var i in hint) if (Theme.Items.Contains(i)) { var q = Scr(i.Rect); g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); }
+            if (hint != null) using (var p = new Pen(Color.FromArgb(230, Ui.Ink), 1.5f) { DashStyle = DashStyle.Dash }) foreach (var i in hint) if (Theme.Items.Contains(i)) { var q = Scr(Tilt.Box(i)); g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); }
             if (Sels.Count == 0) return; if (Points) { DrawKnots(g); return; }
-            g.SmoothingMode = SmoothingMode.None;
-            if (Sels.Count > 1) foreach (var i in Sels) { var q = Scr(i.Rect); using (var p = new Pen(Color.FromArgb(150, 0, 0, 0), 3)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); using (var p = new Pen(Color.FromArgb(190, Ui.Acc), 1)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); }
+            bool tilted = Sel != null && Sel.Angle != 0; var keep = g.Save(); if (tilted) { var mt = Scr(new Peg(Sel.X + Sel.W / 2.0, Sel.Y + Sel.H / 2.0)); g.TranslateTransform(mt.X, mt.Y); g.RotateTransform(Sel.Angle); g.TranslateTransform(-mt.X, -mt.Y); }
+            g.SmoothingMode = tilted ? SmoothingMode.AntiAlias : SmoothingMode.None;
+            if (Sels.Count > 1 && !(Sels[0].Group != 0 && Sels.All(i => i.Group == Sels[0].Group))) foreach (var i in Sels) { var q = Scr(Tilt.Box(i)); using (var p = new Pen(Color.FromArgb(150, 0, 0, 0), 3)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); using (var p = new Pen(Color.FromArgb(190, Ui.Acc), 1)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); }
             var s = Scr(Bounds2);
             using (var p = new Pen(Color.FromArgb(200, 0, 0, 0), 3)) g.DrawRectangle(p, s.X, s.Y, s.Width, s.Height);
-            using (var p = new Pen(Ui.Acc, 1.5f)) { if (Sels.Count > 1) p.DashStyle = DashStyle.Dash; g.DrawRectangle(p, s.X, s.Y, s.Width, s.Height); }
+            using (var p = new Pen(Ui.Acc, Cropping ? 4 : 1.5f)) { if (Sels.Count > 1) p.DashStyle = DashStyle.Dash; g.DrawRectangle(p, s.X, s.Y, s.Width, s.Height); }
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            if (Cropping) { g.Restore(keep); return; }
             foreach (var h in Handles(s)) { using (var b = new SolidBrush(Color.White)) g.FillEllipse(b, h); using (var p = new Pen(Ui.Acc, 2)) g.DrawEllipse(p, h.X, h.Y, h.Width, h.Height); }
+            if (Sel != null) { float d = Ui.U(6), x = s.X + s.Width / 2, y = s.Y - Ui.U(20); using (var p = new Pen(Ui.Acc, 1.5f)) g.DrawLine(p, x, s.Y, x, y); using (var b = new SolidBrush(Ui.Acc)) g.FillEllipse(b, x - d, y - d, 2 * d, 2 * d); using (var p = new Pen(Ui.AccInk, 1.5f)) g.DrawArc(p, x - d / 2, y - d / 2, d, d, 30, 270); }
+            g.Restore(keep);
         }
         static RectangleF[] Handles(RectangleF s)
         {   // 0 lewy górny, 1 prawy górny, 2 prawy dolny, 3 lewy dolny, 4 prawy bok, 5 dół
@@ -166,24 +170,23 @@ namespace Auxel
         }
         int HandleAt(Point p)
         {
-            if (Sels.Count == 0 || Points) return -1; var h = Handles(Scr(Bounds2)); float pad = Ui.U(3);
-            for (int i = 0; i < h.Length; i++) if (RectangleF.Inflate(h[i], pad, pad).Contains(p)) return i;
+            if (Sels.Count == 0 || Points || Cropping) return -1; if (Sel != null && Near(TurnAt(), p, Ui.U(9))) return Turn; var h = Handles(Scr(Bounds2)); float pad = Ui.U(3); PointF at = p; if (Sel != null && Sel.Angle != 0) at = Tilt.Spin(p, Scr(new Peg(Sel.X + Sel.W / 2.0, Sel.Y + Sel.H / 2.0)), -Sel.Angle);
+            for (int i = 0; i < h.Length; i++) if (RectangleF.Inflate(h[i], pad, pad).Contains(at)) return i;
             return -1;
         }
         Element At(Point p)
         {
-            var q = Pt(p);
+            var q = new PointF((p.X - O.X) / Z, (p.Y - O.Y) / Z);
             for (int i = Theme.Items.Count - 1; i >= 0; i--)
             {
-                if (Theme.Items[i].Locked) continue; var r = Theme.Items[i].Rect; if (r.Height < 10) r.Inflate(0, 5);
-                if (r.Contains(q)) return Theme.Items[i];
+                if (Theme.Items[i].Locked) continue; var x = Theme.Items[i]; if (Tilt.Holds(x, q, x.H < 10 ? 5 : 0)) return x;
             }
             return null;
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
         {
-            base.OnMouseDown(e); Focus(); if (mode >= 0) return; /* drugi przycisk w trakcie przeciągania */ if (Points) { if (KnotDown(e)) return; Node = Side = -1; }
+            base.OnMouseDown(e); Focus(); if (mode >= 0) return; /* drugi przycisk w trakcie przeciągania */ if (e.Button == MouseButtons.Middle || space && e.Button == MouseButtons.Left) { start = last = e.Location; panFrom = pan; mode = Pan; Cursor = Cursors.SizeAll; return; } if (pen != null) { PenDown(e); return; } if (Cropping) { if (e.Button == MouseButtons.Left && Tilt.Holds(cropped, new PointF((e.X - O.X) / Z, (e.Y - O.Y) / Z), 0)) { CropDown(e); return; } Cropping = false; } if (Points) { if (KnotDown(e)) return; Node = Side = -1; }
             bool add = (ModifierKeys & (Keys.Control | Keys.Shift)) != 0 && e.Button == MouseButtons.Left;
             int h = e.Button == MouseButtons.Left && !add ? HandleAt(e.Location) : -1; Element hit = null;
             if (h < 0)
@@ -194,6 +197,7 @@ namespace Auxel
                     if (hit != null) { var f = Family(hit); if (f.All(Sels.Contains)) Sels.RemoveAll(f.Contains); else Sels.AddRange(f.Where(x => !Sels.Contains(x))); Picked(); Invalidate(); return; }
                 }
                 else if (e.Clicks == 2 && hit != null && e.Button == MouseButtons.Left && Figure.Is(hit) && (hit.Group == 0 || Sel == hit) && !Points) { Sels.Clear(); Sels.Add(hit); Points = true; Picked(); Invalidate(); return; } // dwuklik w figurę: punkty
+                else if (e.Clicks == 2 && CanCrop(hit) && e.Button == MouseButtons.Left && (hit.Group == 0 || Sel == hit)) { Sels.Clear(); Sels.Add(hit); Cropping = true; return; } // dwuklik w obraz: kadrowanie
                 else if (e.Clicks == 2 && hit != null && e.Button == MouseButtons.Left && hit.Masks != "" && (hit.Group == 0 || Sel == hit) && Cutout.Of(Theme, hit).Count > 0) { var f = Cutout.Find(Theme, Cutout.Of(Theme, hit)[0].Key); Sels.Clear(); Sels.Add(f); Points = true; Picked(); Invalidate(); return; } // dwuklik w element z maską: kształt maski
                 else if (e.Clicks == 2 && hit != null && hit.Group != 0 && e.Button == MouseButtons.Left) { Sels.Clear(); Sels.Add(hit); Picked(); } // dwuklik: jeden element z grupy
                 // kliknięcie w już zaznaczony element (np. leżący pod spodem) go nie odznacza
@@ -214,11 +218,11 @@ namespace Auxel
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            base.OnMouseMove(e);
+            base.OnMouseMove(e); if (mode == Pan) { pan = new PointF(panFrom.X + e.X - start.X, panFrom.Y + e.Y - start.Y); if (zoom > 1) Hold(); else pan = PointF.Empty; Invalidate(); return; } if (pen != null) { PenMove(e); return; }
             if (mode < 0 && Points) Hover(e.Location); if (mode < 0 && Points && (KnotAt(e.Location) >= 0 || ghost != null)) { Cursor = Cursors.Hand; return; }
-            if (mode < 0) { int h = HandleAt(e.Location); Cursor = h == 0 || h == 2 ? Cursors.SizeNWSE : h == 1 || h == 3 ? Cursors.SizeNESW : h == 4 ? Cursors.SizeWE : h == 5 ? Cursors.SizeNS : At(e.Location) != null ? Cursors.SizeAll : Cursors.Default; return; }
+            if (mode < 0) { int h = HandleAt(e.Location); Cursor = h == Turn ? Cursors.Hand : h == 0 || h == 2 ? Cursors.SizeNWSE : h == 1 || h == 3 ? Cursors.SizeNESW : h == 4 ? Cursors.SizeWE : h == 5 ? Cursors.SizeNS : At(e.Location) != null ? Cursors.SizeAll : Cursors.Default; return; }
             last = e.Location; if (!moved && Math.Abs(e.X - start.X) + Math.Abs(e.Y - start.Y) < 4) return;
-            if (mode == Knot) { KnotMove(); return; }
+            if (mode == Knot) { KnotMove(); return; } if (mode == Crop) { CropMove(); return; }
             if (mode == Band)
             {
                 moved = true; band = Rectangle.FromLTRB(Math.Min(start.X, last.X), Math.Min(start.Y, last.Y), Math.Max(start.X, last.X), Math.Max(start.Y, last.Y));
@@ -228,14 +232,14 @@ namespace Auxel
                 Sels.Clear(); Sels.AddRange(Theme.Items.Where(got.Contains)); Invalidate(); return;
             }
             if (!moved) { moved = true; Before(); }
-            Drag();
+            if (mode == Turn) { TurnMove((ModifierKeys & Keys.Control) != 0); return; } Drag();
         }
 
         /// Liczy położenie od stanu z początku przeciągania, więc proporcje nie rozjeżdżają się od zaokrągleń.
         void Drag()
         {
-            bool alt = (ModifierKeys & Keys.Alt) != 0, free = (ModifierKeys & Keys.Control) != 0; if (alt) altHeld = true;
-            int dx = (int)Math.Round((last.X - start.X) / Z), dy = (int)Math.Round((last.Y - start.Y) / Z);
+            bool alt = (ModifierKeys & Keys.Alt) != 0, free = (ModifierKeys & Keys.Control) != 0; if (alt) altHeld = true; double tilt = Sels.Count == 1 && mode != Slide ? from[0].Angle : 0; if (tilt != 0) free = true;
+            int dx = (int)Math.Round((last.X - start.X) / Z), dy = (int)Math.Round((last.Y - start.Y) / Z); if (tilt != 0) { var v = Tilt.Spin(new PointF((last.X - start.X) / Z, (last.Y - start.Y) / Z), PointF.Empty, -tilt); dx = (int)Math.Round(v.X); dy = (int)Math.Round(v.Y); }
             int l = orig.Left, t = orig.Top, r = orig.Right, b = orig.Bottom; bool all = mode == Slide, west = mode == 0 || mode == 3, north = mode == 0 || mode == 1;
             if (all || west) l += dx; if (all || mode == 1 || mode == 2 || mode == 4) r += dx;
             if (all || north) t += dy; if (all || mode == 2 || mode == 3 || mode == 5) b += dy;
@@ -273,6 +277,7 @@ namespace Auxel
                 // pojedyncze pole zmienia tylko ramkę; w grupie napisy muszą zmaleć razem z nią, bo inaczej by się nie zmieściły
                 Fit(l, t, kx, ky, Sels.Count > 1 ? Math.Min(kx, ky) : 1);
             }
+            if (tilt != 0) { var e = Sels[0]; var c0 = Tilt.Mid(from[0]); var c1 = Tilt.Mid(e); var c = Tilt.Spin(c1, c0, tilt); e.X += (int)Math.Round(c.X - c1.X); e.Y += (int)Math.Round(c.Y - c1.Y); } // przeciwny róg stoi w miejscu także po obrocie
             Moved(); Invalidate();
         }
         static void Restore(Element e, Element o) { e.X = o.X; e.Y = o.Y; e.W = o.W; e.H = o.H; e.Size = o.Size; e.Thickness = o.Thickness; e.Radius = o.Radius; }
@@ -288,10 +293,10 @@ namespace Auxel
                 if (o.Radius > 0) e.Radius = Math.Max(1, R(o.Radius * k)); if (e.Size != o.Size || e.Thickness != o.Thickness || e.Radius != o.Radius) scaled = true;
             }
         }
-        protected override void OnLostFocus(EventArgs e) { base.OnLostFocus(e); altHeld = false; }
+        protected override void OnLostFocus(EventArgs e) { base.OnLostFocus(e); altHeld = space = false; }
         protected override void OnKeyUp(KeyEventArgs e)
         {
-            base.OnKeyUp(e); if (e.KeyCode != Keys.Menu) return;
+            base.OnKeyUp(e); if (e.KeyCode == Keys.Space) space = false; if (e.KeyCode != Keys.Menu) return;
             if (mode >= 0 && mode < Slide && moved) Drag();
             if (altHeld || mode >= 0) { e.Handled = true; altHeld = false; } // puszczony Alt nie otwiera menu okna
         }
@@ -309,14 +314,14 @@ namespace Auxel
         }
         protected override void OnMouseUp(MouseEventArgs e)
         {
-            base.OnMouseUp(e); if (e.Button != MouseButtons.Left || mode < 0) return;
+            base.OnMouseUp(e); if (mode == Pan) { mode = -1; Cursor = pen != null ? Cursors.Cross : Cursors.Default; return; } if (pen != null) { if (e.Button == MouseButtons.Left) PenUp(e); return; } if (e.Button != MouseButtons.Left || mode < 0) return;
             bool m = moved, z = scaled, picked = mode == Band; mode = -1; moved = scaled = false; gx.Clear(); gy.Clear(); Invalidate();
             if (held != null) { held = null; if (m) { Commit(); Picked(); } } else if (picked) { if (m) Picked(); } else if (m) { Commit(); if (z) Picked(); }
         }
         protected override bool IsInputKey(Keys k) { var c = k & Keys.KeyCode; return c == Keys.Left || c == Keys.Right || c == Keys.Up || c == Keys.Down || base.IsInputKey(k); }
         protected override void OnKeyDown(KeyEventArgs e)
         {
-            base.OnKeyDown(e); if (e.KeyCode == Keys.Menu && mode >= 0) { e.Handled = true; altHeld = true; if (mode < Slide && moved) Drag(); return; }
+            base.OnKeyDown(e); if (e.KeyCode == Keys.Space) { space = true; e.Handled = true; return; } if (pen != null) return; if (e.KeyCode == Keys.Menu && mode >= 0) { e.Handled = true; altHeld = true; if (mode < Slide && moved) Drag(); return; }
             if (Sels.Count == 0 || mode >= 0) return; int s = e.Shift ? 10 : 1, dx = 0, dy = 0;
             if (e.KeyCode == Keys.Left) dx = -s; else if (e.KeyCode == Keys.Right) dx = s; else if (e.KeyCode == Keys.Up) dy = -s; else if (e.KeyCode == Keys.Down) dy = s; else return;
             Before(); foreach (var x in Sels) { x.X += dx; x.Y += dy; } Moved(); Commit(); Invalidate(); e.Handled = true;

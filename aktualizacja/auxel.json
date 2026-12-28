@@ -1,9 +1,9 @@
 {
-  "wersja": "3.16.0.0",
-  "plik": "Auxel-3.16.0.0.exe",
-  "sha256": "5bf580af2e8fd6010d2db1550ee7f02898e7c125aa7a83f942732b1830fbfded",
-  "rozmiar": 15476224,
-  "zmiany": "Porządek w prawej kolumnie: położenie, rozmiar i krycie zawsze na górze, mniej zakładek, rzadsze działy zwinięte. Wyrównywanie jest nad podglądem. Po zmianie ustawienia panel nie wraca już na początek.",
-  "zmiany_en": "A tidier right column: position, size and opacity always on top, fewer tabs, rarely used sections folded. Alignment is above the preview. The panel no longer jumps to the top after a change.",
-  "zmiany_zh": "右侧栏更整洁：位置、大小和不透明度始终在顶部，选项卡更少，不常用的部分已折叠。对齐工具位于预览上方。更改设置后面板不再跳回顶部。"
+  "wersja": "3.17.0.0",
+  "plik": "Auxel-3.17.0.0.exe",
+  "sha256": "49a5a1b2761aa0e381e3f803d54e197f0b953aa4eeb66125f58b8eee173ef98d",
+  "rozmiar": 15590400,
+  "zmiany": "Rysowanie odręczne figur i linii, obrót i odbicie dowolnego elementu, powiększanie podglądu, kadrowanie obrazów, komiksowe wzory wypełnienia i czcionka komiksowa. Szybsza lista motywów i wygodniejsze pola w prawej kolumnie.",
+  "zmiany_en": "Freehand shapes and lines, rotation and mirroring of any element, preview zoom, picture cropping, comic fill patterns and a comic font. Faster theme list and handier fields in the right column.",
+  "zmiany_zh": "手绘形状和线条、任意元素旋转与翻转、预览缩放、图片裁剪、漫画填充图案和漫画字体。主题列表更快，右侧栏输入更方便。"
 }

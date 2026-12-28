@@ -117,7 +117,7 @@ namespace Auxel
                 a.SetColorMatrix(new ColorMatrix { Matrix33 = (float)Math.Min(1, k.Alpha) }); var q = r;
                 if (k.Part < 1 && !e.Bent) { q.Width = Math.Max(1, (int)(r.Width * k.Part)); r.Width = q.Width; }
                 q.Offset((int)Math.Round(k.X), (int)Math.Round(k.Y));
-                if (k.Scale != 1) { int w = Math.Max(1, (int)(q.Width * k.Scale)), h = Math.Max(1, (int)(q.Height * k.Scale)); q = new Rectangle(q.X + (q.Width - w) / 2, q.Y + (q.Height - h) / 2, w, h); g.InterpolationMode = InterpolationMode.Bilinear; } else g.InterpolationMode = InterpolationMode.NearestNeighbor;
+                if (k.Scale != 1) { int w = Math.Max(1, (int)(q.Width * k.Scale)), h = Math.Max(1, (int)(q.Height * k.Scale)); q = new Rectangle(q.X + (q.Width - w) / 2, q.Y + (q.Height - h) / 2, w, h); g.InterpolationMode = InterpolationMode.Bilinear; } else g.InterpolationMode = e.Angle != 0 ? InterpolationMode.HighQualityBicubic : InterpolationMode.NearestNeighbor;
                 g.DrawImage(layer, q, r.X, r.Y, r.Width, r.Height, GraphicsUnit.Pixel, a);
             }
         }
@@ -164,6 +164,7 @@ namespace Auxel
         /// Pędzel z przejściem kolorów, o ile element je ma i nie trwa ostrzeżenie (wtedy kolor jest inny niż główny).
         Brush Ink(Element e, Color c, RectangleF r, bool up = false)
         {
+            if (e.Tone > 0 && e.Kind == Kind.Panel && (e.Style == 0 || e.Style == 6)) return Tone(e, c, r);
             if (e.Grad != 1 && e.Grad != 3 || c.ToArgb() != Main(e).ToArgb() || r.Width < 1 || r.Height < 1) return new SolidBrush(c);
             r.Inflate(1, 1); var b = new LinearGradientBrush(r, c, Col.Parse(e.Color3), e.Grad == 3 || up ? up ? 270f : 90f : 0f);
             if (!string.IsNullOrEmpty(e.Color4)) b.InterpolationColors = new ColorBlend { Colors = new[] { c, Col.Parse(e.Color4), Col.Parse(e.Color3) }, Positions = new[] { 0f, .5f, 1f } }; return b;

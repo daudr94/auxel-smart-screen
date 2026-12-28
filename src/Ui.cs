@@ -133,13 +133,13 @@ namespace Auxel
     public class Field : Ctl
     {
         public readonly TextBox Box = new TextBox();
-        public Action<string> Changed; bool quiet;
+        public bool All; /* pierwsze kliknięcie zaznacza całość */ public Action<string> Changed; bool quiet;
         public Field(string v, Action<string> a)
         {
             Changed = a; Height = Ui.U(32); Box.BorderStyle = BorderStyle.None; Box.BackColor = Ui.Field; Box.ForeColor = Ui.Ink;
             Box.Font = new Font("Segoe UI", Math.Max(8, 14 * Ui.S), GraphicsUnit.Pixel); Box.Text = v; Controls.Add(Box);
             Box.TextChanged += (s, e) => { if (!quiet && Changed != null) Changed(Box.Text); };
-            Click += (s, e) => Box.Focus(); Cursor = Cursors.IBeam;
+            Click += (s, e) => Box.Focus(); Cursor = Cursors.IBeam; bool came = false; Box.Enter += (s, e) => came = MouseButtons != MouseButtons.None; Box.MouseUp += (s, e) => { if (came && All && Box.SelectionLength == 0) Box.SelectAll(); came = false; };
         }
         public void Put(string v) { if (Box.Text == v) return; quiet = true; Box.Text = v; quiet = false; }
         protected override void OnLayout(LayoutEventArgs e) { base.OnLayout(e); Box.SetBounds(Ui.U(9), (Height - Box.PreferredHeight) / 2, Width - Ui.U(18), Box.PreferredHeight); }
@@ -152,7 +152,7 @@ namespace Auxel
         readonly string label; int min, max; Action<int> act; int val; public bool After; /* jednostka za liczbą */ public Action<int> Act { set { act = value; } }
         public NumField(string lab, int v, int mn, int mx, Action<int> a) : base(v.ToString(), null)
         {
-            label = lab; min = mn; max = mx; act = a; val = v; Box.TextAlign = HorizontalAlignment.Right;
+            All = true; label = lab; min = mn; max = mx; act = a; val = v; Box.TextAlign = HorizontalAlignment.Right;
             Changed = s => { int x; if (int.TryParse(s, out x) && x >= min && x <= max && x != val) { val = x; if (act != null) act(x); } };
             Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Up) Step(1, e); if (e.KeyCode == Keys.Down) Step(-1, e); };
             Box.LostFocus += (s, e) => Put(val.ToString());
@@ -209,7 +209,11 @@ namespace Auxel
     public class ThemeCard : Ctl
     {
         public readonly Theme Theme; public bool Active; public string Mark = ""; Bitmap thumb;
-        public ThemeCard(Theme t, int w) { Theme = t; Width = w; Height = w * 2 / 3 + Ui.U(30); Cursor = Cursors.Hand; Redraw(); }
+        public ThemeCard(Theme t, int w) { Theme = t; Width = w; Height = w * 2 / 3 + Ui.U(30); Cursor = Cursors.Hand; string p = Print(); Tuple<string, Bitmap> had; if (Kept.TryGetValue(Theme.Id ?? "", out had) && had.Item1 == p) thumb = had.Item2; else Redraw(); }
+        /// Miniatury z ostatniego rysowania, po jednej na motyw. Przebudowa listy nie rysuje niezmienionych od nowa.
+        static readonly Dictionary<string, Tuple<string, Bitmap>> Kept = new Dictionary<string, Tuple<string, Bitmap>>();
+        static readonly System.Xml.Serialization.XmlSerializer Ser = new System.Xml.Serialization.XmlSerializer(typeof(Theme));
+        string Print() { using (var s = new System.IO.StringWriter()) { Ser.Serialize(s, Theme); return Width + L.Code + s.ToString().GetHashCode(); } }
         public void Redraw()
         {
             lock (Auxel.Renderer.Gdi) Make();
@@ -222,9 +226,8 @@ namespace Auxel
             int h = Width * 2 / 3 - Ui.U(8), w = h * Theme.Width / Theme.Height;
             var n = new Bitmap(w, h);
             lock (Renderer.Gdi) using (var g = Graphics.FromImage(n)) { g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.Half; g.DrawImage(b, new Rectangle(0, 0, w, h)); }
-            b.Dispose(); if (thumb != null) thumb.Dispose(); thumb = n;
+            b.Dispose(); Tuple<string, Bitmap> old; if (Kept.TryGetValue(Theme.Id ?? "", out old)) old.Item2.Dispose(); thumb = n; Kept[Theme.Id ?? ""] = Tuple.Create(Print(), n);
         }
-        protected override void Dispose(bool d) { if (d && thumb != null) { thumb.Dispose(); thumb = null; } base.Dispose(d); }
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics; Ui.Quality(g); int ph = Width * 2 / 3;

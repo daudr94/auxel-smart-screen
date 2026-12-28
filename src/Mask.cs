@@ -53,16 +53,21 @@ namespace Auxel
         /// Zakrycie figury: 0..255 na każdy piksel ekranu, z gładkimi brzegami.
         byte[] Coverage(Theme t, Element f, Point at, DataView d, out string key)
         {
-            int soft = (f.Does & Cutout.Only) > 0 || f.Erase ? f.Opacity : 100; bool there = Shown(f, d); key = !there ? "0" : f.Dots + "|" + f.X + "," + f.Y + "," + f.W + "," + f.H + "|" + at.X + "," + at.Y + "|" + f.Feather + "|" + soft;
+            int soft = (f.Does & Cutout.Only) > 0 || f.Erase ? f.Opacity : 100; bool there = Shown(f, d); key = !there ? "0" : f.Dots + "|" + f.X + "," + f.Y + "," + f.W + "," + f.H + "|" + f.Angle + "|" + at.X + "," + at.Y + "|" + f.Feather + "|" + soft;
             string k = t.Width + ":" + key; Cover2 c; if (covers.TryGetValue(k, out c)) return c.A; var a = new byte[t.Width * t.Height];
             if (there) using (var b = new Bitmap(t.Width, t.Height, PixelFormat.Format32bppPArgb))
             {
-                using (var g = Graphics.FromImage(b)) using (var p = Figure.Path(new RectangleF(f.X + at.X, f.Y + at.Y, f.W, f.H), f.Dots)) { g.SmoothingMode = SmoothingMode.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.Half; g.FillPath(Brushes.White, p); }
+                using (var g = Graphics.FromImage(b)) using (var p = Outline(f, at)) { g.SmoothingMode = SmoothingMode.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.Half; g.FillPath(Brushes.White, p); }
                 var bits = b.LockBits(new Rectangle(0, 0, t.Width, t.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb); var row = new int[t.Width]; for (int y = 0; y < t.Height; y++) { Marshal.Copy(IntPtr.Add(bits.Scan0, y * bits.Stride), row, 0, t.Width); for (int x = 0; x < t.Width; x++) a[y * t.Width + x] = (byte)(row[x] >> 24); } b.UnlockBits(bits);
                 if (f.Feather > 0) for (int i = 0; i < 2; i++) { Blur(a, t.Width, t.Height, 1, t.Width, f.Feather); Blur(a, t.Height, t.Width, t.Width, 1, f.Feather); }
                 if (soft < 100) for (int i = 0; i < a.Length; i++) a[i] = (byte)(a[i] * soft / 100);
             }
             if (covers.Count > 40) covers.Clear(); covers[k] = new Cover2 { A = a }; return a;
+        }
+        /// Zarys figury na ekranie, z jej obrotem.
+        static GraphicsPath Outline(Element f, Point at)
+        {
+            var p = Figure.Path(new RectangleF(f.X + at.X, f.Y + at.Y, f.W, f.H), f.Dots); if (f.Angle != 0) using (var m = new Matrix()) { m.RotateAt(f.Angle, new PointF(f.X + at.X + f.W / 2f, f.Y + at.Y + f.H / 2f)); p.Transform(m); } return p;
         }
         static void Blur(byte[] a, int n, int lines, int step, int next, int px)
         {
@@ -108,7 +113,7 @@ namespace Auxel
         {
             var e = t.Items[i]; bool fig = Figure.Is(e), used = fig && last != null && last.ContainsKey(e), only = used && (e.Does & Cutout.Only) > 0;
             if (fig && e.Erase && Shown(e, d) && !e.Hidden) { string k; var a = Coverage(t, e, at(e), d, out k); string ek = "E" + t.Width + k; Cover2 c; if (!covers.TryGetValue(ek, out c)) covers[ek] = c = new Cover2 { A = a, Box = Around(a, t.Width, t.Height) }; Veiled(g, t, c, l => Background(l, t, d)); }
-            if (Editing && fig && (only || e.Erase)) { var o = at(e); using (var p = Figure.Path(new RectangleF(e.X + o.X, e.Y + o.Y, e.W, e.H), e.Dots)) using (var q = new Pen(Color.FromArgb(130, 150, 150, 160), 1) { DashStyle = DashStyle.Dash }) g.DrawPath(q, p); }
+            if (Editing && fig && (only || e.Erase)) { var o = at(e); using (var p = Outline(e, o)) using (var q = new Pen(Color.FromArgb(130, 150, 150, 160), 1) { DashStyle = DashStyle.Dash }) g.DrawPath(q, p); }
             if (!only && !(fig && e.Erase && (e.Does & Figure.Line) == 0))
             {
                 bool split = used && last[e] > i && (e.Does & Figure.Line) > 0; if (split) figPart = 1; else if (fig && e.Erase) figPart = 2; try { Lone(g, t, e, d, at); } finally { figPart = 0; }
@@ -117,7 +122,7 @@ namespace Auxel
         }
         void Lone(Graphics g, Theme t, Element e, DataView d, Func<Element, Point> at)
         {
-            var o = at(e); var l = e.Masks == "" ? null : Cutout.Of(t, e); if (l != null) l.RemoveAll(u => Cutout.Find(t, u.Key).Hidden); /* oko przy masce ją wyłącza */ Action<Graphics> draw = x => { var st = x.Save(); try { if (!o.IsEmpty) x.TranslateTransform(o.X, o.Y); Element1(x, t, e, d); } finally { x.Restore(st); } };
+            var o = at(e); var l = e.Masks == "" ? null : Cutout.Of(t, e); if (l != null) l.RemoveAll(u => Cutout.Find(t, u.Key).Hidden); /* oko przy masce ją wyłącza */ Action<Graphics> draw = x => { var st = x.Save(); try { if (!o.IsEmpty) x.TranslateTransform(o.X, o.Y); if (e.Angle != 0) { var c = Tilt.Mid(e); x.TranslateTransform(c.X, c.Y); x.RotateTransform(e.Angle); x.TranslateTransform(-c.X, -c.Y); } Element1(x, t, e, d); } finally { x.Restore(st); } };
             if (l == null || l.Count == 0) { draw(g); return; } if (!Editing && (e.Hidden || !Shown(e, d))) return; Veiled(g, t, Mixed(t, l, at, d), draw);
         }
         static Dictionary<Element, int> MaskUse(Theme t)
@@ -173,6 +178,6 @@ namespace Auxel
         {
             var p = Picks; figs = p.Where(Figure.Is).ToList(); rest = p.Where(x => !Figure.Is(x)).ToList(); if (rest.Count == 0 && figs.Count > 1) { rest = figs.Take(figs.Count - 1).ToList(); figs = figs.Skip(figs.Count - 1).ToList(); } return figs.Count > 0 && rest.Count > 0;
         }
-        void MaskPicked(char op) { List<Element> f, r; if (!MaskSplit(out f, out r)) return; Do(() => { foreach (var x in r) foreach (var y in f) Cutout.Put(T, x, y, op); }); canvas.Invalidate(); }
+        void MaskPicked(char op) { List<Element> f, r; if (!MaskSplit(out f, out r)) return; Do(() => { foreach (var x in r) foreach (var y in f) { if (Cutout.Read(x.Masks).Any(u => u.Key == y.Key && y.Key != 0)) Cutout.Put(T, x, y, op); else AsMask(x, y, op); } }); canvas.Invalidate(); }
     }
 }
