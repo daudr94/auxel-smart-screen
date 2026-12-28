@@ -139,7 +139,7 @@ namespace Auxel
             else Put(new Btn(login ? L.T("Zaloguj się") : L.T("Wyloguj i usuń dane"), () => { if (login) SignIn(); else Forget(); }) { Primary = login, Enabled = !working }, U(34), U(290), U(W - 290)); y += U(42);
             Note(L.T("Hasło wpisujesz na stronie Facebooka. Auxel go nie odczytuje i nie zapisuje.")); if (app.Face.Now == Face.Mode.Stopped) Note(L.T("Strona sama weszła w rozmowę, więc Auxel przerwał, żeby nikt nie zobaczył „Wyświetlono”. Skopiuj raport i prześlij go autorowi."));
             Head(L.T("Jak często sprawdzać")); int[] every = { 0, 5, 15 }; Choice(new[] { L.T("Cały czas"), L.T("Co 5 minut"), L.T("Co 15 minut") }, Math.Max(0, Array.IndexOf(every, c.FaceEvery)), v => c.FaceEvery = every[v]); var mem = new Lbl("", 14); Put(mem, U(22)); y += U(28);
-            live.Add(() => { string t = app.Face.Memory > 0 ? L.T("Strona zajmuje podczas sprawdzania: ") + app.Face.Memory / 1048576 + " MB" : L.T("Rzadziej = pamięć zajęta tylko na chwilę."); if (mem.Text != t) mem.Text = t; });
+            live.Add(() => { string t = app.Face.Memory > 0 ? L.T("Pamięć RAM zajęta podczas sprawdzania: ") + app.Face.Memory / 1048576 + " MB" : L.T("Rzadziej = pamięć RAM zajęta tylko na chwilę."); if (mem.Text != t) mem.Text = t; });
             var g = new Toggle(L.T("Wstrzymaj podczas gry"), c.FaceGame, v => { c.FaceGame = v; Store.Save(c); app.Face.Changed(); }); Put(g, U(32)); y += U(36); Finish();
         }
         void Finish()

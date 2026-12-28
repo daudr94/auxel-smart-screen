@@ -1550,8 +1550,8 @@ Jak często sprawdzać	How often to check	检查频率
 Cały czas	All the time	持续
 Co 5 minut	Every 5 minutes	每 5 分钟
 Co 15 minut	Every 15 minutes	每 15 分钟
-Strona zajmuje podczas sprawdzania: 	Memory used by the page while checking: 	检查时页面占用内存：
-Rzadziej = pamięć zajęta tylko na chwilę.	Less often = memory is used only for a moment.	频率越低，占用内存的时间越短。
+Pamięć RAM zajęta podczas sprawdzania: 	RAM used while checking: 	检查时占用内存：
+Rzadziej = pamięć RAM zajęta tylko na chwilę.	Less often = RAM is used only for a moment.	频率越低，占用内存的时间越短。
 Wstrzymaj podczas gry	Pause while you play	游戏时暂停
 Wyłączony w Ustawieniach, więc się nie liczy.	Turned off in Settings, so it is not counted.	已在设置中关闭，因此不计数。
 Zmień połączenie	Change connection	更改连接

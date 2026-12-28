@@ -24,7 +24,7 @@ namespace Auxel
         public static string Folder { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Auxel", "facebook"); } }
 
         readonly App app; readonly System.Windows.Forms.Timer clock = new System.Windows.Forms.Timer { Interval = 1000 };
-        CoreWebView2Environment env; CoreWebView2Controller ctl; Form host; bool busy, dead, shown, light, asked; DateTime next = DateTime.MinValue, page; int fails; string report = "";
+        CoreWebView2Environment env; CoreWebView2Controller ctl; Form host; bool busy, dead, shown, light, asked; volatile bool broken; string parts = ""; double took; DateTime next = DateTime.MinValue, page; int fails; string report = "";
         public Mode Now { get; private set; } public DateTime Last { get; private set; } public int Unread { get; private set; } public long Memory { get; private set; }
 
         public Face(App a) { app = a; clock.Tick += (s, e) => Tick(); clock.Start(); }
@@ -57,13 +57,13 @@ namespace Auxel
             if (!Wanted) { if (ctl != null) Drop(); if (Now != Mode.Off) { Now = Mode.Off; app.Data.Alerts.FaceOff(); } next = DateTime.MinValue; return; } if (!Known) { Now = Ready ? Mode.Login : Mode.Missing; return; }
             if (app.Cfg.FaceGame && app.Data.Game && !asked) { if (ctl != null) Drop(); Now = Mode.Paused; next = DateTime.MinValue; return; }
             if (Now == Mode.Stopped || Now == Mode.Missing || DateTime.UtcNow < next) return;
-            busy = true; try { await Round(); } catch (Exception e) { Log.Add("Messenger w tle: " + e.GetType().Name + ", " + e.Message); Fail(); } finally { busy = false; asked = false; }
+            busy = true; try { await Round(); } catch (Exception e) { Log.Add("Messenger w tle: " + e.GetType().Name + ", " + e.Message); if (!plain && (broken || e is System.Runtime.InteropServices.COMException || e is TimeoutException && fails > 0)) { plain = true; Log.Add("Messenger w tle: następna próba bez trybu oszczędnego"); } Fail(); } finally { busy = false; asked = false; }
         }
         void Fail() { Drop(); if (dead) return; Now = Mode.Failed; fails++; next = DateTime.UtcNow.AddMinutes(Math.Min(30, 1 << Math.Min(5, fails))); }
 
         async Task Round()
         {
-            bool stay = app.Cfg.FaceEvery == 0; if (ctl == null)
+            bool stay = app.Cfg.FaceEvery == 0, fresh = ctl == null; var start = DateTime.UtcNow; if (ctl == null)
             {
                 Now = Mode.Loading; if (!await Open(false)) return;
                 if (!await Inside()) { Drop(); Now = Mode.Login; next = DateTime.UtcNow.AddMinutes(10); return; }
@@ -73,7 +73,7 @@ namespace Auxel
             while (true)
             {
                 if (dead || ctl == null || !Wanted) { Drop(); return; }
-                string raw = await ctl.CoreWebView2.ExecuteScriptAsync(Script); r = Json.Parse(raw) as Dictionary<string, object>; if (r == null) throw new InvalidDataException("pusty odczyt");
+                if (broken) throw new InvalidOperationException("proces strony się zamknął"); string raw = await ctl.CoreWebView2.ExecuteScriptAsync(Script); r = Json.Parse(raw) as Dictionary<string, object>; if (r == null) throw new InvalidDataException("pusty odczyt");
                 Keep(r); if (On(r, "login")) { Drop(); Now = Mode.Login; next = DateTime.UtcNow.AddMinutes(10); return; }
                 if (On(r, "thread"))
                 {   // strona sama weszła w rozmowę: nie ryzykujemy, że ktoś zobaczy "Wyświetlono"
@@ -85,7 +85,7 @@ namespace Auxel
                 if (t > 50) throw new TimeoutException("lista rozmów się nie pojawiła"); await Task.Delay(2000);
             }
             var list = ((IEnumerable<object>)r["list"]).Cast<Dictionary<string, object>>().Select(x => new FaceRow { Id = (string)x["id"], Mark = (string)x["mark"], Name = (string)x["name"] }).ToList();
-            Unread = list.Count; app.Data.Alerts.Feed(list, DateTime.UtcNow); Weigh(); Last = DateTime.Now; Now = Mode.Ok; fails = 0;
+            Unread = list.Count; app.Data.Alerts.Feed(list, DateTime.UtcNow); Weigh(); if (fresh) took = (DateTime.UtcNow - start).TotalSeconds; Last = DateTime.Now; Now = Mode.Ok; fails = 0;
             if (!stay) { Drop(); next = DateTime.UtcNow.AddMinutes(app.Cfg.FaceEvery); }
             else { next = DateTime.UtcNow.AddSeconds(4); if ((DateTime.UtcNow - page).TotalHours > 3) Drop(); } // długo otwarta strona puchnie, więc co kilka godzin zaczyna od nowa
         }
@@ -101,12 +101,17 @@ namespace Auxel
             using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("WebView2Loader.dll")) using (var m = new MemoryStream()) { s.CopyTo(m); var b = m.ToArray(); if (!File.Exists(f) || !File.ReadAllBytes(f).SequenceEqual(b)) File.WriteAllBytes(f, b); }
             CoreWebView2Environment.SetLoaderDllFolderPath(dir); loaded = true;
         }
+        static volatile bool plain; // tryb oszczędny zawiódł, więc do końca pracy programu działamy bez niego
+        /// Tryb oszczędny: bez karty graficznej, z jednym procesem strony i mniejszą pamięcią skryptów.
+        static CoreWebView2EnvironmentOptions Options() { return new CoreWebView2EnvironmentOptions(plain ? null : "--disable-gpu --renderer-process-limit=1 --disable-extensions --disable-background-networking --js-flags=\"--optimize-for-size --max-old-space-size=384\"", L.Culture.Name); }
+        /// Strona w tle nic nie rysuje: bez animacji, obrazów i ikon.
+        const string Bare = "try{var s=new CSSStyleSheet();s.replaceSync('*,*::before,*::after{animation:none!important;transition:none!important;background-image:none!important;filter:none!important;box-shadow:none!important}img,video,canvas,svg,iframe{display:none!important}');document.adoptedStyleSheets=[s]}catch(e){}";
         async Task<bool> Open(bool login)
         {
             if (!Ready) { Now = Mode.Missing; return false; } if (File.Exists(Folder + ".usun")) { Wipe(); }
-            if (env == null) env = await CoreWebView2Environment.CreateAsync(null, Folder, new CoreWebView2EnvironmentOptions(null, L.Culture.Name));
+            if (env == null) env = await CoreWebView2Environment.CreateAsync(null, Folder, Options());
             host = new Den { FormBorderStyle = FormBorderStyle.None, ShowInTaskbar = false, StartPosition = FormStartPosition.Manual, Bounds = new Rectangle(-32000, -32000, 1100, 900) };
-            var c = await env.CreateCoreWebView2ControllerAsync(host.Handle); if (dead) { c.Close(); return false; } ctl = c; page = DateTime.UtcNow; light = true; Guard(c, () => light); c.Bounds = new Rectangle(0, 0, 1100, 900); c.IsVisible = false; c.CoreWebView2.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Low; if (shown) Show(c); return true;
+            var c = await env.CreateCoreWebView2ControllerAsync(host.Handle); if (dead) { c.Close(); return false; } ctl = c; page = DateTime.UtcNow; light = true; Guard(c, () => light); c.Bounds = new Rectangle(0, 0, 1100, 900); c.IsVisible = false; broken = false; c.CoreWebView2.ProcessFailed += (o, e) => { Log.Add("Messenger w tle: proces strony, " + e.ProcessFailedKind + ", " + e.Reason); if (e.ProcessFailedKind != CoreWebView2ProcessFailedKind.GpuProcessExited && e.ProcessFailedKind != CoreWebView2ProcessFailedKind.UtilityProcessExited) broken = true; }; await c.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(Bare); if (dead || ctl == null) return false; c.CoreWebView2.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Low; if (shown) Show(c); return true;
         }
         void Show(CoreWebView2Controller c) { try { NoFocus.Show(host); c.IsVisible = true; } catch (Exception e) { Log.Add(e); } }
         void Drop()
@@ -136,9 +141,17 @@ namespace Auxel
         /// Czy ktoś jest zalogowany: liczy się sama obecność ciasteczka, jego wartości nie czytamy.
         Task<bool> Inside() { return Inside(ctl.CoreWebView2); }
         static async Task<bool> Inside(CoreWebView2 w) { return (await w.CookieManager.GetCookiesAsync(Site)).Any(c => c.Name == "c_user"); }
+        /// RAM zajęty tylko przez tę stronę, tak jak w Menedżerze zadań. Części wspólne kilku procesów liczą się osobno, więc ich nie dodajemy.
         void Weigh()
         {
-            long sum = 0; try { foreach (var p in ctl.CoreWebView2.Environment.GetProcessInfos()) try { using (var q = Process.GetProcessById(p.ProcessId)) sum += q.WorkingSet64; } catch { } } catch { } Memory = sum;
+            long sum = 0; var each = new List<string>(); try { foreach (var p in ctl.CoreWebView2.Environment.GetProcessInfos()) try { using (var q = Process.GetProcessById(p.ProcessId)) { long m = Own(q); sum += m; each.Add(p.Kind + " " + m / 1048576); } } catch { } } catch { } Memory = sum; parts = string.Join(", ", each.ToArray());
+        }
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        struct Counters { public uint Size, Faults; public UIntPtr PeakSet, Set, PeakPaged, Paged, PeakNon, Non, Page, PeakPage, Private, PrivateSet; public ulong Shared; }
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", EntryPoint = "K32GetProcessMemoryInfo")] static extern bool MemoryInfo(IntPtr h, ref Counters c, uint size);
+        static long Own(Process q)
+        {
+            var c = new Counters(); uint n = (uint)System.Runtime.InteropServices.Marshal.SizeOf(typeof(Counters)); c.Size = n; try { if (MemoryInfo(q.Handle, ref c, n) && c.PrivateSet != UIntPtr.Zero) return (long)c.PrivateSet.ToUInt64(); } catch { } return Math.Min(q.PrivateMemorySize64, q.WorkingSet64); // starszy Windows 11 nie podaje tego wprost
         }
 
         // ---------- logowanie i wylogowanie ----------
@@ -163,7 +176,7 @@ namespace Auxel
             void Put() { address.SetBounds(U(16), U(8), ClientSize.Width - U(180), U(22)); tip.SetBounds(U(16), U(30), ClientSize.Width - U(180), U(22)); ok.SetBounds(ClientSize.Width - U(146), U(13), U(130), U(34)); box.SetBounds(0, U(60), ClientSize.Width, ClientSize.Height - U(60)); if (c != null) c.Bounds = new Rectangle(0, 0, box.Width, box.Height); }
             async Task Go()
             {
-                if (File.Exists(Folder + ".usun")) Wipe(); var env = await CoreWebView2Environment.CreateAsync(null, Folder, new CoreWebView2EnvironmentOptions(null, L.Culture.Name)); var q = await env.CreateCoreWebView2ControllerAsync(box.Handle); if (IsDisposed) { q.Close(); return; }
+                if (File.Exists(Folder + ".usun")) Wipe(); var env = await CoreWebView2Environment.CreateAsync(null, Folder, Options()); var q = await env.CreateCoreWebView2ControllerAsync(box.Handle); if (IsDisposed) { q.Close(); return; }
                 c = q; Guard(c, () => false); Put(); c.IsVisible = true; c.CoreWebView2.Navigate(Face.Enter); t.Start();
             }
         }
@@ -179,7 +192,7 @@ namespace Auxel
         // ---------- odczyt strony ----------
 
         /// Bez nazwisk i treści: tyle, ile trzeba, żeby poprawić odczyt, gdy Facebook zmieni stronę.
-        public string Report { get { return "Auxel " + Updater.Mine + ", WebView2 " + Version() + "\r\n" + Now + ", " + (shown ? "poza ekranem" : "ukryta") + ", co " + app.Cfg.FaceEvery + " min, pamięć " + Memory / 1048576 + " MB, nieprzeczytane " + Unread + "\r\n" + report; } }
+        public string Report { get { return "Auxel " + Updater.Mine + ", WebView2 " + Version() + "\r\n" + Now + ", " + (shown ? "poza ekranem" : "ukryta") + ", co " + app.Cfg.FaceEvery + " min, " + (plain ? "zwykły" : "oszczędny") + ", trwało " + took.ToString("0") + " s, RAM " + Memory / 1048576 + " MB (" + parts + "), nieprzeczytane " + Unread + "\r\n" + report; } }
         static string Version() { try { Loader(); return CoreWebView2Environment.GetAvailableBrowserVersionString(null); } catch { return "brak"; } }
         void Keep(Dictionary<string, object> r) { var b = new StringBuilder(); foreach (var k in r.Keys.Where(k => k != "list")) b.Append(k + "=" + Convert.ToString(r[k], System.Globalization.CultureInfo.InvariantCulture) + "  "); report = b.ToString(); }
 
