@@ -511,7 +511,16 @@ namespace Auxel
         void NotifyProps(Element e)
         {
             var chat = Chat.Of(e.Source); bool other = chat == null; Part_(L.T("Aplikacja"));
-            if (Chat.Slot(e.Source)) other = false; Row(U(32), Drop(Chat.Slot(e.Source) ? MineName(e.Source) : other ? L.T("Inna aplikacja") : Alerts.Label(e.Source), m => { foreach (int n in new[] { 1, 2, 3 }) { string q = "#" + n; m.Item(MineName(q), () => { Set(null, () => e.Source = q); BuildProps(); }, e.Source == q); } foreach (var v in Chat.Order.Select(c => c.Key).Concat(new[] { "" })) { var x = v; m.Item(x == "" ? L.T("Inna aplikacja") : Alerts.Label(x), () => { Set(null, () => e.Source = x); BuildProps(); }, x == "" ? other : !Chat.Slot(e.Source) && chat != null && chat.Key == x); } }));
+            if (Chat.Slot(e.Source)) other = false; Row(U(32), Drop(Chat.Slot(e.Source) ? MineName(e.Source) : other ? L.T("Inna aplikacja") : Alerts.Label(e.Source), m => { foreach (int n in new[] { 1, 2, 3 }) { string q = "#" + n; m.Item(MineName(q), () => { Set(null, () => e.Source = q); BuildProps(); }, e.Source == q); } foreach (var v in Chat.Order.Select(c => c.Key).Concat(new[] { "" })) { var x = v; m.Item(x == "" ? L.T("Inna aplikacja") : Alerts.Label(x), () => { Set(null, () => e.Source = x); if (Chat.Listed(x) == 0) app.AddChat(x); BuildProps(); }, x == "" ? other : !Chat.Slot(e.Source) && chat != null && chat.Key == x); } }));
+            if (chat != null)
+            {
+                int on = Chat.Listed(e.Source); if (on == 2) { Note(L.T("Wyłączony w Ustawieniach, więc się nie liczy.")); Row(U(32), new Btn(L.T("Włącz"), () => { app.AddChat(chat.Key); BuildProps(); })); }
+                else
+                {
+                    Row(U(20), new ChatLine(app, chat.Key)); if (chat.Key == "messenger" && on == 1) Row(U(32), new Btn(app.Cfg.FaceOn ? L.T("Zmień połączenie") : L.T("Połącz"), () => { using (var f = new FaceForm(app)) f.ShowDialog(this); BuildProps(); }));
+                    if (on == 0) { Note(L.T("Nie ma go na Twojej liście w Ustawieniach.")); Row(U(32), new Btn(L.T("Dodaj do moich komunikatorów"), () => { app.AddChat(chat.Key); BuildProps(); })); }
+                }
+            }
             if (Chat.Slot(e.Source)) { Note(L.T("To miejsce zajmuje komunikator z Twojej listy.")); Row(U(32), new Btn(L.T("Zmień listę"), () => { using (var f = new SettingsForm(app, "wiadomosci")) f.ShowDialog(this); BuildProps(); })); }
             if (other) { Label(L.T("Nazwa z powiadomień, np. Viber")); Row(U(32), new Field(e.Source, s => Set("app", () => e.Source = s.Trim()))); }
             var how = new[] { L.T("Zawsze"), L.T("Gdy są nieprzeczytane"), L.T("Tylko przez chwilę") }; Part_(L.T("Kiedy pokazywać"));
@@ -521,10 +530,10 @@ namespace Auxel
             if (e.Sender) { Part_(L.T("Układ")); Pick(null, new[] { L.T("Napisy obok ikony"), L.T("Napisy pod ikoną"), L.T("Neonowy szyld"), L.T("Hologram") }, e.Style, v => { if (v == 3 && e.Style != 3) { Roles.SetLink(e, "Color3", -1); e.Color3 = "#5CC8FF"; } if (v == 2 && e.Style != 2) { Roles.SetLink(e, "Color3", -1); e.Color3 = e.Source == "messenger" ? "#C04DFF" : e.Source == "discord" ? "#6F7DFF" : chat != null && e.Source != "slack" ? Col.Hex(Col.Mix(chat.Tint, Color.White, .2)) : "#2FD6A5"; } e.Style = v; }); }
             Part_(L.T("Ikona")); Row(U(32), new Btn(e.Path == "" ? L.T("Własny obrazek") : Path.GetFileName(e.Path), () => PickImage(p => { Set(null, () => e.Path = p); BuildProps(); }, false)), new Btn(L.T("Domyślna"), () => { Set(null, () => e.Path = ""); BuildProps(); }) { Enabled = e.Path != "" });
             Note(L.T("Liczy wiadomości, które przyszły, odkąd ostatnio otwierałeś aplikację."));
-            Row(U(32), new Btn(L.T("Pokaż próbną wiadomość"), () => { app.Data.Alerts.Test(Chat.Real(e.Source)); app.Edited(); canvas.Invalidate(); }));
+            Row(U(32), new Btn(L.T("Pokaż próbną wiadomość"), () => { app.Data.Alerts.Test(Chat.Real(e.Source)); app.Edited(); canvas.Invalidate(); }) { Enabled = !Chat.Muted(e.Source) });
             Row(U(32), new Btn(L.T("Nie działa? Sprawdź, co widzę"), () => { using (var f = new AlertsForm(app, Chat.Real(e.Source))) f.ShowDialog(this); }));
             if (app.Data.Alerts.Problem != null) { Note(L.T(app.Data.Alerts.Problem) + L.T(" Włącz dostęp aplikacji do powiadomień.")); Row(U(32), new Btn(L.T("Otwórz ustawienia Windows"), () => { try { Process.Start("ms-settings:privacy-notifications"); } catch (Exception x) { Log.Add(x); } })); }
-            if (chat != null && chat.Hint != "") Note(L.T(chat.Hint));
+            if (chat != null && chat.Hint != "" && !(chat.Key == "messenger" && app.Cfg.FaceOn)) Note(L.T(chat.Hint));
         }
     }
 }

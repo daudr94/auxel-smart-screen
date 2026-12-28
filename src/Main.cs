@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.12.0.0")]
+[assembly: AssemblyVersion("3.12.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -436,7 +436,12 @@ namespace Auxel
         public void Use(Theme t) { Current = t; isAway = false; Remember(); Store.Save(Cfg); Needs(); Link.SetTheme(t); if (win != null) win.ThemeChanged(); }
         public Face Face; public bool ChatsOpen;
         /// Lista komunikatorów z ustawień trafia do motywów.
-        public void TellChats() { Chat.Use(Cfg.Chats); Alerts.Sender = Cfg.ChatSender; }
+        public void TellChats() { Chat.Use(Cfg.Chats); Alerts.Sender = Cfg.ChatSender; if (Data != null) Data.Alerts.Forget(Chat.Muted); }
+        /// Dopisuje komunikator na końcu listy albo włącza go z powrotem.
+        public void AddChat(string key)
+        {
+            var c = Chat.Of(key); if (c == null || Chat.Listed(key) == 1) return; var l = Chat.List; var p = l.FirstOrDefault(x => x.Key == c.Key); if (p == null) l.Add(new ChatPick { Key = c.Key }); else p.Off = false; Cfg.Chats = l; ChatsChanged();
+        }
         public void ChatsChanged() { TellChats(); Store.Save(Cfg); if (win != null) win.Invalidate(true); Edited(); }
         public void Edited() { Needs(); Link.SetTheme(Current); }
         /// bye: z pożegnaniem na ekranie. session: Windows się zamyka i daje na wszystko około 5 s.

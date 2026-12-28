@@ -56,6 +56,7 @@ EDYTOR
 WIADOMOŚCI
 Ustawienia > Wiadomości: Twoje komunikatory. Trzy pierwsze pokazują się we wszystkich motywach, a kolejność zmieniasz przeciąganiem.
 Na liście są: Messenger, WhatsApp, Telegram, WeChat, QQ, Signal, LINE, Teams, Discord i Slack.
+- Komunikator wybrany w edytorze sam dopisuje się na końcu tej listy. Wyłączony na liście nie liczy się w żadnym motywie.
 - Program czyta powiadomienia Windows, więc aplikacja musi je wysyłać.
 - Messenger działa na dwa sposoby. Z powiadomień przeglądarki: włącz w niej powiadomienia dla facebook.com.
   Albo jako Facebook w tle (wersja próbna): logujesz się raz w oknie Auxela, a program sam sprawdza nieprzeczytane rozmowy.

@@ -54,7 +54,7 @@ namespace Auxel
         public override float[] Spectrum(int n, string from) { return Ear(from).Levels(n); }
         /// Czego teraz słucha widmo: "" niczego, "*" całego komputera, inaczej nazwa programu.
         public string Heard(string from, out bool lost) { var s = Ear(from); lost = s.Lost; return s.Heard; }
-        public List<string> AlertApps() { lock (gate) return need.Where(x => x.StartsWith("alert.")).Select(x => x.Substring(6)).ToList(); }
+        public List<string> AlertApps() { lock (gate) return need.Where(x => x.StartsWith("alert.")).Select(x => x.Substring(6)).Where(x => !Chat.Muted(x)).ToList(); }
         public void SetNeeds(params Theme[] ts)
         {
             var n = new HashSet<string>();
@@ -122,7 +122,7 @@ namespace Auxel
         public override int CoverVersion { get { return coverVer; } }
 
         public readonly Alerts Alerts = new Alerts();
-        public override Alert AlertFor(string app) { var a = Alerts.Get(Chat.Real(app)); return Auxel.Alerts.Sender || a.From == "" ? a : new Alert { Count = a.Count, Last = a.Last, Icon = a.Icon }; }
+        public override Alert AlertFor(string app) { if (Chat.Muted(app)) return new Alert { Icon = Alerts.Get(Chat.Real(app)).Icon }; var a = Alerts.Get(Chat.Real(app)); return Auxel.Alerts.Sender || a.From == "" ? a : new Alert { Count = a.Count, Last = a.Last, Icon = a.Icon }; }
         public void Put(string id, double v) { Set(id, v); }
         public void Put(string id, string v) { lock (gate) strs[id] = v; }
         public bool Wants(string prefix) { return Needs(prefix); }
@@ -309,7 +309,7 @@ namespace Auxel
                     try { ReadWeather(); WeatherError = null; next = DateTime.UtcNow.AddMinutes(20); }
                     catch (Exception e) { Log.Add("Pogoda: " + e.Message); WeatherError = "Nie udało się pobrać pogody"; next = DateTime.UtcNow.AddMinutes(1); }
                 }
-                List<string> apps; lock (gate) apps = need.Where(x => x.StartsWith("alert.")).Select(x => x.Substring(6)).ToList();
+                var apps = AlertApps();
                 if (apps.Count > 0) try { Alerts.Poll(apps); } catch (Exception e) { Log.Add(e); }
                 wakeSlow.WaitOne(apps.Count > 0 ? 1000 : wantMusic ? 2000 : 30000);
             }

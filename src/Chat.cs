@@ -42,6 +42,10 @@ namespace Auxel
         public static List<ChatPick> List { get { var l = mine; return l != null ? l.Select(x => new ChatPick { Key = x.Key, Off = x.Off }).ToList() : Order.Take(3).Select(c => new ChatPick { Key = c.Key }).ToList(); } }
         public static List<string> On { get { return List.Where(x => !x.Off).Select(x => x.Key).ToList(); } }
         public static string[] Slots { get { return On.Take(3).ToArray(); } }
+        /// Na liście: 0 nie ma, 1 włączony, 2 wyłączony. Aplikacja wpisana ręcznie nie jest z listy, więc -1.
+        public static int Listed(string key) { var c = Of(key); if (c == null) return -1; var p = List.FirstOrDefault(x => x.Key == c.Key); return p == null ? 0 : p.Off ? 2 : 1; }
+        /// Wyłączony w ustawieniach nie liczy się nigdzie, także w motywie, w którym wstawiono go na stałe.
+        public static bool Muted(string key) { return Listed(key) == 2; }
         /// "#1", "#2" i "#3" to miejsca z listy użytkownika. Puste = na liście jest mniej komunikatorów.
         public static string Real(string key) { if (key == null || key.Length != 2 || key[0] != '#') return key ?? ""; int i = key[1] - '1'; var s = Slots; return i >= 0 && i < s.Length ? s[i] : ""; }
         public static bool Slot(string key) { return key != null && key.Length == 2 && key[0] == '#'; }

@@ -128,6 +128,9 @@ namespace Auxel
         }
         void FaceSeen() { foreach (var r in faceRows) faceOld[r.Id] = r.Mark; faceNew.Clear(); }
 
+        /// Po wyłączeniu zaczyna od nowa: to, co przyszło w międzyczasie, nie wyskoczy jako nowe.
+        public void Forget(Func<string, bool> off) { lock (all) foreach (var k in all.Keys.Where(off).ToList()) all.Remove(k); }
+
         public Alert Get(string key) { lock (all) { State s; return all.TryGetValue(key ?? "", out s) ? s.Out : new Alert(); } }
         public void Test(string key)
         {
@@ -210,7 +213,7 @@ namespace Auxel
         int ticks;
         void Icon(string key)
         {
-            if (key == "" || Builtin.AppIcon(key) != null) return; State s; lock (all) s = all[key]; if (s.Out.Icon != null || (s.IconTried && ticks++ % 30 != 0)) return; s.IconTried = true;
+            if (key == "" || Builtin.AppIcon(key) != null) return; State s; lock (all) if (!all.TryGetValue(key, out s)) return; if (s.Out.Icon != null || (s.IconTried && ticks++ % 30 != 0)) return; s.IconTried = true;
             Bitmap b = null;
             try { if (File.Exists(IconFile(key))) using (var i = Image.FromStream(new MemoryStream(File.ReadAllBytes(IconFile(key))))) b = new Bitmap(i); } catch { }
             if (b == null) try { b = FromProcess(key); } catch (Exception e) { Log.Add("Ikona: " + e.Message); }

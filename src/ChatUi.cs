@@ -72,17 +72,26 @@ namespace Auxel
         }
     }
 
+    /// Stan komunikatora w edytorze, odświeżany na bieżąco.
+    class ChatLine : Lbl
+    {
+        readonly System.Windows.Forms.Timer t = new System.Windows.Forms.Timer { Interval = 700 }; readonly App app; readonly string key;
+        public ChatLine(App a, string k) : base("", 13) { app = a; key = k; Look(); t.Tick += (s, e) => Look(); t.Start(); }
+        void Look() { var r = SettingsForm.ChatState(app, key); if (r.Text != Text || r.Tint != Tint) { Tint = r.Tint; Text = r.Text; } }
+        protected override void Dispose(bool on) { if (on) t.Dispose(); base.Dispose(on); }
+    }
+
     public partial class SettingsForm
     {
         static readonly Dictionary<string, Image> own = new Dictionary<string, Image>(); int chatRow; bool chatFocus;
-        Image ChatIcon(string key)
+        static Image ChatIcon(App app, string key)
         {
             string f = Builtin.AppIcon(key); if (f == null) return app.Data.Alerts.Get(key).Icon; Image i; if (own.TryGetValue(key, out i)) return i;
             using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(key + ".png")) if (s != null) { var m = new MemoryStream(); s.CopyTo(m); i = Image.FromStream(m); } return own[key] = i;
         }
-        ChatList.Row ChatState(string key)
+        internal static ChatList.Row ChatState(App app, string key)
         {
-            var al = app.Data.Alerts; var r = new ChatList.Row { Icon = ChatIcon(key) }; bool face = key == "messenger" && app.Cfg.FaceOn;
+            var al = app.Data.Alerts; var r = new ChatList.Row { Icon = ChatIcon(app, key) }; bool face = key == "messenger" && app.Cfg.FaceOn;
             if (face && app.Face != null) { var n = app.Face.Now; r.Text = app.Face.Text; r.Tint = n == Face.Mode.Ok ? Ui.Good : n == Face.Mode.Loading || n == Face.Mode.Paused ? Ui.Dim : Ui.Acc; r.Link = n == Face.Mode.Login ? L.T("Zaloguj") : L.T("Zmień"); return r; }
             if (key == "messenger") r.Link = L.T("Połącz"); if (al.Problem != null) { r.Text = L.T("Brak dostępu do powiadomień Windows"); r.Tint = Ui.Bad; return r; }
             var last = al.Recent().FirstOrDefault(e => Alerts.Matches(key, e.T)); if (last != null) { r.Text = L.T("Działa, ostatnia wiadomość o ") + last.At.ToString("HH:mm"); r.Tint = Ui.Good; return r; }
@@ -94,7 +103,7 @@ namespace Auxel
             y -= U(6); var top = new Lbl("", 14); Put(top, U(22)); y += U(24); live.Add(() => { var al = app.Data.Alerts; string t = al.Problem != null ? L.T(al.Problem) : al.InCenter < 0 ? L.T("Czekam na odpowiedź Windows…") : L.T("Dostęp do powiadomień Windows działa"); if (top.Text == t) return; top.Tint = al.Problem != null ? Ui.Bad : al.InCenter < 0 ? Ui.Dim : Ui.Good; top.Text = t; });
             string bad = app.Data.Alerts.Problem; live.Add(() => { if ((app.Data.Alerts.Problem == null) != (bad == null)) { bad = app.Data.Alerts.Problem; Again(); } }); if (bad != null) Btns(new Btn(L.T("Otwórz ustawienia Windows"), () => Open("ms-settings:privacy-notifications")));
             y -= U(10); Head(L.T("Twoje komunikatory")); var mine = Chat.List; Note(mine.Count == 0 ? L.T("Lista jest pusta, więc motywy nie pokażą wiadomości.") : L.T("Motywy pokazują trzy pierwsze. Przeciągnij, żeby zmienić kolejność."));
-            var box = new ChatList(mine) { State = ChatState, Mark = chatRow }; box.Changed = () => { chatRow = box.Mark; chatFocus = true; c.Chats = mine.Count == 0 ? new List<ChatPick> { new ChatPick { Key = Chat.Order[0].Key, Off = true } } : mine; app.ChatsChanged(); Again(); };
+            var box = new ChatList(mine) { State = k => ChatState(app, k), Mark = chatRow }; box.Changed = () => { chatRow = box.Mark; chatFocus = true; c.Chats = mine.Count == 0 ? new List<ChatPick> { new ChatPick { Key = Chat.Order[0].Key, Off = true } } : mine; app.ChatsChanged(); Again(); };
             box.Link = k => { if (k == "messenger") { using (var f = new FaceForm(app)) f.ShowDialog(this); Again(); } else MessageBox.Show(this, L.T(Chat.Of(k).Hint), Alerts.Label(k), MessageBoxButtons.OK, MessageBoxIcon.Information); };
             box.Width = U(Inner); Put(box, box.Tall); y += box.Tall + U(6); box.Look(); live.Add(box.Look); if (chatFocus) { chatFocus = false; box.Focus(); }
             Btn add = null; add = new Btn(L.T("Dodaj komunikator"), () => { var m = new DarkMenu(); foreach (var q in Chat.Order.Where(q => !mine.Any(x => x.Key == q.Key))) { var k = q.Key; m.Item(q.Shown, () => { mine.Add(new ChatPick { Key = k }); c.Chats = mine; chatRow = mine.Count - 1; app.ChatsChanged(); Again(); }); } m.Under(add); }) { Arrow = true, Enabled = Chat.Order.Any(q => !mine.Any(x => x.Key == q.Key)) }; add.Width += U(26);

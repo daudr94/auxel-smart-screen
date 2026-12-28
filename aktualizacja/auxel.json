@@ -1,9 +1,9 @@
 {
-  "wersja": "3.12.0.0",
-  "plik": "Auxel-3.12.0.0.exe",
-  "sha256": "a99bb8e6bbad275f7af920a647e0c3f6f8398051551626face4e2fe922ec7a7c",
-  "rozmiar": 15054336,
-  "zmiany": "Nowa strona Wiadomości w Ustawieniach: wybierasz swoje komunikatory i przeciągasz je w dowolnej kolejności, a trzy pierwsze pokazują się we wszystkich motywach. Doszedł QQ. Wersja próbna: Messenger sprawdzany w tle, bez otwartej przeglądarki.",
-  "zmiany_en": "New Messages page in Settings: pick your messaging apps and drag them into any order; every theme shows the first three. QQ added. Trial feature: Messenger checked in the background, without an open browser.",
-  "zmiany_zh": "设置中新增“消息”页面：选择您的通讯应用并拖动排序，所有主题都会显示前三个。新增 QQ。试用功能：无需打开浏览器即可在后台检查 Messenger。"
+  "wersja": "3.12.1.0",
+  "plik": "Auxel-3.12.1.0.exe",
+  "sha256": "dbdcdcc0c2d1eaa3f6519bedf303ff17362fe7b98fa55d7077fd4e187d3bfe3f",
+  "rozmiar": 15056896,
+  "zmiany": "Edytor i lista komunikatorów są teraz powiązane: komunikator wybrany w edytorze sam trafia na listę w Ustawieniach, widać przy nim, czy działa, a wyłączony na liście nie liczy się w żadnym motywie.",
+  "zmiany_en": "The editor and the list of messaging apps now work together: an app picked in the editor is added to the list in Settings, you can see whether it works, and an app turned off in the list is not counted in any theme.",
+  "zmiany_zh": "编辑器与通讯应用列表现已关联：在编辑器中选择的应用会自动加入设置中的列表，并显示其是否正常工作；在列表中关闭的应用不会在任何主题中计数。"
 }
