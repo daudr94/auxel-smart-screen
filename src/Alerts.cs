@@ -114,17 +114,28 @@ namespace Auxel
         // ---------- Messenger w tle ----------
 
         bool face, faceBase; List<FaceRow> faceRows = new List<FaceRow>(); readonly Dictionary<string, string> faceOld = new Dictionary<string, string>(), faceNew = new Dictionary<string, string>(); DateTime faceLast = DateTime.MinValue; string faceFrom = "";
-        public void FaceOff() { lock (all) { face = faceBase = false; faceRows.Clear(); faceOld.Clear(); faceNew.Clear(); faceFrom = ""; } }
-        /// Nieprzeczytane rozmowy ze strony. Zaległe z pierwszego odczytu nie są nowe; nowa jest rozmowa, w której coś doszło.
+        public void FaceOff() { lock (all) { face = faceBase = false; faceRows.Clear(); faceOld.Clear(); faceNew.Clear(); faceCame.Clear(); faceFrom = ""; } }
+        readonly DateTime began = DateTime.UtcNow; readonly Dictionary<string, DateTime> faceCame = new Dictionary<string, DateTime>(); public int Fresh { get { lock (all) return faceNew.Count; } }
+        /// Nieprzeczytane rozmowy ze strony. Zaległe sprzed startu programu nie są nowe; nowa jest rozmowa, w której coś doszło:
+        /// zmienił się podgląd albo, gdy Facebook go nie podaje, czas ostatniej wiadomości.
         public void Feed(List<FaceRow> rows, DateTime now)
         {
             lock (all)
             {
-                face = true; faceRows = rows; if (!faceBase) { faceBase = true; foreach (var r in rows) faceOld[r.Id] = r.Mark; return; }
-                foreach (var d in new[] { faceOld, faceNew }) foreach (var id in d.Keys.Where(id => !rows.Any(r => r.Id == id)).ToList()) d.Remove(id); // przeczytane gdzie indziej
-                foreach (var r in rows) { string m; if (faceNew.TryGetValue(r.Id, out m) ? m == r.Mark : faceOld.TryGetValue(r.Id, out m) && m == r.Mark) continue; faceNew[r.Id] = r.Mark; faceLast = now; faceFrom = r.Name; }
+                bool first = !faceBase; face = faceBase = true; faceRows = rows; foreach (var d in new[] { faceOld, faceNew }) foreach (var id in d.Keys.Where(id => !rows.Any(r => r.Id == id)).ToList()) { d.Remove(id); faceCame.Remove(id); } // przeczytane gdzie indziej
+                foreach (var r in rows)
+                {
+                    string m; DateTime was, came = r.Age >= 0 ? now.AddMinutes(-r.Age) : DateTime.MinValue; bool known = faceNew.TryGetValue(r.Id, out m) || faceOld.TryGetValue(r.Id, out m), later = came > DateTime.MinValue && faceCame.TryGetValue(r.Id, out was) && (came - was).TotalMinutes > 2;
+                    bool isNew = first ? came > began.AddMinutes(1) : !known || m != r.Mark && r.Mark != "" && m != "" || later; if (came > DateTime.MinValue && (isNew || !faceCame.ContainsKey(r.Id))) faceCame[r.Id] = came; else if (!faceCame.ContainsKey(r.Id)) faceCame[r.Id] = began.AddDays(-1);
+                    if (isNew) { faceOld.Remove(r.Id); faceNew[r.Id] = r.Mark; faceLast = now; faceFrom = r.Name; } else if (faceNew.ContainsKey(r.Id)) faceNew[r.Id] = r.Mark; else faceOld[r.Id] = r.Mark;
+                }
                 if (!rows.Any(r => faceNew.ContainsKey(r.Id) && r.Name == faceFrom)) { var q = rows.FirstOrDefault(r => faceNew.ContainsKey(r.Id)); faceFrom = q == null ? "" : q.Name; }
             }
+        }
+        /// Ekran nie mógł się jeszcze przełączyć (trwa edycja motywu), więc czas pokazywania liczy się od nowa.
+        public void Renew()
+        {
+            var now = DateTime.UtcNow; lock (all) { if (faceNew.Count > 0) faceLast = now; foreach (var s in all.Values) if (s.Out.Count > 0) s.Out = new Alert { Count = s.Out.Count, Last = now, From = s.Out.From, Icon = s.Out.Icon }; }
         }
         void FaceSeen() { foreach (var r in faceRows) faceOld[r.Id] = r.Mark; faceNew.Clear(); }
 

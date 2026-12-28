@@ -13,7 +13,7 @@ using Microsoft.Web.WebView2.Core;
 namespace Auxel
 {
     /// Jeden nieprzeczytany wątek. Id i Mark to skróty liczone na stronie: treść wiadomości nie trafia do programu.
-    public class FaceRow { public string Id, Mark, Name; }
+    public class FaceRow { public string Id, Mark, Name; public int Age = -1; } // Age: ile minut temu przyszła ostatnia wiadomość; -1 = dawniej niż godzinę temu
 
     /// Messenger w tle: strona Facebooka w silniku WebView2, który Windows 11 ma w sobie. Auxel czyta z niej tylko listę
     /// nieprzeczytanych rozmów. Żadnej nie otwiera, więc nikomu nie pokazuje się "Wyświetlono". Hasła nie widzi.
@@ -84,7 +84,7 @@ namespace Auxel
                 if (t > 20 && rows == 0 && !shown) { shown = true; Show(ctl); } // część stron nie rysuje się w ukrytym oknie: pokazujemy ją poza ekranem
                 if (t > 50) throw new TimeoutException("lista rozmów się nie pojawiła"); await Task.Delay(2000);
             }
-            var list = ((IEnumerable<object>)r["list"]).Cast<Dictionary<string, object>>().Select(x => new FaceRow { Id = (string)x["id"], Mark = (string)x["mark"], Name = (string)x["name"] }).ToList();
+            var list = ((IEnumerable<object>)r["list"]).Cast<Dictionary<string, object>>().Select(x => new FaceRow { Id = (string)x["id"], Mark = (string)x["mark"], Name = (string)x["name"], Age = (int)(double)x["age"] }).ToList();
             Unread = list.Count; app.Data.Alerts.Feed(list, DateTime.UtcNow); Weigh(); if (fresh) took = (DateTime.UtcNow - start).TotalSeconds; Last = DateTime.Now; Now = Mode.Ok; fails = 0;
             if (!stay) { Drop(); next = DateTime.UtcNow.AddMinutes(app.Cfg.FaceEvery); }
             else { next = DateTime.UtcNow.AddSeconds(4); if ((DateTime.UtcNow - page).TotalHours > 3) Drop(); } // długo otwarta strona puchnie, więc co kilka godzin zaczyna od nowa
@@ -192,7 +192,7 @@ namespace Auxel
         // ---------- odczyt strony ----------
 
         /// Bez nazwisk i treści: tyle, ile trzeba, żeby poprawić odczyt, gdy Facebook zmieni stronę.
-        public string Report { get { return "Auxel " + Updater.Mine + ", WebView2 " + Version() + "\r\n" + Now + ", " + (shown ? "poza ekranem" : "ukryta") + ", co " + app.Cfg.FaceEvery + " min, " + (plain ? "zwykły" : "oszczędny") + ", trwało " + took.ToString("0") + " s, RAM " + Memory / 1048576 + " MB (" + parts + "), nieprzeczytane " + Unread + "\r\n" + report; } }
+        public string Report { get { return "Auxel " + Updater.Mine + ", WebView2 " + Version() + "\r\n" + Now + ", " + (shown ? "poza ekranem" : "ukryta") + ", co " + app.Cfg.FaceEvery + " min, " + (plain ? "zwykły" : "oszczędny") + ", trwało " + took.ToString("0") + " s, RAM " + Memory / 1048576 + " MB (" + parts + "), nieprzeczytane " + Unread + ", nowe " + app.Data.Alerts.Fresh + "\r\nMotyw " + app.Current.Id + ", " + (app.Auto == null ? "zestaw wyłączony" : "zestaw " + app.Auto.Id + ": " + app.AutoState) + "\r\n" + report; } }
         static string Version() { try { Loader(); return CoreWebView2Environment.GetAvailableBrowserVersionString(null); } catch { return "brak"; } }
         void Keep(Dictionary<string, object> r) { var b = new StringBuilder(); foreach (var k in r.Keys.Where(k => k != "list")) b.Append(k + "=" + Convert.ToString(r[k], System.Globalization.CultureInfo.InvariantCulture) + "  "); report = b.ToString(); }
 
@@ -208,9 +208,11 @@ var l=leaves(a).filter(function(x){return /[^\s·.]/.test(x.t)});if(!l.length)re
 var said=l.filter(function(x){return word.test(x.t)&&x.t.length<40}),mark=said.length>0||[].some.call(a.querySelectorAll('[aria-label]'),function(x){return word.test(x.getAttribute('aria-label'))})||word.test(a.getAttribute('aria-label')||'');
 l=l.filter(function(x){return said.indexOf(x)<0});var n=0;while(n<l.length&&l[n].w<500)n++;if(n>=l.length)n=0;
 var name=l.length?l[n].t:'',heavy=l.length?l[n].w:0;[].some.call(a.querySelectorAll('span[dir=auto]'),function(x){var t=x.textContent.trim();if(name&&t.length<80&&t.indexOf(name)===0){name=t;return true}});
-var rest=l.slice(n+1),text='',top=0;rest.forEach(function(x){if(x.t.length>text.length&&name.indexOf(x.t)<0)text=x.t;if(x.t.length>2&&x.w>top)top=x.w});
+var rest=l.slice(n+1),text='',top=0,age=-1;rest.forEach(function(x){var q=/^(\d{1,3})\s*(\S{1,7})$/.exec(x.t),u=q?q[2].toLowerCase():'';
+if(q&&/^(m(in\.?)?|分.*)$/.test(u)){age=+q[1];return}if(q&&/^(s(ek\.?|\.)?|秒.*)$/.test(u)||/^(teraz|przed chwil|now|just now|jetzt|gerade|ahora|今|たった今|刚刚|剛剛)/i.test(x.t)&&x.t.length<16){age=0;return}if(q&&x.t.length<12)return;
+if(x.t.length>8&&x.t.length>text.length&&name.indexOf(x.t)<0)text=x.t;if(x.t.length>2&&x.w>top)top=x.w});
 ws[n+':'+heavy+'/'+top]=(ws[n+':'+heavy+'/'+top]||0)+1;if(mark)r.word++;var bold=heavy>=600||top>=600;if(bold)r.bold++;
-if(mark||bold){r.shape=l.map(function(x){return x.w+'x'+x.t.length}).join(',');r.list.push({id:hash(m[1]),mark:hash(text),name:name.slice(0,60)})}});
+if(mark||bold){r.shape=l.map(function(x){return x.w+'x'+x.t.length}).join(',');r.list.push({id:hash(m[1]),mark:text?hash(text):'',age:age,name:name.slice(0,60)})}});
 r.weights=Object.keys(ws).map(function(k){return k+'='+ws[k]}).join(' ');return r})()";
 
         public void Dispose() { dead = true; clock.Dispose(); Drop(); }

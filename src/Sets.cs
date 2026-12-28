@@ -244,7 +244,7 @@ namespace Auxel
             foreach (var l in File.ReadAllLines(file))
             {
                 var p = l.Split('='); if (p.Length != 2) continue; string k = p[0].Trim(), v = p[1].Trim();
-                if (k == "music") f.Music = v == "1"; else if (k == "full") f.Full = v == "1"; else if (k == "front") f.Front = v; else if (k == "path") f.FrontPath = v.ToLowerInvariant(); else if (k == "pid") f.Pid = uint.Parse(v); else if (k == "paths") f.Paths = new HashSet<string>(v.ToLowerInvariant().Split('|')); else if (k == "alive") f.GameRuns = v == "1"; else if (k == "mine") f.Mine = v == "1"; else if (k == "running") f.Running = Facts.List(v); else if (k == "time") f.Local = DateTime.Parse(v);
+                if (k == "music") f.Music = v == "1"; else if (k == "mine") f.Mine = v == "1"; else if (k == "full") f.Full = v == "1"; else if (k == "front") f.Front = v; else if (k == "path") f.FrontPath = v.ToLowerInvariant(); else if (k == "pid") f.Pid = uint.Parse(v); else if (k == "paths") f.Paths = new HashSet<string>(v.ToLowerInvariant().Split('|')); else if (k == "alive") f.GameRuns = v == "1"; else if (k == "mine") f.Mine = v == "1"; else if (k == "running") f.Running = Facts.List(v); else if (k == "time") f.Local = DateTime.Parse(v);
                 else if (k.StartsWith("msg.")) f.Messages[k.Substring(4)] = double.Parse(v); else f.Nums[k] = double.Parse(v, System.Globalization.CultureInfo.InvariantCulture);
             }
         }
