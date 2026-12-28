@@ -195,7 +195,7 @@ namespace Auxel
             r = Num("R", start.R, 255, x, y, nw, v => Rgb()); g = Num("G", start.G, 255, x + nw + gap, y, nw, v => Rgb()); b = Num("B", start.B, 255, x + 2 * (nw + gap), y, nw, v => Rgb());
             if (alpha) op = Num(L.T("Krycie"), Pct, 100, x + 3 * (nw + gap), y, w - 3 * (nw + gap), v => { if (quiet) return; c.A = v / 100.0; Push(op); });
             y += U(42);
-            y = Group(L.T("W tym motywie"), theme, x, y, w); y = Group(L.T("Ostatnio używane"), recent, x, y, w); y = Group(L.T("Paleta"), Palette.Select(p => Col.Parse(p)), x, y, w);
+            y = Group(L.T("W tym motywie"), theme, 20, x, y, w); y = Group(L.T("Ostatnio używane"), recent, 10, x, y, w); y = Group(L.T("Paleta"), Palette.Select(p => Col.Parse(p)), 20, x, y, w);
             y += U(4); int bw = (w - gap) / 2;
             Controls.Add(new Btn(L.T("Anuluj"), () => { DialogResult = DialogResult.Cancel; Close(); }) { Bounds = new Rectangle(x, y, bw, U(34)) }); Controls.Add(new Btn(L.T("Gotowe"), Ok) { Primary = true, Bounds = new Rectangle(x + bw + gap, y, bw, U(34)) });
             ClientSize = new Size(w + 2 * x, y + U(34) + x);
@@ -203,10 +203,11 @@ namespace Auxel
         int Pct { get { return (int)Math.Round(c.A * 100); } }
         void Ok() { DialogResult = DialogResult.OK; Close(); }
         NumField Num(string l, int v, int max, int x, int y, int w, Action<int> a) { var n = new NumField(l, v, 0, max, a) { Bounds = new Rectangle(x, y, w, U(32)) }; Controls.Add(n); return n; }
-        int Group(string t, IEnumerable<Color> cs, int x, int y, int w)
+        /// Każda grupa ma stałą wysokość, więc przyciski na dole są zawsze w tym samym miejscu.
+        int Group(string t, IEnumerable<Color> cs, int most, int x, int y, int w)
         {
-            var l = cs.Distinct().Take(20).ToList(); if (l.Count == 0) return y;
-            Controls.Add(new Lbl(t, 14) { Bounds = new Rectangle(x, y, w, U(18)) }); y += U(22); var ch = new Chips(l, Take); ch.Bounds = new Rectangle(x, y, w, ch.Fit(w)); Controls.Add(ch); return y + ch.Height + U(6);
+            var l = cs.Distinct().Take(most).ToList(); int full = new Chips(Enumerable.Repeat(Color.Black, most).ToList(), null).Fit(w);
+            Controls.Add(new Lbl(t, 14) { Bounds = new Rectangle(x, y, w, U(18)) }); y += U(22); var ch = new Chips(l, Take); ch.Bounds = new Rectangle(x, y, w, Math.Max(1, ch.Fit(w))); if (l.Count > 0) Controls.Add(ch); return y + full + U(6);
         }
         void Load(Color n) { var h = Hsva.From(n, c.H); c.H = h.H; c.S = h.S; c.V = h.V; if (alpha) c.A = h.A; }
         void Take(Color n) { Load(n); Push(null); }

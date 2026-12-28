@@ -39,6 +39,11 @@ namespace Auxel
         [XmlAttribute] public string Dots = "";      // własna figura: punkty "x,y,zaokrąglenie" w tysięcznych ramki
         [XmlAttribute] public int Zoom = 100, CropX = 500, CropY = 500; // kadr obrazu: powiększenie w % i miejsce w tysięcznych
         [XmlAttribute] public int Angle;             // obrót w stopniach wokół środka
+        [XmlAttribute] public bool FlipX, FlipY;    // obraz odbity lustrzanie
+        [XmlAttribute] public int Light, Contrast, Vivid = 100, Dye; [XmlAttribute] public string DyeColor = "#FFB994"; // barwy obrazu: rozjaśnienie, kontrast, nasycenie, zabarwienie
+        [XmlAttribute] public int Glow;              // rozmycie cienia; samo, bez przesunięcia (Shadow), daje poświatę
+        [XmlAttribute] public int Spread; [XmlAttribute] public bool Caps; // napis: odstęp między literami i wielkie litery
+        [XmlAttribute] public bool Loose;            // maska stoi w miejscu, gdy jej element się przesuwa
         [XmlAttribute] public int Tone, ToneSize = 7, ToneFill = 45, ToneFade; // wzór wypełnienia kształtu
         [XmlAttribute] public int Arms, Deep;        // gwiazda z regulacją ramion; ważne, dopóki punkty są takie, jak z niej wyszły
         [XmlAttribute] public string Block = "";     // własna nazwa klocka, ta sama u wszystkich jego elementów
@@ -168,7 +173,7 @@ namespace Auxel
         public bool FaceOn, FaceGame = true; public int FaceEvery = 5; // Messenger w tle: co ile minut (0 = cały czas), przerwa podczas gry
         public bool AutoUpdate = true; public string SkipVersion = "";
         public bool CpuTemp; // włączona temperatura procesora = start jako administrator
-        public bool TrayHintShown; public int LeftW, RightW; public List<string> Folds = new List<string>(); // szerokość kolumn okna; 0 = domyślna
+        public bool TrayHintShown; public int LeftW, RightW, Grid; public bool NoSnap; public List<string> Folds = new List<string>(); // szerokość kolumn okna; 0 = domyślna
         public int Motion = 2, MotionFps = 20; public bool MotionGame = true; // animacje: 0 wyłączone, 1 oszczędne, 2 pełne; limit klatek; oszczędzanie w grze
         public List<SavedPalette> Palettes = new List<SavedPalette>();
         public bool NightOn; public string NightFrom = "22:00", NightTo = "07:00"; public int NightBright = 20;
@@ -309,6 +314,11 @@ namespace Auxel
         {
             t.Pics = new List<Blob>(); Func<string, string> add = p => { if (string.IsNullOrEmpty(p) || Builtin.Inner(p) || !System.IO.File.Exists(p) || new FileInfo(p).Length > 20 << 20) return p; string n = "plik:" + System.IO.Path.GetFileName(p); if (!t.Pics.Any(x => x.Name == n)) t.Pics.Add(new Blob { Name = n, Data = System.IO.File.ReadAllBytes(p) }); return n; };
             t.BackImage = add(t.BackImage); foreach (var e in t.Items) e.Path = add(e.Path);
+        }
+        /// Zachowuje kopię obrazka u siebie, więc motyw nie straci go po przeniesieniu oryginału.
+        public static string Keep(byte[] b, string ext)
+        {
+            string h; using (var sha = System.Security.Cryptography.SHA256.Create()) h = BitConverter.ToString(sha.ComputeHash(b)).Replace("-", "").Substring(0, 16).ToLowerInvariant(); Directory.CreateDirectory(PicDir); string f = System.IO.Path.Combine(PicDir, h + ext); if (!System.IO.File.Exists(f)) System.IO.File.WriteAllBytes(f, b); return f;
         }
         /// shared: obrazki wspólne dla całego zestawu, zapisane w pliku tylko raz.
         public static void UnpackPics(Theme t, Dictionary<string, string> shared = null)

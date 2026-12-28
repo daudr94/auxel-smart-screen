@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.17.0.0")]
+[assembly: AssemblyVersion("3.18.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -134,7 +134,7 @@ namespace Auxel
         {
             Log.Add(e); if (told) return; told = true;
             string t = e.ToString(); if (t.Length > 1500) t = t.Substring(0, 1500);
-            try { MessageBox.Show((fatal ? L.T("Auxel musi się zamknąć przez błąd.") : L.T("Wystąpił błąd, ale Auxel działa dalej.")) + L.T("\nNaciśnij Ctrl+C, aby skopiować tę wiadomość.\n\n") + t, L.T("Auxel – błąd")); } catch { }
+            try { System.Windows.Forms.MessageBox.Show((fatal ? L.T("Auxel musi się zamknąć przez błąd.") : L.T("Wystąpił błąd, ale Auxel działa dalej.")) + L.T("\nNaciśnij Ctrl+C, aby skopiować tę wiadomość.\n\n") + t, L.T("Auxel – błąd")); } catch { }
         }
     }
 
@@ -691,7 +691,7 @@ namespace Auxel
             brText = new Lbl("", 15) { BackColor = Ui.Bg, Al = StringAlignment.Far };
             bright = new Slider(5, 100, app.Bright, v => { app.Bright = v; brText.Text = L.T("Jasność ") + v + "%"; }) { BackColor = Ui.Bg, Done = v => Store.Save(app.Cfg) };
             brText.Text = L.T("Jasność ") + app.Bright + "%";
-            mid.Controls.AddRange(new Control[] { canvas, tools, undo, redo, restore, brText, bright }); MakeAligner();
+            mid.Controls.AddRange(new Control[] { canvas, tools, undo, redo, restore, brText, bright }); MakeAligner(); MakeDrop();
             Controls.AddRange(new Control[] { head, left, hat, right, mid });
 
             tick.Interval = 1000; tick.Tick += (s, e) => { if (WindowState != FormWindowState.Minimized) { canvas.Invalidate(); ShowStatus(); } }; tick.Start();
@@ -719,7 +719,7 @@ namespace Auxel
                 bool light = Col.Parse(T.Back).GetBrightness() > .6 && string.IsNullOrEmpty(T.BackImage); if (light) e.Color2 = e.Color2.Replace("33FFFFFF", "33000000").Replace("66FFFFFF", "66000000").Replace("99FFFFFF", "99000000").Replace("22FFFFFF", "22000000");
                 Roles.Ready(T); if (e.Kind != Kind.Pet && e.Kind != Kind.City && e.Kind != Kind.Space) Roles.Use(T, e, "Color", e.Link != null && e.Link.StartsWith("Color:") ? Roles.Link(e, "Color") : num ? Roles.Main : e.Kind == Kind.Value && (e.Source == "datelong" || e.Source == "music.artist") ? Roles.Soft : Roles.Text); if (e.Kind == Kind.WeatherIcon) { Roles.Use(T, e, "Color2", Roles.Third); e.Rain = light ? "#3F86B8" : "#7FB8E8"; } if (e.Kind == Kind.Calendar || e.Kind == Kind.Clock) Roles.Use(T, e, "WarnColor", Roles.Main); if (e.Kind == Kind.Gauge) Roles.Use(T, e, "Needle", Roles.Text);
                 var f = T.Items.Where(x => x.Kind == Kind.Value || x.Kind == Kind.Text).GroupBy(x => x.Font).OrderByDescending(g => g.Count()).FirstOrDefault(); if (f != null) e.Font = f.Key;
-                T.Items.Add(e); canvas.Sel = e; tabOne = Figure.Is(e) ? 1 : 0; Changed(); BuildProps(); canvas.Focus(); if (e.Kind == Kind.Picture && e.Path == "") PickImage(p => { e.Path = p; Changed(); BuildProps(); }, false);
+                T.Items.Add(e); canvas.Sel = e; tabOne = Figure.Is(e) ? 1 : 0; Changed(); BuildProps(); canvas.Focus(); if (e.Kind == Kind.Text) BeginInvokeSafe(() => canvas.EditText(e)); if (e.Kind == Kind.Picture && e.Path == "") PickImage(p => { e.Path = p; Changed(); BuildProps(); }, false);
             });
         }
         void Group(string name, KeyValuePair<string, Action>[] all) { Btn b = null; b = new Btn(name, () => { var m = new DarkMenu(); foreach (var x in all) m.Item(x.Key, x.Value); m.Show(b, new Point(0, -m.PreferredSize.Height - 4)); }) { BackColor = Ui.Bg, Arrow = true, Left = true, Margin = new Padding(0, 0, U(6), U(6)) }; b.Width += U(20); tools.Controls.Add(b); }
@@ -883,24 +883,26 @@ namespace Auxel
         bool CanUngroup { get { return canvas.Sels.Any(x => x.Group != 0); } }
         void Join() { if (!CanGroup) return; Snapshot(null); int g = NewGroup(); foreach (var x in canvas.Sels) x.Group = g; Tidy(); Changed(); BuildProps(); }
         void Split() { if (!CanUngroup) return; Snapshot(null); foreach (var x in canvas.Sels) x.Group = 0; Tidy(); Changed(); BuildProps(); }
-        void Delete() { var p = Picks; if (p.Count == 0) return; Snapshot(null); T.Items.RemoveAll(p.Contains); Tidy(); canvas.Sel = null; Changed(); BuildProps(); }
-        void Clone()
+        void Delete() { var p = Picks; if (p.Count == 0) return; Snapshot(null); p = Trail.With(T, p, false); T.Items.RemoveAll(p.Contains); Tidy(); canvas.Sel = null; Changed(); BuildProps(); }
+        void Clone() { if (Twin(12)) BuildProps(); }
+        /// Kopia zaznaczenia razem z jego ukrytymi maskami; zaznaczone zostają same kopie elementów.
+        bool Twin(int off)
         {
-            var p = Picks; if (p.Count == 0) return; Snapshot(null); var c = p.Select(x => x.Copy()).ToList(); int n = NewGroup();
+            var p = Picks; if (p.Count == 0) return false; Snapshot(null); var main = p; p = Trail.With(T, p, false); var c = p.Select(x => x.Copy()).ToList(); int n = NewGroup();
             // kopia grupy jest osobną grupą
             foreach (var g in c.Where(x => x.Group != 0).GroupBy(x => x.Group).ToList()) { int id = g.Count() > 1 ? n++ : 0; foreach (var x in g.ToList()) x.Group = id; }
-            foreach (var x in c) { x.X += 12; x.Y += 12; } T.Items.AddRange(c); Cutout.Rekey(c, T.Items); canvas.Sels.Clear(); canvas.Sels.AddRange(c); Changed(); BuildProps();
+            foreach (var x in c) { x.X += off; x.Y += off; } T.Items.AddRange(c); Cutout.Rekey(c, T.Items); canvas.Sels.Clear(); canvas.Sels.AddRange(c.Where((x, i) => main.Contains(p[i]))); Changed(); return true;
         }
         static List<Element> clip = new List<Element>(); static Element look;
-        void CopyOut(bool cut) { var p = Picks; if (p.Count == 0) return; clip = p.Select(x => x.Copy()).ToList(); if (cut) Delete(); }
+        void CopyOut(bool cut) { var p = Picks; if (p.Count == 0) return; clip = Trail.With(T, p, true).Select(x => x.Copy()).ToList(); try { Clipboard.SetData("Auxel", "1"); } catch (Exception e) { Log.Add(e); } if (cut) Delete(); }
         /// Wkleja też do innego motywu. W tym samym miejscu, a gdy tam już coś identycznego leży, to trochę obok.
         void Paste()
         {
-            if (clip.Count == 0) return; Snapshot(null); var c = clip.Select(x => x.Copy()).ToList(); int n = NewGroup(); foreach (var g in c.Where(x => x.Group != 0).GroupBy(x => x.Group).ToList()) { int id = g.Count() > 1 ? n++ : 0; foreach (var x in g.ToList()) x.Group = id; }
+            if (PastePicture()) return; if (clip.Count == 0) return; Snapshot(null); var c = clip.Select(x => x.Copy()).ToList(); int n = NewGroup(); foreach (var g in c.Where(x => x.Group != 0).GroupBy(x => x.Group).ToList()) { int id = g.Count() > 1 ? n++ : 0; foreach (var x in g.ToList()) x.Group = id; }
             while (c.Any(x => T.Items.Any(q => q.Kind == x.Kind && q.X == x.X && q.Y == x.Y))) foreach (var x in c) { x.X += 12; x.Y += 12; if (x.X > T.Width) x.X = 0; if (x.Y > T.Height) x.Y = 0; }
-            foreach (var x in c) { x.X = Math.Min(x.X, T.Width - 20); x.Y = Math.Min(x.Y, T.Height - 10); x.Locked = false; } T.Items.AddRange(c); Cutout.Rekey(c, T.Items); canvas.Sels.Clear(); canvas.Sels.AddRange(c); Changed(); BuildProps();
+            foreach (var x in c) { x.X = Math.Min(x.X, T.Width - 20); x.Y = Math.Min(x.Y, T.Height - 10); x.Locked = false; } T.Items.AddRange(c); Cutout.Rekey(c, T.Items); var free = c.Where(x => (x.Does & Cutout.Only) == 0 || !Figure.Is(x) || Cutout.Under(T, x).Count == 0).ToList(); canvas.Sels.Clear(); canvas.Sels.AddRange(free.Count > 0 ? free : c); Changed(); BuildProps();
         }
-        static readonly string[] Body = { "Kind", "X", "Y", "W", "H", "Source", "Source2", "Source3", "Text", "Path", "Group", "Block", "Own", "Until", "Name", "Hidden", "Cond", "CondSource", "CondValue", "Locked", "H12", "Key", "Masks", "Erase", "Feather" };
+        static readonly string[] Body = { "Kind", "X", "Y", "W", "H", "Source", "Source2", "Source3", "Text", "Path", "Group", "Block", "Own", "Until", "Name", "Hidden", "Cond", "CondSource", "CondValue", "Locked", "H12", "Key", "Masks", "Erase", "Feather", "Loose", "Zoom", "CropX", "CropY", "FlipX", "FlipY" };
         void CopyLook() { if (canvas.Sel != null) look = canvas.Sel.Copy(); }
         void PasteLook()
         {
@@ -911,32 +913,32 @@ namespace Auxel
         /// how: 0 lewo, 1 środek, 2 prawo, 3 góra, 4 środek w pionie, 5 dół. Jeden element wyrównuje się do ekranu, kilka do siebie; grupa rusza się jako całość.
         void Line(int how)
         {
-            if (canvas.Sels.Count == 0) return; Snapshot(null); var units = Units2(); bool one = units.Count == 1; var to = one ? new Rectangle(0, 0, T.Width, T.Height) : canvas.Bounds2;
-            foreach (var u in units) { var b = Box(u); int dx = how == 0 ? to.X - b.X : how == 1 ? to.X + (to.Width - b.Width) / 2 - b.X : how == 2 ? to.Right - b.Right : 0, dy = how == 3 ? to.Y - b.Y : how == 4 ? to.Y + (to.Height - b.Height) / 2 - b.Y : how == 5 ? to.Bottom - b.Bottom : 0; foreach (var x in u) { x.X += dx; x.Y += dy; } } Changed(); ShowPos();
+            if (canvas.Sels.Count == 0) return; Snapshot(null); var tr = new Trail(T); var units = Units2(); bool one = units.Count == 1; var to = one ? new Rectangle(0, 0, T.Width, T.Height) : canvas.Bounds2;
+            foreach (var u in units) { var b = Box(u); int dx = how == 0 ? to.X - b.X : how == 1 ? to.X + (to.Width - b.Width) / 2 - b.X : how == 2 ? to.Right - b.Right : 0, dy = how == 3 ? to.Y - b.Y : how == 4 ? to.Y + (to.Height - b.Height) / 2 - b.Y : how == 5 ? to.Bottom - b.Bottom : 0; foreach (var x in u) { x.X += dx; x.Y += dy; } } tr.After(T); Changed(); ShowPos();
         }
         void Spread(bool down)
         {
-            var units = Units2().OrderBy(u => down ? Box(u).Y : Box(u).X).ToList(); if (units.Count < 3) return; Snapshot(null); var all = canvas.Bounds2; int sum = units.Sum(u => down ? Box(u).Height : Box(u).Width); double gap = ((down ? all.Height : all.Width) - sum) / (units.Count - 1.0), at = down ? all.Y : all.X;
-            foreach (var u in units) { var b = Box(u); int d = (int)Math.Round(at) - (down ? b.Y : b.X); foreach (var x in u) if (down) x.Y += d; else x.X += d; at += (down ? b.Height : b.Width) + gap; } Changed();
+            var units = Units2().OrderBy(u => down ? Box(u).Y : Box(u).X).ToList(); if (units.Count < 3) return; Snapshot(null); var tr = new Trail(T); var all = canvas.Bounds2; int sum = units.Sum(u => down ? Box(u).Height : Box(u).Width); double gap = ((down ? all.Height : all.Width) - sum) / (units.Count - 1.0), at = down ? all.Y : all.X;
+            foreach (var u in units) { var b = Box(u); int d = (int)Math.Round(at) - (down ? b.Y : b.X); foreach (var x in u) if (down) x.Y += d; else x.X += d; at += (down ? b.Height : b.Width) + gap; } tr.After(T); Changed();
         }
         List<List<Element>> Units2() { bool inner = canvas.Sels.All(x => x.Group == canvas.Sels[0].Group); return canvas.Sels.GroupBy(x => inner || x.Group == 0 ? (object)x : x.Group).Select(g => g.ToList()).ToList(); }
         static Rectangle Box(List<Element> l) { var r = l[0].Rect; foreach (var x in l) r = Rectangle.Union(r, x.Rect); return r; }
-        void Nudge(int dx, int dy) { if (canvas.Sels.Count == 0) return; Snapshot("nudge"); foreach (var x in canvas.Sels) { x.X += dx; x.Y += dy; } Changed(); ShowPos(); }
+        void Nudge(int dx, int dy) { if (canvas.Sels.Count == 0) return; Snapshot("nudge"); var tr = new Trail(T); foreach (var x in canvas.Sels) { x.X += dx; x.Y += dy; } tr.After(T); Changed(); ShowPos(); }
         void Order(bool front) { var p = Picks; if (p.Count == 0) return; Snapshot(null); T.Items.RemoveAll(p.Contains); T.Items.InsertRange(front ? T.Items.Count : 0, p); Changed(); }
         void SelectAll() { canvas.Sels.Clear(); canvas.Sels.AddRange(T.Items); BuildProps(); canvas.Invalidate(); }
         void Solo(Element x) { canvas.Sels.Clear(); canvas.Sels.Add(x); BuildProps(); canvas.Invalidate(); canvas.Focus(); }
         void ElementMenu(Point p)
         {
-            var m = new DarkMenu(); if (canvas.Sels.Count == 0) { if (clip.Count == 0) return; m.Item(L.T("Wklej"), Paste); m.Show(canvas, p); return; } if (CanGroup) m.Item(L.T("Połącz w klocek"), Join); if (CanUngroup) m.Item(L.T("Rozdziel na elementy"), Split); List<Element> mf, mr; if (MaskSplit(out mf, out mr)) { m.Item(L.T("Pokaż tylko wnętrze figury"), () => MaskPicked('+')); m.Item(L.T("Wytnij kształt figury"), () => MaskPicked('-')); m.Item(L.T("Zostaw część wspólną z figurą"), () => MaskPicked('*')); } if (canvas.Sels.Count > 0) m.Item(L.T("Zapisz jako klocek…"), SavePart); if (m.Items.Count > 0) m.Items.Add(new ToolStripSeparator());
-            m.Item(L.T("Kopiuj"), () => CopyOut(false)); m.Item(L.T("Wytnij"), () => CopyOut(true)); if (clip.Count > 0) m.Item(L.T("Wklej"), Paste); if (canvas.Sel != null) m.Item(L.T("Kopiuj wygląd"), CopyLook); if (look != null) m.Item(L.T("Wklej wygląd"), PasteLook); m.Items.Add(new ToolStripSeparator());
-            m.Item(L.T("Powiel"), Clone); m.Item(L.T("Zablokuj położenie"), () => { Snapshot(null); bool v = !canvas.Sels.All(x => x.Locked); foreach (var x in canvas.Sels) x.Locked = v; Changed(); BuildProps(); }, canvas.Sels.All(x => x.Locked)); m.Item(L.T("Ukryj na ekranie"), () => { bool v = !canvas.Sels.All(x => x.Hidden); Do(() => { foreach (var x in canvas.Sels) x.Hidden = v; }); }, canvas.Sels.All(x => x.Hidden)); if (canvas.Sel != null) { var one = canvas.Sel; if (one.Group != 0) m.Item(L.T("Zaznacz cały klocek"), () => { canvas.Sels.Clear(); canvas.Sels.AddRange(canvas.Family(one)); BuildProps(); canvas.Invalidate(); }); } m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Wyżej"), () => Shift(1)); m.Item(L.T("Niżej"), () => Shift(-1)); m.Item(L.T("Na wierzch"), () => Order(true)); m.Item(L.T("Pod spód"), () => Order(false)); m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Usuń"), Delete); m.Show(canvas, p);
+            var m = new DarkMenu(); if (canvas.Sels.Count == 0) { m.Item(L.T("Wklej"), Paste); BelowMenu(m, p); m.Show(canvas, p); return; } if (CanGroup) m.Item(L.T("Połącz w klocek"), Join); if (CanUngroup) m.Item(L.T("Rozdziel na elementy"), Split); List<Element> mf, mr; if (MaskSplit(out mf, out mr)) { m.Item(L.T("Pokaż tylko wnętrze figury"), () => MaskPicked('+')); m.Item(L.T("Wytnij kształt figury"), () => MaskPicked('-')); m.Item(L.T("Zostaw część wspólną z figurą"), () => MaskPicked('*')); } if (canvas.Sels.Count > 0) m.Item(L.T("Zapisz jako klocek…"), SavePart); if (m.Items.Count > 0) m.Items.Add(new ToolStripSeparator());
+            m.Item(L.T("Kopiuj"), () => CopyOut(false)); m.Item(L.T("Wytnij"), () => CopyOut(true)); m.Item(L.T("Wklej"), Paste); if (canvas.Sel != null) m.Item(L.T("Kopiuj wygląd"), CopyLook); if (look != null) m.Item(L.T("Wklej wygląd"), PasteLook); m.Items.Add(new ToolStripSeparator());
+            m.Item(L.T("Powiel"), Clone); m.Item(L.T("Zablokuj położenie"), () => { Snapshot(null); bool v = !canvas.Sels.All(x => x.Locked); foreach (var x in canvas.Sels) x.Locked = v; Changed(); BuildProps(); }, canvas.Sels.All(x => x.Locked)); m.Item(L.T("Ukryj na ekranie"), () => { bool v = !canvas.Sels.All(x => x.Hidden); Do(() => { foreach (var x in canvas.Sels) x.Hidden = v; }); }, canvas.Sels.All(x => x.Hidden)); if (canvas.Sel != null) { var one = canvas.Sel; if (one.Group != 0) m.Item(L.T("Zaznacz cały klocek"), () => { canvas.Sels.Clear(); canvas.Sels.AddRange(canvas.Family(one)); BuildProps(); canvas.Invalidate(); }); } BelowMenu(m, p); m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Wyżej"), () => Shift(1)); m.Item(L.T("Niżej"), () => Shift(-1)); m.Item(L.T("Na wierzch"), () => Order(true)); m.Item(L.T("Pod spód"), () => Order(false)); m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Usuń"), Delete); m.Show(canvas, p);
         }
         protected override bool ProcessCmdKey(ref Message msg, Keys k)
         {
             bool typing = ActiveControl is Field || FocusedBox(this) != null;
             if (canvas.Drawing) { if (k == Keys.Enter) { canvas.StopPen(true); return true; } if (k == Keys.Escape) { canvas.StopPen(false); return true; } if (k == Keys.Back || k == (Keys.Control | Keys.Z) || k == Keys.Delete) { canvas.PenBack(); return true; } }
             if (typing && (k == (Keys.Control | Keys.Z) || k == (Keys.Control | Keys.Y))) { var fb = FocusedBox(this); if (fb != null && fb.Parent is NumField) { if (k == (Keys.Control | Keys.Z)) Undo(); else Redo(); return true; } } // w polu liczby cofa program, nie samo pole
-            if (!typing)
+            if (k == Keys.F1) { Help(); return true; } if (!typing)
             {
                 if (k == Keys.P || k == Keys.L) { Pencil(k == Keys.L); return true; } if (k == (Keys.Control | Keys.D0)) { canvas.ZoomStep(0); return true; } if (k == (Keys.Control | Keys.Oemplus) || k == (Keys.Control | Keys.Add)) { canvas.ZoomStep(1); return true; } if (k == (Keys.Control | Keys.OemMinus) || k == (Keys.Control | Keys.Subtract)) { canvas.ZoomStep(-1); return true; }
                 if (k == (Keys.Control | Keys.Z)) { Undo(); return true; } if (k == (Keys.Control | Keys.Y)) { Redo(); return true; }

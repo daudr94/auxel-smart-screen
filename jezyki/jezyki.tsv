@@ -1677,3 +1677,65 @@ Dwuklik w obraz robi to samo. Przeciąganie przesuwa obraz w ramce, kółko go p
 Powiększenie obrazu	Picture zoom	图片缩放
 Cały obraz	Whole picture	完整图片
 Przeciągaj obraz w ramce, kółko go powiększa. Esc kończy.	Drag the picture inside its frame, the wheel enlarges it. Esc finishes.	在框内拖动图片，滚轮放大。Esc 完成。
+Tak	Yes	是
+OK	OK	确定
+Dodaj pierwszy element przyciskami pod podglądem albo upuść tu obraz.	Add the first element with the buttons below the preview, or drop an image here.	用预览下方的按钮添加第一个元素，或将图片拖放到此处。
+Nie udało się wczytać pliku: 	Could not load the file: 	无法加载文件：
+Cały ekran w oknie	Fit the whole screen	完整显示屏幕
+Przyciągaj do krawędzi i równych odstępów	Snap to edges and equal gaps	吸附到边缘和等间距
+Skróty i gesty	Shortcuts and gestures	快捷键和手势
+Zaznacz pod kursorem	Select under the pointer	选择指针下的元素
+Barwy obrazu	Image colors	图片色彩
+Rozjaśnienie	Lightness	明暗
+Kontrast	Contrast	对比度
+Zabarwienie	Tint	着色
+Kolor zabarwienia	Tint color	着色颜色
+Barwy oryginału	Original colors	恢复原始色彩
+Cień i poświata	Shadow and glow	阴影和光晕
+Poświata	Glow	光晕
+Przesunięcie	Offset	偏移
+Rozmycie	Blur	模糊
+Mysz	Mouse	鼠标
+Dwuklik w napis	Double-click text	双击文字
+poprawia tekst na miejscu	edits it in place	直接编辑
+Dwuklik w figurę	Double-click a shape	双击形状
+pokazuje jej punkty	shows its points	显示其顶点
+Dwuklik w obraz	Double-click an image	双击图片
+kadruje go	crops it	裁剪图片
+Dwuklik w klocek	Double-click a block	双击组合块
+zaznacza jeden element	selects one element	选择单个元素
+Alt + przeciąganie	Alt + drag	Alt + 拖动
+robi kopię	makes a copy	创建副本
+Shift + przeciąganie	Shift + drag	Shift + 拖动
+rusza tylko w jednej osi	moves along one axis only	仅沿一个方向移动
+Ctrl + przeciąganie	Ctrl + drag	Ctrl + 拖动
+wyłącza przyciąganie	turns snapping off	关闭吸附
+Alt + uchwyt ramki	Alt + frame handle	Alt + 边框控制点
+zachowuje proporcje	keeps the proportions	保持比例
+Kółko myszy	Mouse wheel	鼠标滚轮
+powiększa podgląd	zooms the preview	缩放预览
+Spacja + przeciąganie	Space + drag	空格 + 拖动
+przesuwa powiększony podgląd	pans the zoomed preview	平移放大的预览
+Upuszczenie pliku	Dropping a file	拖放文件
+dodaje obraz, motyw lub zestaw	adds an image, theme or set	添加图片、主题或主题组
+Klawisze	Keys	按键
+cofa i ponawia	undo and redo	撤销和重做
+kopiuje, wycina, wkleja, także obraz	copy, cut, paste, images too	复制、剪切、粘贴（含图片）
+kopiuje i wkleja sam wygląd	copy and paste the look only	仅复制和粘贴外观
+powiela zaznaczenie	duplicates the selection	复制所选内容
+łączy w klocek	joins into a block	组合成块
+rozdziela klocek	splits a block	拆分组合块
+zaznacza wszystko	selects everything	全选
+Strzałki	Arrow keys	方向键
+przesuwają o 1 px, z Shiftem o 10 px	move by 1 px, with Shift by 10 px	移动 1 px，按住 Shift 移动 10 px
+usuwa element albo punkt	deletes an element or a point	删除元素或顶点
+rysuje figurę albo linię	draws a shape or a line	绘制形状或线条
+kończy bieżącą czynność	ends the current action	结束当前操作
+Przycisk „Zmień kształt” pokazuje punkty maski.	The “Edit shape” button shows the points of the mask.	“编辑形状”按钮可显示蒙版的顶点。
+Maska rusza się razem z elementem	Mask moves with the element	蒙版随元素移动
+Wstaw obraz do figury	Put an image in the shape	在形状中放入图片
+Powiększenie, siatka i przyciąganie	Zoom, grid and snapping	缩放、网格和吸附
+Enter zaczyna nowy wiersz. Tekst poprawisz też dwuklikiem na podglądzie.	Enter starts a new line. You can also double-click the text in the preview.	按 Enter 换行。也可以在预览中双击文字进行编辑。
+Odstęp między literami	Letter spacing	字间距
+Wielkie litery	Capital letters	全部大写
+Dopasuj ramkę do napisu	Fit the frame to the text	边框适应文字

@@ -33,6 +33,13 @@ EDYTOR
 - Powiększenie podglądu: kółko myszy, przyciski nad podglądem albo Ctrl z plusem, minusem i zerem. Środkowy przycisk lub spacja przesuwa widok.
 - Wzór wypełnienia figury: kropki, kreski, promienie lub smugi, z rozmiarem, gęstością i zanikaniem.
 - Kadrowanie: dwuklik w obraz. Przeciągasz zdjęcie w ramce, a kółko je przybliża.
+- Skróty i gesty: przycisk ? nad podglądem albo klawisz F1.
+- Napis: dwuklik na podglądzie poprawia tekst. Enter zatwierdza, Shift+Enter zaczyna nowy wiersz. W zakładce Wygląd są odstęp między literami, wielkie litery i dopasowanie ramki.
+- Obrazy z zewnątrz: upuść plik na podgląd albo wklej obraz (Ctrl+V). Upuszczony na figurę wypełni ją, na inny obraz zastąpi go. Auxel zachowuje własną kopię pliku. Gdy Auxel działa jako administrator, Windows blokuje upuszczanie plików; wklejanie działa.
+- Kopiowanie i ruch: przeciąganie z Altem robi kopię, z Shiftem rusza w jednej osi, z Ctrl wyłącza przyciąganie. Czerwone kreski pokazują równe odstępy.
+- Siatka: kliknij procent powiększenia nad podglądem. Tam też wyłączysz przyciąganie.
+- Cień i poświata oraz Barwy obrazu: działy w zakładce Wygląd kształtów i obrazów.
+- Maska rusza się razem ze swoim elementem. Wyłączysz to w dziale Maski.
 - Warstwy: zakładka nad listą motywów po lewej. Wierzch jest na górze, tło na dole. Przeciąganie zmienia kolejność, wkłada elementy do klocka i je wyjmuje. Figura upuszczona na element staje się jego maską. Dwuklik zmienia nazwę, oko ukrywa (przy masce ją wyłącza), kłódka blokuje położenie. Ctrl i Shift zaznaczają kilka wierszy.
 - Prawa kolumna: położenie, rozmiar i krycie są zawsze na górze. Rzadziej używane działy są zwinięte; kliknij nagłówek, żeby je rozwinąć. Dział, w którym coś ustawiono, rozwija się sam. Wyrównywanie i „Zapisz jako klocek” są nad podglądem, a kolejność, nazwa, ukrywanie i blokada w Warstwach i pod prawym przyciskiem.
 - Szerokość kolumn: przeciągnij uchwyt między kolumną a podglądem. Dwuklik w uchwyt przywraca szerokość domyślną.

@@ -105,7 +105,7 @@ namespace Auxel
         void Layered(Graphics g, Theme t, Element e, DataView d, Look k)
         {
             if (layer == null || layer.Width != t.Width || layer.Height != t.Height) { if (layer != null) layer.Dispose(); layer = new Bitmap(t.Width, t.Height, PixelFormat.Format32bppPArgb); }
-            int m = 8 + e.Shadow + e.Outline + (e.Move == 2 ? 6 : 0); var r = e.Rect; r.Inflate(m, m + e.Size / 2); r.Intersect(new Rectangle(0, 0, t.Width, t.Height)); if (r.Width < 1 || r.Height < 1) return;
+            int m = 8 + e.Shadow + 2 * e.Glow + e.Outline + (e.Move == 2 ? 6 : 0); var r = e.Rect; r.Inflate(m, m + e.Size / 2); r.Intersect(new Rectangle(0, 0, t.Width, t.Height)); if (r.Width < 1 || r.Height < 1) return;
             using (var l = Graphics.FromImage(layer))
             {
                 l.CompositingMode = CompositingMode.SourceCopy; using (var b = new SolidBrush(Color.Transparent)) l.FillRectangle(b, r); l.CompositingMode = CompositingMode.SourceOver;
@@ -175,7 +175,7 @@ namespace Auxel
         /// Światło i błysk rysowane na gotowym elemencie. area: część, po której błysk może iść (np. wypełnienie paska).
         void Decorate(Graphics g, Element e, RectangleF area)
         {
-            if (figPart == 1 || e.Move != 2 && e.Move != 3 || !Live || !Motion.Decor) return; if (e.Move == 2 && e.Bent) { Spark(g, e, 1); return; } var c = Col.Parse(e.MoveColor); double p = Turn(e);
+            if (figPart == 1 || noCast || e.Move != 2 && e.Move != 3 || !Live || !Motion.Decor) return; if (e.Move == 2 && e.Bent) { Spark(g, e, 1); return; } var c = Col.Parse(e.MoveColor); double p = Turn(e);
             if (e.Move == 3)
             {
                 double run = .45; if (e.MoveBack) p = 1 - p; if (p > run) { Next((long)((1 - p) * Math.Max(200, e.MoveMs)) + 1); return; } Tick(); p /= run; if (e.MoveBack) p = 1 - p;
@@ -281,7 +281,7 @@ namespace Auxel
             var k = Wheel(e, s); double p = (Millis() - k.At) / (double)Math.Max(50, e.DigitMs); if (p >= 1) { Base(g, s, f, b, x, bl); return; } Tick();
             for (int i = 0; i < s.Length; i++)
             {
-                int j = k.Old.Length - (s.Length - i); string now = s.Substring(i, 1), old = j >= 0 && j < k.Old.Length ? k.Old.Substring(j, 1) : ""; float cx = x + (i == 0 ? 0 : Measure(g, s.Substring(0, i), f)), w = Measure(g, now, f);
+                int j = k.Old.Length - (s.Length - i); string now = s.Substring(i, 1), old = j >= 0 && j < k.Old.Length ? k.Old.Substring(j, 1) : ""; float cx = x + (i == 0 ? 0 : Measure(g, s.Substring(0, i), f) + track), w = Measure(g, now, f);
                 if (now == old) { Base(g, now, f, b, cx, bl); continue; }
                 Cell(g, new RectangleF(cx - 1, bl - f.Size * .86f, w + 2, f.Size * 1.02f), old, now, p, e.Digits, (q, part) => { if (q == "") return; Base(g, q, f, b, cx + (w - Measure(g, q, f)) / 2, bl); });
             }

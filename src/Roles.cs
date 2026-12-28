@@ -16,7 +16,7 @@ namespace Auxel
     {
         public static readonly string[] Names = { "Główny", "Drugi", "Trzeci", "Tekst", "Opis", "Tło", "Tło na dole", "Płyta", "Ostrzeżenie" };
         public const int Main = 0, Second = 1, Third = 2, Text = 3, Soft = 4, Back = 5, Back2 = 6, Card = 7, Warn = 8, Count = 9;
-        static readonly FieldInfo[] fields = new[] { "Color", "Color2", "Color3", "Color4", "WarnColor", "MoveColor", "Needle", "Line2", "Line3", "Card", "ShadowColor", "OutlineColor", "Rain" }.Select(n => typeof(Element).GetField(n)).ToArray();
+        static readonly FieldInfo[] fields = new[] { "Color", "Color2", "Color3", "Color4", "WarnColor", "MoveColor", "Needle", "Line2", "Line3", "Card", "ShadowColor", "OutlineColor", "Rain", "DyeColor" }.Select(n => typeof(Element).GetField(n)).ToArray();
         static FieldInfo F(string n) { return fields.First(f => f.Name == n); }
         static string Rgb(string c) { return c == null || c.Length < 7 ? "" : "#" + c.Substring(c.Length - 6).ToUpperInvariant(); }
         static string With(string old, string rgb) { return old != null && old.Length == 9 ? old.Substring(0, 3) + rgb.Substring(1) : rgb; } // przezroczystość elementu zostaje
@@ -68,7 +68,7 @@ namespace Auxel
             switch (f)
             {
                 case "Color2": if (e.Kind == Kind.Picture) return Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain; return !text && !(e.Kind == Kind.Panel && e.Style < 2); case "Color3": case "Color4": return e.Grad > 0 || e.Shades || e.Kind == Kind.Pet || e.Kind == Kind.City || e.Kind == Kind.Space || f == "Color3" && e.Kind == Kind.Notify && e.Style >= 2 || f == "Color3" && e.Kind == Kind.WeatherIcon && e.Pix > 0; case "WarnColor": return e.Kind == Kind.City && e.Style < 4 || e.Kind == Kind.Space && e.Style < 2 || e.Warn > 0 || e.Kind == Kind.Clock || e.Kind == Kind.Calendar || e.Kind == Kind.Notify;
-                case "Rain": return e.Kind == Kind.WeatherIcon && e.Rain != ""; case "MoveColor": return e.Move == 2 || e.Move == 3 || e.Kind == Kind.Spectrum; case "Needle": return e.Kind == Kind.Gauge; case "Line2": return e.Source2 != "" && e.Kind == Kind.Chart; case "Line3": return e.Source3 != "" && e.Kind == Kind.Chart; case "Card": return e.Card != ""; case "ShadowColor": return e.Shadow > 0; case "OutlineColor": return e.Outline > 0; default: return e.Kind != Kind.Picture || Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain;
+                case "Rain": return e.Kind == Kind.WeatherIcon && e.Rain != ""; case "MoveColor": return e.Move == 2 || e.Move == 3 || e.Kind == Kind.Spectrum; case "Needle": return e.Kind == Kind.Gauge; case "Line2": return e.Source2 != "" && e.Kind == Kind.Chart; case "Line3": return e.Source3 != "" && e.Kind == Kind.Chart; case "Card": return e.Card != ""; case "ShadowColor": return e.Shadow > 0 && (text || Renderer.CanCast(e)) || e.Glow > 0 && Renderer.CanCast(e); case "DyeColor": return e.Dye > 0 && (e.Kind == Kind.Picture || e.Kind == Kind.Cover); case "OutlineColor": return e.Outline > 0; default: return e.Kind != Kind.Picture || Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain;
             }
         }
         /// Kolory naprawdę używane w zaznaczeniu, razem z polami, z których pochodzą.

@@ -54,7 +54,7 @@ namespace Auxel
         /// Nagłówek prawej kolumny: nazwa, a przy zaznaczeniu położenie, rozmiar i krycie. Nie przewija się.
         void Header(string big, string small, Element e, bool many, string[] names, int at, Action<int> go)
         {
-            if (small == big) small = L.T("Element"); into = hat; bool any = many || e != null; hat.Controls.Add(new Lbl(big, 20, true) { Tint = Ui.Ink, Bounds = new Rectangle(U(16), U(10), PW - (any ? U(92) : 0), U(28)) }); hat.Controls.Add(new Lbl(small, 14) { Bounds = new Rectangle(U(16), U(38), PW - U(4), U(20)) });
+            big = big.Replace('\n', ' '); small = small.Replace('\n', ' '); if (small == big) small = L.T("Element"); into = hat; bool any = many || e != null; hat.Controls.Add(new Lbl(big, 20, true) { Tint = Ui.Ink, Bounds = new Rectangle(U(16), U(10), PW - (any ? U(92) : 0), U(28)) }); hat.Controls.Add(new Lbl(small, 14) { Bounds = new Rectangle(U(16), U(38), PW - U(4), U(20)) });
             if (any) hat.Controls.Add(new Btn(L.T("Motyw"), () => { canvas.Sel = null; BuildProps(); canvas.Invalidate(); }) { Bounds = new Rectangle(U(16) + PW - U(84), U(10), U(84), U(28)) }); py = U(66);
             if (e != null && !many)
             {
@@ -87,7 +87,7 @@ namespace Auxel
         }
         void PlaceAligner()
         {
-            if (alignHint == null) return; bool pencil = canvas.Drawing, any = canvas.Sels.Count > 0 && !pencil && !canvas.Cropping; pencil |= canvas.Cropping; bool three = any && CanGroup && Units2().Count > 2; /* wnętrza jednego klocka nie rozsuwamy */ int x = U(18), y = U(12), w = U(34); int zr = mid.Width - U(12); zoomBtn.Text = canvas.Zoom + "%"; zoomIn.SetBounds(zr -= U(30), y, U(30), U(30)); zoomBtn.SetBounds(zr -= U(58), y, U(58), U(30)); zoomOut.SetBounds(zr -= U(30), y, U(30), U(30)); foreach (int i in new[] { 0, 1, 2, 3, 4, 5, 8, 9, 6, 7 }) { bool show = i < 6 || i > 7 || three; if (i == 3 || i == 6 && three || i == 8) x += U(8); aligns[i].SetBounds(x, y, w, U(30)); aligns[i].Visible = any && show && x + w < zr; if (show) x += w + U(4); }
+            if (alignHint == null) return; bool pencil = canvas.Drawing, any = canvas.Sels.Count > 0 && !pencil && !canvas.Cropping; pencil |= canvas.Cropping; bool three = any && CanGroup && Units2().Count > 2; /* wnętrza jednego klocka nie rozsuwamy */ int x = U(18), y = U(12), w = U(34); int zr = mid.Width - U(12); helpBtn.SetBounds(zr -= U(28), y, U(28), U(30)); zoomBtn.Text = canvas.Zoom + "%"; zoomIn.SetBounds(zr -= U(30), y, U(30), U(30)); zoomBtn.SetBounds(zr -= U(72), y, U(72), U(30)); zoomOut.SetBounds(zr -= U(30), y, U(30), U(30)); foreach (int i in new[] { 0, 1, 2, 3, 4, 5, 8, 9, 6, 7 }) { bool show = i < 6 || i > 7 || three; if (i == 3 || i == 6 && three || i == 8) x += U(8); aligns[i].SetBounds(x, y, w, U(30)); aligns[i].Visible = any && show && x + w < zr; if (show) x += w + U(4); }
             savePart.SetBounds(zr - U(4) - savePart.Width, y, savePart.Width, U(30)); savePart.Visible = any && x < savePart.Location.X; alignHint.Text = canvas.Cropping ? L.T("Przeciągaj obraz w ramce, kółko go powiększa. Esc kończy.") : pencil ? L.T("Klikaj punkty albo rysuj, przeciągając. Enter kończy, Backspace cofa, Esc anuluje.") : L.T("Kliknij element, żeby go zmienić. Ctrl i kliknięcie zaznacza kilka."); alignHint.Tint = pencil ? Ui.Acc : Ui.Dim; alignHint.SetBounds(U(20), y, Math.Max(U(20), zr - U(24)), U(30)); alignHint.Visible = !any;
         }
     }

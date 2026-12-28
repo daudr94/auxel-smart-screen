@@ -70,6 +70,8 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Drawing**: draw shapes and lines freehand or point by point, rotate and mirror anything, zoom the preview, crop pictures, and fill shapes with comic patterns such as dots, hatching, rays and speed lines.
 
+**Editing comfort**: double-click text to edit it in place, drop or paste images straight into the preview, copy by dragging with Alt, snap to equal gaps or a grid, and rotate several elements at once. Shapes and pictures can have a shadow or a glow, pictures can be recolored to match the theme, and text has letter spacing and line breaks. The ? button lists all shortcuts.
+
 **Masks**: put any element inside a shape, cut a shape out of it, or keep only the overlap. Several masks can be combined on one element, an eraser shape removes everything below it, and edges can be soft:
 
 ![Masks](obrazy/maski.png)
@@ -135,6 +137,8 @@ Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Z
 ![Własne figury](obrazy/figury.png)
 
 **Rysowanie**: narysuj figurę lub linię odręcznie albo punkt po punkcie, obróć i odbij dowolny element, przybliż podgląd, przytnij obraz i wypełnij kształt komiksowym wzorem: kropkami, kreskami, promieniami lub smugami.
+
+**Wygoda**: dwuklik w napis poprawia go na miejscu, obrazy upuszczasz lub wklejasz prosto na podgląd, przeciąganie z Altem robi kopię, elementy przyciągają się do równych odstępów albo siatki, a kilka naraz można obrócić. Kształty i obrazy mogą mieć cień lub poświatę, obraz przebarwisz pod motyw, a napisy mają odstęp między literami i własne wiersze. Przycisk ? pokazuje wszystkie skróty.
 
 **Maski**: schowaj dowolny element w figurze, wytnij z niego kształt albo zostaw samą część wspólną. Na jednym elemencie połączysz kilka masek, figura-gumka kasuje wszystko pod spodem, a krawędź może być miękka.
 

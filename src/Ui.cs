@@ -133,7 +133,7 @@ namespace Auxel
     public class Field : Ctl
     {
         public readonly TextBox Box = new TextBox();
-        public bool All; /* pierwsze kliknięcie zaznacza całość */ public Action<string> Changed; bool quiet;
+        public bool Tall; /* kilka wierszy */ public bool All; /* pierwsze kliknięcie zaznacza całość */ public Action<string> Changed; bool quiet;
         public Field(string v, Action<string> a)
         {
             Changed = a; Height = Ui.U(32); Box.BorderStyle = BorderStyle.None; Box.BackColor = Ui.Field; Box.ForeColor = Ui.Ink;
@@ -142,7 +142,7 @@ namespace Auxel
             Click += (s, e) => Box.Focus(); Cursor = Cursors.IBeam; bool came = false; Box.Enter += (s, e) => came = MouseButtons != MouseButtons.None; Box.MouseUp += (s, e) => { if (came && All && Box.SelectionLength == 0) Box.SelectAll(); came = false; };
         }
         public void Put(string v) { if (Box.Text == v) return; quiet = true; Box.Text = v; quiet = false; }
-        protected override void OnLayout(LayoutEventArgs e) { base.OnLayout(e); Box.SetBounds(Ui.U(9), (Height - Box.PreferredHeight) / 2, Width - Ui.U(18), Box.PreferredHeight); }
+        protected override void OnLayout(LayoutEventArgs e) { base.OnLayout(e); if (Tall) { if (!Box.Multiline) { quiet = true; Box.Multiline = Box.AcceptsReturn = Box.WordWrap = true; quiet = false; } Box.SetBounds(Ui.U(9), Ui.U(6), Width - Ui.U(18), Height - Ui.U(12)); return; } Box.SetBounds(Ui.U(9), (Height - Box.PreferredHeight) / 2, Width - Ui.U(18), Box.PreferredHeight); }
         protected override void OnPaint(PaintEventArgs e) { Ui.Quality(e.Graphics); Ui.Box(e.Graphics, new RectangleF(0, 0, Width, Height), Ui.U(6), Ui.Field); }
     }
 

@@ -90,7 +90,7 @@ namespace Auxel
             int x0 = w, y0 = h, x1 = -1, y1 = -1; for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) if (a[y * w + x] > 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; } return x1 < 0 ? Rectangle.Empty : Rectangle.FromLTRB(x0, y0, x1 + 1, y1 + 1);
         }
         /// Rysuje na osobnej kartce, przycina ją maską i nakłada.
-        void Veiled(Graphics g, Theme t, Cover2 c, Action<Graphics> draw)
+        void Veiled(Graphics g, Theme t, Cover2 c, Action<Graphics> draw, Element cast = null, string mask = "")
         {
             var r = c.Box; if (r.Width < 1 || r.Height < 1) return; if (veil == null || veil.Width != t.Width || veil.Height != t.Height) { if (veil != null) veil.Dispose(); veil = new Bitmap(t.Width, t.Height, PixelFormat.Format32bppPArgb); }
             using (var l = Graphics.FromImage(veil)) { l.Clear(Color.Transparent); l.SmoothingMode = SmoothingMode.AntiAlias; l.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias; l.InterpolationMode = InterpolationMode.HighQualityBicubic; l.PixelOffsetMode = PixelOffsetMode.Half; draw(l); }
@@ -105,7 +105,7 @@ namespace Auxel
                 }
             }
             finally { veil.UnlockBits(bits); }
-            var old = g.InterpolationMode; g.InterpolationMode = InterpolationMode.NearestNeighbor; g.DrawImage(veil, r, r.X, r.Y, r.Width, r.Height, GraphicsUnit.Pixel); g.InterpolationMode = old;
+            if (cast != null) CastVeil(g, t, cast, mask, r); var old = g.InterpolationMode; g.InterpolationMode = InterpolationMode.NearestNeighbor; g.DrawImage(veil, r, r.X, r.Y, r.Width, r.Height, GraphicsUnit.Pixel); g.InterpolationMode = old;
         }
 
         /// Jeden element z maskami, gumką i obrysem figury nad jej zawartością. last: figury użyte jako maski i miejsce ostatniego elementu z ich zawartości.
@@ -123,7 +123,7 @@ namespace Auxel
         void Lone(Graphics g, Theme t, Element e, DataView d, Func<Element, Point> at)
         {
             var o = at(e); var l = e.Masks == "" ? null : Cutout.Of(t, e); if (l != null) l.RemoveAll(u => Cutout.Find(t, u.Key).Hidden); /* oko przy masce ją wyłącza */ Action<Graphics> draw = x => { var st = x.Save(); try { if (!o.IsEmpty) x.TranslateTransform(o.X, o.Y); if (e.Angle != 0) { var c = Tilt.Mid(e); x.TranslateTransform(c.X, c.Y); x.RotateTransform(e.Angle); x.TranslateTransform(-c.X, -c.Y); } Element1(x, t, e, d); } finally { x.Restore(st); } };
-            if (l == null || l.Count == 0) { draw(g); return; } if (!Editing && (e.Hidden || !Shown(e, d))) return; Veiled(g, t, Mixed(t, l, at, d), draw);
+            if (l == null || l.Count == 0) { draw(g); return; } if (!Editing && (e.Hidden || !Shown(e, d))) return; bool cast = Casts(e) && !entering && !silent && figPart != 2; var mix = Mixed(t, l, at, d); silent = true; try { Veiled(g, t, mix, draw, cast ? e : null, cast ? string.Join("/", l.Select(u => { var f = Cutout.Find(t, u.Key); string k; Coverage(t, f, at(f), d, out k); return u.Op + k; }).ToArray()) + o : ""); } finally { silent = false; }
         }
         static Dictionary<Element, int> MaskUse(Theme t)
         {
@@ -153,7 +153,8 @@ namespace Auxel
                 var p = m.Item(L.T("Nowa figura"), null); for (int i = 0; i < Figure.Names.Length; i++) { int n = i; m.Item(L.T(Figure.Names[i]), () => Do(() => NewMask(e, n)), false, p); }
                 foreach (var f in T.Items.Where(x => x != e && Figure.Is(x) && !l.Any(u => u.Key == x.Key && x.Key != 0)).ToList()) { var q = f; m.Item(FigName(f), () => Do(() => Cutout.Put(T, e, q, '+'))); }
             }));
-            Note(l.Count == 0 ? L.T("Maska to figura, która pokazuje albo wycina część elementu.") : l.Count > 1 ? L.T("Maski działają po kolei, od góry: każda dodaje, wycina albo zostawia część wspólną.") : L.T("Aby przesuwać element razem z maską, zaznacz oba i wybierz „Połącz w klocek”."));
+            Note(l.Count == 0 ? L.T("Maska to figura, która pokazuje albo wycina część elementu.") : l.Count > 1 ? L.T("Maski działają po kolei, od góry: każda dodaje, wycina albo zostawia część wspólną.") : L.T("Przycisk „Zmień kształt” pokazuje punkty maski."));
+            if (l.Select(u => Cutout.Find(T, u.Key)).Any(f => (f.Does & Cutout.Only) > 0)) Flip(L.T("Maska rusza się razem z elementem"), l.Select(u => Cutout.Find(T, u.Key)).Where(f => (f.Does & Cutout.Only) > 0).All(f => !f.Loose), v => { foreach (var f in l.Select(u => Cutout.Find(T, u.Key))) f.Loose = !v; }, false);
         }
         /// Nowa niewidoczna figura dopasowana do elementu.
         void NewMask(Element e, int shape)
@@ -171,6 +172,7 @@ namespace Auxel
                 Func<Element, char> op = x => Cutout.Read(x.Masks).First(u => u.Key == f.Key).Op; char now = l.All(x => op(x) == op(l[0])) ? op(l[0]) : '\0'; Row(U(32), Drop(now == '\0' ? L.T("Różnie") : OpName(now), m => { foreach (char o in Cutout.Ops) { char q = o; m.Item(OpName(q), () => Do(() => { foreach (var x in l) Cutout.Put(T, x, f, q); }), q == now); } }));
                 Flip(L.T("Ukryj figurę, zostaw samą maskę"), (f.Does & Cutout.Only) > 0, v => Bit(f, Cutout.Only, v));
             }
+            if (l.Count == 0 && !f.Erase) Row(U(32), new Btn(L.T("Wstaw obraz do figury"), () => PickImage(p => Inside(f, p), false)));
             Flip(L.T("Gumka: kasuj wszystko pod spodem"), f.Erase, v => f.Erase = v); if (f.Erase) Note(L.T("Figura robi dziurę aż do tła motywu we wszystkim, co leży pod nią na liście warstw.")); if (l.Count > 0 || f.Erase) SlideRow(L.T("Miękka krawędź"), 0, 40, f.Feather, "px", v => f.Feather = v);
         }
         /// Zaznaczenie, które da się zmaskować: figury i to, co mają przyciąć. Same figury: maską jest ta na wierzchu.

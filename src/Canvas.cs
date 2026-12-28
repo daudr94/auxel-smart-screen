@@ -142,7 +142,7 @@ namespace Auxel
             Ui.Quality(g); var r = Scr(new Rectangle(0, 0, Theme.Width, Theme.Height)); float m = Ui.U(9);
             Ui.Box(g, new RectangleF(r.X - m, r.Y - m, r.Width + 2 * m, r.Height + 2 * m), Ui.U(9), Color.FromArgb(9, 10, 11));
             g.InterpolationMode = zoom > 2.5f ? InterpolationMode.NearestNeighbor : InterpolationMode.HighQualityBicubic; g.DrawImage(frame, r); if (pen != null) { DrawPen(g); return; }
-            if (gx.Count + gy.Count > 0)
+            DrawAids(g); if (gx.Count + gy.Count > 0)
                 using (var p = new Pen(Ui.Acc, 1)) { foreach (int x in gx) g.DrawLine(p, O.X + x * Z, r.Y, O.X + x * Z, r.Bottom); foreach (int y in gy) g.DrawLine(p, r.X, O.Y + y * Z, r.Right, O.Y + y * Z); }
             if (mode == Band && moved)
             {
@@ -159,19 +159,19 @@ namespace Auxel
             using (var p = new Pen(Ui.Acc, Cropping ? 4 : 1.5f)) { if (Sels.Count > 1) p.DashStyle = DashStyle.Dash; g.DrawRectangle(p, s.X, s.Y, s.Width, s.Height); }
             g.SmoothingMode = SmoothingMode.AntiAlias;
             if (Cropping) { g.Restore(keep); return; }
-            foreach (var h in Handles(s)) { using (var b = new SolidBrush(Color.White)) g.FillEllipse(b, h); using (var p = new Pen(Ui.Acc, 2)) g.DrawEllipse(p, h.X, h.Y, h.Width, h.Height); }
-            if (Sel != null) { float d = Ui.U(6), x = s.X + s.Width / 2, y = s.Y - Ui.U(20); using (var p = new Pen(Ui.Acc, 1.5f)) g.DrawLine(p, x, s.Y, x, y); using (var b = new SolidBrush(Ui.Acc)) g.FillEllipse(b, x - d, y - d, 2 * d, 2 * d); using (var p = new Pen(Ui.AccInk, 1.5f)) g.DrawArc(p, x - d / 2, y - d / 2, d, d, 30, 270); }
+            foreach (var h in Handles(s)) if (h.Width > 0) { using (var b = new SolidBrush(Color.White)) g.FillEllipse(b, h); using (var p = new Pen(Ui.Acc, 2)) g.DrawEllipse(p, h.X, h.Y, h.Width, h.Height); }
+            { float d = Ui.U(6), x = s.X + s.Width / 2, y = s.Y - Ui.U(20); using (var p = new Pen(Ui.Acc, 1.5f)) g.DrawLine(p, x, s.Y, x, y); using (var b = new SolidBrush(Ui.Acc)) g.FillEllipse(b, x - d, y - d, 2 * d, 2 * d); using (var p = new Pen(Ui.AccInk, 1.5f)) g.DrawArc(p, x - d / 2, y - d / 2, d, d, 30, 270); }
             g.Restore(keep);
         }
         static RectangleF[] Handles(RectangleF s)
-        {   // 0 lewy górny, 1 prawy górny, 2 prawy dolny, 3 lewy dolny, 4 prawy bok, 5 dół
+        {   // 0 lewy górny, 1 prawy górny, 2 prawy dolny, 3 lewy dolny, 4 prawy bok, 5 dół, 6 lewy bok, 7 góra
             float d = Ui.U(10); Func<float, float, RectangleF> H = (x, y) => new RectangleF(x - d / 2, y - d / 2, d, d);
-            return new[] { H(s.X, s.Y), H(s.Right, s.Y), H(s.Right, s.Bottom), H(s.X, s.Bottom), H(s.Right, s.Y + s.Height / 2), H(s.X + s.Width / 2, s.Bottom) };
+            return new[] { H(s.X, s.Y), H(s.Right, s.Y), H(s.Right, s.Bottom), H(s.X, s.Bottom), H(s.Right, s.Y + s.Height / 2), H(s.X + s.Width / 2, s.Bottom), s.Height < Ui.U(34) ? RectangleF.Empty : H(s.X, s.Y + s.Height / 2), s.Width < Ui.U(34) ? RectangleF.Empty : H(s.X + s.Width / 2, s.Y) };
         }
         int HandleAt(Point p)
         {
-            if (Sels.Count == 0 || Points || Cropping) return -1; if (Sel != null && Near(TurnAt(), p, Ui.U(9))) return Turn; var h = Handles(Scr(Bounds2)); float pad = Ui.U(3); PointF at = p; if (Sel != null && Sel.Angle != 0) at = Tilt.Spin(p, Scr(new Peg(Sel.X + Sel.W / 2.0, Sel.Y + Sel.H / 2.0)), -Sel.Angle);
-            for (int i = 0; i < h.Length; i++) if (RectangleF.Inflate(h[i], pad, pad).Contains(at)) return i;
+            if (Sels.Count == 0 || Points || Cropping) return -1; if (Near(TurnAt(), p, Ui.U(9))) return Turn; var h = Handles(Scr(Bounds2)); float pad = Ui.U(3); PointF at = p; if (Sel != null && Sel.Angle != 0) at = Tilt.Spin(p, Scr(new Peg(Sel.X + Sel.W / 2.0, Sel.Y + Sel.H / 2.0)), -Sel.Angle);
+            for (int i = 0; i < h.Length; i++) if (h[i].Width > 0 && RectangleF.Inflate(h[i], pad, pad).Contains(at)) return i;
             return -1;
         }
         Element At(Point p)
@@ -197,6 +197,7 @@ namespace Auxel
                     if (hit != null) { var f = Family(hit); if (f.All(Sels.Contains)) Sels.RemoveAll(f.Contains); else Sels.AddRange(f.Where(x => !Sels.Contains(x))); Picked(); Invalidate(); return; }
                 }
                 else if (e.Clicks == 2 && hit != null && e.Button == MouseButtons.Left && Figure.Is(hit) && (hit.Group == 0 || Sel == hit) && !Points) { Sels.Clear(); Sels.Add(hit); Points = true; Picked(); Invalidate(); return; } // dwuklik w figurę: punkty
+                else if (e.Clicks == 2 && e.Button == MouseButtons.Left && hit != null && hit.Kind == Kind.Text && (hit.Group == 0 || Sel == hit) && Retext != null) { Sels.Clear(); Sels.Add(hit); Picked(); Invalidate(); EditText(hit); return; } // dwuklik w napis: poprawianie tekstu
                 else if (e.Clicks == 2 && CanCrop(hit) && e.Button == MouseButtons.Left && (hit.Group == 0 || Sel == hit)) { Sels.Clear(); Sels.Add(hit); Cropping = true; return; } // dwuklik w obraz: kadrowanie
                 else if (e.Clicks == 2 && hit != null && e.Button == MouseButtons.Left && hit.Masks != "" && (hit.Group == 0 || Sel == hit) && Cutout.Of(Theme, hit).Count > 0) { var f = Cutout.Find(Theme, Cutout.Of(Theme, hit)[0].Key); Sels.Clear(); Sels.Add(f); Points = true; Picked(); Invalidate(); return; } // dwuklik w element z maską: kształt maski
                 else if (e.Clicks == 2 && hit != null && hit.Group != 0 && e.Button == MouseButtons.Left) { Sels.Clear(); Sels.Add(hit); Picked(); } // dwuklik: jeden element z grupy
@@ -211,16 +212,17 @@ namespace Auxel
             if (e.Button != MouseButtons.Left) return;
             start = last = e.Location; moved = scaled = false;
             if (h < 0 && hit == null) { mode = Band; bandKeep = Sels.ToList(); band = Rectangle.Empty; }
-            else if (Sels.Count > 0) { mode = h >= 0 ? h : Slide; orig = Bounds2; from = Sels.Select(x => x.Copy()).ToList(); }
+            else if (Sels.Count > 0) { mode = h >= 0 ? h : Slide; orig = Bounds2; Grab(); }
             Invalidate();
         }
+        void Grab() { from = Sels.Select(x => x.Copy()).ToList(); trail = new Trail(Theme, Sels); trailFrom = trail.Figures.ToDictionary(x => x, x => x.Copy()); }
         bool Big(Element x) { return x.W * x.H > Theme.Width * Theme.Height / 2; }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e); if (mode == Pan) { pan = new PointF(panFrom.X + e.X - start.X, panFrom.Y + e.Y - start.Y); if (zoom > 1) Hold(); else pan = PointF.Empty; Invalidate(); return; } if (pen != null) { PenMove(e); return; }
             if (mode < 0 && Points) Hover(e.Location); if (mode < 0 && Points && (KnotAt(e.Location) >= 0 || ghost != null)) { Cursor = Cursors.Hand; return; }
-            if (mode < 0) { int h = HandleAt(e.Location); Cursor = h == Turn ? Cursors.Hand : h == 0 || h == 2 ? Cursors.SizeNWSE : h == 1 || h == 3 ? Cursors.SizeNESW : h == 4 ? Cursors.SizeWE : h == 5 ? Cursors.SizeNS : At(e.Location) != null ? Cursors.SizeAll : Cursors.Default; return; }
+            if (mode < 0) { int h = HandleAt(e.Location); Cursor = h == Turn ? Cursors.Hand : h == 0 || h == 2 ? Cursors.SizeNWSE : h == 1 || h == 3 ? Cursors.SizeNESW : h == 4 || h == 6 ? Cursors.SizeWE : h == 5 || h == 7 ? Cursors.SizeNS : At(e.Location) != null ? Cursors.SizeAll : Cursors.Default; return; }
             last = e.Location; if (!moved && Math.Abs(e.X - start.X) + Math.Abs(e.Y - start.Y) < 4) return;
             if (mode == Knot) { KnotMove(); return; } if (mode == Crop) { CropMove(); return; }
             if (mode == Band)
@@ -231,7 +233,7 @@ namespace Auxel
                 var got = Theme.Items.Where(i => Big(i) ? q.Contains(i.Rect) : q.IntersectsWith(i.Rect)).SelectMany(Family).Concat(bandKeep).ToList();
                 Sels.Clear(); Sels.AddRange(Theme.Items.Where(got.Contains)); Invalidate(); return;
             }
-            if (!moved) { moved = true; Before(); }
+            if (!moved) { moved = true; if (mode == Slide && (ModifierKeys & Keys.Alt) != 0 && Twin != null && Twin()) { altHeld = scaled = true; orig = Bounds2; Grab(); } else Before(); }
             if (mode == Turn) { TurnMove((ModifierKeys & Keys.Control) != 0); return; } Drag();
         }
 
@@ -240,13 +242,13 @@ namespace Auxel
         {
             bool alt = (ModifierKeys & Keys.Alt) != 0, free = (ModifierKeys & Keys.Control) != 0; if (alt) altHeld = true; double tilt = Sels.Count == 1 && mode != Slide ? from[0].Angle : 0; if (tilt != 0) free = true;
             int dx = (int)Math.Round((last.X - start.X) / Z), dy = (int)Math.Round((last.Y - start.Y) / Z); if (tilt != 0) { var v = Tilt.Spin(new PointF((last.X - start.X) / Z, (last.Y - start.Y) / Z), PointF.Empty, -tilt); dx = (int)Math.Round(v.X); dy = (int)Math.Round(v.Y); }
-            int l = orig.Left, t = orig.Top, r = orig.Right, b = orig.Bottom; bool all = mode == Slide, west = mode == 0 || mode == 3, north = mode == 0 || mode == 1;
+            int l = orig.Left, t = orig.Top, r = orig.Right, b = orig.Bottom; bool all = mode == Slide, west = mode == 0 || mode == 3 || mode == 6, north = mode == 0 || mode == 1 || mode == 7; if (all && (ModifierKeys & Keys.Shift) != 0) { if (Math.Abs(dx) >= Math.Abs(dy)) dy = 0; else dx = 0; } if (!Magnet && Grid < 2) free = true; spans.Clear();
             if (all || west) l += dx; if (all || mode == 1 || mode == 2 || mode == 4) r += dx;
             if (all || north) t += dy; if (all || mode == 2 || mode == 3 || mode == 5) b += dy;
             gx.Clear(); gy.Clear(); var ex = Edges(false); var ey = Edges(true); int s;
             if (all)
             {
-                if (!free) { s = Snap(ex, gx, l, r, (l + r) / 2); l += s; r += s; s = Snap(ey, gy, t, b, (t + b) / 2); t += s; b += s; }
+                if (!free) { s = Magnet ? Snap(ex, gx, l, r, (l + r) / 2) : 0; if (Magnet && gx.Count == 0) s = EqualGap(l, r, t, b, false); if (s == 0 && gx.Count == 0 && spans.Count == 0) s = GridSnap(l); l += s; r += s; int had = spans.Count; s = Magnet ? Snap(ey, gy, t, b, (t + b) / 2) : 0; if (Magnet && gy.Count == 0) s = EqualGap(t, b, l, r, true); if (s == 0 && gy.Count == 0 && spans.Count == had) s = GridSnap(t); t += s; b += s; }
                 // element zawsze zostaje choć trochę na ekranie
                 int w = r - l, h = b - t; l = Math.Max(8 - w, Math.Min(Theme.Width - 8, l)); t = Math.Max(4 - h, Math.Min(Theme.Height - 4, t));
                 for (int i = 0; i < Sels.Count; i++) { var e = Sels[i]; Restore(e, from[i]); e.X = from[i].X + l - orig.X; e.Y = from[i].Y + t - orig.Y; }
@@ -254,23 +256,24 @@ namespace Auxel
             else if (alt)
             {
                 // jedna skala dla obu boków: ruch myszy rzutowany na przekątną, przeciwny róg stoi w miejscu
-                double W = orig.Width, H = orig.Height, k = mode == 4 ? (r - l) / W : mode == 5 ? (b - t) / H : ((r - l) * W + (b - t) * H) / (W * W + H * H);
+                double W = orig.Width, H = orig.Height, k = mode == 4 || mode == 6 ? (r - l) / W : mode == 5 || mode == 7 ? (b - t) / H : ((r - l) * W + (b - t) * H) / (W * W + H * H);
                 double min = Math.Max(4 / W, 1 / H), max = Math.Max(1, Math.Min(2.0 * Theme.Width / W, 2.0 * Theme.Height / H)); k = Math.Max(Math.Min(1, min), Math.Min(max, k));
                 if (!free)
                 {
                     int px = (int)Math.Round(west ? orig.Right - W * k : orig.Left + W * k), py = (int)Math.Round(north ? orig.Bottom - H * k : orig.Top + H * k);
-                    int sx = mode == 5 ? 0 : Snap(ex, gx, px), sy = mode == 4 || sx != 0 || gx.Count > 0 ? 0 : Snap(ey, gy, py);
+                    int sx = mode == 5 || mode == 7 ? 0 : Snap(ex, gx, px), sy = mode == 4 || mode == 6 || sx != 0 || gx.Count > 0 ? 0 : Snap(ey, gy, py);
                     if (gx.Count > 0) k = (west ? orig.Right - px - sx : px + sx - orig.Left) / W; else if (gy.Count > 0) k = (north ? orig.Bottom - py - sy : py + sy - orig.Top) / H;
                 }
-                double nw = W * k, nh = H * k, nx = west ? orig.Right - nw : mode == 5 ? orig.X + (W - nw) / 2 : orig.X, ny = north ? orig.Bottom - nh : mode == 4 ? orig.Y + (H - nh) / 2 : orig.Y;
+                double nw = W * k, nh = H * k, nx = west ? orig.Right - nw : mode == 5 || mode == 7 ? orig.X + (W - nw) / 2 : orig.X, ny = north ? orig.Bottom - nh : mode == 4 || mode == 6 ? orig.Y + (H - nh) / 2 : orig.Y;
                 Fit(nx, ny, k, k, k);
             }
             else
             {
                 if (!free)
                 {
-                    if (west) l += Snap(ex, gx, l); else if (mode != 5) r += Snap(ex, gx, r);
-                    if (north) t += Snap(ey, gy, t); else if (mode != 4) b += Snap(ey, gy, b);
+                    Func<List<int>, List<int>, int, int> pull = (to, line, at) => { int q = Magnet ? Snap(to, line, at) : 0; return line.Count > 0 ? q : GridSnap(at); };
+                    if (west) l += pull(ex, gx, l); else if (mode != 5 && mode != 7) r += pull(ex, gx, r);
+                    if (north) t += pull(ey, gy, t); else if (mode != 4 && mode != 6) b += pull(ey, gy, b);
                 }
                 if (r - l < 4) { if (west) l = r - 4; else r = l + 4; } if (b - t < 1) { if (north) t = b - 1; else b = t + 1; }
                 double kx = (r - l) / (double)orig.Width, ky = (b - t) / (double)orig.Height;
@@ -278,7 +281,7 @@ namespace Auxel
                 Fit(l, t, kx, ky, Sels.Count > 1 ? Math.Min(kx, ky) : 1);
             }
             if (tilt != 0) { var e = Sels[0]; var c0 = Tilt.Mid(from[0]); var c1 = Tilt.Mid(e); var c = Tilt.Spin(c1, c0, tilt); e.X += (int)Math.Round(c.X - c1.X); e.Y += (int)Math.Round(c.Y - c1.Y); } // przeciwny róg stoi w miejscu także po obrocie
-            Moved(); Invalidate();
+            if (trail != null) trail.Follow(Theme); var bb = Bounds2; bubble = all ? "X " + bb.X + "   Y " + bb.Y : bb.Width + " × " + bb.Height; Moved(); Invalidate();
         }
         static void Restore(Element e, Element o) { e.X = o.X; e.Y = o.Y; e.W = o.W; e.H = o.H; e.Size = o.Size; e.Thickness = o.Thickness; e.Radius = o.Radius; }
         void Fit(double x, double y, double kx, double ky, double k)
@@ -315,7 +318,7 @@ namespace Auxel
         protected override void OnMouseUp(MouseEventArgs e)
         {
             base.OnMouseUp(e); if (mode == Pan) { mode = -1; Cursor = pen != null ? Cursors.Cross : Cursors.Default; return; } if (pen != null) { if (e.Button == MouseButtons.Left) PenUp(e); return; } if (e.Button != MouseButtons.Left || mode < 0) return;
-            bool m = moved, z = scaled, picked = mode == Band; mode = -1; moved = scaled = false; gx.Clear(); gy.Clear(); Invalidate();
+            spans.Clear(); bubble = ""; bool m = moved, z = scaled, picked = mode == Band; mode = -1; moved = scaled = false; gx.Clear(); gy.Clear(); Invalidate();
             if (held != null) { held = null; if (m) { Commit(); Picked(); } } else if (picked) { if (m) Picked(); } else if (m) { Commit(); if (z) Picked(); }
         }
         protected override bool IsInputKey(Keys k) { var c = k & Keys.KeyCode; return c == Keys.Left || c == Keys.Right || c == Keys.Up || c == Keys.Down || base.IsInputKey(k); }
@@ -324,7 +327,7 @@ namespace Auxel
             base.OnKeyDown(e); if (e.KeyCode == Keys.Space) { space = true; e.Handled = true; return; } if (pen != null) return; if (e.KeyCode == Keys.Menu && mode >= 0) { e.Handled = true; altHeld = true; if (mode < Slide && moved) Drag(); return; }
             if (Sels.Count == 0 || mode >= 0) return; int s = e.Shift ? 10 : 1, dx = 0, dy = 0;
             if (e.KeyCode == Keys.Left) dx = -s; else if (e.KeyCode == Keys.Right) dx = s; else if (e.KeyCode == Keys.Up) dy = -s; else if (e.KeyCode == Keys.Down) dy = s; else return;
-            Before(); foreach (var x in Sels) { x.X += dx; x.Y += dy; } Moved(); Commit(); Invalidate(); e.Handled = true;
+            Before(); var tr = new Trail(Theme, Sels); foreach (var x in Sels) { x.X += dx; x.Y += dy; } tr.Follow(Theme); Moved(); Commit(); Invalidate(); e.Handled = true;
         }
     }
 }

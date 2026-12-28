@@ -73,7 +73,7 @@ namespace Auxel
         void Part_(string s) { EndPart(); if (py > U(20)) { py += U(8); into.Controls.Add(new Ctl { BackColor = Ui.Line, Bounds = new Rectangle(U(16), py, PW, 1) }); py += U(12); } Row(U(24), new Lbl(s, 16, true) { Tint = Ui.Ink }); }
         void Label(string s) { Row(U(18), new Lbl(s, 14)); py -= U(3); }
         void Note(string s) { var l = new Lbl(s, 13) { Wrap = true }; Row(l.Fit(PW), l); }
-        void Set(string key, Action a) { Snapshot(key); a(); Changed(); }
+        void Set(string key, Action a) { Snapshot(key); var tr = new Trail(T); a(); tr.After(T); Changed(); }
         void Do(Action a) { Set(null, a); BuildProps(); }
         Btn Drop(string text, Action<DarkMenu> fill) { Btn b = null; b = new Btn(text, () => { var m = new DarkMenu(); fill(m); m.Under(b); }) { Left = true, Arrow = true }; return b; }
         void Flip(string s, bool on, Action<bool> set, bool again = true) { Row(U(30), new Toggle(s, on, v => { Set(null, () => set(v)); if (again) BeginInvokeSafe(BuildProps); })); }
@@ -182,7 +182,7 @@ namespace Auxel
             if (!string.IsNullOrEmpty(e.Name)) return e.Name; var s = Sources.Get(e.Source); string n = s == null ? "" : s.Name;
             switch (e.Kind)
             {
-                case Kind.Text: return "„" + e.Shown + "”"; case Kind.Value: return n; case Kind.Bar: return L.T("Pasek: ") + n; case Kind.Ring: return L.T("Pierścień: ") + n; case Kind.Chart: return L.T("Wykres: ") + n; case Kind.Gauge: return L.T("Wskaźnik: ") + n; case Kind.Spectrum: return L.T("Widmo dźwięku");
+                case Kind.Text: return "„" + e.Shown.Replace('\n', ' ') + "”"; case Kind.Value: return n; case Kind.Bar: return L.T("Pasek: ") + n; case Kind.Ring: return L.T("Pierścień: ") + n; case Kind.Chart: return L.T("Wykres: ") + n; case Kind.Gauge: return L.T("Wskaźnik: ") + n; case Kind.Spectrum: return L.T("Widmo dźwięku");
                 case Kind.Notify: return L.T("Wiadomości: ") + Alerts.Label(e.Source); case Kind.Clock: return L.T("Tarcza zegara"); case Kind.WeatherIcon: return L.T("Ikona pogody"); case Kind.Calendar: return L.T("Kalendarz"); case Kind.Cover: return L.T("Okładka albumu"); case Kind.Picture: return L.T("Obraz");
                 case Kind.Pet: return L.T("Stworek"); case Kind.Space: return L.T(SpaceNames[Math.Max(0, Math.Min(SpaceNames.Length - 1, e.Style))]); case Kind.City: return L.T(CityNames[Math.Max(0, Math.Min(CityNames.Length - 1, e.Style))]); default: return e.Style == 6 ? L.T("Własna figura") : e.Bent ? L.T("Ścieżka") : e.Style == 5 ? L.T("Konsola statku") : e.Style == 1 ? L.T("Ramka") : e.Style == 2 ? L.T("Pasy ostrzegawcze") : e.Style == 3 ? L.T("Linie") : e.Style == 4 ? L.T("Siatka w perspektywie") : e.W <= 3 || e.H <= 3 ? L.T("Linia") : Math.Abs(e.W - e.H) < 3 && e.Radius * 2 >= e.W - 2 ? L.T("Koło") : L.T("Prostokąt");
             }
@@ -190,7 +190,7 @@ namespace Auxel
         static string KindTitle(Element e) { switch (e.Kind) { case Kind.Text: return L.T("Napis"); case Kind.Value: return e.Source == "time" ? L.T("Zegar") : L.T("Wartość"); case Kind.Bar: return L.T("Pasek"); case Kind.Ring: return L.T("Pierścień"); case Kind.Chart: return L.T("Wykres"); case Kind.Gauge: return L.T("Wskaźnik"); case Kind.Notify: return L.T("Wiadomości"); case Kind.Panel: return L.T("Kształt"); case Kind.City: return L.T("Miasto"); case Kind.Space: return L.T("Kosmos"); default: return KindName(new Element { Kind = e.Kind }); } }
 
         /// Przebudowany panel zabiera ze sobą fokus, a wtedy nie działałyby skróty klawiszowe. Oddajemy go podglądowi, o ile nikt teraz nie zmienia nazwy i nie chodzi po warstwach (Windows Forms samo wybierało pole X i to ono dostawało litery).
-        void BackToCanvas() { if (IsDisposed || layers.Focused || FocusedBox(left) != null || Form.ActiveForm != this && Path.DirectorySeparatorChar != '/') return; if (!canvas.Focused) canvas.Focus(); }
+        void BackToCanvas() { if (canvas.Writing) return; if (IsDisposed || layers.Focused || FocusedBox(left) != null || Form.ActiveForm != this && Path.DirectorySeparatorChar != '/') return; if (!canvas.Focused) canvas.Focus(); }
         void BuildProps()
         {
             // ta sama rzecz przebudowana po zmianie zostaje w tym samym miejscu przewinięcia
@@ -247,7 +247,7 @@ namespace Auxel
         void OneContent(Element e)
         {
             var k = e.Kind; var src = Sources.Get(e.Source); bool num = Num(k); string s1 = L.T(" s").Trim();
-            if (k == Kind.Text) { Part_(L.T("Tekst")); Row(U(32), new Field(e.Shown, s => Set("text", () => { e.Text = s; e.Own = true; }))); }
+            if (k == Kind.Text) { Part_(L.T("Tekst")); Row(U(56), new Field(e.Shown.Replace("\n", "\r\n"), s => Set("text", () => { e.Text = s.Replace("\r\n", "\n"); e.Own = true; })) { Tall = true }); Note(L.T("Enter zaczyna nowy wiersz. Tekst poprawisz też dwuklikiem na podglądzie.")); }
             if (k == Kind.Value || num)
             {
                 Part_(L.T("Co pokazuje")); Row(U(34), Drop(src == null ? L.T("Wybierz") : src.Name, m => SourceMenu(m, e, num))); if ((e.Source == "cpu.temp" || e.Source == "cpu.power" || e.Source == "cpu.fan" || e.Source == "case.fan") && !(Admin.IsAdmin && Admin.PawnIo)) Note(L.T("Włącz ten odczyt w Ustawieniach, jednym przyciskiem."));
@@ -350,6 +350,7 @@ namespace Auxel
             if (text || k == Kind.Calendar)
             {
                 Part_(L.T("Pismo")); Label(L.T("Czcionka")); Row(U(32), Drop(e.Font, m => { foreach (var f in Fonts.Names) { var x = f; m.Item(f, () => Do(() => e.Font = x), e.Font == f).Font = Fonts.Get(f, U(16)); } })); SlideRow(L.T("Wielkość"), 9, 180, e.Size, "px", v => { e.Size = v; if (text && e.H < v * 1.05) e.H = (int)(v * 1.05); ShowPos(); }); if (text) Pick(L.T("Wyrównanie"), new[] { L.T("Lewo"), L.T("Środek"), L.T("Prawo") }, e.Align, v => e.Align = v);
+                if (text) { SlideRow(L.T("Odstęp między literami"), -5, 30, e.Spread, "px", v => e.Spread = v); Flip(L.T("Wielkie litery"), e.Caps, v => e.Caps = v, false); } if (k == Kind.Text) Row(U(32), new Btn(L.T("Dopasuj ramkę do napisu"), () => FitText(e)));
             }
             if (k == Kind.Ring || k == Kind.Gauge) { Part_(L.T("Kształt")); SlideRow(L.T("Grubość"), 3, 40, e.Thickness, "px", v => e.Thickness = v); SlideRow(L.T("Rozpiętość łuku"), 60, 360, e.Sweep > 0 ? e.Sweep : k == Kind.Ring ? 270 : 180, "°", v => e.Sweep = v); SlideRow(L.T("Podział na części (0 = ciągły)"), 0, 60, e.Segments, "", v => e.Segments = v); }
             if (k == Kind.Bar) BendProps(e);
@@ -362,7 +363,7 @@ namespace Auxel
                 Part_(L.T("Otoczenie")); Pick(null, new[] { L.T("Sam stworek"), L.T("Droga"), L.T("Krajobraz z pogodą") }, e.Style, v => e.Style = v); Pick(L.T("Gdzie stoi"), new[] { L.T("Lewo"), L.T("Środek"), L.T("Prawo"), L.T("Idzie razem z odczytem") }, e.Align, v => e.Align = v); Flip(L.T("Patrzy w lewo"), e.MoveBack, v => e.MoveBack = v); SlideRow(L.T("Wielkość piksela"), 2, 12, e.Pix > 0 ? e.Pix : 4, "px", v => e.Pix = v);
                 Part_(L.T("Kolory")); Four(e); Colour(L.T("Policzki, szalik"), e, "WarnColor"); MaskProps(e); WhenPart(new List<Element> { e }); return;
             }
-            if (k == Kind.Picture && !Builtin.Inner(e.Path) || k == Kind.Cover) PixProps(e, true); if (k == Kind.WeatherIcon || k == Kind.Notify && e.Style < 2) PixProps(e, false);
+            if (k == Kind.Picture && !Builtin.Inner(e.Path) || k == Kind.Cover) { WashProps(e); PixProps(e, true); } if (k == Kind.WeatherIcon || k == Kind.Notify && e.Style < 2) PixProps(e, false);
             if (k != Kind.Picture && !(k == Kind.Cover && e.Shades && e.Pix > 0))
             {
                 Part_(L.T("Kolory"));
@@ -381,7 +382,7 @@ namespace Auxel
             if (k == Kind.Panel || k == Kind.Picture || k == Kind.Cover || k == Kind.Bar || k == Kind.Spectrum && e.Style == 0 || k == Kind.Notify && e.Sender) if (!e.Bent && !Figure.Is(e)) Corners(e);
             if (k == Kind.Value) { Part_(L.T("Płytki pod cyframi"), e.Card != ""); Flip(L.T("Płytka pod każdą cyfrą"), e.Card != "", v => { e.Card = v ? "#2A2F36" : ""; Roles.SetLink(e, "Card", -1); if (v) { Roles.Use(T, e, "Card", Roles.Card); if (e.Radius == 0) e.Radius = 6; } }); if (e.Card != "") { Colour(L.T("Płytka"), e, "Card"); SlideRow(L.T("Zaokrąglenie"), 0, 40, e.Radius, "px", v => e.Radius = v); } }
             if (text) { Part_(L.T("Cień i obrys"), e.Shadow > 0 || e.Outline > 0); SlideRow(L.T("Cień"), 0, 12, e.Shadow, "px", v => e.Shadow = v); if (e.Shadow > 0) Colour(L.T("Kolor cienia"), e, "ShadowColor"); SlideRow(L.T("Obrys"), 0, 6, e.Outline, "px", v => e.Outline = v); if (e.Outline > 0) Colour(L.T("Kolor obrysu"), e, "OutlineColor"); }
-            if (Figure.Is(e) && !Figure.IsOpen(e) && !mask) MaskFor(e); MaskProps(e);
+            CastProps(e); if (Figure.Is(e) && !Figure.IsOpen(e) && !mask) MaskFor(e); MaskProps(e);
             WhenPart(new List<Element> { e });
         }
         /// Pasek albo linia jako ścieżka: noga pod kątem, zagięcie i odcinek poziomy.

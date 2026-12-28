@@ -127,13 +127,13 @@ namespace Auxel
         void CropDown(MouseEventArgs e) { start = last = e.Location; moved = false; cropX = cropped.CropX; cropY = cropped.CropY; mode = Crop; }
         void CropMove()
         {
-            var s = rend.SizeOf(cropped); if (s.IsEmpty) return; if (!moved) { moved = true; Before(); } var p = Renderer.Part(s, cropped.W, cropped.H, cropped); double k = cropped.W / p.Width * Z; var v = Tilt.Spin(new PointF(last.X - start.X, last.Y - start.Y), PointF.Empty, -cropped.Angle);
+            var s = rend.SizeOf(cropped); if (s.IsEmpty) return; if (!moved) { moved = true; Before(); } var p = Renderer.Part(s, cropped.W, cropped.H, cropped); double k = cropped.W / p.Width * Z; var v = Tilt.Spin(new PointF(last.X - start.X, last.Y - start.Y), PointF.Empty, -cropped.Angle); if (cropped.FlipX) v.X = -v.X; if (cropped.FlipY) v.Y = -v.Y;
             if (s.Width - p.Width > 1) cropped.CropX = (int)Math.Max(0, Math.Min(1000, cropX - v.X / k / (s.Width - p.Width) * 1000)); if (s.Height - p.Height > 1) cropped.CropY = (int)Math.Max(0, Math.Min(1000, cropY - v.Y / k / (s.Height - p.Height) * 1000)); Moved(); Invalidate();
         }
         /// Kółko w kadrowaniu powiększa obraz w ramce, trzymając w miejscu punkt pod kursorem.
         void CropZoom(int d, Point at)
         {
-            var s = rend.SizeOf(cropped); if (s.IsEmpty) return; Before(); var a = Renderer.Part(s, cropped.W, cropped.H, cropped); double fx = Math.Max(0, Math.Min(1, ((at.X - O.X) / Z - cropped.X) / cropped.W)), fy = Math.Max(0, Math.Min(1, ((at.Y - O.Y) / Z - cropped.Y) / cropped.H)); cropped.Zoom = (int)Math.Max(100, Math.Min(1000, Math.Round(cropped.Zoom * (d > 0 ? 1.1 : 1 / 1.1))));
+            var s = rend.SizeOf(cropped); if (s.IsEmpty) return; Before(); var a = Renderer.Part(s, cropped.W, cropped.H, cropped); double fx = Math.Max(0, Math.Min(1, ((at.X - O.X) / Z - cropped.X) / cropped.W)), fy = Math.Max(0, Math.Min(1, ((at.Y - O.Y) / Z - cropped.Y) / cropped.H)); if (cropped.FlipX) fx = 1 - fx; if (cropped.FlipY) fy = 1 - fy; cropped.Zoom = (int)Math.Max(100, Math.Min(1000, Math.Round(cropped.Zoom * (d > 0 ? 1.1 : 1 / 1.1))));
             var b = Renderer.Part(s, cropped.W, cropped.H, cropped); if (s.Width - b.Width > 1) cropped.CropX = (int)Math.Max(0, Math.Min(1000, (a.X + a.Width * fx - b.Width * fx) / (s.Width - b.Width) * 1000)); if (s.Height - b.Height > 1) cropped.CropY = (int)Math.Max(0, Math.Min(1000, (a.Y + a.Height * fy - b.Height * fy) / (s.Height - b.Height) * 1000)); Moved(); Commit(); Picked(); Invalidate();
         }
 
@@ -152,11 +152,11 @@ namespace Auxel
         // ---------- obrót ----------
 
         /// Uchwyt obrotu nad ramką pojedynczego elementu.
-        PointF TurnAt() { var s = Scr(Sel.Rect); return Tilt.Spin(new PointF(s.X + s.Width / 2, s.Y - Ui.U(20)), new PointF(s.X + s.Width / 2, s.Y + s.Height / 2), Sel.Angle); }
+        PointF TurnAt() { var s = Scr(Bounds2); if (Sel == null) return new PointF(s.X + s.Width / 2, s.Y - Ui.U(20)); return Tilt.Spin(new PointF(s.X + s.Width / 2, s.Y - Ui.U(20)), new PointF(s.X + s.Width / 2, s.Y + s.Height / 2), Sel.Angle); }
         void TurnMove(bool free)
         {
-            var e = Sel; var c = Scr(new Peg(e.X + e.W / 2.0, e.Y + e.H / 2.0)); double a = from[0].Angle + (Math.Atan2(last.Y - c.Y, last.X - c.X) - Math.Atan2(start.Y - c.Y, start.X - c.X)) * 180 / Math.PI;
-            if ((ModifierKeys & Keys.Shift) != 0) a = Math.Round(a / 15) * 15; else if (!free) { double n = Math.Round(a / 45) * 45; if (Math.Abs(a - n) < 4) a = n; } e.Angle = Tilt.Norm(a); Moved(); Invalidate();
+            bool many = Sel == null; var e = Sels[0]; var c = Scr(many ? new Peg(orig.X + orig.Width / 2.0, orig.Y + orig.Height / 2.0) : new Peg(e.X + e.W / 2.0, e.Y + e.H / 2.0)); double a = (many ? 0 : from[0].Angle) + (Math.Atan2(last.Y - c.Y, last.X - c.X) - Math.Atan2(start.Y - c.Y, start.X - c.X)) * 180 / Math.PI;
+            if ((ModifierKeys & Keys.Shift) != 0) a = Math.Round(a / 15) * 15; else if (!free) { double n = Math.Round(a / 45) * 45; if (Math.Abs(a - n) < 4) a = n; } if (many) TurnMany(a); else { e.Angle = Tilt.Norm(a); bubble = e.Angle + "°"; } if (trail != null) { if (!many) trail.Follow(Theme); else TurnTrail(a); } Moved(); Invalidate();
         }
         /// Przed edycją punktów obrót wchodzi w same punkty, więc rysuje się w tym, co widać.
         void Bake(Element e) { if (e.Angle == 0) return; Before(); var c = Tilt.Mid(e); double a = e.Angle; var l = Figure.Out(e).Select(p => { var q = Tilt.Spin(new PointF((float)p.X, (float)p.Y), c, a); return new Peg(q.X, q.Y, p.Round); }).ToList(); e.Angle = 0; Figure.Put(e, l); Moved(); }
@@ -173,7 +173,7 @@ namespace Auxel
         void MakePen()
         {
             canvas.PenDone = PenShape; canvas.PenChanged = PlaceAligner; canvas.Zoomed = PlaceAligner; canvas.CropChanged = () => { BuildProps(); PlaceAligner(); }; canvas.WheelAway = d => { foreach (var p in new[] { right, list, layerBox }) if (p.Visible && p.RectangleToScreen(p.ClientRectangle).Contains(Cursor.Position)) p.AutoScrollPosition = new Point(0, Math.Max(0, -p.AutoScrollPosition.Y - Math.Sign(d) * U(90))); };
-            zoomOut = new Btn("−", () => canvas.ZoomStep(-1)) { BackColor = Ui.Bg, Quiet = true }; zoomBtn = new Btn("100%", () => canvas.ZoomStep(0)) { BackColor = Ui.Bg, Quiet = true }; zoomIn = new Btn("+", () => canvas.ZoomStep(1)) { BackColor = Ui.Bg, Quiet = true }; tips.SetToolTip(zoomBtn, L.T("Powiększenie podglądu. Kółko myszy zmienia je pod kursorem, środkowy przycisk przesuwa.")); mid.Controls.AddRange(new Control[] { zoomOut, zoomBtn, zoomIn });
+            zoomOut = new Btn("−", () => canvas.ZoomStep(-1)) { BackColor = Ui.Bg, Quiet = true }; zoomBtn = new Btn("100%", ViewMenu) { BackColor = Ui.Bg, Quiet = true, Arrow = true, Left = true }; helpBtn = new Btn("?", Help) { BackColor = Ui.Bg, Quiet = true }; tips.SetToolTip(helpBtn, L.T("Skróty i gesty")); mid.Controls.Add(helpBtn); canvas.Twin = () => Twin(0); canvas.Retext = (e, s) => Do(() => { e.Text = s; e.Own = true; }); View(); zoomIn = new Btn("+", () => canvas.ZoomStep(1)) { BackColor = Ui.Bg, Quiet = true }; tips.SetToolTip(zoomBtn, L.T("Powiększenie, siatka i przyciąganie")); mid.Controls.AddRange(new Control[] { zoomOut, zoomBtn, zoomIn });
         }
         void Pencil(bool open) { canvas.StartPen(open); }
         /// Narysowana figura. Kolejna bierze wygląd poprzedniej, więc serię kształtów rysuje się bez ustawiania kolorów od nowa.
@@ -197,7 +197,7 @@ namespace Auxel
             if (canvas.Sels.Count == 0) return; Do(() =>
             {
                 var l = canvas.Sels.ToList(); foreach (var x in T.Items) if (Figure.Is(x) && !l.Contains(x) && (x.Does & Cutout.Only) > 0) { var h = Cutout.Under(T, x); if (h.Count > 0 && h.All(l.Contains)) l.Add(x); } var b = canvas.Bounds2;
-                foreach (var x in l) { if (across) x.X = b.Left + b.Right - x.X - x.W; else x.Y = b.Top + b.Bottom - x.Y - x.H; x.Angle = Tilt.Norm(-x.Angle); if (Figure.Is(x)) Figure.Mirror(x, across); if (x.Bent) x.BendTo ^= across ? 2 : 1; if (x.Tone > 0) x.ToneFade = across ? x.ToneFade == 1 ? 2 : x.ToneFade == 2 ? 1 : x.ToneFade : x.ToneFade == 3 ? 4 : x.ToneFade == 4 ? 3 : x.ToneFade; if (across && (x.Kind == Kind.Text || x.Kind == Kind.Value)) x.Align = 2 - x.Align; }
+                foreach (var x in l) { if (across) x.X = b.Left + b.Right - x.X - x.W; else x.Y = b.Top + b.Bottom - x.Y - x.H; x.Angle = Tilt.Norm(-x.Angle); if (Figure.Is(x)) Figure.Mirror(x, across); if (x.Kind == Kind.Picture) { if (across) x.FlipX = !x.FlipX; else x.FlipY = !x.FlipY; } if (x.Bent) x.BendTo ^= across ? 2 : 1; if (x.Tone > 0) x.ToneFade = across ? x.ToneFade == 1 ? 2 : x.ToneFade == 2 ? 1 : x.ToneFade : x.ToneFade == 3 ? 4 : x.ToneFade == 4 ? 3 : x.ToneFade; if (across && (x.Kind == Kind.Text || x.Kind == Kind.Value)) x.Align = 2 - x.Align; }
             }); canvas.Invalidate();
         }
         void ToneProps(Element e)

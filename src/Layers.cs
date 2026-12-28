@@ -191,7 +191,7 @@ namespace Auxel
         /// Nazwa klocka: własna, napis z klocka, temat odczytów albo pierwszy element.
         static string BlockName(List<Element> l)
         {
-            var own = l.FirstOrDefault(x => !string.IsNullOrEmpty(x.Block)); if (own != null) return own.Block; var t = l.FirstOrDefault(x => x.Kind == Kind.Text && x.Shown.Trim().Length > 1 && x.Shown.Length < 20); if (t != null) return t.Shown.Trim();
+            var own = l.FirstOrDefault(x => !string.IsNullOrEmpty(x.Block)); if (own != null) return own.Block; var t = l.FirstOrDefault(x => x.Kind == Kind.Text && x.Shown.Trim().Length > 1 && x.Shown.Length < 20); if (t != null) return t.Shown.Trim().Replace('\n', ' ');
             var s = l.Select(x => x.Kind == Kind.Notify ? null : Sources.Get(x.Source)).Where(x => x != null).GroupBy(x => x.Group).OrderByDescending(x => x.Count()).FirstOrDefault(); if (s != null) return s.Key; var m = l.FirstOrDefault(x => x.Kind != Kind.Panel); return m != null ? KindName(m) : L.T("Klocek");
         }
         List<LayerRow> LayerRows()

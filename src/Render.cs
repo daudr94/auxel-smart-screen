@@ -131,7 +131,7 @@ namespace Auxel
                 CityForget(); foreach (var p in pics.Values) if (p != null) p.Free();
                 pics.Clear();
                 if (back != null) back.Dispose();
-                if (layer != null) layer.Dispose(); if (veil != null) veil.Dispose(); veil = null; covers.Clear(); foreach (var o in shots.Values) o.Dispose(); shots.Clear(); foreach (var o in tones.Values) o.Dispose(); tones.Clear();
+                if (layer != null) layer.Dispose(); if (veil != null) veil.Dispose(); veil = null; covers.Clear(); foreach (var o in shots.Values) o.Dispose(); shots.Clear(); foreach (var o in tones.Values) o.Dispose(); tones.Clear(); DropDrops();
                 back = layer = null; backKey = null;
             }
         }
@@ -286,12 +286,12 @@ namespace Auxel
 
         /// Kadr obrazu w ramce elementu: część obrazu, którą widać.
         public static RectangleF Part(Size img, int w, int h, Element e) { float k = Math.Max((float)w / img.Width, (float)h / img.Height) * Math.Max(100, e.Zoom) / 100f, pw = w / k, ph = h / k; return new RectangleF((img.Width - pw) * e.CropX / 1000f, (img.Height - ph) * e.CropY / 1000f, pw, ph); }
-        static void Crop(Graphics g, Image img, Rectangle r, Element e) { var q = Part(img.Size, r.Width, r.Height, e); g.DrawImage(img, r, q.X, q.Y, q.Width, q.Height, GraphicsUnit.Pixel); }
+        static void Crop(Graphics g, Image img, Rectangle r, Element e) { var q = Part(img.Size, r.Width, r.Height, e); using (var a = Wash(e)) if (a == null) g.DrawImage(img, r, q.X, q.Y, q.Width, q.Height, GraphicsUnit.Pixel); else g.DrawImage(img, r, q.X, q.Y, q.Width, q.Height, GraphicsUnit.Pixel, a); }
         readonly Dictionary<string, Bitmap> shots = new Dictionary<string, Bitmap>();
         /// Nieruchomy obraz skalujemy raz, a potem tylko kopiujemy.
         void Ready(Graphics g, string file, Image img, Rectangle r, Element e)
         {
-            string key = file + "|" + r.Width + "," + r.Height + "|" + e.Zoom + "," + e.CropX + "," + e.CropY; Bitmap b; if (!shots.TryGetValue(key, out b))
+            string key = file + "|" + r.Width + "," + r.Height + "|" + e.Zoom + "," + e.CropX + "," + e.CropY + "|" + WashKey(e); Bitmap b; if (!shots.TryGetValue(key, out b))
             {
                 if (shots.Count > 14) { foreach (var o in shots.Values) o.Dispose(); shots.Clear(); } b = new Bitmap(r.Width, r.Height, PixelFormat.Format32bppPArgb); using (var q = Graphics.FromImage(b)) { q.InterpolationMode = InterpolationMode.HighQualityBicubic; q.PixelOffsetMode = PixelOffsetMode.Half; Crop(q, img, new Rectangle(0, 0, r.Width, r.Height), e); } shots[key] = b;
             }
@@ -384,7 +384,7 @@ namespace Auxel
         static readonly Color ShiftA = Color.FromArgb(0xFF, 0x2D, 0x55), ShiftB = Color.FromArgb(0x1F, 0xDD, 0xEE);
         void Words(Graphics g, string s, string unit, Element e, Color c)
         {
-            if (string.IsNullOrEmpty(s)) return;
+            if (string.IsNullOrEmpty(s)) return; if (e.Caps) s = s.ToUpper(L.Culture);
             if (e.Shadow > 0) { var sh = Col.Parse(e.ShadowColor); Moved(g, e.Shadow, e.Shadow, () => Typed2(e, s, () => TextIn(g, s, unit, e, sh))); }
             if (e.Outline > 0) { var o = Col.Parse(e.OutlineColor); int n = e.Outline > 2 ? 16 : 8; for (int i = 0; i < n; i++) { double a = i * Math.PI * 2 / n; Moved(g, e.Outline * (float)Math.Cos(a), e.Outline * (float)Math.Sin(a), () => Typed2(e, s, () => TextIn(g, s, unit, e, o))); } }
             if (e.Fx < 1 || e.Fx > 3) { Typed2(e, s, () => TextIn(g, s, unit, e, c)); return; }
@@ -433,11 +433,11 @@ namespace Auxel
 
         /// GDI+ w Windows zgłasza błąd, gdy dwa wątki naraz użyją tej samej czcionki lub formatu.
         public static void NeedLock() { if (!System.Threading.Monitor.IsEntered(Gdi)) Log.Add("BRAK BLOKADY " + Environment.StackTrace); }
-        public static float Measure(Graphics g, string s, Font f) { NeedLock(); var p = Glyphs.Split(s, f); return p == null ? g.MeasureString(s, f, 100000, Fmt).Width : p.Sum(x => Glyphs.Width(g, x, f, Fmt)); }
+        public static float Measure(Graphics g, string s, Font f) { NeedLock(); var p = Glyphs.Split(s, f); return (p == null ? g.MeasureString(s, f, 100000, Fmt).Width : p.Sum(x => Glyphs.Width(g, x, f, Fmt))) + (track == 0 ? 0 : Tracks(s)); }
 
         /// Tekst ustawiony na linii bazowej: liczby o różnej wielkości równo stoją obok siebie.
         internal static void Base(Graphics g, string s, Font f, Brush b, float x, float baseline)
-        { if (f.Name.StartsWith("Auxel Pixel")) { x = (float)Math.Round(x); baseline = (float)Math.Round(baseline); } var p = Glyphs.Split(s, f); if (p == null) g.DrawString(s, f, b, x, baseline - Ascent(f), Fmt); else Glyphs.Draw(g, p, f, b, x, baseline, Fmt); }
+        { if (track != 0) { Spaced(g, s, f, b, x, baseline); return; } if (f.Name.StartsWith("Auxel Pixel")) { x = (float)Math.Round(x); baseline = (float)Math.Round(baseline); } var p = Glyphs.Split(s, f); if (p == null) g.DrawString(s, f, b, x, baseline - Ascent(f), Fmt); else Glyphs.Draw(g, p, f, b, x, baseline, Fmt); }
 
         internal static string Fit(Graphics g, string s, Font f, float w)
         {
@@ -478,7 +478,7 @@ namespace Auxel
             {
                 if (string.IsNullOrEmpty(unit))
                 {
-                    float size0 = e.Size;
+                    float size0 = e.Size; if (e.Overflow == 1) s = s.Replace('\n', ' ');
                     Func<float, int> rowsAt = z => Math.Max(1, (int)((e.H + z * (lead - 1)) / (z * lead)));
                     int rows = rowsAt(size0); List<string> lines = null;
                     if (e.Overflow != 1)
@@ -490,7 +490,7 @@ namespace Auxel
                             var l = Lines(g, e.Kind == Kind.Value ? Zeros(s) : s, fz, e.W);
                             if (l.Count <= n) { f = fz; size0 = z; rows = n; lines = l.Count == 1 ? new List<string> { s } : Lines(g, s, fz, e.W); }
                         }
-                    if (lines == null && e.Overflow == 2) lines = rows == 1 ? new List<string> { Fit(g, s, f, e.W) } : Wrap(g, s, f, e.W, rows);
+                    if (lines == null && e.Overflow == 2) lines = rows == 1 ? new List<string> { Fit(g, s.Replace('\n', ' '), f, e.W) } : Wrap(g, s.Replace('\n', ' '), f, e.W, rows);
                     if (lines == null && e.Overflow == 1)
                     {
                         float full = Measure(g, s, f);
@@ -569,7 +569,7 @@ namespace Auxel
         /// Dzieli tekst na wiersze; słowo szersze niż pole też jest dzielone, nic nie ginie.
         static List<string> Lines(Graphics g, string s, Font f, float w)
         {
-            var r = new List<string>(); string cur = "";
+            if (s.IndexOf('\n') >= 0) return s.Split('\n').SelectMany(x => { var q = Lines(g, x, f, w); return q.Count == 0 ? new List<string> { "" } : q; }).ToList(); var r = new List<string>(); string cur = "";
             foreach (var word in s.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
             {
                 string next = cur == "" ? word : cur + " " + word;
@@ -614,7 +614,7 @@ namespace Auxel
         void One(Graphics g, Element e, DataView d)
         {
             if (Live && (e.Source == "greet" || e.Source == "greet.left")) Tick(); if (Still && (e.Source == "greet" || e.Source == "greet.left")) d = Fixed;
-            var r = e.Rect; var c = Main(e); var c2 = Col.Parse(e.Color2);
+            var r = e.Rect; var c = Main(e); var c2 = Col.Parse(e.Color2); if (Casts(e) && !noCast && !silent && figPart != 2) Cast(g, e, d); if (e.Spread != 0 && (e.Kind == Kind.Text || e.Kind == Kind.Value) && track == 0) { track = e.Spread; try { One(g, e, d); } finally { track = 0; } return; }
             switch (e.Kind)
             {
                 case Kind.Text: Words(g, e.Shown, null, e, c); break;
@@ -673,7 +673,7 @@ namespace Auxel
                         using (var b = new SolidBrush(c2)) g.FillPath(b, p);
                         g.SetClip(p);
                         var img = d.Cover;
-                        if (img != null && e.Pix > 0) Mosaic(g, img, r, e); else if (img != null) Crop(g, img, r); else Note(g, r, c); Decorate(g, e, r);
+                        if (img != null && e.Pix > 0) Mosaic(g, img, r, e); else if (img != null) Crop(g, img, r, e); else Note(g, r, c); Decorate(g, e, r);
                     }
                     break;
                 }
@@ -684,8 +684,8 @@ namespace Auxel
                 {
                     using (var p = Shape(r, e))
                     {
-                        if (e.Radius > 0) g.SetClip(p); else g.SetClip(r);
-                        if (Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain) Crop(g, Dyed(e.Path, c, c2), r); else if (!Cover(g, e.Path, r, e.Seconds, e)) Scene(g, r); Decorate(g, e, r);
+                        if (e.Radius > 0) g.SetClip(p); else g.SetClip(r); var plain = g.Transform; if (e.FlipX || e.FlipY) { g.TranslateTransform(2 * e.X + e.W, 0); if (!e.FlipX) g.TranslateTransform(-2 * e.X - e.W, 2 * e.Y + e.H); else if (e.FlipY) g.TranslateTransform(0, 2 * e.Y + e.H); g.ScaleTransform(e.FlipX ? -1 : 1, e.FlipY ? -1 : 1); }
+                        if (Builtin.Inner(e.Path) && e.Color2 != Builtin.Plain) Crop(g, Dyed(e.Path, c, c2), r); else if (!Cover(g, e.Path, r, e.Seconds, e)) Scene(g, r); if (e.FlipX || e.FlipY) g.Transform = plain; plain.Dispose(); Decorate(g, e, r);
                     }
                     break;
                 }
