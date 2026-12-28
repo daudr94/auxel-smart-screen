@@ -1571,7 +1571,10 @@ Gotowy kształt	Ready-made shape	现成图形
 Edytuj punkty	Edit points	编辑节点
 Zakończ edycję punktów	Finish editing points	完成节点编辑
 Edycję punktów włączysz też dwuklikiem w figurę.	You can also double-click the shape to edit its points.	也可以双击图形来编辑节点。
-Przeciągnij punkt, żeby go przesunąć. Mały plus na krawędzi dodaje nowy. Dwuklik w punkt zmienia róg ostry na okrągły.	Drag a point to move it. The small plus on an edge adds a new one. Double-click a point to switch between a sharp and a round corner.	拖动节点可移动。边上的小加号可添加新节点。双击节点可在尖角和圆角之间切换。
+Przeciągnij punkt, żeby go przesunąć. Dwuklik w krawędź dodaje nowy w tym miejscu, a mały plus dokładnie w połowie. Dwuklik w punkt zmienia róg ostry na okrągły.	Drag a point to move it. Double-click an edge to add a point right there, or use the small plus to add one exactly halfway. Double-click a point to switch between a sharp and a round corner.	拖动节点可移动。双击边可在该处添加新节点，小加号则正好在中点添加。双击节点可在尖角和圆角之间切换。
+Kliknij bok, żeby go zaznaczyć i podzielić na pół.	Click a side to select it and cut it in half.	单击一条边可选中它并对半分。
+Dodaj punkt w tym miejscu	Add a point here	在此处添加节点
+Podziel bok na pół	Cut side in half	将此边对半分
 Zaokrąglenie tego rogu	Rounding of this corner	此角的圆度
 Usuń ten punkt	Delete this point	删除此节点
 Zaokrąglenie wszystkich rogów	Rounding of all corners	所有角的圆度

@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.13.0.0")]
+[assembly: AssemblyVersion("3.13.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -855,9 +855,9 @@ namespace Auxel
         }
         void Apply(Theme o)
         {
-            var at = canvas.Sels.Select(x => T.Items.IndexOf(x)).ToList(); bool points = canvas.Points; int node = canvas.Node; var c = o.Copy();
+            var at = canvas.Sels.Select(x => T.Items.IndexOf(x)).ToList(); bool points = canvas.Points; int node = canvas.Node, side = canvas.Side; var c = o.Copy();
             T.Name = c.Name; T.Portrait = c.Portrait; T.Back = c.Back; T.Back2 = c.Back2; T.BackImage = c.BackImage; T.Dim = c.Dim; T.Palette = c.Palette; T.Family = c.Family; T.Enter = c.Enter; T.EnterMs = c.EnterMs; T.EnterGap = c.EnterGap; T.EnterOrder = c.EnterOrder; T.CoverBack = c.CoverBack; T.Ink = c.Ink; T.Alt = c.Alt; T.Items = c.Items;
-            canvas.Sels.Clear(); canvas.Sels.AddRange(at.Where(i => i >= 0 && i < T.Items.Count).Select(i => T.Items[i])); if (points) { canvas.Points = true; canvas.Node = node; } lastEdit = null; Changed(); BuildProps(); Place();
+            canvas.Sels.Clear(); canvas.Sels.AddRange(at.Where(i => i >= 0 && i < T.Items.Count).Select(i => T.Items[i])); if (points) { canvas.Points = true; canvas.Node = node; canvas.Side = side; } lastEdit = null; Changed(); BuildProps(); Place();
         }
         void Undo() { if (back.Count == 0) return; fwd.Push(T.Copy()); Apply(back.Pop()); Sync(); }
         void Redo() { if (fwd.Count == 0) return; back.Push(T.Copy()); Apply(fwd.Pop()); Sync(); }

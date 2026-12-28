@@ -49,6 +49,14 @@ namespace Auxel
             p.CloseFigure(); return p;
         }
 
+        /// Nowy punkt na boku nr i, w części t jego długości (0..1). Sąsiednie rogi zachowują swój łuk, więc sam podział nie zmienia wyglądu.
+        public static void Split(List<Peg> l, int i, double t)
+        {
+            int n = l.Count; Func<Peg, Peg, double> D = (p, q) => Math.Sqrt((p.X - q.X) * (p.X - q.X) + (p.Y - q.Y) * (p.Y - q.Y)); Peg a = l[i], b = l[(i + 1) % n], a0 = l[(i + n - 1) % n], b1 = l[(i + 2) % n]; double s = D(a, b), la = D(a0, a), lb = D(b, b1);
+            Func<int, double, double, int> R = (r, was, now) => r == 0 || now < .01 ? r : (int)Math.Min(100, Math.Round(r * was / now)); a.Round = R(a.Round, Math.Min(la, s), Math.Min(la, s * t)); b.Round = R(b.Round, Math.Min(lb, s), Math.Min(lb, s * (1 - t)));
+            l[i] = a; l[(i + 1) % n] = b; l.Insert(i + 1, new Peg(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t));
+        }
+
         // ---------- gotowe kształty ----------
 
         static string Ring(int n, double inner, double turn)

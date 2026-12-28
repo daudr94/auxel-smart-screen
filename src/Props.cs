@@ -355,13 +355,14 @@ namespace Auxel
 
         void FigureProps(Element e)
         {
-            Row(U(32), Drop(L.T("Gotowy kształt"), m => { for (int i = 0; i < Figure.Names.Length; i++) { int n = i; m.Item(L.T(Figure.Names[i]), () => { canvas.Node = -1; Do(() => e.Dots = Figure.Ready(n)); }, e.Dots == Figure.Ready(n)); } }));
+            Row(U(32), Drop(L.T("Gotowy kształt"), m => { for (int i = 0; i < Figure.Names.Length; i++) { int n = i; m.Item(L.T(Figure.Names[i]), () => { canvas.Node = canvas.Side = -1; Do(() => e.Dots = Figure.Ready(n)); }, e.Dots == Figure.Ready(n)); } }));
             Row(U(34), new Btn(canvas.Points ? L.T("Zakończ edycję punktów") : L.T("Edytuj punkty"), () => { canvas.Points = !canvas.Points; BuildProps(); canvas.Invalidate(); canvas.Focus(); }) { Primary = canvas.Points });
             if (!canvas.Points) Note(L.T("Edycję punktów włączysz też dwuklikiem w figurę."));
             else
             {
-                Note(L.T("Przeciągnij punkt, żeby go przesunąć. Mały plus na krawędzi dodaje nowy. Dwuklik w punkt zmienia róg ostry na okrągły."));
-                var l = Figure.Read(e.Dots); int at = canvas.Node; if (at >= 0 && at < l.Count) { SlideRow(L.T("Zaokrąglenie tego rogu"), 0, 100, l[at].Round, "%", v => { var q = Figure.Read(e.Dots); if (at < q.Count) { var d = q[at]; d.Round = v; q[at] = d; e.Dots = Figure.Write(q); } }); Row(U(32), new Btn(L.T("Usuń ten punkt"), () => canvas.DropNode()) { Enabled = l.Count > 3 }); }
+                Note(L.T("Przeciągnij punkt, żeby go przesunąć. Dwuklik w krawędź dodaje nowy w tym miejscu, a mały plus dokładnie w połowie. Dwuklik w punkt zmienia róg ostry na okrągły."));
+                var l = Figure.Read(e.Dots); if (canvas.Side >= 0 && canvas.Side < l.Count) Row(U(32), new Btn(L.T("Podziel bok na pół"), () => canvas.Cut(canvas.Side, .5, true)) { Enabled = l.Count < Figure.Most }); else if (canvas.Node < 0) Note(L.T("Kliknij bok, żeby go zaznaczyć i podzielić na pół."));
+                int at = canvas.Node; if (at >= 0 && at < l.Count) { SlideRow(L.T("Zaokrąglenie tego rogu"), 0, 100, l[at].Round, "%", v => { var q = Figure.Read(e.Dots); if (at < q.Count) { var d = q[at]; d.Round = v; q[at] = d; e.Dots = Figure.Write(q); } }); Row(U(32), new Btn(L.T("Usuń ten punkt"), () => canvas.DropNode()) { Enabled = l.Count > 3 }); }
             }
             var all = Figure.Read(e.Dots); SlideRow(L.T("Zaokrąglenie wszystkich rogów"), 0, 100, (int)all.Average(d => d.Round), "%", v => Figure.Round(e, v));
             Row(U(32), new Btn(L.T("Odbij w poziomie"), () => Do(() => Figure.Mirror(e, true))), new Btn(L.T("Odbij w pionie"), () => Do(() => Figure.Mirror(e, false)))); Row(U(32), new Btn(L.T("Obróć o 90°"), () => Do(() => Figure.Turn(e))));

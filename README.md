@@ -64,7 +64,7 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 ![Glass, Terminal, Synthwave and Gauges](obrazy/zestawy.png)
 
-**Custom shapes**: pick a ready-made one (star, arrow, hexagon, shield and more) or draw your own by dragging its points in the preview. Add points on the edges, round any corner, and use colours, outline, transparency and animations as with any other element:
+**Custom shapes**: pick a ready-made one (star, arrow, hexagon, shield and more) or draw your own by dragging its points in the preview. Add points anywhere on an edge or cut a side in half, round any corner, and use colours, outline, transparency and animations as with any other element:
 
 ![Custom shapes](obrazy/figury.png)
 
@@ -120,7 +120,7 @@ Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Z
 
 ![Kosmos](obrazy/kosmos.png)
 
-**Własne figury**: wybierz gotowy kształt (gwiazda, strzałka, sześciokąt, tarcza i inne) albo narysuj swój, przeciągając punkty na podglądzie. Dodasz punkty na krawędziach, zaokrąglisz dowolny róg, a kolory, obrys, przezroczystość i animacje działają jak w innych elementach.
+**Własne figury**: wybierz gotowy kształt (gwiazda, strzałka, sześciokąt, tarcza i inne) albo narysuj swój, przeciągając punkty na podglądzie. Dodasz punkt w dowolnym miejscu krawędzi, podzielisz bok na pół, zaokrąglisz dowolny róg, a kolory, obrys, przezroczystość i animacje działają jak w innych elementach.
 
 ![Własne figury](obrazy/figury.png)
 

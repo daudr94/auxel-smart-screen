@@ -19,9 +19,9 @@ namespace Auxel
         readonly Renderer rend = new Renderer { Editing = true }; Bitmap frame; int mode = -1; Point start, last; Rectangle orig; bool moved, scaled, altHeld;
         // ---------- punkty figury ----------
 
-        Element pointed; const int Knot = 30; List<Peg> held; public int Node = -1;
+        Element pointed; const int Knot = 30; List<Peg> held; public int Node = -1, Side = -1; PointF? ghost;
         /// Edycja punktów zaznaczonej figury. Kończy się sama, gdy zaznaczenie się zmieni.
-        public bool Points { get { return pointed != null && pointed == Sel && Figure.Is(pointed); } set { pointed = value && Figure.Is(Sel) ? Sel : null; Node = -1; } }
+        public bool Points { get { return pointed != null && pointed == Sel && Figure.Is(pointed); } set { pointed = value && Figure.Is(Sel) ? Sel : null; Node = Side = -1; ghost = null; } }
         PointF Scr(Peg d) { return new PointF(O.X + (float)d.X * Z, O.Y + (float)d.Y * Z); }
         static Peg Half(List<Peg> l, int i) { var a = l[i]; var b = l[(i + 1) % l.Count]; return new Peg((a.X + b.X) / 2, (a.Y + b.Y) / 2); }
         static bool Near(PointF a, Point b, float d) { return (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y) <= d * d; }
@@ -32,9 +32,33 @@ namespace Auxel
             if (l.Count < Figure.Most) for (int i = 0; i < l.Count; i++) if (Wide(l, i) && Near(Scr(Half(l, i)), p, Ui.U(8))) return l.Count + i; return -1;
         }
         bool Wide(List<Peg> l, int i) { var a = Scr(l[i]); var b = Scr(l[(i + 1) % l.Count]); return Math.Abs(a.X - b.X) + Math.Abs(a.Y - b.Y) > Ui.U(34); }
+        /// Bok pod kursorem i miejsce na nim (0..1); -1 = kursor nie jest nad krawędzią.
+        int SideAt(Point p, out double t)
+        {
+            var l = Figure.Out(Sel); int best = -1; double d = Ui.U(7); t = 0;
+            for (int i = 0; i < l.Count; i++)
+            {
+                var a = Scr(l[i]); var b = Scr(l[(i + 1) % l.Count]); double x = b.X - a.X, y = b.Y - a.Y, s = x * x + y * y; if (s < 1) continue; double u = Math.Max(0, Math.Min(1, ((p.X - a.X) * x + (p.Y - a.Y) * y) / s)), q = Math.Sqrt(Math.Pow(a.X + u * x - p.X, 2) + Math.Pow(a.Y + u * y - p.Y, 2)); if (q < d) { d = q; best = i; t = u; }
+            }
+            return best;
+        }
+        /// Dodaje punkt na boku: w części t jego długości, 0,5 = w połowie. Zaznacza nowy punkt albo zostawia zaznaczoną pierwszą połowę boku.
+        public void Cut(int side, double t, bool keep)
+        {
+            if (!Points) return; var l = Figure.Out(Sel); if (side < 0 || side >= l.Count || l.Count >= Figure.Most) return; Before(); Figure.Split(l, side, t); Figure.Put(Sel, l); Side = keep ? side : -1; Node = keep ? -1 : side + 1; ghost = null; Moved(); Commit(); Picked(); Invalidate();
+        }
+        void Hover(Point p)
+        {
+            PointF? n = null; double t; if (mode < 0 && KnotAt(p) < 0) { int i = SideAt(p, out t); var l = Figure.Out(Sel); if (i >= 0 && l.Count < Figure.Most) { var a = Scr(l[i]); var b = Scr(l[(i + 1) % l.Count]); n = new PointF((float)(a.X + (b.X - a.X) * t), (float)(a.Y + (b.Y - a.Y) * t)); } }
+            if (n != ghost) { ghost = n; Invalidate(); }
+        }
+        protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); if (ghost != null) { ghost = null; Invalidate(); } }
+
         void DrawKnots(Graphics g)
         {
             var l = Figure.Out(Sel); var q = l.Select(Scr).ToArray(); g.SmoothingMode = SmoothingMode.AntiAlias; using (var p = new Pen(Color.FromArgb(170, 0, 0, 0), 3)) g.DrawPolygon(p, q); using (var p = new Pen(Ui.Acc, 1.2f) { DashStyle = DashStyle.Dash }) g.DrawPolygon(p, q);
+            if (Side >= 0 && Side < q.Length) using (var p = new Pen(Ui.Field, Ui.U(8))) using (var p2 = new Pen(Color.White, Ui.U(4))) { var b = q[(Side + 1) % q.Length]; g.DrawLine(p, q[Side], b); g.DrawLine(p2, q[Side], b); }
+            if (ghost != null && mode < 0) { var m = ghost.Value; float d = Ui.U(5); using (var b = new SolidBrush(Color.White)) g.FillEllipse(b, m.X - d, m.Y - d, 2 * d, 2 * d); using (var p = new Pen(Ui.Field, Ui.U(2))) g.DrawEllipse(p, m.X - d, m.Y - d, 2 * d, 2 * d); }
             if (l.Count < Figure.Most && mode != Knot) for (int i = 0; i < l.Count; i++) if (Wide(l, i))
             {
                 var m = Scr(Half(l, i)); float d = Ui.U(6), s = Ui.U(3); using (var b = new SolidBrush(Color.FromArgb(225, Ui.Field))) g.FillEllipse(b, m.X - d, m.Y - d, 2 * d, 2 * d); using (var p = new Pen(Ui.Acc, 1.5f)) { g.DrawEllipse(p, m.X - d, m.Y - d, 2 * d, 2 * d); g.DrawLine(p, m.X - s, m.Y, m.X + s, m.Y); g.DrawLine(p, m.X, m.Y - s, m.X, m.Y + s); }
@@ -47,16 +71,34 @@ namespace Auxel
         /// Kliknięcie w trybie punktów; false = nie trafiło w żaden.
         bool KnotDown(MouseEventArgs e)
         {
-            int k = KnotAt(e.Location); if (k < 0) return false; var l = Figure.Out(Sel); if (e.Button == MouseButtons.Right) { if (k < l.Count) { Node = k; Picked(); Invalidate(); DropNode(); } return true; } if (e.Button != MouseButtons.Left) return true;
-            if (k >= l.Count) { int i = k - l.Count; Before(); l.Insert(i + 1, Half(l, i)); Figure.Put(Sel, l); Node = i + 1; Moved(); moved = true; }
+            int k = KnotAt(e.Location); if (k < 0) return SideDown(e); Side = -1; ghost = null; var l = Figure.Out(Sel); if (e.Button == MouseButtons.Right) { if (k < l.Count) { Node = k; Picked(); Invalidate(); DropNode(); } return true; } if (e.Button != MouseButtons.Left) return true;
+            if (k >= l.Count) { int i = k - l.Count; Before(); Figure.Split(l, i, .5); Figure.Put(Sel, l); Node = i + 1; Moved(); moved = true; }
             else
             {
                 bool twice = e.Clicks == 2 && Node == k; Node = k; moved = false; if (twice) { Before(); var d = l[k]; d.Round = d.Round > 0 ? 0 : 60; l[k] = d; Figure.Put(Sel, l); Moved(); Commit(); Picked(); Invalidate(); return true; }
             }
             held = Figure.Out(Sel); start = last = e.Location; mode = Knot; Picked(); Invalidate(); return true;
         }
+        /// Bok: klik zaznacza, dwuklik dodaje punkt w tym miejscu, przeciągnięcie przesuwa cały bok, prawy przycisk pokazuje menu.
+        bool SideDown(MouseEventArgs e)
+        {
+            double t; int i = SideAt(e.Location, out t); if (i < 0) return false; if (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right) return true; bool twice = e.Clicks == 2 && Side == i && e.Button == MouseButtons.Left; if (twice) { Cut(i, t, false); return true; }
+            Side = i; Node = -1; ghost = null; moved = false; if (e.Button == MouseButtons.Left) { held = Figure.Out(Sel); start = last = e.Location; mode = Knot; }
+            Picked(); Invalidate(); if (e.Button == MouseButtons.Right && Figure.Out(Sel).Count < Figure.Most) { var m = new DarkMenu(); m.Item(L.T("Dodaj punkt w tym miejscu"), () => Cut(i, t, false)); m.Item(L.T("Podziel bok na pół"), () => Cut(i, .5, true)); m.Show(this, e.Location); }
+            return true;
+        }
+        /// Przesuwa zaznaczony bok, nie wychodząc poza ekran.
+        void Shift(List<Peg> l, double dx, double dy)
+        {
+            int j = (Side + 1) % l.Count; Peg a = l[Side], b = l[j]; dx = Math.Max(-Math.Min(a.X, b.X), Math.Min(Theme.Width - Math.Max(a.X, b.X), dx)); dy = Math.Max(-Math.Min(a.Y, b.Y), Math.Min(Theme.Height - Math.Max(a.Y, b.Y), dy)); a.X += dx; b.X += dx; a.Y += dy; b.Y += dy; l[Side] = a; l[j] = b; Figure.Put(Sel, l); Moved(); Invalidate();
+        }
         void KnotMove()
         {
+            if (Side >= 0)
+            {
+                if (!moved && Math.Abs(last.X - start.X) + Math.Abs(last.Y - start.Y) < Ui.U(4)) return; if (!moved) { moved = true; Before(); }
+                Shift(held.ToList(), Math.Round((last.X - start.X) / Z), Math.Round((last.Y - start.Y) / Z)); return;
+            }
             if (!moved) { moved = true; Before(); } var l = held.ToList(); var d = l[Node]; double x = d.X + (last.X - start.X) / Z, y = d.Y + (last.Y - start.Y) / Z; gx.Clear(); gy.Clear();
             if ((ModifierKeys & Keys.Control) == 0)
             {   // równo z sąsiednimi punktami, a potem z innymi elementami
@@ -67,12 +109,12 @@ namespace Auxel
         /// Usuwa zaznaczony punkt; false = nie ma czego, więc Delete usuwa cały element.
         public bool DropNode()
         {
-            if (!Points || Node < 0) return false; var l = Figure.Out(Sel); if (Node >= l.Count || l.Count <= 3) return true; Before(); l.RemoveAt(Node); Node = -1; Figure.Put(Sel, l); Moved(); Commit(); Picked(); Invalidate(); return true;
+            if (!Points || Node < 0) return Points && Side >= 0; var l = Figure.Out(Sel); if (Node >= l.Count || l.Count <= 3) return true; Before(); l.RemoveAt(Node); Node = -1; Figure.Put(Sel, l); Moved(); Commit(); Picked(); Invalidate(); return true;
         }
         public bool NudgeNode(Keys k)
         {
-            if (!Points || Node < 0) return false; var q = k & ~Keys.Shift; double s = (k & Keys.Shift) != 0 ? 10 : 1, dx = q == Keys.Left ? -s : q == Keys.Right ? s : 0, dy = q == Keys.Up ? -s : q == Keys.Down ? s : 0; if (dx == 0 && dy == 0) return false;
-            var l = Figure.Out(Sel); if (Node >= l.Count) return false; Before(); var d = l[Node]; d.X = Math.Max(0, Math.Min(Theme.Width, d.X + dx)); d.Y = Math.Max(0, Math.Min(Theme.Height, d.Y + dy)); l[Node] = d; Figure.Put(Sel, l); Moved(); Commit(); Invalidate(); return true;
+            if (!Points || Node < 0 && Side < 0) return false; var q = k & ~Keys.Shift; double s = (k & Keys.Shift) != 0 ? 10 : 1, dx = q == Keys.Left ? -s : q == Keys.Right ? s : 0, dy = q == Keys.Up ? -s : q == Keys.Down ? s : 0; if (dx == 0 && dy == 0) return false;
+            var l = Figure.Out(Sel); if (Side >= 0) { if (Side >= l.Count) return false; Before(); Shift(l, dx, dy); Commit(); return true; } if (Node >= l.Count) return false; Before(); var d = l[Node]; d.X = Math.Max(0, Math.Min(Theme.Width, d.X + dx)); d.Y = Math.Max(0, Math.Min(Theme.Height, d.Y + dy)); l[Node] = d; Figure.Put(Sel, l); Moved(); Commit(); Invalidate(); return true;
         }
 
         List<Element> from = new List<Element>(); List<Element> bandKeep = new List<Element>(); Rectangle band;
@@ -139,7 +181,7 @@ namespace Auxel
 
         protected override void OnMouseDown(MouseEventArgs e)
         {
-            base.OnMouseDown(e); Focus(); if (mode >= 0) return; /* drugi przycisk w trakcie przeciągania */ if (Points) { if (KnotDown(e)) return; Node = -1; }
+            base.OnMouseDown(e); Focus(); if (mode >= 0) return; /* drugi przycisk w trakcie przeciągania */ if (Points) { if (KnotDown(e)) return; Node = Side = -1; }
             bool add = (ModifierKeys & (Keys.Control | Keys.Shift)) != 0 && e.Button == MouseButtons.Left;
             int h = e.Button == MouseButtons.Left && !add ? HandleAt(e.Location) : -1; Element hit = null;
             if (h < 0)
@@ -170,7 +212,7 @@ namespace Auxel
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
-            if (mode < 0 && Points && KnotAt(e.Location) >= 0) { Cursor = Cursors.Hand; return; }
+            if (mode < 0 && Points) Hover(e.Location); if (mode < 0 && Points && (KnotAt(e.Location) >= 0 || ghost != null)) { Cursor = Cursors.Hand; return; }
             if (mode < 0) { int h = HandleAt(e.Location); Cursor = h == 0 || h == 2 ? Cursors.SizeNWSE : h == 1 || h == 3 ? Cursors.SizeNESW : h == 4 ? Cursors.SizeWE : h == 5 ? Cursors.SizeNS : At(e.Location) != null ? Cursors.SizeAll : Cursors.Default; return; }
             last = e.Location; if (!moved && Math.Abs(e.X - start.X) + Math.Abs(e.Y - start.Y) < 4) return;
             if (mode == Knot) { KnotMove(); return; }
