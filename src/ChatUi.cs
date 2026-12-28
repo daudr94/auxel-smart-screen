@@ -102,6 +102,11 @@ namespace Auxel
             var c = app.Cfg; if (!app.ChatsOpen) { app.ChatsOpen = true; app.Edited(); FormClosed += (s, e) => { app.ChatsOpen = false; app.Edited(); }; }
             y -= U(6); var top = new Lbl("", 14); Put(top, U(22)); y += U(24); live.Add(() => { var al = app.Data.Alerts; string t = al.Problem != null ? L.T(al.Problem) : al.InCenter < 0 ? L.T("Czekam na odpowiedź Windows…") : L.T("Dostęp do powiadomień Windows działa"); if (top.Text == t) return; top.Tint = al.Problem != null ? Ui.Bad : al.InCenter < 0 ? Ui.Dim : Ui.Good; top.Text = t; });
             string bad = app.Data.Alerts.Problem; live.Add(() => { if ((app.Data.Alerts.Problem == null) != (bad == null)) { bad = app.Data.Alerts.Problem; Again(); } }); if (bad != null) Btns(new Btn(L.T("Otwórz ustawienia Windows"), () => Open("ms-settings:privacy-notifications")));
+            if (!app.MessagesShown)
+            {
+                y += U(4); Note(L.T("Motyw, który jest teraz na ekranie, nie pokazuje wiadomości."), true); var set = app.MessageSet;
+                if (set != null) { Note(L.T("Zestaw sam przełączy ekran na wiadomości, gdy coś przyjdzie, a potem wróci do tego motywu.")); Btns(new Btn(L.T("Włącz zestaw ") + set.Title, () => { app.SetAuto(set); Again(); }) { Primary = true }); } else Note(L.T("Wybierz motyw z wiadomościami albo dodaj do tego element Wiadomości.")); y += U(8);
+            }
             y -= U(10); Head(L.T("Twoje komunikatory")); var mine = Chat.List; Note(mine.Count == 0 ? L.T("Lista jest pusta, więc motywy nie pokażą wiadomości.") : L.T("Motywy pokazują trzy pierwsze. Przeciągnij, żeby zmienić kolejność."));
             var box = new ChatList(mine) { State = k => ChatState(app, k), Mark = chatRow }; box.Changed = () => { chatRow = box.Mark; chatFocus = true; c.Chats = mine.Count == 0 ? new List<ChatPick> { new ChatPick { Key = Chat.Order[0].Key, Off = true } } : mine; app.ChatsChanged(); Again(); };
             box.Link = k => { if (k == "messenger") { using (var f = new FaceForm(app)) f.ShowDialog(this); Again(); } else MessageBox.Show(this, L.T(Chat.Of(k).Hint), Alerts.Label(k), MessageBoxButtons.OK, MessageBoxIcon.Information); };
@@ -137,6 +142,10 @@ namespace Auxel
             Head(L.T("Skąd brać wiadomości")); Choice(new[] { L.T("Powiadomienia przeglądarki"), L.T("Facebook w tle") }, c.FaceOn ? 1 : 0, v => { c.FaceOn = v == 1; if (v == 1 && !Face.Known) SignIn(); });
             if (!c.FaceOn) { Note(L.T("Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.")); Finish(); return; }
             Note(L.T("Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.")); Note(L.T("To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania."));
+            if (!app.MessagesShown)
+            {
+                Note(L.T("Motyw, który jest teraz na ekranie, nie pokazuje wiadomości."), true); var set = app.MessageSet; if (set != null) { var on = new Btn(L.T("Włącz zestaw ") + set.Title, () => { app.SetAuto(set); Later(); }); Put(on, U(34), 0, on.Width); y += U(42); }
+            }
             Head(L.T("Konto")); var st = new Lbl("", 15) { Tint = Ui.Ink }; Put(st, U(34), 0, U(280)); live.Add(() => { string t = working ? L.T("Usuwam dane…") : app.Face.Text; if (st.Text == t) return; var n = app.Face.Now; st.Tint = n == Face.Mode.Ok ? Ui.Good : n == Face.Mode.Loading || n == Face.Mode.Paused ? Ui.Dim : Ui.Acc; st.Text = t; });
             string was = app.Face.Now + "" + Face.Known; live.Add(() => { string z = app.Face.Now + "" + Face.Known; if (z != was) { was = z; Later(); } }); bool login = !known || app.Face.Now == Face.Mode.Login;
             if (app.Face.Now == Face.Mode.Missing) Put(new Btn(L.T("Pobierz z Microsoft"), () => { try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://developer.microsoft.com/microsoft-edge/webview2/") { UseShellExecute = true }); } catch (Exception e) { Log.Add(e); } }), U(34), U(290), U(W - 290));

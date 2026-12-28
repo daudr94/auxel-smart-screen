@@ -148,6 +148,7 @@ namespace Auxel
         [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr h);
         [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
         static string ExeOf(IntPtr h) { uint pid; GetWindowThreadProcessId(h, out pid); if (pid == 0) return ""; try { using (var p = Process.GetProcessById((int)pid)) return p.ProcessName; } catch { return ""; } }
+        static bool Mine(IntPtr h) { uint pid; GetWindowThreadProcessId(h, out pid); using (var p = Process.GetCurrentProcess()) return pid == p.Id; }
         static string TitleOf(IntPtr h) { var s = new StringBuilder(300); GetWindowText(h, s, 300); return s.ToString(); }
 
         public void Poll(List<string> keys)
@@ -158,7 +159,7 @@ namespace Auxel
                 catch (Exception e) { Log.Add("Powiadomienia: " + (e.InnerException ?? e).Message); Problem = "Windows nie udostępnił powiadomień."; retry = DateTime.UtcNow.AddSeconds(30); }
             try
             {
-                var top = GetForegroundWindow(); Front = front = TitleOf(top); exe = ExeOf(top); GCHandle hold; EnumProc f = (h, p) => { if (IsWindowVisible(h)) { var t = TitleOf(h); if (t != "") titles.Add(t); } return true; };
+                var top = GetForegroundWindow(); Front = front = TitleOf(top); exe = ExeOf(top); if (Mine(top)) front = exe = ""; /* własne okno "Połączenie z Messengerem" to nie otwarty Messenger */ GCHandle hold; EnumProc f = (h, p) => { if (IsWindowVisible(h)) { var t = TitleOf(h); if (t != "") titles.Add(t); } return true; };
                 hold = GCHandle.Alloc(f); try { EnumWindows(f, IntPtr.Zero); } finally { hold.Free(); }
             }
             catch (Exception e) { Log.Add("Okna: " + e.Message); }

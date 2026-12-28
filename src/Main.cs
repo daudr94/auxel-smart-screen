@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.12.5.0")]
+[assembly: AssemblyVersion("3.12.6.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -437,6 +437,10 @@ namespace Auxel
         public Face Face; public bool ChatsOpen;
         /// Lista komunikatorów z ustawień trafia do motywów.
         public void TellChats() { Chat.Use(Cfg.Chats); Alerts.Sender = Cfg.ChatSender; if (Data != null) Data.Alerts.Forget(Chat.Muted); }
+        /// Czy przy nowej wiadomości coś pojawi się na ekranie: przełączy to zestaw albo motyw ma element Wiadomości.
+        public bool MessagesShown { get { Func<Theme, bool> has = t => t.Items.Any(e => e.Kind == Kind.Notify && !e.Hidden); var a = Auto; if (a == null) return has(Current); return a.Cases.Any(c => c.Live.Any(r => r.Kind == When.Message)) || Themes.Any(t => a.Has(t.Id) && has(t)); } }
+        /// Zestaw z tym samym motywem, który sam przełącza się na wiadomości.
+        public ThemeSet MessageSet { get { var a = Auto; return a != null ? null : Sets.Sets.FirstOrDefault(s => s.Has(Current.Id) && s.Cases.Any(c => c.Live.Any(r => r.Kind == When.Message))); } }
         /// Dopisuje komunikator na końcu listy albo włącza go z powrotem.
         public void AddChat(string key)
         {

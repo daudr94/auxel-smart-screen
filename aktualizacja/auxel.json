@@ -1,9 +1,9 @@
 {
-  "wersja": "3.12.5.0",
-  "plik": "Auxel-3.12.5.0.exe",
-  "sha256": "77ad1d5aa7b31c8321ac775849ef963aa89856a5c692d2b2bed4f6593e219b01",
-  "rozmiar": 15064064,
-  "zmiany": "Messenger w tle poprawnie rozpoznaje nadawcę także wtedy, gdy Facebook wpisuje przed imieniem coś jeszcze, na przykład kiedy ktoś był aktywny.",
-  "zmiany_en": "Messenger in the background now recognises the sender correctly even when Facebook puts something before the name, such as when someone was last active.",
-  "zmiany_zh": "后台 Messenger 现在能正确识别发件人，即使 Facebook 在姓名前显示了其他内容（例如对方的在线时间）。"
+  "wersja": "3.12.6.0",
+  "plik": "Auxel-3.12.6.0.exe",
+  "sha256": "b805f2758f134f27def85d3917886281c0dd6d09f1fd469d943b72121ae59330",
+  "rozmiar": 15067136,
+  "zmiany": "Auxel podpowiada, gdy motyw na ekranie nie pokazuje wiadomości, i jednym kliknięciem włącza zestaw, który sam się na nie przełącza. Okno połączenia z Messengerem nie zeruje już licznika nowych wiadomości.",
+  "zmiany_en": "Auxel now tells you when the theme on the screen does not show messages, and one click turns on the set that switches to them by itself. The Messenger connection window no longer resets the count of new messages.",
+  "zmiany_zh": "当屏幕上的主题不显示消息时，Auxel 现在会提示您，并可一键启用能自动切换到消息画面的套装。Messenger 连接窗口不再清零新消息计数。"
 }
