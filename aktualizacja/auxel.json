@@ -1,9 +1,9 @@
 {
-  "wersja": "3.11.0.0",
-  "plik": "Auxel-3.11.0.0.exe",
-  "sha256": "6bfac8e7cbbe3c86460d3d8262614223813d1d45f45c5b039d35337f8ced82e0",
-  "rozmiar": 14129152,
-  "zmiany": "Nowy zestaw Kosmos: kokpit z planetą, skok w nadświetlną w grach, scena w barze do muzyki, pogoda na stole z hologramem, wiadomości jako hologramy, noc oraz start i lądowanie statku. Cztery palety i układ pionowy. Widoki kosmosu i hologramy wstawisz też do własnych motywów.",
-  "zmiany_en": "New Space set: a cockpit with a planet, a faster-than-light jump in games, a bar stage for music, weather on a hologram table, messages as holograms, a night view, and a ship that takes off and lands. Four palettes and a portrait layout. The space views and holograms also work in your own themes.",
-  "zmiany_zh": "新增“太空”套装：带行星的驾驶舱、游戏中的超光速跃迁、酒吧舞台音乐画面、全息台天气、全息消息、夜间画面，以及飞船起飞和降落。提供四种配色和竖屏布局。太空画面和全息效果也可用于您自己的主题。"
+  "wersja": "3.11.1.0",
+  "plik": "Auxel-3.11.1.0.exe",
+  "sha256": "5882820ed6bddf74fb1b10e404422957638181abecdb35d1c2fc238c419c7eb6",
+  "rozmiar": 14139904,
+  "zmiany": "Kosmos: odczyty świecą teraz na ekranach konsol statku, a planeta nie wchodzi na datę. Nowy kształt Konsola statku do własnych motywów. Miasto: auta na autostradzie mają prawdziwe sylwetki i różne kolory, jeżdżą też furgonetki.",
+  "zmiany_en": "Space: readings now glow on ship console screens, and the planet no longer covers the date. New Ship console shape for your own themes. City: cars on the motorway have real silhouettes and different colours, and there are vans too.",
+  "zmiany_zh": "太空：读数现在显示在飞船控制台的屏幕上，行星不再遮挡日期。新增“飞船控制台”形状，可用于您自己的主题。城市：高速公路上的汽车有了真实的轮廓和不同的颜色，还新增了厢式货车。"
 }

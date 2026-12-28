@@ -319,7 +319,8 @@ namespace Auxel
         void Panel(Graphics g, Element e, Color c, Color c2)
         {
             var r = (RectangleF)e.Rect;
-            if (e.Move == 6 && Live && Motion.Decor && e.Style != 1) { Fly(g, e, c); return; }
+            if (e.Move == 6 && Live && Motion.Decor && e.Style != 1 && e.Style != 5) { Fly(g, e, c); return; }
+            if (e.Style == 5) { ConsoleBox(g, e, c, c2); return; }
             if (e.Style == 1) { float th = Math.Max(1, Math.Min(e.Thickness, Math.Min(e.W, e.H) / 2f)); r.Inflate(-th / 2, -th / 2); using (var p = Shape(r, e)) using (var k = Ink(e, c, e.Rect)) using (var q = new Pen(k, th)) g.DrawPath(q, p); return; }
             if (e.Style < 2) { using (var p = Shape(r, e)) using (var b = Ink(e, c, e.Rect)) g.FillPath(b, p); return; }
             if (e.Style == 4)

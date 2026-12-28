@@ -13,9 +13,9 @@ namespace Auxel
         static Element Kv(string src, string font, string col, int al = 0, int warn = 0) { return With(V(0, 0, 9, 9, src, font, 20, col, al, warn, KW), e => { e.Shadow = 2; e.ShadowColor = "#C0000000"; }); }
         static Element Kt(string s, string font, string col, int al = 0) { return With(T(0, 0, 9, 9, s, font, 20, col, al), e => { e.Shadow = 2; e.ShadowColor = "#C0000000"; }); }
         static Element Ksky(int day) { return new Element { Kind = Kind.WeatherIcon, Source = day.ToString(), Color = KT, Color2 = K(0), Rain = "#8FD0FF", Move = 5, MoveMs = 5000 }; }
-        static Element Glass() { return new Element { Kind = Kind.Panel, Color = "#E60A0908", Radius = 7 }; }
-        static Element Rim() { return new Element { Kind = Kind.Panel, Color = "#60" + K(0).Substring(1), Radius = 7, Style = 1, Thickness = 1 }; }
-        const int Rw = Renderer.SpaceWeather, Hu = Renderer.SpaceHull, Tf = Renderer.SpaceTraffic;
+        /// Konsola pod odczyty; side: 0 lewa, 1 środkowa, 2 prawa.
+        static Element Desk(int side, int edge) { return new Element { Kind = Kind.Panel, Style = 5, Color = K(2), Color2 = K(0), Radius = edge > 5 ? 8 : 6, Thickness = edge, Align = side, Does = 1 }; }
+        const int Rw = Renderer.SpaceWeather, Hu = Renderer.SpaceHull, Tf = Renderer.SpaceTraffic, Ky = Renderer.SpaceKeys;
 
         public static Theme Voyage(string id, bool tall)
         {
@@ -32,17 +32,17 @@ namespace Auxel
         {
             for (int k = 0; k < 3; k++)
             {
-                int x = 12 + k * 154, A2 = Y + k * 58, g = k + 1; Action<Element> add = e => { e.Group = g; i.Add(e); };
-                add(At(tall, Glass(), x, y, 148, 86, 0, 12, A2, 296, 52, 0)); add(At(tall, Rim(), x, y, 148, 86, 0, 12, A2, 296, 52, 0)); add(At(tall, Kt(n[k], KB, K(0)), x + 10, y + 5, 66, 22, 18, 24, A2 + 4, 70, 24, 19)); add(At(tall, Kv(d[k], KN, KS, 2, k < 2 ? 85 : 0), x + 66, y + 5, 74, 22, 18, 98, A2 + 4, 80, 24, 19));
-                add(With(At(tall, Kv(l[k], KB, KT, tall ? 2 : 0, 97), x + 10, y + 26, 128, 40, 38, 196, A2 + 4, 100, 44, 38), e => { e.Digits = 1; e.Smooth = 400; })); add(At(tall, new Element { Kind = Kind.Bar, Source = l[k], Color = K(0), Color2 = "#30" + K(0).Substring(1), Segments = 18, Warn = 97, WarnColor = KW, Smooth = 500 }, x + 10, y + 70, 128, 8, 0, 24, A2 + 34, 156, 8, 0));
+                int x = 10 + k * 158, A2 = Y + k * 59, g = k + 1; Action<Element> add = e => { e.Group = g; i.Add(e); };
+                add(At(tall, Desk(tall ? 1 : k, tall ? 4 : 7), x, y, 144, 97, 0, 8, A2, 304, 57, 0)); add(At(tall, Kt(n[k], KB, K(0)), x + 14, y + 9, 60, 22, 18, 24, A2 + 5, 70, 24, 19)); add(At(tall, Kv(d[k], KN, KS, 2, k < 2 ? 85 : 0), x + 62, y + 9, 70, 22, 17, 98, A2 + 5, 80, 24, 19));
+                add(With(At(tall, Kv(l[k], KB, KT, tall ? 2 : 0, 97), x + 14, y + 30, 118, 40, 38, 196, A2 + 6, 100, 44, 38), e => { e.Digits = 1; e.Smooth = 400; })); add(At(tall, new Element { Kind = Kind.Bar, Source = l[k], Color = K(0), Color2 = "#30" + K(0).Substring(1), Segments = 16, Warn = 97, WarnColor = KW, Smooth = 500 }, x + 14, y + 75, 116, 8, 0, 24, A2 + 36, 156, 8, 0));
             }
         }
 
         static Theme SagaMain(bool tall)
         {
-            var t = Deck("kosmos", "Kosmos", tall); var i = t.Items; i.Add(At(tall, Orbit(0, "cpu.load", Rw | Hu | Tf, 83), 0, 0, 480, 320, 0, 0, 0, 320, 480, 0));
-            i.Add(With(At(tall, Kv("time", KB, KT), 88, 16, 176, 70, 64, 60, 30, 200, 70, 60), e => { e.Digits = 1; e.DigitMs = 500; })); i.Add(At(tall, Kv("datelong", KN, KS), 90, 84, 190, 26, 18, 62, 98, 204, 26, 19)); i.Add(At(tall, Ksky(0), 88, 114, 50, 46, 0, 60, 128, 52, 48, 0)); i.Add(At(tall, Kv("weather.temp", KB, KT), 144, 116, 80, 42, 34, 118, 130, 80, 42, 34));
-            Screens(i, tall, 224, 304, Name3, Load3, Sub3); return t;
+            var t = Deck("kosmos", "Kosmos", tall); var i = t.Items; i.Add(At(tall, Orbit(0, "cpu.load", Rw | Hu | Tf | Ky, 83), 0, 0, 480, 320, 0, 0, 0, 320, 480, 0));
+            i.Add(With(At(tall, Kv("time", KB, KT), 88, 16, 176, 70, 64, 60, 30, 200, 70, 60), e => { e.Digits = 1; e.DigitMs = 500; })); i.Add(At(tall, Kv("datelong", KN, KS), 90, 84, 212, 26, 18, 62, 98, 206, 26, 18)); i.Add(At(tall, Ksky(0), 88, 114, 50, 46, 0, 60, 128, 52, 48, 0)); i.Add(At(tall, Kv("weather.temp", KB, KT), 144, 116, 80, 42, 34, 118, 130, 80, 42, 34));
+            Screens(i, tall, 219, 302, Name3, Load3, Sub3); return t;
         }
 
         static Theme SagaGame(bool tall)
@@ -53,14 +53,14 @@ namespace Auxel
             for (int k = 0; k < 3; k++)
             {
                 int x = 14 + k * 153, X = 10 + k * 102, g = k + 1; Action<Element> add = e => { e.Group = g; i.Add(e); };
-                add(At(tall, Glass(), x, 274, 146, 40, 0, X, 402, 96, 72, 0)); add(At(tall, Rim(), x, 274, 146, 40, 0, X, 402, 96, 72, 0)); add(At(tall, Kt(n[k], KB, K(0)), x + 8, 275, 52, 19, 15, X + 8, 404, 80, 20, 15)); add(At(tall, Kv(d[k], KN, KS, 0, k < 2 ? 85 : 0), x + 8, 293, 62, 20, 16, X + 8, 450, 84, 20, 16)); add(With(At(tall, Kv(l[k], KB, KT, tall ? 0 : 2, 98), x + 66, 276, 74, 36, 30, X + 8, 420, 84, 32, 27), e => { e.Digits = 1; e.Smooth = 400; }));
+                add(At(tall, Desk(1, 4), x - 1, 270, 148, 47, 0, X - 2, 398, 100, 79, 0)); add(At(tall, Kt(n[k], KB, K(0)), x + 8, 275, 52, 19, 15, X + 8, 404, 80, 20, 15)); add(At(tall, Kv(d[k], KN, KS, 0, k < 2 ? 85 : 0), x + 8, 293, 62, 20, 16, X + 8, 450, 84, 20, 16)); add(With(At(tall, Kv(l[k], KB, KT, tall ? 0 : 2, 98), x + 66, 276, 74, 36, 30, X + 8, 420, 84, 32, 27), e => { e.Digits = 1; e.Smooth = 400; }));
             }
             return t;
         }
 
         static Theme SagaMusic(bool tall)
         {
-            var t = Deck("kosmos-muzyka", "Kosmos: muzyka", tall); var i = t.Items; i.Add(At(tall, With(Orbit(2, "", 0), e => e.Segments = tall ? 9 : 14), 0, 0, 480, 320, 0, 0, 0, 320, 480, 0)); i.Add(At(tall, new Element { Kind = Kind.Panel, Color = "#B0000000", Radius = 10 }, 12, 12, 456, 122, 0, 12, 12, 296, 218, 0)); i.Add(At(tall, Rim(), 12, 12, 456, 122, 0, 12, 12, 296, 218, 0));
+            var t = Deck("kosmos-muzyka", "Kosmos: muzyka", tall); var i = t.Items; i.Add(At(tall, With(Orbit(2, "", 0), e => e.Segments = tall ? 9 : 14), 0, 0, 480, 320, 0, 0, 0, 320, 480, 0)); i.Add(At(tall, Desk(1, 6), 6, 6, 468, 134, 0, 6, 6, 308, 228, 0));
             i.Add(At(tall, new Element { Kind = Kind.Cover, Color = K(1), Color2 = K(3), Radius = 6 }, 20, 20, 106, 106, 0, 22, 22, 110, 110, 0)); i.Add(At(tall, Kv("music.title", KB, KT), 138, 16, 320, 36, 27, 22, 138, 276, 34, 26)); i.Add(At(tall, Kv("music.artist", KN, KS), 138, 54, 320, 26, 20, 22, 170, 276, 26, 20));
             i.Add(At(tall, new Element { Kind = Kind.Bar, Source = "music.progress", Color = K(0), Color2 = "#30" + K(0).Substring(1), Segments = 30, Smooth = 400 }, 138, 88, 320, 7, 0, 22, 202, 276, 7, 0)); i.Add(At(tall, Kv("music.time", KN, KT), 138, 100, 170, 26, 19, 142, 26, 156, 26, 19)); i.Add(At(tall, Kv("time", KB, K(0), 2), 370, 98, 88, 30, 25, 142, 56, 156, 44, 38));
             if (tall) i[i.Count - 1].Align = 0; return t;
@@ -70,10 +70,11 @@ namespace Auxel
         {
             var t = Deck("kosmos-pogoda", "Kosmos: pogoda", tall); var i = t.Items; i.Add(At(tall, With(Orbit(3, "", Rw), e => e.Align = 0), 0, 0, 480, 320, 0, 0, 0, 320, 280, 0)); if (tall) i[0].Align = 1; t.Back = K(2);
             i.Add(At(tall, Kv("weather.temp", KB, KT, 2), 330, 4, 138, 84, 74, 186, 4, 124, 70, 60)); i.Add(At(tall, Ksky(0), 254, 12, 70, 70, 0, 8, 8, 58, 58, 0)); i.Add(At(tall, Kv("weather.city", KB, K(0), 2), 254, 86, 214, 32, 25, 12, 284, 200, 32, 25)); i.Add(At(tall, Kv("weather.desc", KN, KS, tall ? 0 : 2), 254, 118, 214, 28, 20, 12, 314, 296, 28, 20)); i.Add(At(tall, Kv("weather.wind", KN, KS, 2), 330, 146, 138, 26, 19, 190, 290, 118, 26, 19)); i.Add(At(tall, Kv("time", KB, KT), 12, 6, 90, 34, 28, 12, 66, 80, 34, 26)); if (tall) i[3].Align = 0;
+            i.Add(With(At(tall, Desk(1, 6), 250, 176, 222, 140, 0, 6, 340, 308, 138, 0), e => e.Group = 1));
             for (int k = 1; k < 4; k++)
             {
-                string d = k.ToString(); int y = 178 + (k - 1) * 46, Y = 346 + (k - 1) * 44, g = k; Action<Element> add = e => { e.Group = g; i.Add(e); };
-                add(At(tall, Glass(), 254, y, 214, 42, 0, 12, Y, 296, 40, 0)); add(At(tall, Rim(), 254, y, 214, 42, 0, 12, Y, 296, 40, 0)); add(At(tall, Kv("weather.day" + d, KB, K(0)), 264, y + 6, 54, 30, 21, 24, Y + 5, 66, 30, 21)); add(At(tall, Ksky(k), 320, y + 2, 40, 38, 0, 108, Y + 1, 44, 38, 0)); add(At(tall, Kv("weather.max" + d, KB, KT, 2), 362, y + 4, 52, 34, 27, 172, Y + 3, 60, 34, 27)); add(At(tall, Kv("weather.min" + d, KN, KS, 2), 414, y + 7, 46, 30, 21, 238, Y + 6, 56, 30, 21));
+                string d = k.ToString(); int y = 183 + (k - 1) * 42, Y = 347 + (k - 1) * 41; Action<Element> add = e => { e.Group = 1; i.Add(e); };
+                if (k > 1) add(At(tall, new Element { Kind = Kind.Panel, Color = "#40" + K(0).Substring(1) }, 262, y, 198, 1, 0, 18, Y, 284, 1, 0)); add(At(tall, Kv("weather.day" + d, KB, K(0)), 264, y + 6, 54, 30, 21, 24, Y + 5, 66, 30, 21)); add(At(tall, Ksky(k), 320, y + 2, 40, 38, 0, 108, Y + 1, 44, 38, 0)); add(At(tall, Kv("weather.max" + d, KB, KT, 2), 362, y + 4, 52, 34, 27, 172, Y + 3, 60, 34, 27)); add(At(tall, Kv("weather.min" + d, KN, KS, 2), 414, y + 7, 46, 30, 21, 238, Y + 6, 56, 30, 21));
             }
             return t;
         }
