@@ -65,6 +65,7 @@ namespace Auxel
                 {
                     case Kind.Value: case Kind.Bar: case Kind.Ring: case Kind.Gauge: n.Add(e.Source ?? ""); break;
                     case Kind.Chart: n.Add(e.Source ?? ""); if (!string.IsNullOrEmpty(e.Source2)) n.Add(e.Source2); if (!string.IsNullOrEmpty(e.Source3)) n.Add(e.Source3); break;
+                    case Kind.Space: foreach (var q in Renderer.SpaceNeeds(e)) if (q != "") n.Add(q); break;
                     case Kind.City: foreach (var q in Renderer.CityNeeds(e)) if (q != "") n.Add(q); break;
                     case Kind.Pet: foreach (var q in Renderer.PetNeeds(e)) n.Add(q); break;
                     case Kind.WeatherIcon: n.Add("weather.temp"); break;

@@ -26,9 +26,11 @@ EDYTOR
 - Przelot: ruch dla prostokątów i ścieżek. Kształt rysuje się, chwilę stoi i znika tą samą drogą, jak w motywie Auxel: noc.
 - Stworek z zestawu Piksele: wstawisz go do każdego motywu z listy Tekst i obraz albo z gotowych klocków. W zakładce Treść wybierasz odczyt, który go rozpędza, i to, co robi sam. W zakładce Wygląd wybierasz krajobraz i miejsce, w którym stoi.
 - Miasto: element z listy Tekst i obraz, z sześcioma widokami (panorama, autostrada, wieżowce grające z muzyką, widok z lotu ptaka, dach, ściana budynku). W zakładce Treść wybierasz odczyty, porę dnia, pogodę i ruch, w zakładce Wygląd kolory.
+- Kosmos: element z listy Tekst i obraz, z widokami takimi jak kokpit, skok w nadświetlną, scena w barze i stół z hologramem. W zakładce Treść wybierasz odczyt, porę dnia na planecie, pogodę, przelatujące statki i temperaturę, od której włącza się czerwony alarm.
+- Hologram: układ elementu Wiadomości, w którym ikona unosi się nad projektorem.
 - Neonowy szyld: układ elementu Wiadomości. Gaśnie, gdy nie ma nic nowego, i mruga, gdy coś przyjdzie.
 - Duże piksele: okładkę, zdjęcie, ikonę pogody i ikonę wiadomości zamienisz na obraz jak ze starej konsoli w zakładce Wygląd, w dziale Piksele. Okładkę i zdjęcie także w czterech kolorach motywu.
-- Auxel: wzór to gotowy, domyślny zestaw, który jest zawsze na liście. Pod nim są kolejne: Neon, Piksele, Miasto, Szkło, Terminal, Synthwave i Zegary. Otwórz go i kliknij Pokaz, żeby zobaczyć wszystkie motywy po kolei.
+- Auxel: wzór to gotowy, domyślny zestaw, który jest zawsze na liście. Pod nim są kolejne: Neon, Piksele, Miasto, Kosmos, Szkło, Terminal, Synthwave i Zegary. Otwórz go i kliknij Pokaz, żeby zobaczyć wszystkie motywy po kolei.
 - Foldery: Domyślne, Moje motywy i zestawy. Zestaw ma własne kopie motywów, więc zmiany w nim nie ruszają oryginałów.
 - Kopia ustawień i motywów sprzed wersji 1.21 leży w %AppData%\Auxel\kopia-1.20.
 - Język (angielski, chiński, polski) wybierasz obok przycisku Ustawienia. Napisy, które wpiszesz sam, nie są tłumaczone.

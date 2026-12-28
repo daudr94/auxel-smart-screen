@@ -23,15 +23,17 @@ namespace Auxel
             // piksele: ciemny, średni, jasny, tło
             new[] { new[] { "#10261E", "#2F6B4F", "#7DC48E", "#DDF5D0" }, new[] { "#2B1030", "#9A3B6E", "#F58FB0", "#FFE6EC" }, new[] { "#131838", "#3A55B0", "#84B8F4", "#E6F3FF" }, new[] { "#2A1608", "#A3501C", "#F2A93C", "#FFF0C4" } },
             // miasto: okna, łuna, budynki, niebo
-            new[] { new[] { "#FFD27A", "#FF6F61", "#140E26", "#3B2470" }, new[] { "#7CF0FF", "#FF3FA4", "#0A0D26", "#1D1F66" }, new[] { "#FFE9A8", "#2BC4A0", "#06181C", "#0D4450" }, new[] { "#FFE3C2", "#8FA9CC", "#0F141E", "#27405F" } }
+            new[] { new[] { "#FFD27A", "#FF6F61", "#140E26", "#3B2470" }, new[] { "#7CF0FF", "#FF3FA4", "#0A0D26", "#1D1F66" }, new[] { "#FFE9A8", "#2BC4A0", "#06181C", "#0D4450" }, new[] { "#FFE3C2", "#8FA9CC", "#0F141E", "#27405F" } },
+            // kosmos: lampki, planeta, kadłub, przestrzeń
+            new[] { new[] { "#FFB13D", "#D9703A", "#3B3630", "#2B5C9E" }, new[] { "#7FE0FF", "#5B8FD6", "#343C46", "#3A4FB0" }, new[] { "#9BE36A", "#4FA08A", "#333A32", "#1F6B6B" }, new[] { "#FF7A5C", "#B8455F", "#3A3036", "#5B3A8E" } }
         };
-        static readonly string[][] FamilyNames = { PaletteNames, new[] { "Zmierzch", "Laguna", "Zachód", "Grafit" }, new[] { "Zielony", "Bursztynowy", "Niebieski", "Biały" }, new[] { "Różowy", "Pomarańczowy", "Fioletowy", "Miętowy" }, new[] { "Czerwony", "Niebieski", "Żółty", "Zielony" }, new[] { "Morela", "Orchidea", "Turkus", "Srebrny" }, new[] { "Listek", "Truskawka", "Jagoda", "Miód" }, new[] { "Zachód", "Metropolia", "Laguna", "Mgła" } };
+        static readonly string[][] FamilyNames = { PaletteNames, new[] { "Zmierzch", "Laguna", "Zachód", "Grafit" }, new[] { "Zielony", "Bursztynowy", "Niebieski", "Biały" }, new[] { "Różowy", "Pomarańczowy", "Fioletowy", "Miętowy" }, new[] { "Czerwony", "Niebieski", "Żółty", "Zielony" }, new[] { "Morela", "Orchidea", "Turkus", "Srebrny" }, new[] { "Listek", "Truskawka", "Jagoda", "Miód" }, new[] { "Zachód", "Metropolia", "Laguna", "Mgła" }, new[] { "Rdza", "Lód", "Radar", "Mgławica" } };
         public static string[][] PalettesOf(Theme t) { return Families[t.Family >= 0 && t.Family < Families.Length ? t.Family : 0]; }
         public static string[] NamesOf(Theme t) { return FamilyNames[t.Family >= 0 && t.Family < FamilyNames.Length ? t.Family : 0]; }
 
         public static List<Theme> More()
         {
-            var l = new List<Theme> { Szklo(), SzkloGra(), SzkloMuzyka(), SzkloPogoda(), SzkloWiadomosc(), SzkloNoc(), Term(), TermGra(), TermMuzyka(), TermPogoda(), TermWiadomosc(), TermNoc(), Fala(), FalaGra(), FalaMuzyka(), FalaPogoda(), FalaWiadomosc(), FalaNoc(), Zegary(), ZegaryGra(), ZegaryMuzyka(), ZegaryPogoda(), ZegaryWiadomosc(), ZegaryNoc() }; l.AddRange(Retros()); l.AddRange(Metros()); foreach (var t in l) Whole(t); return l;
+            var l = new List<Theme> { Szklo(), SzkloGra(), SzkloMuzyka(), SzkloPogoda(), SzkloWiadomosc(), SzkloNoc(), Term(), TermGra(), TermMuzyka(), TermPogoda(), TermWiadomosc(), TermNoc(), Fala(), FalaGra(), FalaMuzyka(), FalaPogoda(), FalaWiadomosc(), FalaNoc(), Zegary(), ZegaryGra(), ZegaryMuzyka(), ZegaryPogoda(), ZegaryWiadomosc(), ZegaryNoc() }; l.AddRange(Retros()); l.AddRange(Metros()); l.AddRange(Voyages()); foreach (var t in l) Whole(t); return l;
         }
         /// Karta razem z tym, co na niej leży, jest jednym klockiem.
         static void Whole(Theme t)

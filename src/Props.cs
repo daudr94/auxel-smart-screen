@@ -208,10 +208,10 @@ namespace Auxel
             {
                 case Kind.Text: return "„" + e.Shown + "”"; case Kind.Value: return n; case Kind.Bar: return L.T("Pasek: ") + n; case Kind.Ring: return L.T("Pierścień: ") + n; case Kind.Chart: return L.T("Wykres: ") + n; case Kind.Gauge: return L.T("Wskaźnik: ") + n; case Kind.Spectrum: return L.T("Widmo dźwięku");
                 case Kind.Notify: return L.T("Wiadomości: ") + Alerts.Label(e.Source); case Kind.Clock: return L.T("Tarcza zegara"); case Kind.WeatherIcon: return L.T("Ikona pogody"); case Kind.Calendar: return L.T("Kalendarz"); case Kind.Cover: return L.T("Okładka albumu"); case Kind.Picture: return L.T("Obraz");
-                case Kind.Pet: return L.T("Stworek"); case Kind.City: return L.T(CityNames[Math.Max(0, Math.Min(CityNames.Length - 1, e.Style))]); default: return e.Style == 1 ? L.T("Ramka") : e.Style == 2 ? L.T("Pasy ostrzegawcze") : e.Style == 3 ? L.T("Linie") : e.Style == 4 ? L.T("Siatka w perspektywie") : e.W <= 3 || e.H <= 3 ? L.T("Linia") : Math.Abs(e.W - e.H) < 3 && e.Radius * 2 >= e.W - 2 ? L.T("Koło") : L.T("Prostokąt");
+                case Kind.Pet: return L.T("Stworek"); case Kind.Space: return L.T(SpaceNames[Math.Max(0, Math.Min(SpaceNames.Length - 1, e.Style))]); case Kind.City: return L.T(CityNames[Math.Max(0, Math.Min(CityNames.Length - 1, e.Style))]); default: return e.Style == 1 ? L.T("Ramka") : e.Style == 2 ? L.T("Pasy ostrzegawcze") : e.Style == 3 ? L.T("Linie") : e.Style == 4 ? L.T("Siatka w perspektywie") : e.W <= 3 || e.H <= 3 ? L.T("Linia") : Math.Abs(e.W - e.H) < 3 && e.Radius * 2 >= e.W - 2 ? L.T("Koło") : L.T("Prostokąt");
             }
         }
-        static string KindTitle(Element e) { switch (e.Kind) { case Kind.Text: return L.T("Napis"); case Kind.Value: return e.Source == "time" ? L.T("Zegar") : L.T("Wartość"); case Kind.Bar: return L.T("Pasek"); case Kind.Ring: return L.T("Pierścień"); case Kind.Chart: return L.T("Wykres"); case Kind.Gauge: return L.T("Wskaźnik"); case Kind.Notify: return L.T("Wiadomości"); case Kind.Panel: return L.T("Kształt"); case Kind.City: return L.T("Miasto"); default: return KindName(new Element { Kind = e.Kind }); } }
+        static string KindTitle(Element e) { switch (e.Kind) { case Kind.Text: return L.T("Napis"); case Kind.Value: return e.Source == "time" ? L.T("Zegar") : L.T("Wartość"); case Kind.Bar: return L.T("Pasek"); case Kind.Ring: return L.T("Pierścień"); case Kind.Chart: return L.T("Wykres"); case Kind.Gauge: return L.T("Wskaźnik"); case Kind.Notify: return L.T("Wiadomości"); case Kind.Panel: return L.T("Kształt"); case Kind.City: return L.T("Miasto"); case Kind.Space: return L.T("Kosmos"); default: return KindName(new Element { Kind = e.Kind }); } }
 
         void BuildProps()
         {
@@ -295,8 +295,18 @@ namespace Auxel
                 Part_(L.T("Ostrzeżenie")); Flip(L.T("Ostrzegaj kolorem"), e.Warn > 0, v => e.Warn = v ? (int)(src.Max * .85) : 0);
                 if (e.Warn > 0) { SlideRow(L.T("Od wartości"), 1, (int)Math.Max(100, src.Max), e.Warn, src.Unit == "°" ? "°C" : src.Unit, v => e.Warn = v); Colour(L.T("Kolor"), e, "WarnColor"); Pick(L.T("Dodatkowo"), new[] { L.T("Tylko kolor"), L.T("Pulsuje"), L.T("Miga"), L.T("Zmienia kolory na przemian") }, e.WarnFx, v => e.WarnFx = v); if (e.WarnFx > 0) SlideRow(L.T("Tempo"), 300, 3000, e.WarnMs, "ms", v => e.WarnMs = v); }
             }
-            if (k == Kind.Pet) PetProps(e); if (k == Kind.City) CityProps(e);
+            if (k == Kind.Pet) PetProps(e); if (k == Kind.City) CityProps(e); if (k == Kind.Space) SpaceProps(e);
             if (k == Kind.Panel) Note(L.T("Kształt niczego nie odczytuje. Wygląd ustawisz w zakładce Wygląd.")); if (k == Kind.Clock || k == Kind.Calendar || k == Kind.Cover) Note(L.T("Ten element sam wie, co pokazać. Wygląd ustawisz w zakładce Wygląd."));
+        }
+        public static readonly string[] SpaceNames = { "Kokpit", "Lot w nadświetlnej", "Scena w kantynie", "Stół z hologramem", "Ściana statku", "Start statku" };
+        void SpaceProps(Element e)
+        {
+            Part_(L.T("Widok")); Pick(null, SpaceNames.Select(L.T).ToArray(), e.Style, v => { e.Style = v; if (v == 2 && e.Segments < 4) e.Segments = 12; }); if (e.Style == 4) return;
+            if (e.Style == 2) { Part_(L.T("Dźwięk")); SlideRow(L.T("Liczba świateł"), 4, 32, e.Segments > 0 ? e.Segments : 12, "", v => e.Segments = v); SlideRow(L.T("Czułość"), 30, 200, e.Gain, "%", v => e.Gain = v); HearPick(e); return; }
+            if (e.Style != 3) { var src = Sources.Get(e.Source); Label(e.Style == 1 ? L.T("Co rozpędza statek") : e.Style == 5 ? L.T("Co unosi statek") : L.T("Co zapala lampki")); Row(U(34), Drop(src == null ? L.T("Brak") : src.Name, m => { m.Item(L.T("Brak"), () => Do(() => e.Source = ""), src == null); SourceMenu(m, e, true); })); } if (e.Style == 5) return;
+            if (e.Style < 2) Flip(L.T("Kadłub i lampki"), (e.Does & Renderer.SpaceHull) > 0, v => Bit(e, Renderer.SpaceHull, v)); if (e.Style == 0) { Pick(L.T("Pora dnia na planecie"), new[] { L.T("Taka jak teraz"), L.T("Świt"), L.T("W dzień"), L.T("W nocy") }, e.Mood, v => e.Mood = v); Flip(L.T("Przelatujące statki"), (e.Does & Renderer.SpaceTraffic) > 0, v => Bit(e, Renderer.SpaceTraffic, v)); }
+            if (e.Style != 1) Flip(L.T("Prawdziwa pogoda"), (e.Does & Renderer.SpaceWeather) > 0, v => Bit(e, Renderer.SpaceWeather, v)); if (e.Style == 1 || e.Style == 3) Pick(L.T("Środek obrazu"), new[] { L.T("Lewo"), L.T("Środek"), L.T("Prawo") }, Math.Min(2, e.Align), v => e.Align = v); if (e.Style == 3) return;
+            Part_(L.T("Przegrzanie")); Flip(L.T("Czerwony alarm, gdy jest gorąco"), e.Warn > 0, v => { e.Warn = v ? 83 : 0; if (v && e.Source2 == "") e.Source2 = "gpu.temp"; }); if (e.Warn > 0) { var heat = Sources.Get(e.Source2); Row(U(32), Drop(heat == null ? L.T("Wybierz") : heat.Name, m => { foreach (var x in Sources.All.Where(x => x.IsNumber && x.Unit == "°C")) { var q = x; m.Item(x.Name, () => Do(() => e.Source2 = q.Id), e.Source2 == x.Id); } })); SlideRow(L.T("Od wartości"), 30, 110, e.Warn, "°C", v => e.Warn = v); }
         }
         public static readonly string[] CityNames = { "Panorama miasta", "Autostrada", "Wieżowce grające z muzyką", "Miasto z lotu ptaka", "Dach", "Ściana budynku" };
         void CityProps(Element e)
@@ -358,17 +368,18 @@ namespace Auxel
             if (k == Kind.Bar || k == Kind.Panel && e.Style != 4) BendProps(e);
             if (k == Kind.Picture && Builtin.Inner(e.Path)) { Part_(L.T("Kolory")); Flip(L.T("Kolory z motywu"), e.Color2 != Builtin.Plain, v => { Roles.SetLink(e, "Color", -1); Roles.SetLink(e, "Color2", -1); e.Color = "#FFFFFF"; e.Color2 = Builtin.Plain; if (v) { e.Color2 = "#FFFFFF"; Roles.Use(T, e, "Color", Roles.Main); Roles.Use(T, e, "Color2", Roles.Text); } }); if (e.Color2 != Builtin.Plain) { Colour(L.T("Kolor główny"), e, "Color"); Colour(L.T("Kolor jasny"), e, "Color2"); } }
             if (k == Kind.Bar) { SlideRow(L.T("Podział na części (0 = ciągły)"), 0, 60, e.Segments, "", v => e.Segments = v); }
+            if (k == Kind.Space) { Part_(L.T("Kolory")); Colour(e.Style == 5 ? L.T("Silniki i lampki") : e.Style == 2 ? L.T("Światła") : L.T("Lampki"), e, "Color"); Colour(e.Style == 3 ? L.T("Hologram") : e.Style == 4 ? L.T("Łuna") : e.Style == 2 ? L.T("Światła, drugi kolor") : L.T("Planeta"), e, "Color2"); Colour(e.Style == 2 ? L.T("Ściany") : L.T("Kadłub"), e, "Color3"); if (e.Style < 3 || e.Style == 5) Colour(e.Style == 2 || e.Style == 5 ? L.T("Niebo") : L.T("Kosmos"), e, "Color4"); if (e.Style < 2) Colour(L.T("Alarm"), e, "WarnColor"); return; }
             if (k == Kind.City) { Part_(L.T("Kolory")); if (e.Style != 5) Colour(e.Style == 1 ? L.T("Okna i latarnie") : L.T("Okna"), e, "Color"); Colour(L.T("Łuna"), e, "Color2"); Colour(L.T("Budynki"), e, "Color3"); if (e.Style != 2) Colour(L.T("Niebo"), e, "Color4"); if (e.Style < 4 && e.Style != 2) Colour(e.Style == 0 ? L.T("Światła ostrzegawcze") : L.T("Tylne światła"), e, "WarnColor"); return; }
             if (k == Kind.Pet)
             {
                 Part_(L.T("Otoczenie")); Pick(null, new[] { L.T("Sam stworek"), L.T("Droga"), L.T("Krajobraz z pogodą") }, e.Style, v => e.Style = v); Pick(L.T("Gdzie stoi"), new[] { L.T("Lewo"), L.T("Środek"), L.T("Prawo"), L.T("Idzie razem z odczytem") }, e.Align, v => e.Align = v); Flip(L.T("Patrzy w lewo"), e.MoveBack, v => e.MoveBack = v); SlideRow(L.T("Wielkość piksela"), 2, 12, e.Pix > 0 ? e.Pix : 4, "px", v => e.Pix = v);
                 Part_(L.T("Kolory")); Four(e); Colour(L.T("Policzki, szalik"), e, "WarnColor"); return;
             }
-            if (k == Kind.Picture && !Builtin.Inner(e.Path) || k == Kind.Cover) PixProps(e, true); if (k == Kind.WeatherIcon || k == Kind.Notify && e.Style != 2) PixProps(e, false);
+            if (k == Kind.Picture && !Builtin.Inner(e.Path) || k == Kind.Cover) PixProps(e, true); if (k == Kind.WeatherIcon || k == Kind.Notify && e.Style < 2) PixProps(e, false);
             if (k != Kind.Picture && !(k == Kind.Cover && e.Shades && e.Pix > 0))
             {
                 Part_(L.T("Kolory"));
-                if (k == Kind.Notify) { Colour(L.T("Kółko z liczbą"), e, "WarnColor"); if (e.Sender && e.Style == 2) Colour(L.T("Neon"), e, "Color3"); if (e.Sender) { Colour(L.T("Napisy"), e, "Color"); Colour(L.T("Tło"), e, "Color2"); } }
+                if (k == Kind.Notify) { Colour(L.T("Kółko z liczbą"), e, "WarnColor"); if (e.Sender && e.Style >= 2) Colour(e.Style == 3 ? L.T("Hologram") : L.T("Neon"), e, "Color3"); if (e.Sender) { Colour(L.T("Napisy"), e, "Color"); Colour(L.T("Tło"), e, "Color2"); } }
                 else
                 {
                     Colour(k == Kind.WeatherIcon ? L.T("Chmura") : num || k == Kind.Spectrum ? L.T("Wypełnienie") : L.T("Kolor"), e, "Color"); if (!text && !(k == Kind.Panel && e.Style < 2)) Colour(k == Kind.WeatherIcon ? L.T("Słońce") : k == Kind.Chart ? L.T("Siatka") : k == Kind.Panel && e.Style < 4 ? L.T("Pasy") : k == Kind.Calendar || k == Kind.Clock ? L.T("Dodatkowy") : L.T("Tło"), e, "Color2"); if (k == Kind.WeatherIcon) { Colour(L.T("Deszcz i mgła"), e, "Rain"); Note(L.T("Śnieg ma kolor deszczu.")); if (e.Pix > 0) Colour(L.T("Wypełnienie chmury"), e, "Color3"); }
@@ -505,7 +516,7 @@ namespace Auxel
             Row(U(32), Drop(how[Math.Max(0, Math.Min(2, e.Show))], m => { for (int i = 0; i < 3; i++) { int v = i; m.Item(how[i], () => { Set(null, () => e.Show = v); BuildProps(); }, e.Show == v); } }));
             if (e.Show == 2) SlideRow(L.T("Znika po"), 2, 30, e.Seconds, L.T(" s"), v => e.Seconds = v);
             Row(U(30), new Toggle(L.T("Pokaż nadawcę"), e.Sender, v => { Set(null, () => { e.Sender = v; if (v && e.W < e.H * 2) { e.W = Math.Min(T.Width, e.H * 7 / 2); e.X = Math.Max(0, Math.Min(e.X, T.Width - e.W)); } else if (!v) e.W = e.H; }); BuildProps(); }));
-            if (e.Sender) { Part_(L.T("Układ")); Pick(null, new[] { L.T("Napisy obok ikony"), L.T("Napisy pod ikoną"), L.T("Neonowy szyld") }, e.Style, v => { if (v == 2 && e.Style != 2) { Roles.SetLink(e, "Color3", -1); e.Color3 = e.Source == "messenger" ? "#C04DFF" : e.Source == "discord" ? "#6F7DFF" : "#2FD6A5"; } e.Style = v; }); }
+            if (e.Sender) { Part_(L.T("Układ")); Pick(null, new[] { L.T("Napisy obok ikony"), L.T("Napisy pod ikoną"), L.T("Neonowy szyld"), L.T("Hologram") }, e.Style, v => { if (v == 3 && e.Style != 3) { Roles.SetLink(e, "Color3", -1); e.Color3 = "#5CC8FF"; } if (v == 2 && e.Style != 2) { Roles.SetLink(e, "Color3", -1); e.Color3 = e.Source == "messenger" ? "#C04DFF" : e.Source == "discord" ? "#6F7DFF" : "#2FD6A5"; } e.Style = v; }); }
             Part_(L.T("Ikona")); Row(U(32), new Btn(e.Path == "" ? L.T("Własny obrazek") : Path.GetFileName(e.Path), () => PickImage(p => { Set(null, () => e.Path = p); BuildProps(); }, false)), new Btn(L.T("Domyślna"), () => { Set(null, () => e.Path = ""); BuildProps(); }) { Enabled = e.Path != "" });
             Note(L.T("Liczy wiadomości, które przyszły, odkąd ostatnio otwierałeś aplikację."));
             Row(U(32), new Btn(L.T("Pokaż próbną wiadomość"), () => { app.Data.Alerts.Test(e.Source); app.Edited(); canvas.Invalidate(); }));
