@@ -21,6 +21,9 @@ namespace Auxel
         public static string Code { get { return Codes[at]; } }
         public static string Name(string code) { return names[Math.Max(0, Array.IndexOf(Codes, code))]; }
         public static CultureInfo Culture { get { return cultures[at]; } }
+        /// Język Windows, a gdy Auxel go nie zna, angielski.
+        public static string FromWindows() { try { return Match(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName); } catch { return "en"; } }
+        public static string Match(string two) { return Offered.Contains(two) ? two : "en"; }
         public static void Set(string code) { at = Math.Max(0, Array.IndexOf(Codes, code)); }
         /// Języki do wyboru w oknie. Nowy pojawia się sam, gdy ma przetłumaczone prawie wszystko.
         public static IEnumerable<string> Offered { get { return Codes.Where((c, i) => c == "pl" || table[i].Count >= table[0].Count * .97); } }

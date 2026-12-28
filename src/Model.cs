@@ -154,7 +154,7 @@ namespace Auxel
 
     public class Settings
     {
-        public string Lang; // brak = ustawienia sprzed wyboru języka
+        public bool Fresh; /* pierwsze uruchomienie: pokaż pierwsze kroki */ public string Lang; // brak = ustawienia sprzed wyboru języka
         public string ThemeId = "wzor-auxel";
         public int Brightness = 70;
         public bool Flip;
@@ -243,13 +243,13 @@ namespace Auxel
             var s = Read<Settings>(SettingsFile) ?? Read<Settings>(SettingsFile + ".tmp") ?? new Settings();
             if (Array.IndexOf(L.Codes, s.Lang) < 0) s.Lang = "pl"; if (!s.ChatReady) { s.ChatReady = true; if (s.Chats.Count == 0) foreach (var k in new[] { "messenger", "discord", "slack" }) s.Chats.Add(new ChatPick { Key = k }); } return s; // kto miał program wcześniej, zostaje przy tych, które już widział
         }
-        /// Pierwsza rzecz po starcie. Nowy użytkownik dostaje angielski; kto miał Auxel przed wyborem języka, zostaje przy polskim.
+        /// Pierwsza rzecz po starcie. Nowy użytkownik dostaje język Windows, a gdy Auxel go nie zna, angielski; kto miał Auxel przed wyborem języka, zostaje przy polskim.
         public static void ChooseLanguage()
         {
             try
             {
                 if (!File.Exists(SettingsFile) && !File.Exists(SettingsFile + ".tmp") && !File.Exists(Log.File) && !Directory.Exists(ThemeDir))
-                    Save(new Settings { ChatReady = true, Lang = "en", City = "Warsaw", CityId = 756135 });
+                    { var s = new Settings { ChatReady = true, Fresh = true, Lang = L.FromWindows() }; HomeCity.Of(s.Lang).Put(s); Save(s); }
             }
             catch (Exception e) { Log.Add(e); }
             L.Set(LoadSettings().Lang);

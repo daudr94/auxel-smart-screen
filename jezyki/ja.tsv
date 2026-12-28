@@ -1538,7 +1538,6 @@ Powiadomienia przeglądarki	ブラウザーの通知
 Facebook w tle	バックグラウンドのFacebook
 Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.	ブラウザーでFacebookのタブを開き、通知を許可しておくと動作します。Auxelでのサインインは不要です。
 Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.	ブラウザーを開かなくても動作します。未読の会話と送信者だけを読み取り、会話は開きません。
-To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	これは試験版です。友達にオンラインと表示されたり、Facebookからサインインの確認を求められたりすることがあります。
 Konto	アカウント
 Usuwam dane…	データを削除中…
 Pobierz z Microsoft	Microsoftから入手
@@ -1739,3 +1738,26 @@ Enter zaczyna nowy wiersz. Tekst poprawisz też dwuklikiem na podglądzie.	Enter
 Odstęp między literami	文字間隔
 Wielkie litery	大文字
 Dopasuj ramkę do napisu	枠を文字に合わせる
+Pierwsze kroki	はじめに
+Pierwsze kroki…	はじめに…
+Witaj w Auxelu	Auxelへようこそ
+Twoje miasto	お住まいの都市
+Podłącz ekran	画面を接続
+Wybierz wygląd	見た目を選ぶ
+Pomiń	スキップ
+Zaczynamy	始める
+Auxel zamienia mały ekran USB w panel z odczytami komputera, zegarem, pogodą, muzyką i wiadomościami. Ustawimy go w trzech krokach.	Auxelは、小さなUSB画面をパソコンの状態、時計、天気、音楽、メッセージを表示するパネルに変えます。3つの手順で設定します。
+Język	言語
+Z niego jest pogoda na ekranie. Dane daje serwis Open-Meteo.	画面に表示する天気に使います。データ提供: Open-Meteo。
+Podłącz ekran kablem USB do komputera. Auxel znajdzie go sam, zwykle w kilka sekund.	USBケーブルで画面をパソコンに接続してください。通常は数秒で自動的に見つかります。
+Gdy ekran się nie pojawia	画面が見つからない場合
+Zamknij program producenta ekranu, także przy zegarze. Ekranu może używać tylko jeden program.	メーカーのアプリを通知領域からも終了してください。画面を使えるアプリは1つだけです。
+Spróbuj innego gniazda USB, najlepiej prosto w komputerze, bez rozdzielacza.	別のUSBポートを試してください。ハブを使わず、直接接続するのがおすすめです。
+Spróbuj innego kabla. Część kabli tylko ładuje i nie przesyła danych.	別のケーブルを試してください。充電専用で、データを送れないものがあります。
+Auxel obsługuje teraz Turing Smart Screen 3,5 cala. Innych rozmiarów jeszcze nie rozpozna.	現在対応しているのはTuring Smart Screen 3.5インチです。ほかのサイズはまだ認識できません。
+Nie masz ekranu pod ręką? Idź dalej, podgląd w oknie działa bez niego.	画面が手元になくても先に進めます。ウィンドウのプレビューは画面なしで使えます。
+Ekran jest połączony	画面が接続されました
+Każdy zestaw ma ekran na co dzień, do gry, muzyki, pogody, wiadomości i na noc. Wszystko zmienisz później w edytorze.	各セットには、普段用、ゲーム、音楽、天気、メッセージ、夜用の画面があります。あとからエディターで自由に変更できます。
+Zmieniaj ekran sam: przy grze, muzyce, wiadomościach i w nocy	自動で切り替え: ゲーム、音楽、メッセージ、夜
+W edytorze przycisk ? pokazuje skróty i gesty. Te kroki powtórzysz w Ustawieniach, na stronie O aplikacji.	エディターの「?」ボタンでショートカットと操作を確認できます。この手順は、設定の「アプリについて」からやり直せます。
+Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	友達にオンラインと表示されたり、Facebookからサインインの確認を求められたりすることがあります。

@@ -51,6 +51,7 @@ EDYTOR
 - Auxel: wzór to gotowy, domyślny zestaw, który jest zawsze na liście. Pod nim są kolejne: Neon, Piksele, Miasto, Kosmos, Szkło, Terminal, Synthwave i Zegary. Otwórz go i kliknij Pokaz, żeby zobaczyć wszystkie motywy po kolei.
 - Foldery: Domyślne, Moje motywy i zestawy. Zestaw ma własne kopie motywów, więc zmiany w nim nie ruszają oryginałów.
 - Kopia ustawień i motywów sprzed wersji 1.21 leży w %AppData%\Auxel\kopia-1.20.
+- Pierwsze kroki: przy pierwszym uruchomieniu Auxel pyta o język i miasto, pomaga podłączyć ekran i wybrać wygląd. Powtórzysz je w Ustawieniach, na stronie O aplikacji. Język ustawia się sam według Windows, a nieznany zastępuje angielski.
 - Język (angielski, chiński, polski, niemiecki, hiszpański, japoński) wybierasz obok przycisku Ustawienia. Napisy, które wpiszesz sam, nie są tłumaczone.
 - W napisach i wiadomościach działają kolorowe emoji. W polu tekstowym wstawisz je klawiszami Windows i kropka.
 - Strzałki przesuwają o 1 piksel, z klawiszem Shift o 10. Delete usuwa.
@@ -76,7 +77,7 @@ Na liście są: Messenger, WhatsApp, Telegram, WeChat, QQ, Signal, LINE, Teams, 
 - Komunikator wybrany w edytorze sam dopisuje się na końcu tej listy. Wyłączony na liście nie liczy się w żadnym motywie.
 - Program czyta powiadomienia Windows, więc aplikacja musi je wysyłać.
 - Messenger działa na dwa sposoby. Z powiadomień przeglądarki: włącz w niej powiadomienia dla facebook.com.
-  Albo jako Facebook w tle (wersja próbna): logujesz się raz w oknie Auxela, a program sam sprawdza nieprzeczytane rozmowy.
+  Albo jako Facebook w tle: logujesz się raz w oknie Auxela, a program sam sprawdza nieprzeczytane rozmowy.
 - Facebook w tle: hasło wpisujesz na stronie Facebooka i Auxel go nie odczytuje. Dane logowania trzyma na Twoim komputerze silnik WebView2,
   ten sam co w Edge, w folderze %LocalAppData%\Auxel\facebook. Przycisk "Wyloguj i usuń dane" je kasuje.
 - Facebook w tle zajmuje zwykle około 400 MB RAM, ale tylko w chwili sprawdzania (co 5 albo 15 minut). Przy "Cały czas" zajmuje je bez przerwy.

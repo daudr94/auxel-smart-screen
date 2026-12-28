@@ -1538,7 +1538,6 @@ Powiadomienia przeglądarki	Browser notifications	浏览器通知
 Facebook w tle	Facebook in the background	后台 Facebook
 Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.	Works when a Facebook tab is open in the browser and the site may show notifications. No sign-in in Auxel.	需要在浏览器中打开 Facebook 标签页并允许通知。无需在 Auxel 中登录。
 Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.	Works without an open browser. Auxel reads only unread chats and senders and does not open any chat.	无需打开浏览器。Auxel 只读取未读对话和发件人，不会打开任何对话。
-To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	This is a trial version. Friends may see you as active, and Facebook may ask you to confirm the sign-in.	这是试用版。好友可能会看到您在线，Facebook 也可能要求确认登录。
 Konto	Account	账户
 Usuwam dane…	Deleting data…	正在删除数据…
 Pobierz z Microsoft	Get it from Microsoft	从 Microsoft 获取
@@ -1739,3 +1738,26 @@ Enter zaczyna nowy wiersz. Tekst poprawisz też dwuklikiem na podglądzie.	Enter
 Odstęp między literami	Letter spacing	字间距
 Wielkie litery	Capital letters	全部大写
 Dopasuj ramkę do napisu	Fit the frame to the text	边框适应文字
+Pierwsze kroki	First steps	初次设置
+Pierwsze kroki…	First steps…	初次设置…
+Witaj w Auxelu	Welcome to Auxel	欢迎使用 Auxel
+Twoje miasto	Your city	您的城市
+Podłącz ekran	Connect the screen	连接屏幕
+Wybierz wygląd	Choose a look	选择外观
+Pomiń	Skip	跳过
+Zaczynamy	Let's go	开始使用
+Auxel zamienia mały ekran USB w panel z odczytami komputera, zegarem, pogodą, muzyką i wiadomościami. Ustawimy go w trzech krokach.	Auxel turns a small USB screen into a panel with computer readings, a clock, weather, music and messages. We'll set it up in three steps.	Auxel 可将小型 USB 屏幕变成显示电脑状态、时钟、天气、音乐和消息的面板。只需三步即可完成设置。
+Język	Language	语言
+Z niego jest pogoda na ekranie. Dane daje serwis Open-Meteo.	It is used for the weather on the screen. The data comes from Open-Meteo.	用于在屏幕上显示天气。数据来自 Open-Meteo。
+Podłącz ekran kablem USB do komputera. Auxel znajdzie go sam, zwykle w kilka sekund.	Connect the screen to the computer with a USB cable. Auxel finds it by itself, usually within a few seconds.	请用 USB 线将屏幕连接到电脑。Auxel 会自动找到它，通常只需几秒。
+Gdy ekran się nie pojawia	If the screen does not show up	如果找不到屏幕
+Zamknij program producenta ekranu, także przy zegarze. Ekranu może używać tylko jeden program.	Close the screen maker's app, also next to the clock. Only one app can use the screen at a time.	请关闭屏幕厂商的程序，包括托盘中的图标。同一时间只能有一个程序使用屏幕。
+Spróbuj innego gniazda USB, najlepiej prosto w komputerze, bez rozdzielacza.	Try another USB port, preferably directly on the computer, without a hub.	请尝试其他 USB 接口，最好直接连接电脑，不要使用集线器。
+Spróbuj innego kabla. Część kabli tylko ładuje i nie przesyła danych.	Try another cable. Some cables only charge and carry no data.	请尝试其他数据线。有些线只能充电，不能传输数据。
+Auxel obsługuje teraz Turing Smart Screen 3,5 cala. Innych rozmiarów jeszcze nie rozpozna.	Auxel currently supports the 3.5-inch Turing Smart Screen. It does not recognise other sizes yet.	Auxel 目前支持 3.5 英寸 Turing Smart Screen，暂不识别其他尺寸。
+Nie masz ekranu pod ręką? Idź dalej, podgląd w oknie działa bez niego.	No screen at hand? Carry on, the preview in the window works without it.	手边没有屏幕？请继续，窗口中的预览无需屏幕也能使用。
+Ekran jest połączony	The screen is connected	屏幕已连接
+Każdy zestaw ma ekran na co dzień, do gry, muzyki, pogody, wiadomości i na noc. Wszystko zmienisz później w edytorze.	Each set has a screen for every day, games, music, weather, messages and night. You can change everything later in the editor.	每套主题都包含日常、游戏、音乐、天气、消息和夜间画面。之后可在编辑器中随意修改。
+Zmieniaj ekran sam: przy grze, muzyce, wiadomościach i w nocy	Switch by itself: for games, music, messages and at night	自动切换画面：游戏、音乐、消息和夜间
+W edytorze przycisk ? pokazuje skróty i gesty. Te kroki powtórzysz w Ustawieniach, na stronie O aplikacji.	In the editor, the ? button shows shortcuts and gestures. You can repeat these steps in Settings, on the About page.	编辑器中的 ? 按钮会显示快捷键和手势。您可以在“设置”的“关于”页面重复这些步骤。
+Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	Friends may see you as active, and Facebook may ask you to confirm the sign-in.	好友可能会看到您在线，Facebook 也可能要求您确认登录。

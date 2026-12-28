@@ -349,7 +349,7 @@ namespace Auxel
             Switch(L.T("Sprawdzaj nowe wersje automatycznie"), app.Cfg.AutoUpdate, v => { app.Cfg.AutoUpdate = v; Store.Save(app.Cfg); }); Put(chk, U(34), 0, U(150)); Put(ver, U(34), U(162), U(Inner - 162)); y += U(42);
             Head(L.T("Uruchamianie")); Toggle t = null; t = new Toggle(L.T("Uruchamiaj razem z Windows"), App.AutoStart, v => { if (!App.SetAutoStart(v)) { MessageBox.Show(this, L.T("Nie udało się zmienić tego ustawienia. Uruchom program jako administrator i spróbuj ponownie."), "Auxel"); t.On = App.AutoStart; t.Invalidate(); } }); Put(t, U(32)); y += U(38);
             Head(L.T("Kopia zapasowa")); Note(L.T("Ustawienia, zestawy i wszystkie Twoje motywy w jednym pliku.")); Btns(new Btn(L.T("Zapisz kopię…"), SaveCopy), new Btn(L.T("Wczytaj kopię…"), LoadCopy));
-            Head(L.T("Projekt")); Note(L.T("Auxel jest darmowy i ma otwarty kod (GPL-3.0).")); Btns(new Btn(L.T("Strona projektu"), () => Open(Repo)), new Btn(L.T("Zgłoś problem"), () => Open(Repo + "/issues")), new Btn(L.T("Licencje"), () => Open(Repo + "/blob/main/LICENCJE.txt")));
+            Head(L.T("Projekt")); Note(L.T("Auxel jest darmowy i ma otwarty kod (GPL-3.0).")); Btns(new Btn(L.T("Pierwsze kroki…"), () => { using (var f = new WelcomeForm(app, false)) f.ShowDialog(this); Again(); }), new Btn(L.T("Strona projektu"), () => Open(Repo)), new Btn(L.T("Zgłoś problem"), () => Open(Repo + "/issues")), new Btn(L.T("Licencje"), () => Open(Repo + "/blob/main/LICENCJE.txt")));
         }
 
         // ---------- strony zaawansowane ----------
@@ -416,24 +416,7 @@ namespace Auxel
             app.Cfg.FillOn = true; Log.Add("Zamalowywanie: czarne " + app.Cfg.FillBlack + ", białe " + app.Cfg.FillWhite); Store.Save(app.Cfg); app.SetFill(); app.Edited(); Again();
         }
 
-        void Search(string q, Btn b)
-        {
-            if (string.IsNullOrWhiteSpace(q)) return; b.Enabled = false; b.Text = L.T("Szukam…");
-            ThreadPool.QueueUserWorkItem(_ =>
-            {
-                List<LiveData.Place> r = null; string err = null; try { r = LiveData.FindPlaces(q.Trim(), L.Code); } catch (Exception e) { Log.Add(e); err = L.T("Brak połączenia z serwisem pogodowym."); }
-                try
-                {
-                    BeginInvoke((Action)(() =>
-                    {
-                        b.Enabled = true; b.Text = L.T("Szukaj miasta"); if (err != null) { MessageBox.Show(this, err, "Auxel"); return; }
-                        if (r.Count == 0) { MessageBox.Show(this, L.T("Nie znalazłem takiego miasta. Sprawdź pisownię."), "Auxel"); return; }
-                        var m = new DarkMenu(); foreach (var p in r) { var x = p; m.Item(p.Full, () => { app.Cfg.City = x.Name; app.Cfg.CityId = x.Id; app.Cfg.Lat = x.Lat; app.Cfg.Lon = x.Lon; Store.Save(app.Cfg); app.Data.SetPlace(x.Name, x.Lat, x.Lon); Again(); }); } m.Under(b);
-                    }));
-                }
-                catch { }
-            });
-        }
+        void Search(string q, Btn b) { Places.Ask(this, app, q, b, Again); }
     }
 
     /// Dodawanie i zmiana własnego odczytu, z próbą na żywo.

@@ -1538,7 +1538,6 @@ Powiadomienia przeglądarki	Browser-Benachrichtigungen
 Facebook w tle	Facebook im Hintergrund
 Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.	Geht, wenn im Browser ein Facebook-Tab offen ist und die Seite Benachrichtigungen senden darf. Ohne Anmeldung in Auxel.
 Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.	Geht ohne offenen Browser. Auxel liest nur ungelesene Chats und Absender und öffnet keinen Chat.
-To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	Das ist eine Testversion. Freunde können dich als aktiv sehen, und Facebook kann eine Bestätigung der Anmeldung verlangen.
 Konto	Konto
 Usuwam dane…	Daten werden gelöscht…
 Pobierz z Microsoft	Von Microsoft laden
@@ -1739,3 +1738,26 @@ Enter zaczyna nowy wiersz. Tekst poprawisz też dwuklikiem na podglądzie.	Enter
 Odstęp między literami	Buchstabenabstand
 Wielkie litery	Großbuchstaben
 Dopasuj ramkę do napisu	Rahmen an Text anpassen
+Pierwsze kroki	Erste Schritte
+Pierwsze kroki…	Erste Schritte…
+Witaj w Auxelu	Willkommen bei Auxel
+Twoje miasto	Deine Stadt
+Podłącz ekran	Bildschirm anschließen
+Wybierz wygląd	Aussehen wählen
+Pomiń	Überspringen
+Zaczynamy	Los geht's
+Auxel zamienia mały ekran USB w panel z odczytami komputera, zegarem, pogodą, muzyką i wiadomościami. Ustawimy go w trzech krokach.	Auxel macht aus einem kleinen USB-Bildschirm eine Anzeige mit Messwerten, Uhr, Wetter, Musik und Nachrichten. Wir richten ihn in drei Schritten ein.
+Język	Sprache
+Z niego jest pogoda na ekranie. Dane daje serwis Open-Meteo.	Von hier kommt das Wetter auf dem Bildschirm. Die Daten liefert Open-Meteo.
+Podłącz ekran kablem USB do komputera. Auxel znajdzie go sam, zwykle w kilka sekund.	Verbinde den Bildschirm per USB-Kabel mit dem Computer. Auxel findet ihn selbst, meist in wenigen Sekunden.
+Gdy ekran się nie pojawia	Wenn der Bildschirm nicht erscheint
+Zamknij program producenta ekranu, także przy zegarze. Ekranu może używać tylko jeden program.	Beende das Programm des Herstellers, auch neben der Uhr. Nur ein Programm kann den Bildschirm nutzen.
+Spróbuj innego gniazda USB, najlepiej prosto w komputerze, bez rozdzielacza.	Probiere einen anderen USB-Anschluss, am besten direkt am Computer, ohne Hub.
+Spróbuj innego kabla. Część kabli tylko ładuje i nie przesyła danych.	Probiere ein anderes Kabel. Manche Kabel laden nur und übertragen keine Daten.
+Auxel obsługuje teraz Turing Smart Screen 3,5 cala. Innych rozmiarów jeszcze nie rozpozna.	Auxel unterstützt derzeit den Turing Smart Screen mit 3,5 Zoll. Andere Größen erkennt es noch nicht.
+Nie masz ekranu pod ręką? Idź dalej, podgląd w oknie działa bez niego.	Kein Bildschirm zur Hand? Mach weiter, die Vorschau im Fenster geht auch ohne.
+Ekran jest połączony	Der Bildschirm ist verbunden
+Każdy zestaw ma ekran na co dzień, do gry, muzyki, pogody, wiadomości i na noc. Wszystko zmienisz później w edytorze.	Jedes Set hat Designs für Alltag, Spiele, Musik, Wetter, Nachrichten und Nacht. Alles lässt sich später im Editor ändern.
+Zmieniaj ekran sam: przy grze, muzyce, wiadomościach i w nocy	Selbst wechseln: bei Spielen, Musik, Nachrichten und nachts
+W edytorze przycisk ? pokazuje skróty i gesty. Te kroki powtórzysz w Ustawieniach, na stronie O aplikacji.	Im Editor zeigt die Schaltfläche ? Kürzel und Gesten. Diese Schritte wiederholst du in den Einstellungen unter Über Auxel.
+Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	Freunde können dich als aktiv sehen, und Facebook kann eine Bestätigung der Anmeldung verlangen.

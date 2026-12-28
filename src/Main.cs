@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.19.0.0")]
+[assembly: AssemblyVersion("3.20.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -162,7 +162,7 @@ namespace Auxel
                 SystemEvents.SessionEnded += (s, e) => Quit(true, true); // dopiero gdy Windows naprawdę się zamyka; inny program mógł to jeszcze zatrzymać
             }
             catch (Exception e) { Log.Add(e); }
-            if (!hidden) Open(); // najpierw okno, dopiero potem ekran i czujniki
+            if (!hidden) { if (Cfg.Fresh) First(); else Open(); } // najpierw okno, dopiero potem ekran i czujniki
             Log.Add("Okno gotowe"); Data.Start(); Link.Unsure = !Store.TookClean(); if (!Cfg.GreetReady) { Cfg.GreetReady = true; Cfg.HelloAuto = Cfg.HelloId == Builtin.Hello; Cfg.ByeAuto = Cfg.ByeId == Builtin.Bye; Store.Save(Cfg); } var hi = Cfg.HelloOn ? Greeting(false) : null; if (hi != null) Link.Play(hi, GreetMs(hi, false)); Link.Start(); StartExtras(); Face = new Face(this); again = show; ThreadPool.QueueUserWorkItem(_ => Refresh());
             var u = new System.Windows.Forms.Timer { Interval = 20000 }; int n = 0; u.Tick += (s, e) => { u.Interval = 60000; if (n == 1) Updater.CleanUp(); if (n++ % 720 == 0 && Cfg.AutoUpdate) CheckUpdate(false, null); }; u.Start(); // co 12 godzin
             Eyes.Seen = f => { try { ui.BeginInvoke((Action)(() => Decide(f))); } catch { } }; Application.AddMessageFilter(new Hands { Used = () => touched = clock.Elapsed.TotalSeconds });
@@ -398,6 +398,7 @@ namespace Auxel
         public void Open() { Open(null); }
         void Open(MainForm old)
         {
+            if (guide != null) { if (guide.WindowState == FormWindowState.Minimized) guide.WindowState = FormWindowState.Normal; guide.Activate(); return; }
             if (win == null) { win = new MainForm(this); if (old != null) win.Take(old); win.FormClosed += (s, e) => { if (s != win) return; win = null; if (e.CloseReason == CloseReason.WindowsShutDown) return; if (Current.Greeting && !quitting) Show(Home); Hint(); GC.Collect(); }; win.Show(); }
             if (win.WindowState == FormWindowState.Minimized) win.WindowState = FormWindowState.Normal;
             win.Activate();

@@ -141,7 +141,7 @@ namespace Auxel
             SuspendLayout(); var old = Controls.Cast<Control>().ToArray(); Controls.Clear(); foreach (var o in old) o.Dispose(); live.Clear(); y = U(8); var c = app.Cfg; bool known = Face.Known;
             Head(L.T("Skąd brać wiadomości")); Choice(new[] { L.T("Powiadomienia przeglądarki"), L.T("Facebook w tle") }, c.FaceOn ? 1 : 0, v => { c.FaceOn = v == 1; if (v == 1 && !Face.Known) SignIn(); });
             if (!c.FaceOn) { Note(L.T("Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.")); Finish(); return; }
-            Note(L.T("Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.")); Note(L.T("To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania."));
+            Note(L.T("Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.")); Note(L.T("Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania."));
             if (!app.MessagesShown)
             {
                 Note(L.T("Motyw, który jest teraz na ekranie, nie pokazuje wiadomości."), true); var set = app.MessageSet; if (set != null) { var on = new Btn(L.T("Włącz zestaw ") + set.Title, () => { app.SetAuto(set); Later(); }); Put(on, U(34), 0, on.Width); y += U(42); }

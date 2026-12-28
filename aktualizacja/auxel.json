@@ -1,12 +1,12 @@
 {
-  "wersja": "3.19.0.0",
-  "plik": "Auxel-3.19.0.0.exe",
-  "sha256": "485bd0a0dbbe7de91cd46e895a37a1e98ef23fa7ba87d33590b998688306dd83",
-  "rozmiar": 15936000,
-  "zmiany": "Auxel mówi teraz także po niemiecku, hiszpańsku i japońsku. Dłuższe napisy same się dopasowują do przycisków, a style w Kreatorze motywu nie zasłaniają już reszty okna.",
-  "zmiany_en": "Auxel now also speaks German, Spanish and Japanese. Longer labels adjust to their buttons, and the styles in the theme wizard no longer cover the rest of the window.",
-  "zmiany_zh": "Auxel 现在还支持德语、西班牙语和日语。较长的文字会自动适应按钮，主题向导中的样式不再遮挡窗口其他部分。",
-  "zmiany_de": "Auxel spricht jetzt auch Deutsch, Spanisch und Japanisch. Längere Beschriftungen passen sich den Schaltflächen an, und die Stile im Design-Assistenten verdecken nichts mehr.",
-  "zmiany_es": "Auxel ya habla también alemán, español y japonés. Los textos largos se ajustan a sus botones y los estilos del asistente de temas ya no tapan el resto de la ventana.",
-  "zmiany_ja": "ドイツ語、スペイン語、日本語に対応しました。長い文字はボタンに合わせて調整され、テーマ作成ウィザードのスタイルがほかの部分を隠さなくなりました。"
+  "wersja": "3.20.0.0",
+  "plik": "Auxel-3.20.0.0.exe",
+  "sha256": "057d68d07146a4dd86090183df0386f78d3ceda2a04bc1d88d44af1d0727eb67",
+  "rozmiar": 15957504,
+  "zmiany": "Pierwsze kroki dla nowych użytkowników: język dobrany z Windows, miasto, pomoc przy podłączaniu ekranu i wybór wyglądu. Powtórzysz je w Ustawieniach, na stronie O aplikacji. Messenger w tle nie jest już wersją próbną.",
+  "zmiany_en": "First steps for new users: language taken from Windows, city, help with connecting the screen and a choice of look. Repeat them in Settings, on the About page. Messenger in the background is no longer a trial version.",
+  "zmiany_zh": "新用户初次设置：自动采用 Windows 语言，选择城市，协助连接屏幕并挑选外观。可在“设置”的“关于”页面重新进行。后台 Messenger 不再是试用版。",
+  "zmiany_de": "Erste Schritte für neue Nutzer: Sprache nach Windows, Stadt, Hilfe beim Anschließen und Wahl des Aussehens. Wiederholen kannst du sie in den Einstellungen unter Über Auxel. Messenger im Hintergrund ist keine Testversion mehr.",
+  "zmiany_es": "Primeros pasos para nuevos usuarios: idioma según Windows, ciudad, ayuda para conectar la pantalla y elección del aspecto. Puedes repetirlos en Ajustes, página Acerca de. Messenger en segundo plano ya no es una versión de prueba.",
+  "zmiany_ja": "はじめての方向けの設定ガイドを追加しました。言語はWindowsに合わせ、都市、画面の接続、見た目を選べます。設定の「アプリについて」からやり直せます。バックグラウンドのMessengerは試験版ではなくなりました。"
 }
