@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.12.8.0")]
+[assembly: AssemblyVersion("3.13.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -462,9 +462,11 @@ namespace Auxel
             Link.Dispose(); if (Link.Left(0)) Store.LeaveClean(); Data.Dispose(); tray.Dispose(); ExitThread();
         }
 
-        public static Icon AppIcon()
+        /// Ikona przy zegarze i na belkach okien pomocniczych: dokładnie w rozmiarze, o który prosi Windows, bez skalowania.
+        public static Icon AppIcon() { return AppIcon(SystemInformation.SmallIconSize.Width); }
+        public static Icon AppIcon(int size)
         {
-            try { using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("auxel.ico")) return new Icon(s, SystemInformation.SmallIconSize); }
+            try { using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("auxel.ico")) return new Icon(s, size, size); }
             catch (Exception e) { Log.Add(e); return SystemIcons.Application; }
         }
 
@@ -663,7 +665,7 @@ namespace Auxel
 
         public MainForm(App a)
         {
-            app = a; Text = "Auxel"; Icon = App.AppIcon(); BackColor = Ui.Bg; ForeColor = Ui.Ink; Font = new Font("Segoe UI", 9); AutoScaleMode = AutoScaleMode.None; KeyPreview = true; Ui.DarkTitle(this);
+            app = a; Text = "Auxel"; Icon = App.AppIcon((int)Math.Round(24 * Ui.S)); /* tyle pikseli ma ikona na pasku zadań; małą na belkę okna Windows Forms dobiera z tego samego pliku */ BackColor = Ui.Bg; ForeColor = Ui.Ink; Font = new Font("Segoe UI", 9); AutoScaleMode = AutoScaleMode.None; KeyPreview = true; Ui.DarkTitle(this);
             var wa = Screen.FromPoint(Cursor.Position).WorkingArea; Size = new Size(Math.Min(wa.Width - 20, U(1240)), Math.Min(wa.Height - 20, U(800))); MinimumSize = new Size(Math.Min(U(960), wa.Width - 20), Math.Min(U(580), wa.Height - 20)); StartPosition = FormStartPosition.CenterScreen;
 
             head = new Panel { BackColor = Ui.Side }; left = new Panel { BackColor = Ui.Side }; right = new Panel { BackColor = Ui.Side, AutoScroll = true }; list = new Panel { BackColor = Ui.Side, AutoScroll = true }; hat = new Panel { BackColor = Ui.Side }; mid = new Panel { BackColor = Ui.Bg };
@@ -682,7 +684,7 @@ namespace Auxel
             Group(L.T("Odczyt"), new[] { New(L.T("Liczba"), () => new Element { Kind = Kind.Value, Source = "cpu.load", W = 120, H = 44, Size = 40 }), New(L.T("Pasek"), () => new Element { Kind = Kind.Bar, Source = "cpu.load", W = 180, H = 12, Radius = 6 }), New(L.T("Ścieżka"), () => new Element { Kind = Kind.Bar, Source = "cpu.load", W = 240, H = 120, Bend = 50, Thickness = 12 }), New(L.T("Pierścień"), () => new Element { Kind = Kind.Ring, Source = "gpu.load", W = 120, H = 120, Thickness = 12 }), New(L.T("Wskaźnik"), () => new Element { Kind = Kind.Gauge, Source = "gpu.temp", W = 170, H = 100, Thickness = 14 }), New(L.T("Wykres"), () => new Element { Kind = Kind.Chart, Source = "cpu.load", W = 200, H = 90 }) });
             Group(L.T("Czas i pogoda"), new[] { New(L.T("Zegar cyfrowy"), () => new Element { Kind = Kind.Value, Source = "time", W = 200, H = 70, Size = 76 }), New(L.T("Zegar ze wskazówkami"), () => new Element { Kind = Kind.Clock, W = 160, H = 160, Color2 = "#66FFFFFF" }), New(L.T("Data"), () => new Element { Kind = Kind.Value, Source = "datelong", W = 220, H = 30, Size = 22 }), New(L.T("Kalendarz"), () => new Element { Kind = Kind.Calendar, W = 210, H = 200, Size = 19, Color2 = "#99FFFFFF" }), New(L.T("Odliczanie"), () => new Element { Kind = Kind.Value, Source = "countdown", Until = DateTime.Now.Year + 1 + "-01-01 00:00", W = 200, H = 40, Size = 32 }), New(L.T("Ikona pogody"), () => new Element { Kind = Kind.WeatherIcon, Source = "0", W = 90, H = 90, Color2 = "#FFD166" }), New(L.T("Temperatura na dworze"), () => new Element { Kind = Kind.Value, Source = "weather.temp", W = 110, H = 50, Size = 48 }) });
             Group(L.T("Muzyka"), new[] { New(L.T("Tytuł"), () => new Element { Kind = Kind.Value, Source = "music.title", W = 240, H = 40, Size = 28 }), New(L.T("Wykonawca"), () => new Element { Kind = Kind.Value, Source = "music.artist", W = 240, H = 28, Size = 20 }), New(L.T("Postęp utworu"), () => new Element { Kind = Kind.Bar, Source = "music.progress", W = 220, H = 8, Radius = 4 }), New(L.T("Okładka"), () => new Element { Kind = Kind.Cover, W = 140, H = 140, Radius = 10 }), New(L.T("Widmo dźwięku"), () => new Element { Kind = Kind.Spectrum, W = 220, H = 80, Segments = 24, Color2 = "#22FFFFFF" }) });
-            Group(L.T("Tekst i obraz"), new[] { New(L.T("Napis"), () => new Element { Kind = Kind.Text, Text = "Napis", W = 140, H = 34, Size = 26 }), New(L.T("Obraz lub GIF"), () => new Element { Kind = Kind.Picture, W = 200, H = 134 }), New(L.T("Logo Auxela"), () => new Element { Kind = Kind.Picture, W = 64, H = 64, Path = Builtin.Logo }), New(L.T("Stworek"), () => new Element { Kind = Kind.Pet, Source = "cpu.load", Source2 = "gpu.temp", Warn = 80, W = 160, H = 120, Style = 1, Align = 1, Pix = 4, Color = "#10261E", Color2 = "#2F6B4F", Color3 = "#7DC48E", Color4 = "#DDF5D0" }), New(L.T("Miasto"), () => new Element { Kind = Kind.City, Source = "cpu.load", W = 300, H = 180, Does = 14, Align = 1, Segments = 14, Color = "#FFD27A", Color2 = "#FF6F61", Color3 = "#140E26", Color4 = "#3B2470", WarnColor = "#FF4D4D" }), New(L.T("Kosmos"), () => new Element { Kind = Kind.Space, Source = "cpu.load", Source2 = "gpu.temp", Warn = 83, W = 300, H = 200, Does = 14, Align = 1, Segments = 12, Color = "#FFB13D", Color2 = "#D9703A", Color3 = "#3B3630", Color4 = "#2B5C9E", WarnColor = "#FF3B30" }), New(L.T("Konsola statku"), () => new Element { Kind = Kind.Panel, Style = 5, W = 160, H = 100, Thickness = 7, Radius = 8, Align = 1, Color = "#3B3630", Color2 = "#FFB13D" }), New(L.T("Napis Auxela"), () => new Element { Kind = Kind.Picture, W = 198, H = 30, Path = Builtin.Word }), New(L.T("Prostokąt"), () => new Element { Kind = Kind.Panel, W = 160, H = 90, Color = "#33FFFFFF", Radius = 10 }), New(L.T("Koło"), () => new Element { Kind = Kind.Panel, W = 110, H = 110, Color = "#33FFFFFF", Radius = 1000 }), New(L.T("Ramka"), () => new Element { Kind = Kind.Panel, W = 160, H = 90, Color = "#66FFFFFF", Radius = 10, Style = 1, Thickness = 2 }), New(L.T("Linia z zagięciem"), () => new Element { Kind = Kind.Panel, W = 200, H = 100, Bend = 50, Thickness = 6 }), New(L.T("Linia"), () => new Element { Kind = Kind.Panel, W = 200, H = 2, Color = "#66FFFFFF" }) });
+            Group(L.T("Tekst i obraz"), new[] { New(L.T("Napis"), () => new Element { Kind = Kind.Text, Text = "Napis", W = 140, H = 34, Size = 26 }), New(L.T("Obraz lub GIF"), () => new Element { Kind = Kind.Picture, W = 200, H = 134 }), New(L.T("Logo Auxela"), () => new Element { Kind = Kind.Picture, W = 64, H = 64, Path = Builtin.Logo }), New(L.T("Stworek"), () => new Element { Kind = Kind.Pet, Source = "cpu.load", Source2 = "gpu.temp", Warn = 80, W = 160, H = 120, Style = 1, Align = 1, Pix = 4, Color = "#10261E", Color2 = "#2F6B4F", Color3 = "#7DC48E", Color4 = "#DDF5D0" }), New(L.T("Miasto"), () => new Element { Kind = Kind.City, Source = "cpu.load", W = 300, H = 180, Does = 14, Align = 1, Segments = 14, Color = "#FFD27A", Color2 = "#FF6F61", Color3 = "#140E26", Color4 = "#3B2470", WarnColor = "#FF4D4D" }), New(L.T("Kosmos"), () => new Element { Kind = Kind.Space, Source = "cpu.load", Source2 = "gpu.temp", Warn = 83, W = 300, H = 200, Does = 14, Align = 1, Segments = 12, Color = "#FFB13D", Color2 = "#D9703A", Color3 = "#3B3630", Color4 = "#2B5C9E", WarnColor = "#FF3B30" }), New(L.T("Własna figura"), () => new Element { Kind = Kind.Panel, Style = 6, W = 120, H = 110, Thickness = 3, Does = Figure.Fill, Dots = Figure.Ready(5), Color = "#FFB994", Color2 = "#F6F1EA" }), New(L.T("Konsola statku"), () => new Element { Kind = Kind.Panel, Style = 5, W = 160, H = 100, Thickness = 7, Radius = 8, Align = 1, Color = "#3B3630", Color2 = "#FFB13D" }), New(L.T("Napis Auxela"), () => new Element { Kind = Kind.Picture, W = 198, H = 30, Path = Builtin.Word }), New(L.T("Prostokąt"), () => new Element { Kind = Kind.Panel, W = 160, H = 90, Color = "#33FFFFFF", Radius = 10 }), New(L.T("Koło"), () => new Element { Kind = Kind.Panel, W = 110, H = 110, Color = "#33FFFFFF", Radius = 1000 }), New(L.T("Ramka"), () => new Element { Kind = Kind.Panel, W = 160, H = 90, Color = "#66FFFFFF", Radius = 10, Style = 1, Thickness = 2 }), New(L.T("Linia z zagięciem"), () => new Element { Kind = Kind.Panel, W = 200, H = 100, Bend = 50, Thickness = 6 }), New(L.T("Linia"), () => new Element { Kind = Kind.Panel, W = 200, H = 2, Color = "#66FFFFFF" }) });
             tools.Controls.Add(new Btn(L.T("Wiadomości"), New("", () => new Element { Kind = Kind.Notify, Source = "#1", W = 72, H = 72, Seconds = 6, Radius = 14, Color2 = "#F0262A30", WarnColor = "#E8372F" }).Value) { BackColor = Ui.Bg, Margin = new Padding(0, 0, U(6), U(6)) });
             undo = new Btn(L.T("Cofnij"), Undo) { BackColor = Ui.Bg, Quiet = true }; redo = new Btn(L.T("Ponów"), Redo) { BackColor = Ui.Bg, Quiet = true }; restore = new Btn(L.T("Przywróć oryginał"), Restore) { BackColor = Ui.Bg, Quiet = true };
             brText = new Lbl("", 15) { BackColor = Ui.Bg, Al = StringAlignment.Far };
@@ -716,7 +718,7 @@ namespace Auxel
                 bool light = Col.Parse(T.Back).GetBrightness() > .6 && string.IsNullOrEmpty(T.BackImage); if (light) e.Color2 = e.Color2.Replace("33FFFFFF", "33000000").Replace("66FFFFFF", "66000000").Replace("99FFFFFF", "99000000").Replace("22FFFFFF", "22000000");
                 Roles.Ready(T); if (e.Kind != Kind.Pet && e.Kind != Kind.City && e.Kind != Kind.Space) Roles.Use(T, e, "Color", num ? Roles.Main : e.Kind == Kind.Value && (e.Source == "datelong" || e.Source == "music.artist") ? Roles.Soft : Roles.Text); if (e.Kind == Kind.WeatherIcon) { Roles.Use(T, e, "Color2", Roles.Third); e.Rain = light ? "#3F86B8" : "#7FB8E8"; } if (e.Kind == Kind.Calendar || e.Kind == Kind.Clock) Roles.Use(T, e, "WarnColor", Roles.Main); if (e.Kind == Kind.Gauge) Roles.Use(T, e, "Needle", Roles.Text);
                 var f = T.Items.Where(x => x.Kind == Kind.Value || x.Kind == Kind.Text).GroupBy(x => x.Font).OrderByDescending(g => g.Count()).FirstOrDefault(); if (f != null) e.Font = f.Key;
-                T.Items.Add(e); canvas.Sel = e; tabOne = 0; Changed(); BuildProps(); canvas.Focus(); if (e.Kind == Kind.Picture && e.Path == "") PickImage(p => { e.Path = p; Changed(); BuildProps(); }, false);
+                T.Items.Add(e); canvas.Sel = e; tabOne = Figure.Is(e) ? 1 : 0; Changed(); BuildProps(); canvas.Focus(); if (e.Kind == Kind.Picture && e.Path == "") PickImage(p => { e.Path = p; Changed(); BuildProps(); }, false);
             });
         }
         void Group(string name, KeyValuePair<string, Action>[] all) { Btn b = null; b = new Btn(name, () => { var m = new DarkMenu(); foreach (var x in all) m.Item(x.Key, x.Value); m.Show(b, new Point(0, -m.PreferredSize.Height - 4)); }) { BackColor = Ui.Bg, Arrow = true, Left = true, Margin = new Padding(0, 0, U(6), U(6)) }; b.Width += U(20); tools.Controls.Add(b); }
@@ -853,9 +855,9 @@ namespace Auxel
         }
         void Apply(Theme o)
         {
-            var at = canvas.Sels.Select(x => T.Items.IndexOf(x)).ToList(); var c = o.Copy();
+            var at = canvas.Sels.Select(x => T.Items.IndexOf(x)).ToList(); bool points = canvas.Points; int node = canvas.Node; var c = o.Copy();
             T.Name = c.Name; T.Portrait = c.Portrait; T.Back = c.Back; T.Back2 = c.Back2; T.BackImage = c.BackImage; T.Dim = c.Dim; T.Palette = c.Palette; T.Family = c.Family; T.Enter = c.Enter; T.EnterMs = c.EnterMs; T.EnterGap = c.EnterGap; T.EnterOrder = c.EnterOrder; T.CoverBack = c.CoverBack; T.Ink = c.Ink; T.Alt = c.Alt; T.Items = c.Items;
-            canvas.Sels.Clear(); canvas.Sels.AddRange(at.Where(i => i >= 0 && i < T.Items.Count).Select(i => T.Items[i])); lastEdit = null; Changed(); BuildProps(); Place();
+            canvas.Sels.Clear(); canvas.Sels.AddRange(at.Where(i => i >= 0 && i < T.Items.Count).Select(i => T.Items[i])); if (points) { canvas.Points = true; canvas.Node = node; } lastEdit = null; Changed(); BuildProps(); Place();
         }
         void Undo() { if (back.Count == 0) return; fwd.Push(T.Copy()); Apply(back.Pop()); Sync(); }
         void Redo() { if (fwd.Count == 0) return; back.Push(T.Copy()); Apply(fwd.Pop()); Sync(); }
@@ -931,10 +933,11 @@ namespace Auxel
             if (!typing)
             {
                 if (k == (Keys.Control | Keys.Z)) { Undo(); return true; } if (k == (Keys.Control | Keys.Y)) { Redo(); return true; }
-                if (k == (Keys.Control | Keys.D)) { Clone(); return true; } if (k == Keys.Delete) { Delete(); return true; }
+                if (k == (Keys.Control | Keys.D)) { Clone(); return true; } if (k == Keys.Delete) { if (!canvas.DropNode()) Delete(); return true; }
                 if (k == (Keys.Control | Keys.G)) { Join(); return true; } if (k == (Keys.Control | Keys.Shift | Keys.G)) { Split(); return true; } if (k == (Keys.Control | Keys.A)) { SelectAll(); return true; }
                 if (k == (Keys.Control | Keys.C)) { CopyOut(false); return true; } if (k == (Keys.Control | Keys.X)) { CopyOut(true); return true; } if (k == (Keys.Control | Keys.V)) { Paste(); return true; }
                 if (k == (Keys.Control | Keys.Shift | Keys.C)) { CopyLook(); return true; } if (k == (Keys.Control | Keys.Shift | Keys.V)) { PasteLook(); return true; }
+                if (canvas.Points) { if (k == Keys.Escape) { canvas.Points = false; BuildProps(); canvas.Invalidate(); return true; } if (canvas.Focused && canvas.NudgeNode(k)) return true; }
                 if (canvas.Focused && canvas.Sels.Count > 0) { var q = k & ~Keys.Shift; int d = (k & Keys.Shift) != 0 ? 10 : 1; if (q == Keys.Left) { Nudge(-d, 0); return true; } if (q == Keys.Right) { Nudge(d, 0); return true; } if (q == Keys.Up) { Nudge(0, -d); return true; } if (q == Keys.Down) { Nudge(0, d); return true; } }
                 if (k == Keys.Escape && canvas.Sels.Count > 0) { canvas.Sel = null; BuildProps(); canvas.Invalidate(); return true; }
             }

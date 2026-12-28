@@ -1566,3 +1566,33 @@ Włącz zestaw 	Turn on the set 	启用套装
 Wybierz motyw z wiadomościami albo dodaj do tego element Wiadomości.	Choose a theme with messages or add a Messages element to this one.	请选择带消息的主题，或在此主题中添加“消息”元素。
 Najdokładniej: wiadomość widać po kilku sekundach i każda liczy się osobno. Strona Facebooka zajmuje jednak zwykle około 400 MB RAM bez przerwy.	Most accurate: a message shows within a few seconds and each one is counted. The Facebook page, however, usually takes about 400 MB of RAM constantly.	最准确：消息几秒内显示，并逐条计数。但 Facebook 页面通常会一直占用约 400 MB 内存。
 Kilka wiadomości od jednej osoby między sprawdzeniami liczy się jako jedna.	Several messages from one person between checks count as one.	两次检查之间同一人发送的多条消息按一条计算。
+Własna figura	Custom shape	自定义图形
+Gotowy kształt	Ready-made shape	现成图形
+Edytuj punkty	Edit points	编辑节点
+Zakończ edycję punktów	Finish editing points	完成节点编辑
+Edycję punktów włączysz też dwuklikiem w figurę.	You can also double-click the shape to edit its points.	也可以双击图形来编辑节点。
+Przeciągnij punkt, żeby go przesunąć. Mały plus na krawędzi dodaje nowy. Dwuklik w punkt zmienia róg ostry na okrągły.	Drag a point to move it. The small plus on an edge adds a new one. Double-click a point to switch between a sharp and a round corner.	拖动节点可移动。边上的小加号可添加新节点。双击节点可在尖角和圆角之间切换。
+Zaokrąglenie tego rogu	Rounding of this corner	此角的圆度
+Usuń ten punkt	Delete this point	删除此节点
+Zaokrąglenie wszystkich rogów	Rounding of all corners	所有角的圆度
+Odbij w poziomie	Flip horizontally	水平翻转
+Odbij w pionie	Flip vertically	垂直翻转
+Obróć o 90°	Rotate 90°	旋转 90°
+Grubość obrysu	Outline thickness	描边粗细
+Trójkąt	Triangle	三角形
+Romb	Diamond	菱形
+Trapez	Trapezoid	梯形
+Równoległobok	Parallelogram	平行四边形
+Pięciokąt	Pentagon	五边形
+Sześciokąt	Hexagon	六边形
+Ośmiokąt	Octagon	八边形
+Gwiazda	Star	星形
+Strzałka	Arrow	箭头
+Grot	Chevron	V 形箭头
+Krzyż	Cross	十字形
+Błyskawica	Lightning bolt	闪电
+Serce	Heart	心形
+Kropla	Drop	水滴
+Dymek	Speech bubble	对话气泡
+Herb	Shield	盾牌
+Samochód	Car	汽车

@@ -36,6 +36,7 @@ namespace Auxel
         [XmlAttribute] public bool Sender;           // powiadomienia: pokaż nadawcę
         [XmlAttribute] public bool Cut;              // rogi ścięte zamiast zaokrąglonych, segmenty paska pochylone
         [XmlAttribute] public int Style;             // prostokąt: 0 pełny, 1 ramka, 2 pasy ostrzegawcze, 3 linie
+        [XmlAttribute] public string Dots = "";      // własna figura: punkty "x,y,zaokrąglenie" w tysięcznych ramki
         [XmlAttribute] public int Segments;          // pasek z klocków; 0 = ciągły
         [XmlAttribute] public int Fx;                // napis: 0 bez efektu, 1 neon, 2 rozszczepienie barw, 3 zakłócenia co Seconds
         [XmlAttribute] public bool Solo;             // zakłócenia niezależne od innych elementów; domyślnie wszystkie naraz

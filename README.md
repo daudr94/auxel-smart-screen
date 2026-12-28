@@ -64,6 +64,10 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 ![Glass, Terminal, Synthwave and Gauges](obrazy/zestawy.png)
 
+**Custom shapes**: pick a ready-made one (star, arrow, hexagon, shield and more) or draw your own by dragging its points in the preview. Add points on the edges, round any corner, and use colours, outline, transparency and animations as with any other element:
+
+![Custom shapes](obrazy/figury.png)
+
 **Motion and style.** Every element has its own settings: smooth values, rolling or flip digits, pulsing warnings, running light, glint, breathing, typewriter and decrypt text, gradients, shadow, outline, colours from the album cover, theme entrance and conditions for when it is visible. There is also a gauge with a needle, charts with up to three lines and an audio spectrum. Settings let you limit or turn off animations, dim the screen at night, blank it when you are away, add your own readings from a file or URL, save history to CSV and make a backup.
 
 **Screen care.** Match the screen colours to your monitor step by step, for example when red looks pink. A panel refresh and a slow pixel shift help against traces of earlier images. Both work with the factory firmware.
@@ -115,6 +119,10 @@ Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Z
 **Kosmos** sadza Cię w kokpicie wysłużonego frachtowca. Planeta za oknem obraca się z porą dnia i ma pogodę z Twojej okolicy, a gdy karta graficzna się przegrzewa, kadłub świeci na czerwono. W grze statek skacze szybciej niż światło, a gwiazdy wydłużają się wraz z obciążeniem karty. Muzyka gra na scenie w pustynnym barze, prognoza unosi się nad stołem z hologramem, a wiadomości pojawiają się jako hologramy.
 
 ![Kosmos](obrazy/kosmos.png)
+
+**Własne figury**: wybierz gotowy kształt (gwiazda, strzałka, sześciokąt, tarcza i inne) albo narysuj swój, przeciągając punkty na podglądzie. Dodasz punkty na krawędziach, zaokrąglisz dowolny róg, a kolory, obrys, przezroczystość i animacje działają jak w innych elementach.
+
+![Własne figury](obrazy/figury.png)
 
 **Wiadomości.** W Ustawieniach wybierasz komunikatory i przeciągasz je w swojej kolejności, a trzy pierwsze pokazują się w każdym motywie. Auxel czyta powiadomienia Windows, nie pokazuje i nie zapisuje treści. Messenger ma też wersję próbną, która sprawdza nieprzeczytane rozmowy na Facebooku w tle, w silniku WebView2 wbudowanym w Windows 11. Logujesz się na stronie Facebooka, Auxel nie odczytuje hasła, a jeden przycisk wylogowuje i usuwa dane.
 

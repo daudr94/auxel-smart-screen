@@ -17,6 +17,64 @@ namespace Auxel
         public Action Picked, Before, Moved, Commit; public Action<Point> Context;
         const int Slide = 10, Band = 20;
         readonly Renderer rend = new Renderer { Editing = true }; Bitmap frame; int mode = -1; Point start, last; Rectangle orig; bool moved, scaled, altHeld;
+        // ---------- punkty figury ----------
+
+        Element pointed; const int Knot = 30; List<Peg> held; public int Node = -1;
+        /// Edycja punktów zaznaczonej figury. Kończy się sama, gdy zaznaczenie się zmieni.
+        public bool Points { get { return pointed != null && pointed == Sel && Figure.Is(pointed); } set { pointed = value && Figure.Is(Sel) ? Sel : null; Node = -1; } }
+        PointF Scr(Peg d) { return new PointF(O.X + (float)d.X * Z, O.Y + (float)d.Y * Z); }
+        static Peg Half(List<Peg> l, int i) { var a = l[i]; var b = l[(i + 1) % l.Count]; return new Peg((a.X + b.X) / 2, (a.Y + b.Y) / 2); }
+        static bool Near(PointF a, Point b, float d) { return (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y) <= d * d; }
+        /// Numer punktu albo, po punktach, numer krawędzi z plusem; -1 = nic.
+        int KnotAt(Point p)
+        {
+            var l = Figure.Out(Sel); int best = -1; float d = Ui.U(9); for (int i = 0; i < l.Count; i++) if (Near(Scr(l[i]), p, d)) { best = i; if (i == Node) break; } if (best >= 0) return best;
+            if (l.Count < Figure.Most) for (int i = 0; i < l.Count; i++) if (Wide(l, i) && Near(Scr(Half(l, i)), p, Ui.U(8))) return l.Count + i; return -1;
+        }
+        bool Wide(List<Peg> l, int i) { var a = Scr(l[i]); var b = Scr(l[(i + 1) % l.Count]); return Math.Abs(a.X - b.X) + Math.Abs(a.Y - b.Y) > Ui.U(34); }
+        void DrawKnots(Graphics g)
+        {
+            var l = Figure.Out(Sel); var q = l.Select(Scr).ToArray(); g.SmoothingMode = SmoothingMode.AntiAlias; using (var p = new Pen(Color.FromArgb(170, 0, 0, 0), 3)) g.DrawPolygon(p, q); using (var p = new Pen(Ui.Acc, 1.2f) { DashStyle = DashStyle.Dash }) g.DrawPolygon(p, q);
+            if (l.Count < Figure.Most && mode != Knot) for (int i = 0; i < l.Count; i++) if (Wide(l, i))
+            {
+                var m = Scr(Half(l, i)); float d = Ui.U(6), s = Ui.U(3); using (var b = new SolidBrush(Color.FromArgb(225, Ui.Field))) g.FillEllipse(b, m.X - d, m.Y - d, 2 * d, 2 * d); using (var p = new Pen(Ui.Acc, 1.5f)) { g.DrawEllipse(p, m.X - d, m.Y - d, 2 * d, 2 * d); g.DrawLine(p, m.X - s, m.Y, m.X + s, m.Y); g.DrawLine(p, m.X, m.Y - s, m.X, m.Y + s); }
+            }
+            for (int i = 0; i < q.Length; i++)
+            {   // kwadrat = ostry róg, kółko = okrągły
+                float d = Ui.U(i == Node ? 7 : 5); var box = new RectangleF(q[i].X - d, q[i].Y - d, 2 * d, 2 * d); using (var b = new SolidBrush(i == Node ? Ui.Acc : Color.White)) using (var p = new Pen(i == Node ? Color.White : Ui.Acc, 2)) if (l[i].Round > 0) { g.FillEllipse(b, box); g.DrawEllipse(p, box.X, box.Y, box.Width, box.Height); } else { g.FillRectangle(b, box); g.DrawRectangle(p, box.X, box.Y, box.Width, box.Height); }
+            }
+        }
+        /// Kliknięcie w trybie punktów; false = nie trafiło w żaden.
+        bool KnotDown(MouseEventArgs e)
+        {
+            int k = KnotAt(e.Location); if (k < 0) return false; var l = Figure.Out(Sel); if (e.Button == MouseButtons.Right) { if (k < l.Count) { Node = k; Picked(); Invalidate(); DropNode(); } return true; } if (e.Button != MouseButtons.Left) return true;
+            if (k >= l.Count) { int i = k - l.Count; Before(); l.Insert(i + 1, Half(l, i)); Figure.Put(Sel, l); Node = i + 1; Moved(); moved = true; }
+            else
+            {
+                bool twice = e.Clicks == 2 && Node == k; Node = k; moved = false; if (twice) { Before(); var d = l[k]; d.Round = d.Round > 0 ? 0 : 60; l[k] = d; Figure.Put(Sel, l); Moved(); Commit(); Picked(); Invalidate(); return true; }
+            }
+            held = Figure.Out(Sel); start = last = e.Location; mode = Knot; Picked(); Invalidate(); return true;
+        }
+        void KnotMove()
+        {
+            if (!moved) { moved = true; Before(); } var l = held.ToList(); var d = l[Node]; double x = d.X + (last.X - start.X) / Z, y = d.Y + (last.Y - start.Y) / Z; gx.Clear(); gy.Clear();
+            if ((ModifierKeys & Keys.Control) == 0)
+            {   // równo z sąsiednimi punktami, a potem z innymi elementami
+                Peg a = l[(Node + l.Count - 1) % l.Count], b = l[(Node + 1) % l.Count]; x = Math.Round(x); y = Math.Round(y); var ex = Edges(false); var ey = Edges(true); ex.InsertRange(0, new[] { (int)Math.Round(a.X), (int)Math.Round(b.X) }); ey.InsertRange(0, new[] { (int)Math.Round(a.Y), (int)Math.Round(b.Y) }); x += Snap(ex, gx, (int)x); y += Snap(ey, gy, (int)y);
+            }
+            d.X = Math.Max(0, Math.Min(Theme.Width, x)); d.Y = Math.Max(0, Math.Min(Theme.Height, y)); l[Node] = d; Figure.Put(Sel, l); Moved(); Invalidate();
+        }
+        /// Usuwa zaznaczony punkt; false = nie ma czego, więc Delete usuwa cały element.
+        public bool DropNode()
+        {
+            if (!Points || Node < 0) return false; var l = Figure.Out(Sel); if (Node >= l.Count || l.Count <= 3) return true; Before(); l.RemoveAt(Node); Node = -1; Figure.Put(Sel, l); Moved(); Commit(); Picked(); Invalidate(); return true;
+        }
+        public bool NudgeNode(Keys k)
+        {
+            if (!Points || Node < 0) return false; var q = k & ~Keys.Shift; double s = (k & Keys.Shift) != 0 ? 10 : 1, dx = q == Keys.Left ? -s : q == Keys.Right ? s : 0, dy = q == Keys.Up ? -s : q == Keys.Down ? s : 0; if (dx == 0 && dy == 0) return false;
+            var l = Figure.Out(Sel); if (Node >= l.Count) return false; Before(); var d = l[Node]; d.X = Math.Max(0, Math.Min(Theme.Width, d.X + dx)); d.Y = Math.Max(0, Math.Min(Theme.Height, d.Y + dy)); l[Node] = d; Figure.Put(Sel, l); Moved(); Commit(); Invalidate(); return true;
+        }
+
         List<Element> from = new List<Element>(); List<Element> bandKeep = new List<Element>(); Rectangle band;
         readonly List<int> gx = new List<int>(), gy = new List<int>();
         public Canvas() { BackColor = Ui.Bg; SetStyle(ControlStyles.Selectable, true); TabStop = true; }
@@ -48,7 +106,7 @@ namespace Auxel
                 var q = new RectangleF(band.X, band.Y, band.Width, band.Height);
                 using (var b = new SolidBrush(Color.FromArgb(36, Ui.Acc))) g.FillRectangle(b, q); using (var p = new Pen(Ui.Acc, 1)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height);
             }
-            if (Sels.Count == 0) return;
+            if (Sels.Count == 0) return; if (Points) { DrawKnots(g); return; }
             g.SmoothingMode = SmoothingMode.None;
             if (Sels.Count > 1) foreach (var i in Sels) { var q = Scr(i.Rect); using (var p = new Pen(Color.FromArgb(150, 0, 0, 0), 3)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); using (var p = new Pen(Color.FromArgb(190, Ui.Acc), 1)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); }
             var s = Scr(Bounds2);
@@ -64,7 +122,7 @@ namespace Auxel
         }
         int HandleAt(Point p)
         {
-            if (Sels.Count == 0) return -1; var h = Handles(Scr(Bounds2)); float pad = Ui.U(3);
+            if (Sels.Count == 0 || Points) return -1; var h = Handles(Scr(Bounds2)); float pad = Ui.U(3);
             for (int i = 0; i < h.Length; i++) if (RectangleF.Inflate(h[i], pad, pad).Contains(p)) return i;
             return -1;
         }
@@ -81,7 +139,7 @@ namespace Auxel
 
         protected override void OnMouseDown(MouseEventArgs e)
         {
-            base.OnMouseDown(e); Focus(); if (mode >= 0) return; // drugi przycisk w trakcie przeciągania
+            base.OnMouseDown(e); Focus(); if (mode >= 0) return; /* drugi przycisk w trakcie przeciągania */ if (Points) { if (KnotDown(e)) return; Node = -1; }
             bool add = (ModifierKeys & (Keys.Control | Keys.Shift)) != 0 && e.Button == MouseButtons.Left;
             int h = e.Button == MouseButtons.Left && !add ? HandleAt(e.Location) : -1; Element hit = null;
             if (h < 0)
@@ -91,6 +149,7 @@ namespace Auxel
                 {   // Ctrl lub Shift dokłada element (z całą grupą) do zaznaczenia albo go z niego zdejmuje
                     if (hit != null) { var f = Family(hit); if (f.All(Sels.Contains)) Sels.RemoveAll(f.Contains); else Sels.AddRange(f.Where(x => !Sels.Contains(x))); Picked(); Invalidate(); return; }
                 }
+                else if (e.Clicks == 2 && hit != null && e.Button == MouseButtons.Left && Figure.Is(hit) && (hit.Group == 0 || Sel == hit) && !Points) { Sels.Clear(); Sels.Add(hit); Points = true; Picked(); Invalidate(); return; } // dwuklik w figurę: punkty
                 else if (e.Clicks == 2 && hit != null && hit.Group != 0 && e.Button == MouseButtons.Left) { Sels.Clear(); Sels.Add(hit); Picked(); } // dwuklik: jeden element z grupy
                 // kliknięcie w już zaznaczony element (np. leżący pod spodem) go nie odznacza
                 else if (!(hit != null && (Sels.Contains(hit) || Big(hit) && Sels.Any(x => x.Rect.Contains(Pt(e.Location))))))
@@ -111,8 +170,10 @@ namespace Auxel
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
+            if (mode < 0 && Points && KnotAt(e.Location) >= 0) { Cursor = Cursors.Hand; return; }
             if (mode < 0) { int h = HandleAt(e.Location); Cursor = h == 0 || h == 2 ? Cursors.SizeNWSE : h == 1 || h == 3 ? Cursors.SizeNESW : h == 4 ? Cursors.SizeWE : h == 5 ? Cursors.SizeNS : At(e.Location) != null ? Cursors.SizeAll : Cursors.Default; return; }
             last = e.Location; if (!moved && Math.Abs(e.X - start.X) + Math.Abs(e.Y - start.Y) < 4) return;
+            if (mode == Knot) { KnotMove(); return; }
             if (mode == Band)
             {
                 moved = true; band = Rectangle.FromLTRB(Math.Min(start.X, last.X), Math.Min(start.Y, last.Y), Math.Max(start.X, last.X), Math.Max(start.Y, last.Y));
@@ -205,7 +266,7 @@ namespace Auxel
         {
             base.OnMouseUp(e); if (e.Button != MouseButtons.Left || mode < 0) return;
             bool m = moved, z = scaled, picked = mode == Band; mode = -1; moved = scaled = false; gx.Clear(); gy.Clear(); Invalidate();
-            if (picked) { if (m) Picked(); } else if (m) { Commit(); if (z) Picked(); }
+            if (held != null) { held = null; if (m) { Commit(); Picked(); } } else if (picked) { if (m) Picked(); } else if (m) { Commit(); if (z) Picked(); }
         }
         protected override bool IsInputKey(Keys k) { var c = k & Keys.KeyCode; return c == Keys.Left || c == Keys.Right || c == Keys.Up || c == Keys.Down || base.IsInputKey(k); }
         protected override void OnKeyDown(KeyEventArgs e)
