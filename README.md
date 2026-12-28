@@ -160,7 +160,7 @@ Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Z
 
 ![Warstwy](obrazy/warstwy.png)
 
-**Wiadomości.** W Ustawieniach wybierasz komunikatory i przeciągasz je w swojej kolejności, a trzy pierwsze pokazują się w każdym motywie. Auxel czyta powiadomienia Windows, nie pokazuje i nie zapisuje treści. Messenger ma też wersję próbną, która sprawdza nieprzeczytane rozmowy na Facebooku w tle, w silniku WebView2 wbudowanym w Windows 11. Logujesz się na stronie Facebooka, Auxel nie odczytuje hasła, a jeden przycisk wylogowuje i usuwa dane.
+**Wiadomości.** W Ustawieniach wybierasz komunikatory i przeciągasz je w swojej kolejności, a trzy pierwsze pokazują się w każdym motywie. Auxel czyta powiadomienia Windows, nie pokazuje i nie zapisuje treści. Messenger ma też opcję, która sprawdza nieprzeczytane rozmowy na Facebooku w tle, w silniku WebView2 wbudowanym w Windows 11. Logujesz się na stronie Facebooka, Auxel nie odczytuje hasła, a jeden przycisk wylogowuje i usuwa dane.
 
 ## Instalacja
 
