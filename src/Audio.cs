@@ -13,13 +13,19 @@ namespace Auxel
         /// Kto pyta, ten włącza nasłuch. Po 3 s bez pytań nasłuch sam się kończy.
         public float[] Levels(int bands)
         {
-            if (System.IO.Path.DirectorySeparatorChar == '/') return null; // test na Linuksie
-            want = Environment.TickCount; if (th == null || !th.IsAlive) { if (Ms - tried < 3000) return null; tried = Ms; th = new Thread(Run) { IsBackground = true, Name = "dźwięk" }; th.SetApartmentState(ApartmentState.MTA); th.Start(); }
+            if (!Wake()) return null;
             var re = new double[N]; var im = new double[N]; int r;
             lock (gate) { if (last == 0 || Ms - last > 250) return null; r = rate; for (int i = 0; i < N; i++) re[i] = ring[(at + i) % N] * (.5 - .5 * Math.Cos(2 * Math.PI * i / (N - 1))); }
             return Bands(re, im, r, bands, ref loud);
         }
-        long tried = -100000;
+        long tried = -100000; readonly Tempo tempo = new Tempo(); volatile bool rhythm; long rhythmAt = -100000;
+        bool Wake()
+        {
+            if (System.IO.Path.DirectorySeparatorChar == '/') return false; // test na Linuksie
+            want = Environment.TickCount; if (th == null || !th.IsAlive) { if (Ms - tried < 3000) return false; tried = Ms; th = new Thread(Run) { IsBackground = true, Name = "dźwięk" }; th.SetApartmentState(ApartmentState.MTA); th.Start(); } return true;
+        }
+        /// Rytm tego, co gra. Liczony tylko wtedy, gdy ktoś o niego pyta.
+        public Groove Beat() { if (!Wake()) return new Groove(); rhythmAt = Ms; rhythm = true; return tempo.Now(Ms); }
 
         /// Pasma ułożone tak, jak słyszy ucho. Głośność dopasowuje się sama, więc cicha muzyka też porusza słupkami.
         public static float[] Bands(double[] re, double[] im, int rate, int bands, ref double loud)
@@ -33,7 +39,7 @@ namespace Auxel
             }
             loud = top > loud ? loud + (top - loud) * .35 : Math.Max(.004, loud * .995); for (int b = 0; b < bands; b++) { double db = 20 * Math.Log10(Math.Max(1e-6, v[b] / loud)); v[b] = (float)Math.Max(0, Math.Min(1, 1 + db / 38)); } return v;
         }
-        static void Fft(double[] re, double[] im)
+        public static void Fft(double[] re, double[] im)
         {
             int n = re.Length; for (int i = 1, j = 0; i < n; i++) { int bit = n >> 1; for (; (j & bit) != 0; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { double t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
             for (int len = 2; len <= n; len <<= 1)
@@ -122,22 +128,24 @@ namespace Auxel
                 int tag = (ushort)Marshal.ReadInt16(fmt, 0), ch = Marshal.ReadInt16(fmt, 2), hz = Marshal.ReadInt32(fmt, 4), align = Marshal.ReadInt16(fmt, 12), bits = Marshal.ReadInt16(fmt, 14); if (tag == 0xFFFE) tag = Marshal.ReadInt16(fmt, 24);
                 Ok(cl.Initialize(0, pid == 0 ? 0x20000 : unchecked((int)0x88060000), 2000000, 0, fmt, IntPtr.Zero), "nasłuch"); if (pid != 0) Ok(cl.SetEventHandle(tick.SafeWaitHandle.DangerousGetHandle()), "sygnał");
                 g = typeof(ICapture).GUID; Ok(cl.GetService(ref g, out go), "odczyt"); var cap = (ICapture)go; Ok(cl.Start(), "start"); lock (gate) rate = hz;
-                long check = Ms + 4000, ask = Ms + 1000; var buf = new byte[0]; int width = bits / 8;
+                long check = Ms + 4000, ask = Ms + 1000; var buf = new byte[0]; var mono = new float[0]; int width = bits / 8;
                 while (Wanted)
                 {
                     uint n; Ok(cap.GetNextPacketSize(out n), "paczka");
                     while (n > 0)
                     {
                         IntPtr p; uint fr, fl; long a, b; Ok(cap.GetBuffer(out p, out fr, out fl, out a, out b), "bufor"); int len = (int)fr * align; if (buf.Length < len) buf = new byte[len]; bool mute = (fl & 2) != 0; if (!mute) Marshal.Copy(p, buf, 0, len); cap.ReleaseBuffer(fr);
+                        if (mono.Length < fr) mono = new float[fr];
                         lock (gate)
                         {
                             for (int i = 0; i < fr; i++)
                             {
                                 float s = 0; if (!mute) for (int c = 0; c < Math.Min(2, ch); c++) { int o = i * align + c * width; s += tag == 3 && width == 4 ? BitConverter.ToSingle(buf, o) : width == 2 ? BitConverter.ToInt16(buf, o) / 32768f : width == 4 ? BitConverter.ToInt32(buf, o) / 2147483648f : width == 3 ? (buf[o] << 8 | buf[o + 1] << 16 | buf[o + 2] << 24) / 2147483648f : 0; }
-                                ring[at] = float.IsNaN(s) ? 0 : s; at = (at + 1) % N;
+                                ring[at] = mono[i] = float.IsNaN(s) || float.IsInfinity(s) ? 0 : s; at = (at + 1) % N;
                             }
                             last = Ms;
                         }
+                        if (rhythm) { if (Ms - rhythmAt > 5000) rhythm = false; else tempo.Feed(mono, (int)fr, hz, Ms); }
                         Ok(cap.GetNextPacketSize(out n), "paczka");
                     }
                     if (Ms > ask) { ask = Ms + 1000; if (Goal() != pid) return; } // inny odtwarzacz albo program zamknięty

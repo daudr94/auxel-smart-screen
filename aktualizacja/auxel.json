@@ -1,9 +1,9 @@
 {
-  "wersja": "3.10.1.0",
-  "plik": "Auxel-3.10.1.0.exe",
-  "sha256": "e5174e2bdfa68d97df12f10d6bcb85ecfbd14245fbe41fe4abe610f1bd7243f5",
-  "rozmiar": 14063616,
-  "zmiany": "Muzyka z YouTube Music nie znika już, gdy w kolejce trafi się teledysk, a karta przeglądarki jest w tle.",
-  "zmiany_en": "YouTube Music no longer disappears when a music video comes up in the queue while its browser tab is in the background.",
-  "zmiany_zh": "当队列中出现 MV 且浏览器标签页在后台时，YouTube Music 不再消失。"
+  "wersja": "3.10.2.0",
+  "plik": "Auxel-3.10.2.0.exe",
+  "sha256": "0329f434f138b1ebfb8338403337aa769da63e27b2c91bda28aabe6a2e4ab07a",
+  "rozmiar": 14073856,
+  "zmiany": "Stworek wyczuwa rytm utworu i skacze na uderzenie. Przy szybkich utworach skacze co drugie, a bez wyraźnego rytmu tylko się kołysze. Można ustawić, jak często skacze, i opóźnienie dla słuchawek bezprzewodowych.",
+  "zmiany_en": "The creature now feels the beat and jumps on it. In fast songs it jumps on every second beat, and without a clear beat it just sways. You can set how often it jumps and a delay for wireless headphones.",
+  "zmiany_zh": "小家伙现在能感知节拍并踩点跳跃。快歌时隔拍跳一次，没有明显节拍时只轻轻摇摆。可设置跳跃频率以及无线耳机的延迟。"
 }

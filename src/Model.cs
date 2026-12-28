@@ -87,6 +87,7 @@ namespace Auxel
         [XmlAttribute] public bool Stair;            // rogi w schodki, jak na starych konsolach
         [XmlAttribute] public int Mood;              // stworek: 0 sam decyduje, 1 stoi, 2 biegnie, 3 tańczy, 4 macha, 5 śpi
         [XmlAttribute] public int Does = 7;          // co robi sam: 1 tańczy do muzyki, 2 macha przy wiadomości, 4 śpi w nocy
+        [XmlAttribute] public int HopRate, HopLag;   // stworek: 0 sam dobiera, 1 rzadziej, 2 na każde uderzenie; o ile ms później skacze
         [XmlAttribute] public int NightFrom = 23, NightTo = 6;
         public Element Copy() { return (Element)MemberwiseClone(); }
         [XmlIgnore] public Rectangle Rect { get { return new Rectangle(X, Y, W, H); } }

@@ -324,10 +324,11 @@ namespace Auxel
         {
             var src = Sources.Get(e.Source); var heat = Sources.Get(e.Source2); Part_(L.T("Zachowanie")); Pick(null, new[] { L.T("Sam decyduje"), L.T("Stoi"), L.T("Biegnie"), L.T("Tańczy"), L.T("Macha"), L.T("Śpi") }, e.Mood, v => e.Mood = v);
             Label(L.T("Im wyższy ten odczyt, tym szybciej biegnie")); Row(U(34), Drop(src == null ? L.T("Brak") : src.Name, m => { m.Item(L.T("Brak"), () => Do(() => e.Source = ""), src == null); SourceMenu(m, e, true); }));
-            if (e.Mood == 0) { Flip(L.T("Tańczy, gdy gra muzyka"), (e.Does & 1) > 0, v => e.Does = v ? e.Does | 1 : e.Does & ~1); Flip(L.T("Macha przy nowej wiadomości"), (e.Does & 2) > 0, v => e.Does = v ? e.Does | 2 : e.Does & ~2); Flip(L.T("Zasypia w nocy"), (e.Does & 4) > 0, v => e.Does = v ? e.Does | 4 : e.Does & ~4); if ((e.Does & 4) > 0) { SlideRow(L.T("Śpi od godziny"), 0, 23, e.NightFrom, ":00", v => e.NightFrom = v); SlideRow(L.T("Śpi do godziny"), 0, 23, e.NightTo, ":00", v => e.NightTo = v); } }
-            Part_(L.T("Przegrzanie")); Flip(L.T("Poci się, gdy jest gorąco"), e.Warn > 0, v => { e.Warn = v ? 80 : 0; if (v && e.Source2 == "") e.Source2 = "gpu.temp"; });
+            if (e.Mood == 0) { Flip(L.T("Tańczy, gdy gra muzyka"), (e.Does & 1) > 0, v => e.Does = v ? e.Does | 1 : e.Does & ~1); if ((e.Does & 1) > 0) Hops(e); Flip(L.T("Macha przy nowej wiadomości"), (e.Does & 2) > 0, v => e.Does = v ? e.Does | 2 : e.Does & ~2); Flip(L.T("Zasypia w nocy"), (e.Does & 4) > 0, v => e.Does = v ? e.Does | 4 : e.Does & ~4); if ((e.Does & 4) > 0) { SlideRow(L.T("Śpi od godziny"), 0, 23, e.NightFrom, ":00", v => e.NightFrom = v); SlideRow(L.T("Śpi do godziny"), 0, 23, e.NightTo, ":00", v => e.NightTo = v); } }
+            if (e.Mood == 3) Hops(e); Part_(L.T("Przegrzanie")); Flip(L.T("Poci się, gdy jest gorąco"), e.Warn > 0, v => { e.Warn = v ? 80 : 0; if (v && e.Source2 == "") e.Source2 = "gpu.temp"; });
             if (e.Warn > 0) { Row(U(32), Drop(heat == null ? L.T("Wybierz") : heat.Name, m => { foreach (var x in Sources.All.Where(x => x.IsNumber && x.Unit == "°C")) { var q = x; m.Item(x.Name, () => Do(() => e.Source2 = q.Id), e.Source2 == x.Id); } })); SlideRow(L.T("Od wartości"), 30, 110, e.Warn, "°C", v => e.Warn = v); }
         }
+        void Hops(Element e) { Pick(L.T("Jak często skacze"), new[] { L.T("Sam dobiera"), L.T("Rzadziej"), L.T("Na każde uderzenie") }, e.HopRate, v => e.HopRate = v); SlideRow(L.T("Opóźnienie skoku"), -200, 400, e.HopLag, "ms", v => e.HopLag = v); }
         /// Obraz z dużych pikseli, na życzenie w kolorach motywu.
         void PixProps(Element e, bool shades)
         {

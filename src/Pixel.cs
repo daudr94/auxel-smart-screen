@@ -44,7 +44,7 @@ namespace Auxel
         static readonly string[] Foot = A("1331/1111"), ArmDown = A("11/31/31/1."), ArmUp = A(".11/131/131/31."), Bolt = A(".1/1."), Zed = A("111/.1./111"), ZedBig = A("1111/..1./.1../1111"), NoteArt = A("..11/..1./..1./111./111."), Drip = A("1/2"), Heart = A("11.11/12121/12221/.121./..1.."),
             Shade = A(".......111......./....111232111..../..11222323222 11../.1222232223222231./122222322232222221/1..11..111..11..1".Replace(" ", "")), Scarf = A("5555555555555/.5555555555../..55........./..55........."), Rock = A("..111../.13321./1332221/1111111"), Shroom = A("..1111../.133441./13344331/11111111/..1441../..1441../..1111.."), Bush = A("....11...../..11331.11./.133333133./13323333331/12333233321/11111111111"), Bloom = A(".1.1./14141/.131./..1../.11../..1.."), Tuft = A("1.1.1/.111."), Cloud = A(".....3333......./...33333333.33../.33333333333333./3333333333333333");
 
-        class PetState { public double Way, Bob; public long At, WaveTo, Flip; public int Msgs = -1, Pose; public float Mean; public double Seen; }
+        class PetState { public double Way, Bob; public long At, WaveTo, Flip; public int Msgs = -1, Pose; public double Seen; public long Hop; public int High; }
         readonly Dictionary<Element, PetState> pets = new Dictionary<Element, PetState>();
         static readonly string[] Apps = { "messenger", "discord", "slack" };
         /// Do czego stworek zagląda; Live zbiera te odczyty.
@@ -61,17 +61,25 @@ namespace Auxel
             // co teraz robi: 1 stoi, 2 biegnie, 3 tańczy, 4 macha, 5 śpi
             double part = string.IsNullOrEmpty(e.Source) ? 0 : Part(e.Source, d.Num(e.Source), d); s.Seen = quiet ? part : s.Seen + (part - s.Seen) * Math.Min(1, dt * 2.5); int msgs = 0; long fresh = 0;
             if (e.Mood == 0 && (e.Does & 2) > 0 && !demo) foreach (var app in Apps) { var al = d.AlertFor(app); msgs += al.Count; if ((DateTime.UtcNow - al.Last).TotalSeconds < 8) fresh = now + 1000; }
-            if (s.Msgs >= 0 && msgs > s.Msgs || fresh > 0) s.WaveTo = Math.Max(s.WaveTo, fresh > 0 ? fresh : now + 8000); s.Msgs = msgs; float[] sound = null; bool plays = d.Playing && !(demo && e.Source != "");
+            if (s.Msgs >= 0 && msgs > s.Msgs || fresh > 0) s.WaveTo = Math.Max(s.WaveTo, fresh > 0 ? fresh : now + 8000); s.Msgs = msgs; bool plays = d.Playing && !(demo && e.Source != "");
             int mood = e.Mood; if (mood == 0) mood = now < s.WaveTo ? 4 : (e.Does & 1) > 0 && plays ? 3 : (e.Does & 4) > 0 && !demo && part < .4 && Between(d.Now.Hour, e.NightFrom, e.NightTo) ? 5 : part >= .04 ? 2 : 1;
             double hot = e.Warn > 0 ? d.Num(e.Source2) : double.NaN; bool heat = !double.IsNaN(hot) && hot >= e.Warn; int code = 0; bool night = false; if (e.Style == 2) code = d.WeatherCode(0, out night); if (e.Style == 2 && code < 0) code = 0;
             bool snow = code >= 71 && code <= 77 || code == 85 || code == 86, storm = code >= 95, rain = !snow && (storm || code >= 51);
 
             double pace = mood == 2 ? 5 + 24 * s.Seen : 0; if (Motion.Slow) pace = Math.Min(pace, 9); s.Way += pace * dt; long wait = 400;
             if (mood == 2) wait = Math.Min(400, (long)(1000 / Math.Max(1, decor && e.Style > 0 ? pace : pace / 3))); if (mood == 3) wait = 60; if (mood == 4) wait = 180;
-            double beat = 0; if (mood == 3)
+            double beat = 0; int crouch = 0, tap = 0; if (mood == 3)
             {
-                sound = d.Spectrum(8, e.Hear); float low = sound == null ? 0 : (sound[0] + sound[1] + sound[2]) / 3; bool hit = low > .12f && low > s.Mean * 1.18f && now - s.Flip > 240 || now - s.Flip > (low > .05f ? 620 : 1400); s.Mean += (low - s.Mean) * (float)Math.Min(1, dt * 3);
-                if (hit && !quiet) { s.Pose++; s.Flip = now; } beat = quiet ? .6 : Math.Max(0, 1 - (now - s.Flip) / 260.0);
+                Groove r = quiet ? new Groove() : d.Rhythm(e.Hear); long t = now + 50 - e.HopLag; // obraz dociera na ekran z małym opóźnieniem, więc ruszamy chwilę wcześniej
+                if (quiet) beat = .6;
+                else if (r.Sure && r.NextHop > 0)
+                {
+                    bool all = e.HopRate == 2; long was = all ? r.Beat : r.Hop, soon = all ? r.NextBeat : r.NextHop, gap = (long)(all ? r.Period : Math.Max(r.Period, r.NextHop - r.Hop)); int no = all ? r.Count : r.Hops; bool half = e.HopRate == 1; if (t >= soon) { was = soon; soon += gap; no++; }
+                    if (!(half && no % 2 != 0) && Math.Abs(was - s.Hop) > 200 && t - was < 160 && now - s.Flip > 330) { s.Hop = was; s.Pose++; s.Flip = now; s.High = r.Power > .6f ? 4 : r.Power > .3f ? 3 : 2; }
+                    double fly = Math.Min(340, gap * .55), go2 = (now - s.Flip) / fly; beat = go2 < 1 ? (1 - go2 * go2) * s.High / 4.0 : 0; long left2 = soon - t; if (go2 >= 1 && left2 < 100 && !(half && (no + 1) % 2 != 0)) crouch = 1; // przykuca tuż przed skokiem
+                    if (go2 >= 1 && !all && t - r.Beat < 130 && t >= r.Beat) tap = 1; wait = go2 < 1 ? 50 : left2 > 100 ? Math.Min(left2 - 100, tap == 1 ? 60 : r.NextBeat > t ? Math.Max(20, r.NextBeat - t) : 60) : Math.Max(10, left2); if (Motion.Slow && left2 > 250) wait = left2;
+                }
+                else { if (now - s.Flip > 1500) { s.Pose++; s.Flip = now; } beat = now - s.Flip < 700 ? .25 : 0; wait = 100; } // bez wyraźnego rytmu tylko się kołysze
             }
             if (rain || snow) wait = Math.Min(wait, decor ? 110 : 400); int step = quiet ? 1 : (int)(s.Way / 3) % 4;
 
@@ -81,10 +89,10 @@ namespace Auxel
             // stworek
             int room = Math.Max(0, w - (mood == 3 ? 20 : 21)), x = e.Align == 0 ? Math.Min(room, Math.Max(1, w / 12)) : e.Align == 1 ? room / 2 : e.Align == 2 ? Math.Max(0, room - w / 12) : (int)Math.Round(room * part), y = feet - 18; bool left = e.MoveBack; int jump = 0;
             if (mood == 2 && e.Style > 0 && (decor || quiet)) { int n = Ahead(go, x, w); if (n > -14 && n < 16) { double q = (n + 14) / 30.0; jump = (int)Math.Round(Math.Sin(q * Math.PI) * 9); } }
-            int bob = mood == 2 && jump == 0 ? step % 2 : mood == 3 ? -(int)Math.Round(beat * 4) : mood == 5 || mood == 1 ? (quiet || now / 1100 % 2 == 0 ? 0 : 1) : 0; y += bob - jump; int[] sw = null; if (c[1].GetBrightness() > c[4].GetBrightness()) sw = new[] { 0, 4, 2, 3, 1, 5 };
+            int bob = mood == 2 && jump == 0 ? step % 2 : mood == 3 ? crouch - (int)Math.Round(beat * 4) : mood == 5 || mood == 1 ? (quiet || now / 1100 % 2 == 0 ? 0 : 1) : 0; y += bob - jump; int[] sw = null; if (c[1].GetBrightness() > c[4].GetBrightness()) sw = new[] { 0, 4, 2, 3, 1, 5 };
             Action<string[], int, int> P = (art, ax, ay) => { int fw = art[0].Length; px.Art(art, left ? x + 20 - ax - fw : x + ax, y + ay, left, sw); };
 
-            int a1 = 5, a2 = 12, b1 = 0, b2 = 0; if (mood == 2) { if (jump > 0) { a1 = 3; a2 = 14; b1 = b2 = 0; } else { a1 = new[] { 3, 5, 7, 5 }[step]; a2 = new[] { 14, 12, 10, 12 }[step]; b1 = step == 1 ? -1 : 0; b2 = step == 3 ? -1 : 0; } } else if (mood == 3) { if (s.Pose % 2 == 0) { a1 = 4; b2 = -(int)Math.Round(beat * 2); } else { a2 = 13; b1 = -(int)Math.Round(beat * 2); } }
+            int a1 = 5, a2 = 12, b1 = 0, b2 = 0; if (mood == 2) { if (jump > 0) { a1 = 3; a2 = 14; b1 = b2 = 0; } else { a1 = new[] { 3, 5, 7, 5 }[step]; a2 = new[] { 14, 12, 10, 12 }[step]; b1 = step == 1 ? -1 : 0; b2 = step == 3 ? -1 : 0; } } else if (mood == 3) { if (s.Pose % 2 == 0) { a1 = 4; b2 = -(int)Math.Round(beat * 2); } else { a2 = 13; b1 = -(int)Math.Round(beat * 2); } if (tap == 1) { if (s.Pose % 2 == 0) b2 = -1; else b1 = -1; } }
             int down = mood == 5 ? 2 : 0; if (mood != 5) { int fy = 16 - (mood == 2 && jump == 0 ? bob : 0) - (mood == 3 ? Math.Max(-1, bob) : 0); if (jump > 0) fy = 16; P(Foot, a1, fy + b1); P(Foot, a2, fy + b2); }
             P(mood == 5 ? QuillLow : mood == 3 && beat > .35 || jump > 4 || mood == 4 ? QuillUp : Quill, 0, down); P(Torso, 0, down + 5);
             bool blink = !quiet && now % 4300 < 140; var eye = mood == 5 || blink ? Shut : mood == 3 || mood == 4 && now / 700 % 3 == 0 ? Glad : heat ? Tired : Open; P(eye, 5, down + 8); P(eye, 13, down + 8);

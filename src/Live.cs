@@ -50,6 +50,7 @@ namespace Auxel
         long histAt; public override double HistoryAge { get { return (Renderer.Millis() - Interlocked.Read(ref histAt)) / 1000.0; } }
         readonly Dictionary<string, Sound> ears = new Dictionary<string, Sound>(); volatile string musicApp;
         Sound Ear(string from) { lock (ears) { Sound s; if (!ears.TryGetValue(from ?? "", out s)) ears[from ?? ""] = s = new Sound(from, () => musicApp); return s; } }
+        public override Groove Rhythm(string from) { return Ear(from).Beat(); }
         public override float[] Spectrum(int n, string from) { return Ear(from).Levels(n); }
         /// Czego teraz słucha widmo: "" niczego, "*" całego komputera, inaczej nazwa programu.
         public string Heard(string from, out bool lost) { var s = Ear(from); lost = s.Lost; return s.Heard; }
