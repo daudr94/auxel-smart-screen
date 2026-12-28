@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.13.1.0")]
+[assembly: AssemblyVersion("3.14.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -885,7 +885,7 @@ namespace Auxel
             var p = Picks; if (p.Count == 0) return; Snapshot(null); var c = p.Select(x => x.Copy()).ToList(); int n = NewGroup();
             // kopia grupy jest osobną grupą
             foreach (var g in c.Where(x => x.Group != 0).GroupBy(x => x.Group).ToList()) { int id = g.Count() > 1 ? n++ : 0; foreach (var x in g.ToList()) x.Group = id; }
-            foreach (var x in c) { x.X += 12; x.Y += 12; } T.Items.AddRange(c); canvas.Sels.Clear(); canvas.Sels.AddRange(c); Changed(); BuildProps();
+            foreach (var x in c) { x.X += 12; x.Y += 12; } T.Items.AddRange(c); Cutout.Rekey(c, T.Items); canvas.Sels.Clear(); canvas.Sels.AddRange(c); Changed(); BuildProps();
         }
         static List<Element> clip = new List<Element>(); static Element look;
         void CopyOut(bool cut) { var p = Picks; if (p.Count == 0) return; clip = p.Select(x => x.Copy()).ToList(); if (cut) Delete(); }
@@ -894,9 +894,9 @@ namespace Auxel
         {
             if (clip.Count == 0) return; Snapshot(null); var c = clip.Select(x => x.Copy()).ToList(); int n = NewGroup(); foreach (var g in c.Where(x => x.Group != 0).GroupBy(x => x.Group).ToList()) { int id = g.Count() > 1 ? n++ : 0; foreach (var x in g.ToList()) x.Group = id; }
             while (c.Any(x => T.Items.Any(q => q.Kind == x.Kind && q.X == x.X && q.Y == x.Y))) foreach (var x in c) { x.X += 12; x.Y += 12; if (x.X > T.Width) x.X = 0; if (x.Y > T.Height) x.Y = 0; }
-            foreach (var x in c) { x.X = Math.Min(x.X, T.Width - 20); x.Y = Math.Min(x.Y, T.Height - 10); x.Locked = false; } T.Items.AddRange(c); canvas.Sels.Clear(); canvas.Sels.AddRange(c); Changed(); BuildProps();
+            foreach (var x in c) { x.X = Math.Min(x.X, T.Width - 20); x.Y = Math.Min(x.Y, T.Height - 10); x.Locked = false; } T.Items.AddRange(c); Cutout.Rekey(c, T.Items); canvas.Sels.Clear(); canvas.Sels.AddRange(c); Changed(); BuildProps();
         }
-        static readonly string[] Body = { "Kind", "X", "Y", "W", "H", "Source", "Source2", "Source3", "Text", "Path", "Group", "Own", "Until", "Name", "Hidden", "Cond", "CondSource", "CondValue", "Locked", "H12" };
+        static readonly string[] Body = { "Kind", "X", "Y", "W", "H", "Source", "Source2", "Source3", "Text", "Path", "Group", "Own", "Until", "Name", "Hidden", "Cond", "CondSource", "CondValue", "Locked", "H12", "Key", "Masks", "Erase", "Feather" };
         void CopyLook() { if (canvas.Sel != null) look = canvas.Sel.Copy(); }
         void PasteLook()
         {
@@ -923,7 +923,7 @@ namespace Auxel
         void Solo(Element x) { canvas.Sels.Clear(); canvas.Sels.Add(x); BuildProps(); canvas.Invalidate(); canvas.Focus(); }
         void ElementMenu(Point p)
         {
-            var m = new DarkMenu(); if (canvas.Sels.Count == 0) { if (clip.Count == 0) return; m.Item(L.T("Wklej"), Paste); m.Show(canvas, p); return; } if (CanGroup) m.Item(L.T("Połącz w klocek"), Join); if (CanUngroup) m.Item(L.T("Rozdziel na elementy"), Split); if (canvas.Sels.Count > 0) m.Item(L.T("Zapisz jako klocek…"), SavePart); if (m.Items.Count > 0) m.Items.Add(new ToolStripSeparator());
+            var m = new DarkMenu(); if (canvas.Sels.Count == 0) { if (clip.Count == 0) return; m.Item(L.T("Wklej"), Paste); m.Show(canvas, p); return; } if (CanGroup) m.Item(L.T("Połącz w klocek"), Join); if (CanUngroup) m.Item(L.T("Rozdziel na elementy"), Split); List<Element> mf, mr; if (MaskSplit(out mf, out mr)) { m.Item(L.T("Pokaż tylko wnętrze figury"), () => MaskPicked('+')); m.Item(L.T("Wytnij kształt figury"), () => MaskPicked('-')); m.Item(L.T("Zostaw część wspólną z figurą"), () => MaskPicked('*')); } if (canvas.Sels.Count > 0) m.Item(L.T("Zapisz jako klocek…"), SavePart); if (m.Items.Count > 0) m.Items.Add(new ToolStripSeparator());
             m.Item(L.T("Kopiuj"), () => CopyOut(false)); m.Item(L.T("Wytnij"), () => CopyOut(true)); if (clip.Count > 0) m.Item(L.T("Wklej"), Paste); if (canvas.Sel != null) m.Item(L.T("Kopiuj wygląd"), CopyLook); if (look != null) m.Item(L.T("Wklej wygląd"), PasteLook); m.Items.Add(new ToolStripSeparator());
             m.Item(L.T("Powiel"), Clone); m.Item(L.T("Zablokuj położenie"), () => { Snapshot(null); bool v = !canvas.Sels.All(x => x.Locked); foreach (var x in canvas.Sels) x.Locked = v; Changed(); BuildProps(); }, canvas.Sels.All(x => x.Locked)); m.Item(L.T("Na wierzch"), () => Order(true)); m.Item(L.T("Pod spód"), () => Order(false)); m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Usuń"), Delete); m.Show(canvas, p);
         }

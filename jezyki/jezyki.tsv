@@ -1599,3 +1599,28 @@ Kropla	Drop	水滴
 Dymek	Speech bubble	对话气泡
 Herb	Shield	盾牌
 Samochód	Car	汽车
+Maski	Masks	蒙版
+Wytnij kształt	Cut out shape	剪去形状
+Część wspólna	Intersection	交集
+Pokaż wnętrze	Show inside	显示内部
+z maską	masked	带蒙版
+gumka	eraser	橡皮擦
+Zdejmij maskę	Remove mask	移除蒙版
+Zmień kształt	Edit shape	编辑形状
+Dodaj maskę	Add mask	添加蒙版
+Nowa figura	New shape	新建图形
+Maska to figura, która pokazuje albo wycina część elementu.	A mask is a shape that shows or cuts out part of the element.	蒙版是用来显示或剪去元素一部分的图形。
+Maski działają po kolei, od góry: każda dodaje, wycina albo zostawia część wspólną.	Masks apply in order from the top: each one adds, cuts out or keeps only the overlap.	蒙版从上到下依次生效：每个蒙版可添加、剪去或只保留重叠部分。
+Aby przesuwać element razem z maską, zaznacz oba i wybierz „Połącz w klocek”.	To move the element together with its mask, select both and choose “Join into a block”.	若要将元素与蒙版一起移动，请同时选中两者并合并为组件。
+Figura jako maska	Shape as a mask	图形用作蒙版
+Wybierz elementy	Choose elements	选择元素
+Różnie	Mixed	不同
+Ukryj figurę, zostaw samą maskę	Hide the shape, keep the mask	隐藏图形，仅保留蒙版
+Gumka: kasuj wszystko pod spodem	Eraser: remove everything below	橡皮擦：清除下方所有内容
+Figura robi dziurę aż do tła motywu we wszystkim, co leży pod nią na liście warstw.	The shape cuts a hole down to the theme background through everything below it in the layer list.	该图形会在图层列表中位于其下方的所有内容上开孔，直至主题背景。
+Miękka krawędź	Soft edge	柔化边缘
+Pokaż tylko wnętrze figury	Show only inside the shape	仅显示图形内部
+Wytnij kształt figury	Cut the shape out	剪去图形形状
+Zostaw część wspólną z figurą	Keep the overlap with the shape	保留与图形的重叠部分
+Zaznaczona figura stanie się maską dla pozostałych elementów.	The selected shape will become a mask for the other elements.	所选图形将成为其他元素的蒙版。
+Przesuń wyżej	Move up	上移

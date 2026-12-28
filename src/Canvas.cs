@@ -192,6 +192,7 @@ namespace Auxel
                     if (hit != null) { var f = Family(hit); if (f.All(Sels.Contains)) Sels.RemoveAll(f.Contains); else Sels.AddRange(f.Where(x => !Sels.Contains(x))); Picked(); Invalidate(); return; }
                 }
                 else if (e.Clicks == 2 && hit != null && e.Button == MouseButtons.Left && Figure.Is(hit) && (hit.Group == 0 || Sel == hit) && !Points) { Sels.Clear(); Sels.Add(hit); Points = true; Picked(); Invalidate(); return; } // dwuklik w figurę: punkty
+                else if (e.Clicks == 2 && hit != null && e.Button == MouseButtons.Left && hit.Masks != "" && (hit.Group == 0 || Sel == hit) && Cutout.Of(Theme, hit).Count > 0) { var f = Cutout.Find(Theme, Cutout.Of(Theme, hit)[0].Key); Sels.Clear(); Sels.Add(f); Points = true; Picked(); Invalidate(); return; } // dwuklik w element z maską: kształt maski
                 else if (e.Clicks == 2 && hit != null && hit.Group != 0 && e.Button == MouseButtons.Left) { Sels.Clear(); Sels.Add(hit); Picked(); } // dwuklik: jeden element z grupy
                 // kliknięcie w już zaznaczony element (np. leżący pod spodem) go nie odznacza
                 else if (!(hit != null && (Sels.Contains(hit) || Big(hit) && Sels.Any(x => x.Rect.Contains(Pt(e.Location))))))

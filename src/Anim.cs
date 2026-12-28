@@ -174,7 +174,7 @@ namespace Auxel
         /// Światło i błysk rysowane na gotowym elemencie. area: część, po której błysk może iść (np. wypełnienie paska).
         void Decorate(Graphics g, Element e, RectangleF area)
         {
-            if (e.Move != 2 && e.Move != 3 || !Live || !Motion.Decor) return; if (e.Move == 2 && e.Bent) { Spark(g, e, 1); return; } var c = Col.Parse(e.MoveColor); double p = Turn(e);
+            if (figPart == 1 || e.Move != 2 && e.Move != 3 || !Live || !Motion.Decor) return; if (e.Move == 2 && e.Bent) { Spark(g, e, 1); return; } var c = Col.Parse(e.MoveColor); double p = Turn(e);
             if (e.Move == 3)
             {
                 double run = .45; if (e.MoveBack) p = 1 - p; if (p > run) { Next((long)((1 - p) * Math.Max(200, e.MoveMs)) + 1); return; } Tick(); p /= run; if (e.MoveBack) p = 1 - p;

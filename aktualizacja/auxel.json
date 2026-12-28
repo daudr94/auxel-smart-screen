@@ -1,9 +1,9 @@
 {
-  "wersja": "3.13.1.0",
-  "plik": "Auxel-3.13.1.0.exe",
-  "sha256": "d6f2e36e99fa1b90687ce26dcd7bfc77873786f96d29292eac2b132b6f424b2a",
-  "rozmiar": 15419392,
-  "zmiany": "Własne figury: dwuklik w krawędź dodaje punkt dokładnie w tym miejscu, a zaznaczony bok podzielisz na pół albo przesuniesz w całości.",
-  "zmiany_en": "Custom shapes: double-click an edge to add a point right there; select a side to cut it in half or move it as a whole.",
-  "zmiany_zh": "自定义图形：双击边即可在该处添加节点；选中一条边后可对半分或整体移动。"
+  "wersja": "3.14.0.0",
+  "plik": "Auxel-3.14.0.0.exe",
+  "sha256": "90d32dd705db89a5bac869262736a45feedaf3f3fc087070f66ec13d30c6d63b",
+  "rozmiar": 15440384,
+  "zmiany": "Maski: schowaj element w figurze, wytnij z niego kształt albo zostaw część wspólną. Kilka masek można łączyć. Figura może też działać jak gumka i kasować wszystko pod spodem. Znajdziesz je w zakładce Wygląd i pod prawym przyciskiem.",
+  "zmiany_en": "Masks: put an element inside a shape, cut a shape out of it or keep the overlap. Several masks can be combined. A shape can also act as an eraser that removes everything below. Find them on the Style tab and in the right-click menu.",
+  "zmiany_zh": "蒙版：将元素放入图形内、从中剪去形状或只保留重叠部分，可组合多个蒙版。图形还可用作橡皮擦，清除下方所有内容。请在“样式”选项卡和右键菜单中查找。"
 }

@@ -130,7 +130,7 @@ namespace Auxel
                 CityForget(); foreach (var p in pics.Values) if (p != null) p.Free();
                 pics.Clear();
                 if (back != null) back.Dispose();
-                if (layer != null) layer.Dispose();
+                if (layer != null) layer.Dispose(); if (veil != null) veil.Dispose(); veil = null; covers.Clear();
                 back = layer = null; backKey = null;
             }
         }
@@ -159,11 +159,12 @@ namespace Auxel
                 g.PixelOffsetMode = PixelOffsetMode.Half;
                 Background(g, t, d);
                 var gaps = Editing ? null : Chat.Gaps(t);
-                foreach (var e in t.Items)
+                var last = MaskUse(t); Func<Element, Point> at = x => { Point? p; return gaps != null && gaps.TryGetValue(x, out p) && p != null ? p.Value : Point.Empty; };
+                for (int i = 0; i < t.Items.Count; i++)
                 {
-                    Point? go = null; if (e.W < 1 || e.H < 1 || gaps != null && gaps.TryGetValue(e, out go) && go == null) continue;
-                    var st = g.Save(); if (go != null) g.TranslateTransform(go.Value.X, go.Value.Y);
-                    try { Element1(g, t, e, d); }
+                    var e = t.Items[i]; Point? go = null; if (e.W < 1 || e.H < 1 || gaps != null && gaps.TryGetValue(e, out go) && go == null) continue;
+                    var st = g.Save();
+                    try { Item1(g, t, i, d, last, at); }
                     catch (Exception x) { Log.Add(x); }
                     g.Restore(st);
                 }
@@ -323,7 +324,7 @@ namespace Auxel
             if (e.Move == 6 && Live && Motion.Decor && e.Style != 1 && e.Style < 5) { Fly(g, e, c); return; }
             if (e.Style == 6)
             {
-                using (var p = Shape(r, e)) { if ((e.Does & Figure.Fill) > 0) using (var b = Ink(e, c, e.Rect)) g.FillPath(b, p); if ((e.Does & Figure.Line) > 0) using (var q = new Pen(c2, Math.Max(1, e.Thickness)) { LineJoin = LineJoin.Round }) g.DrawPath(q, p); } return;
+                using (var p = Shape(r, e)) { if ((e.Does & Figure.Fill) > 0 && figPart != 2) using (var b = Ink(e, c, e.Rect)) g.FillPath(b, p); if ((e.Does & Figure.Line) > 0 && figPart != 1) using (var q = new Pen(c2, Math.Max(1, e.Thickness)) { LineJoin = LineJoin.Round }) g.DrawPath(q, p); } return;
             }
             if (e.Style == 5) { ConsoleBox(g, e, c, c2); return; }
             if (e.Style == 1) { float th = Math.Max(1, Math.Min(e.Thickness, Math.Min(e.W, e.H) / 2f)); r.Inflate(-th / 2, -th / 2); using (var p = Shape(r, e)) using (var k = Ink(e, c, e.Rect)) using (var q = new Pen(k, th)) g.DrawPath(q, p); return; }

@@ -37,6 +37,10 @@ namespace Auxel
         [XmlAttribute] public bool Cut;              // rogi ścięte zamiast zaokrąglonych, segmenty paska pochylone
         [XmlAttribute] public int Style;             // prostokąt: 0 pełny, 1 ramka, 2 pasy ostrzegawcze, 3 linie
         [XmlAttribute] public string Dots = "";      // własna figura: punkty "x,y,zaokrąglenie" w tysięcznych ramki
+        [XmlAttribute] public int Key;               // figura używana jako maska: jej numer; 0 = nie jest maską
+        [XmlAttribute] public string Masks = "";     // maski elementu po kolei: numer figury i działanie, patrz Mask
+        [XmlAttribute] public bool Erase;            // figura kasuje wszystko pod spodem aż do tła
+        [XmlAttribute] public int Feather;           // miękka krawędź maski w px
         [XmlAttribute] public int Segments;          // pasek z klocków; 0 = ciągły
         [XmlAttribute] public int Fx;                // napis: 0 bez efektu, 1 neon, 2 rozszczepienie barw, 3 zakłócenia co Seconds
         [XmlAttribute] public bool Solo;             // zakłócenia niezależne od innych elementów; domyślnie wszystkie naraz
