@@ -1,9 +1,9 @@
 {
-  "wersja": "3.12.7.0",
-  "plik": "Auxel-3.12.7.0.exe",
-  "sha256": "dfd0950d60254af31bbed865b64bfba781e0f9bdf941707a42bdafdb94470b3f",
-  "rozmiar": 15070208,
-  "zmiany": "Nowa wiadomość pokazuje się na ekranie także wtedy, gdy masz otwarte Ustawienia, a podczas edycji motywu czeka, aż skończysz. Messenger w tle rozpoznaje nowe wiadomości również w rozmowach, w których Facebook nie podaje podglądu.",
-  "zmiany_en": "A new message now shows on the screen even with Settings open, and waits until you finish when you are editing a theme. Messenger in the background also recognises new messages in chats where Facebook gives no preview.",
-  "zmiany_zh": "即使打开了设置，新消息也会显示在屏幕上；编辑主题时，消息会等您完成后再显示。对于 Facebook 不提供预览的对话，后台 Messenger 现在也能识别新消息。"
+  "wersja": "3.12.8.0",
+  "plik": "Auxel-3.12.8.0.exe",
+  "sha256": "93ea1c1a027a6bef7ce9c8b51f6b3023b97a155c2384d18d8b1cf7b33a7f5631",
+  "rozmiar": 15080960,
+  "zmiany": "Messenger w tle liczy wiadomości, a nie rozmowy: przy sprawdzaniu „Cały czas” kolejne od tej samej osoby też się pokazują i dodają do licznika. Długie imię i nazwisko nadawcy przechodzi do drugiej linii zamiast się ucinać.",
+  "zmiany_en": "Messenger in the background now counts messages, not chats: with checking set to “All the time”, further messages from the same person also show and add to the count. A long sender name moves to a second line instead of being cut.",
+  "zmiany_zh": "后台 Messenger 现在按消息而非对话计数：检查频率设为“持续”时，同一人的后续消息也会显示并计入数量。较长的发件人姓名会换到第二行，不再被截断。"
 }

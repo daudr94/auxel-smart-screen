@@ -13,7 +13,7 @@ using Microsoft.Web.WebView2.Core;
 namespace Auxel
 {
     /// Jeden nieprzeczytany wątek. Id i Mark to skróty liczone na stronie: treść wiadomości nie trafia do programu.
-    public class FaceRow { public string Id, Mark, Name; public int Age = -1; } // Age: ile minut temu przyszła ostatnia wiadomość; -1 = dawniej niż godzinę temu
+    public class FaceRow { public string Id, Mark, Name; public int Age = -1, Seq; public string Page = ""; } // Age: ile minut temu przyszła ostatnia wiadomość, -1 = dawniej niż godzinę temu; Seq: ile wiadomości doszło, odkąd ta strona (Page) jest otwarta
 
     /// Messenger w tle: strona Facebooka w silniku WebView2, który Windows 11 ma w sobie. Auxel czyta z niej tylko listę
     /// nieprzeczytanych rozmów. Żadnej nie otwiera, więc nikomu nie pokazuje się "Wyświetlono". Hasła nie widzi.
@@ -79,15 +79,15 @@ namespace Auxel
                 {   // strona sama weszła w rozmowę: nie ryzykujemy, że ktoś zobaczy "Wyświetlono"
                     Log.Add("Messenger w tle: strona otworzyła rozmowę, zatrzymuję"); Drop(); Now = Mode.Stopped; return;
                 }
-                int rows = (int)(double)r["rows"]; double t = (DateTime.UtcNow - began).TotalSeconds; same = rows > 0 && raw == last ? same + 1 : 0; last = raw;
+                int rows = (int)(double)r["rows"]; double t = (DateTime.UtcNow - began).TotalSeconds; string look = rows + "|" + r["weights"] + "|" + r["bold"]; same = rows > 0 && look == last ? same + 1 : 0; last = look;
                 if (stay && Now == Mode.Ok || same >= 1) break;
                 if (t > 20 && rows == 0 && !shown) { shown = true; Show(ctl); } // część stron nie rysuje się w ukrytym oknie: pokazujemy ją poza ekranem
                 if (t > 50) throw new TimeoutException("lista rozmów się nie pojawiła"); await Task.Delay(2000);
             }
-            var list = ((IEnumerable<object>)r["list"]).Cast<Dictionary<string, object>>().Select(x => new FaceRow { Id = (string)x["id"], Mark = (string)x["mark"], Name = (string)x["name"], Age = (int)(double)x["age"] }).ToList();
+            var list = ((IEnumerable<object>)r["list"]).Cast<Dictionary<string, object>>().Select(x => new FaceRow { Id = (string)x["id"], Mark = (string)x["mark"], Name = (string)x["name"], Age = (int)(double)x["age"], Seq = (int)(double)x["seq"], Page = (string)r["page"] }).ToList();
             Unread = list.Count; app.Data.Alerts.Feed(list, DateTime.UtcNow); Weigh(); if (fresh) took = (DateTime.UtcNow - start).TotalSeconds; Last = DateTime.Now; Now = Mode.Ok; fails = 0;
             if (!stay) { Drop(); next = DateTime.UtcNow.AddMinutes(app.Cfg.FaceEvery); }
-            else { next = DateTime.UtcNow.AddSeconds(4); if ((DateTime.UtcNow - page).TotalHours > 3) Drop(); } // długo otwarta strona puchnie, więc co kilka godzin zaczyna od nowa
+            else { next = DateTime.UtcNow.AddSeconds(2); if ((DateTime.UtcNow - page).TotalHours > 3) Drop(); } // długo otwarta strona puchnie, więc co kilka godzin zaczyna od nowa
         }
         static bool On(Dictionary<string, object> r, string k) { object o; return r.TryGetValue(k, out o) && o is bool && (bool)o; }
 
@@ -194,26 +194,40 @@ namespace Auxel
         /// Bez nazwisk i treści: tyle, ile trzeba, żeby poprawić odczyt, gdy Facebook zmieni stronę.
         public string Report { get { return "Auxel " + Updater.Mine + ", WebView2 " + Version() + "\r\n" + Now + ", " + (shown ? "poza ekranem" : "ukryta") + ", co " + app.Cfg.FaceEvery + " min, " + (plain ? "zwykły" : "oszczędny") + ", trwało " + took.ToString("0") + " s, RAM " + Memory / 1048576 + " MB (" + parts + "), nieprzeczytane " + Unread + ", nowe " + app.Data.Alerts.Fresh + "\r\nMotyw " + app.Current.Id + ", " + (app.Auto == null ? "zestaw wyłączony" : "zestaw " + app.Auto.Id + ": " + app.AutoState) + "\r\n" + report; } }
         static string Version() { try { Loader(); return CoreWebView2Environment.GetAvailableBrowserVersionString(null); } catch { return "brak"; } }
-        void Keep(Dictionary<string, object> r) { var b = new StringBuilder(); foreach (var k in r.Keys.Where(k => k != "list")) b.Append(k + "=" + Convert.ToString(r[k], System.Globalization.CultureInfo.InvariantCulture) + "  "); report = b.ToString(); }
+        void Keep(Dictionary<string, object> r) { var b = new StringBuilder(); foreach (var k in r.Keys.Where(k => k != "list" && k != "page")) b.Append(k + "=" + Convert.ToString(r[k], System.Globalization.CultureInfo.InvariantCulture) + "  "); report = b.ToString(); }
 
-        /// Zwraca nieprzeczytane rozmowy z listy. Poznaje je po pogrubionym podglądzie albo po dopisku dla czytników ekranu.
-        public const string Script = @"(function(){
-var word=/^\s*(unread mess|unread chat|nieprzeczytan\S* wiadomo|ungelesene nachr|mensaje\S* (no le|sin leer)|\u672a\u8bfb|\u672a\u8b80|\u672a\u8aad)/i;
+        /// Zwraca nieprzeczytane rozmowy z listy. Poznaje je po pogrubieniu albo po dopisku dla czytników ekranu.
+        /// Między odczytami sama pilnuje listy i liczy każdą zmianę w nieprzeczytanej rozmowie (seq), więc kilka wiadomości
+        /// od jednej osoby to kilka, a nie jedna. Rozmowy nie otwiera: ogląda tylko to, co i tak stoi na liście.
+        public const string Script = @"(function(){var X=window.__auxel;if(!X){X=window.__auxel={id:Math.random().toString(36).slice(2),st:{},n:0};
+var word=/^\s*(unread mess[^\s:]*|unread chat|nieprzeczytan[^\s:]* wiadomo[^\s:]*|ungelesene nachr[^\s:]*|mensaje[^\s:]* (no le[^\s:]*|sin leer)|\u672a\u8bfb\S{0,2}|\u672a\u8b80\S{0,2}|\u672a\u8aad\S{0,5})\s*[:\uff1a]?\s*/i,
+typing=/(pisze|is typing|typing\u2026|schreibt|escribiendo|\u5165\u529b\u4e2d|\u6b63\u5728\u8f93\u5165)/i;
 function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}
-function leaves(a){var o=[];a.querySelectorAll('span,div').forEach(function(x){var t='';x.childNodes.forEach(function(n){if(n.nodeType===3)t+=n.nodeValue});t=t.trim();if(t)o.push({t:t,w:parseInt(getComputedStyle(x).fontWeight)||400})});return o}
-var p=location.pathname,r={path:p.replace(/[^\/]{12,}/g,'#').replace(/\d{4,}/g,'#'),state:document.readyState,vis:document.visibilityState,lang:document.documentElement.lang||'',
+function leaves(a){var o=[];a.querySelectorAll('*').forEach(function(x){if(/^(SCRIPT|STYLE|svg|TITLE|path)$/.test(x.tagName))return;var t='';x.childNodes.forEach(function(n){if(n.nodeType===3)t+=n.nodeValue;else if(n.nodeName==='IMG'&&n.alt&&n.alt.length<9)t+=n.alt});t=t.trim();if(t)o.push({t:t,w:parseInt(getComputedStyle(x).fontWeight)||400})});return o}
+function when(t){var q=/^(\d{1,3})\s*(\S{1,7})$/.exec(t),u=q?q[2].toLowerCase():'';if(q&&/^(m(in\.?)?|\u5206.*)$/.test(u))return +q[1];if(q&&/^(s(ek\.?|\.)?|\u79d2.*)$/.test(u)||t.length<16&&/^(teraz|przed chwil\S*|now|just now|jetzt|gerade eben|ahora|\u4eca|\u305f\u3063\u305f\u4eca|\u521a\u521a|\u525b\u525b)\.?$/i.test(t))return 0;return -1}
+X.scan=function(){var p=location.pathname,r={page:X.id,path:p.replace(/[^\/]{12,}/g,'#').replace(/\d{4,}/g,'#'),state:document.readyState,vis:document.visibilityState,lang:document.documentElement.lang||'',
 login:!!document.querySelector('input[type=password],input[name=pass]'),thread:/\/messages\/(e2ee\/)?t\//.test(p),rows:0,links:0,bold:0,word:0,weights:'',shape:'',list:[]},seen={},ws={};
 document.querySelectorAll('a[href*=""/t/""]').forEach(function(a){r.links++;var m=/\/t\/([^\/?#]+)/.exec(a.getAttribute('href')||'');if(!m||seen[m[1]])return;
-var l=leaves(a).filter(function(x){return /[^\s·.]/.test(x.t)});if(!l.length)return;seen[m[1]]=1;r.rows++;
-var said=l.filter(function(x){return word.test(x.t)&&x.t.length<40}),mark=said.length>0||[].some.call(a.querySelectorAll('[aria-label]'),function(x){return word.test(x.getAttribute('aria-label'))})||word.test(a.getAttribute('aria-label')||'');
-l=l.filter(function(x){return said.indexOf(x)<0});var n=0;while(n<l.length&&l[n].w<500)n++;if(n>=l.length)n=0;
+var l=leaves(a).filter(function(x){return /[^\s\u00b7.]/.test(x.t)});if(!l.length)return;seen[m[1]]=1;r.rows++;
+var mark=[].some.call(a.querySelectorAll('[aria-label]'),function(x){return word.test(x.getAttribute('aria-label'))})||word.test(a.getAttribute('aria-label')||'');
+l.forEach(function(x){if(word.test(x.t)){mark=true;x.t=x.t.replace(word,'').trim();x.w=400}});l=l.filter(function(x){return x.t});
+var n=0;while(n<l.length&&l[n].w<500)n++;if(n>=l.length)n=0;
 var name=l.length?l[n].t:'',heavy=l.length?l[n].w:0;[].some.call(a.querySelectorAll('span[dir=auto]'),function(x){var t=x.textContent.trim();if(name&&t.length<80&&t.indexOf(name)===0){name=t;return true}});
-var rest=l.slice(n+1),text='',top=0,age=-1;rest.forEach(function(x){var q=/^(\d{1,3})\s*(\S{1,7})$/.exec(x.t),u=q?q[2].toLowerCase():'';
-if(q&&/^(m(in\.?)?|分.*)$/.test(u)){age=+q[1];return}if(q&&/^(s(ek\.?|\.)?|秒.*)$/.test(u)||/^(teraz|przed chwil|now|just now|jetzt|gerade|ahora|今|たった今|刚刚|剛剛)/i.test(x.t)&&x.t.length<16){age=0;return}if(q&&x.t.length<12)return;
-if(x.t.length>8&&x.t.length>text.length&&name.indexOf(x.t)<0)text=x.t;if(x.t.length>2&&x.w>top)top=x.w});
-ws[n+':'+heavy+'/'+top]=(ws[n+':'+heavy+'/'+top]||0)+1;if(mark)r.word++;var bold=heavy>=600||top>=600;if(bold)r.bold++;
-if(mark||bold){r.shape=l.map(function(x){return x.w+'x'+x.t.length}).join(',');r.list.push({id:hash(m[1]),mark:text?hash(text):'',age:age,name:name.slice(0,60)})}});
-r.weights=Object.keys(ws).map(function(k){return k+'='+ws[k]}).join(' ');return r})()";
+var rest=l.slice(n+1).filter(function(x){return x.w<500||name.indexOf(x.t)<0||x.t.length<2}),top=0,age=-1,end=rest.length?rest[rest.length-1]:null;
+rest.forEach(function(x){var g=when(x.t);if(g>=0){age=g;x.time=1}});if(end&&!rest.some(function(x){return x.time})&&end.t.length<9&&(rest.length<2||/\d/.test(end.t)||end.w<600))end.time=1;
+var body=rest.filter(function(x){return !x.time});body.forEach(function(x){if(x.w>top)top=x.w});var text=body.map(function(x){return x.t}).join(' ');
+ws[n+':'+heavy+'/'+top]=(ws[n+':'+heavy+'/'+top]||0)+1;if(mark)r.word++;var bold=heavy>=600||top>=600,open=mark||bold,id=hash(m[1]);if(bold)r.bold++;
+var o=X.st[id];if(!o)o=X.st[id]={text:text,age:age,open:open,seq:0};else{
+var now=performance.now(),gone=now-(o.at||-1e9),fresh=text&&o.text&&text!==o.text&&!(typing.test(text)&&text.length<40),young=age>=0&&o.age>=0&&age<o.age||age>=0&&age<2&&o.age<0;
+if(text&&typing.test(text)&&text.length<40)text=o.text;
+if(!open)o.seq=0;else if(!o.open){o.seq=1;o.at=now;o.by='o'}
+else if(fresh&&!(o.by==='o'&&gone<700||o.by==='a'&&gone<5000)){o.seq++;o.at=now;o.by='t'}
+else if(young&&!fresh&&gone>5000){o.seq++;o.at=now;o.by='a'}
+o.text=text||o.text;o.age=age;o.open=open}
+if(open){r.shape+=(r.shape?' | ':'')+l.map(function(x){return x.w+'x'+x.t.length+(x.time?'t':'')}).join(',')+' s'+o.seq;r.list.push({id:id,mark:text?hash(text):'',age:age,seq:o.seq,name:name.slice(0,60)})}});
+r.weights=Object.keys(ws).map(function(k){return k+'='+ws[k]}).join(' ');r.changes=X.n;return r};
+var last=0;new MutationObserver(function(){var t=performance.now();if(t-last<60)return;last=t;X.n++;try{X.scan()}catch(e){}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true})}
+return X.scan()})()";
 
         public void Dispose() { dead = true; clock.Dispose(); Drop(); }
     }

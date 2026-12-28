@@ -705,13 +705,31 @@ namespace Auxel
             string bold = e.Font == "Barlow" ? "Barlow Bold" : e.Font; Color low = Col.Alpha(text, text.A * 180 / 255); string who = count == 0 ? L.T("Nic nowego") : from == "" ? L.T("Nowa wiadomość") : from;
             if (tile)
             {   // ikona u góry, pod nią nazwa i nadawca, wszystko na jednej osi
-                float mid = e.X + e.W / 2f, room2 = e.W - 10, left2 = e.Y + e.H - ic.Bottom, z1 = (float)Math.Round(Math.Min(left2 * .3f, e.W * .16f)), z2 = (float)Math.Round(z1 * .86f); while (z1 > 11 && Measure(g, Alerts.Label(e.Source), Fonts.Get(bold, z1)) > room2) z1--; while (z2 > 12 && Measure(g, who, Fonts.Get(e.Font, z2)) > room2) z2--; var a1 = Fonts.Get(bold, z1); var a2 = Fonts.Get(e.Font, z2); float y1 = ic.Bottom + left2 * .36f;
-                Center(g, Fit(g, Alerts.Label(e.Source), a1, room2), a1, F(text), mid, y1); Center(g, Fit(g, who, a2, room2), a2, F(low), mid, y1 + z1 * 1.25f); return;
+                float mid = e.X + e.W / 2f, room2 = e.W - 10, left2 = e.Y + e.H - ic.Bottom, z1 = (float)Math.Round(Math.Min(left2 * .3f, e.W * .16f)), z2 = (float)Math.Round(z1 * .86f); while (z1 > 11 && Measure(g, Alerts.Label(e.Source), Fonts.Get(bold, z1)) > room2) z1--; float y1 = ic.Bottom + left2 * .36f; var ls = Who(g, who, e.Font, ref z2, room2, left2 - z1 * 1.15f); var a1 = Fonts.Get(bold, z1); var a2 = Fonts.Get(e.Font, z2); y1 -= Lift(ls.Length, y1 + z1 * 1.25f + z2 * 1.05f, z2, e.Y + e.H - 3, y1 - z1 * .5f - ic.Bottom - 1);
+                Center(g, Fit(g, Alerts.Label(e.Source), a1, room2), a1, F(text), mid, y1); for (int k = 0; k < ls.Length; k++) Center(g, ls[k], a2, F(low), mid, y1 + z1 * 1.25f + k * z2 * 1.05f); return;
             }
-            float tx = ic.Right + pad * 1.3f, tw = e.X + e.W - pad - tx, z = (float)Math.Round(e.H * .27f); float za = z, zb = z, zm = Math.Max(12, z * .62f); while (za > zm && Measure(g, Alerts.Label(e.Source), Fonts.Get(bold, za)) > tw) za--; while (zb > zm && Measure(g, who, Fonts.Get(e.Font, zb)) > tw) zb--; var f1 = Fonts.Get(bold, za); var f2 = Fonts.Get(e.Font, zb); float my = e.Y + e.H / 2f;
+            float tx = ic.Right + pad * 1.3f, tw = e.X + e.W - pad - tx, z = (float)Math.Round(e.H * .27f); float za = z, zb = z, zm = Math.Max(12, z * .62f); while (za > zm && Measure(g, Alerts.Label(e.Source), Fonts.Get(bold, za)) > tw) za--; var ws = Who(g, who, e.Font, ref zb, tw, e.H * .52f); var f1 = Fonts.Get(bold, za); var f2 = Fonts.Get(e.Font, zb); float my = e.Y + e.H / 2f - (ws.Length > 1 ? zb * .55f : 0);
             using (var b = new SolidBrush(F(text))) Base(g, Fit(g, Alerts.Label(e.Source), f1, tw), f1, b, tx, my - z * .22f);
-            using (var b = new SolidBrush(F(low))) Base(g, Fit(g, who, f2, tw), f2, b, tx, my + z * .95f);
+            using (var b = new SolidBrush(F(low))) for (int k = 0; k < ws.Length; k++) Base(g, ws[k], f2, b, tx, my + z * .95f + k * zb * 1.05f);
         }
+        /// Nadawca w jednej linii, a gdy jest za długi, w dwóch: imię u góry, nazwisko pod nim. Zmniejsza pismo tylko tyle, ile musi.
+        static string[] Who(Graphics g, string s, string font, ref float z, float room, float high)
+        {
+            float one = z, low = Math.Min(z, 12); while (one > low && Measure(g, s, Fonts.Get(font, one)) > room) one--; bool fits = Measure(g, s, Fonts.Get(font, one)) <= room + 1; if (fits && one >= Math.Min(15, z * .72f)) { z = one; return new[] { s }; }
+            var cuts = new List<int>(); for (int i = 1; i < s.Length; i++) if (s[i] == ' ' || s[i - 1] == '-' || s[i] >= 0x2E80 && s[i - 1] >= 0x2E80 && !char.IsLowSurrogate(s[i])) cuts.Add(i); string[] best = null; var f = Fonts.Get(font, z);
+            if (cuts.Count > 0) { float min = float.MaxValue; foreach (int c in cuts) { var p = new[] { s.Substring(0, c).Trim(), s.Substring(c).Trim() }; if (p[0] == "" || p[1] == "") continue; float w = Math.Max(Measure(g, p[0], f), Measure(g, p[1], f)); if (w < min) { min = w; best = p; } } }
+            if (best != null)
+            {
+                float two = z, least = Math.Min(z, 12); Func<float, bool> ok = q => q * 2.1f <= high + 1 && !best.Any(p => Measure(g, p, Fonts.Get(font, q)) > room + 1); while (two > least && !ok(two)) two--;
+                if (!ok(two)) { two = Math.Max(least, (float)Math.Round(z * .74f)); while (two > least && two * 2.1f > high) two--; } f = Fonts.Get(font, two); // i tak się nie zmieści, więc lepiej skrócić czytelne niż pokazać drobne
+                if (best.Any(p => Measure(g, p, f) > room + 1)) foreach (int c in cuts) { var p = new[] { s.Substring(0, c).Trim(), s.Substring(c).Trim() }; if (p[0] != "" && p[1] != "" && Measure(g, p[0], f) <= room) best = p; } // nadal za długie: pierwsza linia cała, druga skrócona
+                if (two * 2.1f <= high + 1 && (!fits || two > one)) { z = two; var q = Fonts.Get(font, two); return best.Select(p => Fit(g, p, q, room)).ToArray(); }
+            }
+            z = one; return new[] { Fit(g, s, Fonts.Get(font, one), room) };
+        }
+        /// O ile podnieść napisy, żeby druga linia zmieściła się nad dolną krawędzią, nie wchodząc na ikonę.
+        static float Lift(int lines, float last, float z, float floor, float space) { return lines < 2 ? 0 : Math.Max(0, Math.Min(Math.Max(0, space), last + z * .5f - floor)); }
+
         /// Własny, neutralny znak: dymek z pierwszą literą nazwy.
         static void Bubble(Graphics g, RectangleF r, string name, Color c, Color ink)
         {
