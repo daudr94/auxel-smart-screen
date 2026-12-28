@@ -62,7 +62,7 @@ Na liście są: Messenger, WhatsApp, Telegram, WeChat, QQ, Signal, LINE, Teams, 
   Albo jako Facebook w tle (wersja próbna): logujesz się raz w oknie Auxela, a program sam sprawdza nieprzeczytane rozmowy.
 - Facebook w tle: hasło wpisujesz na stronie Facebooka i Auxel go nie odczytuje. Dane logowania trzyma na Twoim komputerze silnik WebView2,
   ten sam co w Edge, w folderze %LocalAppData%\Auxel\facebook. Przycisk "Wyloguj i usuń dane" je kasuje.
-- Facebook w tle zajmuje do około 800 MB RAM, ale tylko w chwili sprawdzania (co 5 albo 15 minut). Przy "Cały czas" zajmuje je bez przerwy.
+- Facebook w tle zajmuje zwykle około 400 MB RAM, ale tylko w chwili sprawdzania (co 5 albo 15 minut). Przy "Cały czas" zajmuje je bez przerwy.
   Na komputerze z małą ilością RAM-u, na przykład 8 GB, lepiej wybrać powiadomienia przeglądarki.
 - Telegram: włącz w nim powiadomienia systemowe Windows.
 - Slack: Preferences > Notifications > Deliver notifications via > Windows Action Center.

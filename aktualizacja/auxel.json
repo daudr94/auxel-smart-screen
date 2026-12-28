@@ -1,9 +1,9 @@
 {
-  "wersja": "3.12.3.0",
-  "plik": "Auxel-3.12.3.0.exe",
-  "sha256": "8b44628c0424ade8f50ee62533520fbf4ab0eff8b7c19349bd5232725f4a1339",
+  "wersja": "3.12.4.0",
+  "plik": "Auxel-3.12.4.0.exe",
+  "sha256": "deb587537619d64bc79bfc72694335dae76a0aaa0317ed9218a69f13e494ecf6",
   "rozmiar": 15063040,
-  "zmiany": "Okno połączenia z Messengerem wyjaśnia, ile pamięci RAM zajmuje sprawdzanie w tle i kiedy lepiej wybrać powiadomienia przeglądarki.",
-  "zmiany_en": "The Messenger connection window now explains how much RAM background checking uses and when browser notifications are the better choice.",
-  "zmiany_zh": "Messenger 连接窗口现在会说明后台检查占用多少内存，以及何时更适合使用浏览器通知。"
+  "zmiany": "Okno połączenia z Messengerem wyjaśnia, ile pamięci RAM zajmuje sprawdzanie w tle (zwykle około 400 MB, tylko na chwilę) i kiedy lepiej wybrać powiadomienia przeglądarki.",
+  "zmiany_en": "The Messenger connection window now explains how much RAM background checking uses (usually about 400 MB, only for a moment) and when browser notifications are the better choice.",
+  "zmiany_zh": "Messenger 连接窗口现在会说明后台检查占用多少内存（通常约 400 MB，仅短暂占用），以及何时更适合使用浏览器通知。"
 }

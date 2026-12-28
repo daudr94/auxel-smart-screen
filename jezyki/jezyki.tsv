@@ -1558,6 +1558,6 @@ Nie ma go na Twojej liście w Ustawieniach.	It is not on your list in Settings.	
 Dodaj do moich komunikatorów	Add to my messaging apps	添加到我的通讯应用
 Włącz	Turn on	开启
 Ile dokładnie u Ciebie, pokaże się tu po sprawdzeniu.	The exact amount on your PC will show here after a check.	检查后，此处会显示您电脑上的实际占用量。
-Strona Facebooka zajmuje do około 800 MB RAM. Przy „Cały czas” ta pamięć jest zajęta bez przerwy.	The Facebook page takes up to about 800 MB of RAM. With “All the time” that memory is used constantly.	Facebook 页面最多占用约 800 MB 内存。选择“持续”时，内存会一直被占用。
-Strona Facebooka zajmuje do około 800 MB RAM, ale tylko w chwili sprawdzania. Potem Auxel ją zamyka i pamięć jest znowu wolna.	The Facebook page takes up to about 800 MB of RAM, but only while checking. Auxel then closes it and the memory is free again.	Facebook 页面最多占用约 800 MB 内存，但仅在检查时占用。之后 Auxel 会关闭页面并释放内存。
+Strona Facebooka zajmuje zwykle około 400 MB RAM. Przy „Cały czas” ta pamięć jest zajęta bez przerwy.	The Facebook page usually takes about 400 MB of RAM. With “All the time” that memory is used constantly.	Facebook 页面通常占用约 400 MB 内存。选择“持续”时，内存会一直被占用。
+Strona Facebooka zajmuje zwykle około 400 MB RAM, ale tylko w chwili sprawdzania. Potem Auxel ją zamyka i pamięć jest znowu wolna.	The Facebook page usually takes about 400 MB of RAM, but only while checking. Auxel then closes it and the memory is free again.	Facebook 页面通常占用约 400 MB 内存，但仅在检查时占用。之后 Auxel 会关闭页面并释放内存。
 Masz mało RAM-u, na przykład 8 GB? Wybierz „Powiadomienia przeglądarki”. Jeśli i tak trzymasz tam otwartego Facebooka, Auxel nie zajmie nic dodatkowo.	Short on RAM, for example 8 GB? Choose “Browser notifications”. If you keep Facebook open there anyway, Auxel uses nothing extra.	内存较小（例如 8 GB）？请选择“浏览器通知”。如果您本来就在浏览器中打开 Facebook，Auxel 不会额外占用内存。
