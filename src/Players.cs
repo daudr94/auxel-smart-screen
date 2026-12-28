@@ -47,6 +47,11 @@ namespace Auxel
             var all = Running(); var v = Voices().OrderByDescending(q => q.Active).FirstOrDefault(q => all.ContainsKey(q.Id) && Bare(all[q.Id].Name) == name.ToLowerInvariant()); if (v != null) return Root(all, v.Id);
             var x = all.Values.FirstOrDefault(p => Bare(p.Name) == name.ToLowerInvariant()); return x == null ? 0 : Root(all, x.Id);
         }
+        /// Czy program naprawdę teraz gra, według miksera głośności.
+        public static bool Sounds(string app)
+        {
+            try { int pid = Find(app); if (pid == 0) return false; var all = Running(); return Voices().Any(v => v.Active && all.ContainsKey(v.Id) && Root(all, v.Id) == pid); } catch (Exception e) { Log.Add("Mikser głośności: " + e.Message); return false; }
+        }
         /// Programy, które mają teraz otwarty dźwięk.
         public static List<string> Names()
         {

@@ -17,13 +17,17 @@ namespace Auxel
         /// Czy to przeglądarka albo strona z niej zainstalowana. Zwykłe odtwarzacze zawsze liczą się jako muzyka.
         public static bool Browser(string app) { string a = (app ?? "").ToLowerInvariant(); return Players.IsHash(a) || a.Contains("_crx_") || a.Contains(".com-") || Players.Browsers.Any(b => Players.Score(a, b) >= 60); }
 
+        static readonly string[] Marks = { "official music video", "official video", "official hd video", "official 4k video", "official audio", "official lyric", "official visuali", "music video", "lyric video", "(lyrics)", "[lyrics]", "(audio)", "[audio]", "(official)", "[official]", "teledysk" };
+        /// Teledysk albo sam utwór na zwykłym YouTube to też muzyka, choć strona jest z filmami.
+        public static bool Song(string title, string artist) { string t = (title ?? "").ToLowerInvariant(); return (artist ?? "").EndsWith("VEVO", StringComparison.OrdinalIgnoreCase) || Marks.Any(t.Contains) && !t.Contains("trailer") && !t.Contains("reaction") && !t.Contains("reakcja") && !t.Contains("making of"); }
+
         /// own: poprawka użytkownika dla wykonawcy; w, h: wymiary okładki, 0 = jeszcze jej nie ma.
         public static Verdict Judge(string app, string title, string artist, string album, int w, int h, IEnumerable<string> windows, Sort own)
         {
             if (own != Sort.Unknown) return Say(own, "Twoja poprawka", true); if (!Browser(app)) return Say(Sort.Music, "odtwarzacz muzyki", true);
             string id = app.ToLowerInvariant(); if (id.StartsWith("music.youtube.com") || id.StartsWith("open.spotify.com")) return Say(Sort.Music, "strona z muzyką", true); if (id.StartsWith("www.youtube.com")) return Say(Sort.Film, "strona z filmami", true);
             if ((artist ?? "").EndsWith(" - Topic")) return Say(Sort.Music, "kanał z muzyką", true);
-            string t = (title ?? "").Trim().ToLowerInvariant();
+            string t = (title ?? "").Trim().ToLowerInvariant(); if (Song(t, artist)) return Say(Sort.Music, "teledysk", true);
             if (t.Length > 1) foreach (var win in windows)
             {
                 string x = win.ToLowerInvariant(); int at = x.IndexOf(t, StringComparison.Ordinal); if (at < 0) continue; string rest = x.Substring(at + t.Length);
@@ -86,9 +90,24 @@ namespace Auxel
             if (Films.Browser(t.App)) { Films.LastArtist = t.Artist ?? ""; Films.LastTitle = t.Title; Films.LastWhy = n.V.Why; Films.LastFilm = n.V.Is == Films.Sort.Film; Films.Any = true; }
             return n.V.Is == Films.Sort.Unknown && now - n.At > Wait ? Films.Sort.Music : n.V.Is;
         }
-        public void Shown(Track t, long now) { song = t; songAt = now; left = t.Len > 0 && t.Pos >= 0 ? t.Len - t.Pos : 600; }
+        public void Shown(Track t, long now) { ghost = null; silent = 0; song = t; songAt = now; left = t.Len > 0 && t.Pos >= 0 ? t.Len - t.Pos : 600; }
         /// Muzyka grała w tej samej przeglądarce do chwili, gdy ruszył film, więc zapewne gra dalej, tylko Windows jej już nie widzi. Trzymamy ją do końca utworu.
         public Track Held(string app, long now) { if (song == null || song.App != app || !song.Playing) return null; double gone = (now - songAt) / 1000.0; if (gone > left + 2) { song = null; return null; } return new Track { App = song.App, Title = song.Title, Artist = song.Artist, Len = song.Len, Playing = true, Bare = song.Bare, Pos = song.Pos < 0 ? -1 : song.Pos + gone }; }
-        public void Drop() { song = null; }
+        /// Przeglądarka zgłasza Windows tylko jedną kartę. Gdy film zasłoni muzykę, która grała, szukamy jej dalej: w tytule okna z YouTube Music, potem w pamięci (do końca utworu).
+        /// Gdy film stoi, a przeglądarka wciąż gra, wiemy chociaż tyle, że gra coś innego niż film.
+        public Track Behind(string app, bool filmPlays, bool sounds, long now)
+        {
+            if (song != null && song.App == app && song.Playing) ghost = app; if (ghost != app) return null; if (sounds || filmPlays) silent = 0; else if (++silent > 2) { song = null; ghost = null; return null; }
+            string title, artist; if (Tab(Films.Windows(), out title, out artist)) { if (song != null && string.Equals(song.Title, title, StringComparison.OrdinalIgnoreCase)) { var h = Held(app, now); if (h != null) return h; } return new Track { App = app, Title = title, Artist = artist, Playing = true, Pos = -1 }; }
+            var held = Held(app, now); if (held != null) return held; if (filmPlays) { ghost = null; return null; } return new Track { App = app, Title = L.T("Muzyka z innej karty"), Artist = "", Playing = true, Pos = -1 };
+        }
+        /// „Tytuł - Wykonawca | YouTube Music — Zen Browser”. Sama nazwa strony, bez utworu, się nie liczy.
+        public static bool Tab(IEnumerable<string> windows, out string title, out string artist)
+        {
+            title = artist = ""; foreach (var w in windows) { int at = w.LastIndexOf("YouTube Music", StringComparison.OrdinalIgnoreCase); if (at < 4) continue; string x = w.Substring(0, at).Trim(' ', '-', '|', '—', '–', '•'); if (x.Length < 1) continue; int k = x.LastIndexOf(" - ", StringComparison.Ordinal); if (k < 0) k = x.LastIndexOf(" • ", StringComparison.Ordinal); title = k > 0 ? x.Substring(0, k).Trim() : x; artist = k > 0 ? x.Substring(k + 3).Trim() : ""; return true; }
+            return false;
+        }
+        public bool Same(Track t) { return song != null && t.Title == song.Title; }
+        int silent; string ghost;
     }
 }

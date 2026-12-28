@@ -325,7 +325,7 @@ namespace Auxel
             }
             string key = t == null ? null : t.App + "|" + t.Title + "|" + t.Artist;
             if (key == lastTrack) { if (t != null && coverTries++ < 4) LoadCover(m); return; } // przeglądarka podaje nową okładkę chwilę po tytule
-            lastTrack = key; coverTries = 0;
+            if (lastTrack != null && t == null) Log.Add("Muzyka: nic nie gra (" + m.Why + ")"); lastTrack = key; coverTries = 0;
             if (t == null) { SetCover(null); coverPrint = 0; } else LoadCover(m);
         }
         int coverTries;
@@ -487,13 +487,14 @@ int coverPrint;
             catch (Exception e) { if (!listLog) Log.Add("Lista odtwarzaczy: " + (e.InnerException ?? e).Message); listLog = true; all.Clear(); apps.Clear(); plays.Clear(); if (cur != null) add(cur); }
             string now = null; try { if (cur != null) now = Get(cur, ts, "SourceAppUserModelId") as string; } catch { }
             lock (Seen) { foreach (var a in apps) if (a != "" && !Seen.ContainsKey(a)) Seen[a] = MusicText.App(a, h => { int p = Players.Find(h); return p > 0 ? Players.NameOf(p) : ""; }); }
-            Track spare = null; object spareProps = null; long tick = Renderer.Millis();
+            Why = apps.Count == 0 ? "Windows nie widzi odtwarzacza" : ""; Track spare = null; object spareProps = null; long tick = Renderer.Millis();
             foreach (int i in choice.Order(apps, plays, now, First, Skip, Renderer.Millis()))
                 try
                 {
                     var s = all[i]; var pr = Await(ts.GetMethod("TryGetMediaPropertiesAsync").Invoke(s, null), tp); var t = new Track { Title = Get(pr, tp, "Title") as string, Artist = MusicText.Artist(Get(pr, tp, "Artist") as string), App = apps[i], Playing = plays[i] }; if (string.IsNullOrEmpty(t.Title)) continue;
                     var sort = Films.Mode == 2 ? Films.Sort.Music : gate.Look(t, Get(pr, tp, "Artist") as string, Get(pr, tp, "AlbumTitle") as string, () => Shape(Get(pr, tp, "Thumbnail")), tick);
-                    if (sort != Films.Sort.Music) { if (plays[i]) { var held = gate.Held(t.App, tick); if (held != null) { choice.Shown = held.App; return held; } } else gate.Drop(); if (sort == Films.Sort.Unknown || Films.Mode == 0) continue; if (spare != null) continue; }
+                    Why += (Why == "" ? "" : "; ") + (Seen.ContainsKey(apps[i]) ? Seen[apps[i]] : "?") + ": " + (sort == Films.Sort.Film ? "film" : sort == Films.Sort.Music ? "muzyka" : "jeszcze nie wiadomo") + (plays[i] ? ", gra" : ", pauza");
+                    if (sort != Films.Sort.Music) { if (sort == Films.Sort.Unknown) { var held = gate.Held(t.App, tick); if (held != null) { choice.Shown = held.App; return held; } } else { var b = gate.Behind(t.App, plays[i], plays[i] || Players.Sounds(t.App), tick); if (b != null) { if (!gate.Same(b)) props = null; choice.Shown = b.App; return b; } } if (sort == Films.Sort.Unknown || Films.Mode == 0) continue; if (spare != null) continue; }
                     var line = ts.GetMethod("GetTimelineProperties").Invoke(s, null); t.Len = ((TimeSpan)Get(line, tl, "EndTime")).TotalSeconds;
                     Queue = false; double at = ((TimeSpan)Get(line, tl, "Position")).TotalSeconds; var when = ((DateTimeOffset)Get(line, tl, "LastUpdatedTime")).UtcDateTime; string song = t.App + "|" + t.Title + "|" + t.Artist;
                     if (sort == Films.Sort.Music && t.Len > 0 && (Films.Browser(t.App) || t.App.IndexOf("youtube", StringComparison.OrdinalIgnoreCase) >= 0)) { Queue = t.Playing; queue.Feed(song, at, t.Len, when, t.Playing, DateTime.UtcNow, SongLength.Of(t.Title, t.Artist, queue.Ask)); t.Pos = queue.Pos; t.Len = queue.Len; t.Bare = t.Len == 0 && t.Pos >= 0; }
@@ -503,7 +504,7 @@ int coverPrint;
             if (spare != null) { props = spareProps; choice.Shown = spare.App; return spare; }
             props = null; return Skip.Contains(SpotifyApp) || all.Count > 0 ? null : FromSpotifyTitle(); // Spotify z wyłączonymi klawiszami multimedialnymi nie zgłasza się w Windows
         }
-        const string SpotifyApp = "Spotify.exe"; readonly MusicChoice choice = new MusicChoice(); readonly MusicClock where = new MusicClock(); readonly SongTime queue = new SongTime(); public bool Queue; readonly FilmGate gate = new FilmGate(); bool listLog;
+        const string SpotifyApp = "Spotify.exe"; readonly MusicChoice choice = new MusicChoice(); readonly MusicClock where = new MusicClock(); readonly SongTime queue = new SongTime(); public bool Queue; public string Why = ""; readonly FilmGate gate = new FilmGate(); bool listLog;
         /// Wybór użytkownika: program z pierwszeństwem i programy pomijane. Seen: identyfikator i nazwa programów, które się zgłosiły.
         public static volatile string First = ""; public static volatile HashSet<string> Skip = new HashSet<string>(); public static readonly Dictionary<string, string> Seen = new Dictionary<string, string>();
 
