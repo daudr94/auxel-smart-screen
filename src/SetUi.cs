@@ -222,7 +222,7 @@ namespace Auxel
                     Put(new Field(r.From, v => { r.From = v.Trim(); check(); app.SetsChanged(false); }), U(32), 0, U(120)); Put(new Field(r.To, v => { r.To = v.Trim(); check(); app.SetsChanged(false); }), U(32), U(130), U(120)); bad = new Lbl("", 14) { Tint = Ui.Bad }; Put(bad, U(32), U(260), U(140)); bad.Wrap = true; y += U(40); check();
                     Label(L.T("Dni")); for (int i = 0; i < 7; i++) { int k = i; Put(new Btn(L.T(Rule.DayNames[i]), () => { r.Days ^= 1 << k; if (r.Days == 0) r.Days = 1 << k; Again(); }) { Primary = (r.Days >> i & 1) == 1 }, U(32), i * U(58), U(52)); } y += U(42); break;
                 default:
-                    Label(L.T("Aplikacja")); Btn ap = null; ap = new Btn(r.Source == "" ? L.T("Dowolna") : Alerts.Label(r.Source), () => { var m = new DarkMenu(); foreach (var id in new[] { "" }.Concat(Chat.All.Select(c => c.Key))) { var q = id; m.Item(id == "" ? L.T("Dowolna") : Alerts.Label(id), () => { r.Source = q; Again(); }, r.Source == q); } m.Under(ap); }) { Left = true, Arrow = true }; Put(ap, U(32)); y += U(38);
+                    Label(L.T("Aplikacja")); Btn ap = null; ap = new Btn(r.Source == "" ? L.T("Dowolna") : Alerts.Label(r.Source), () => { var m = new DarkMenu(); foreach (var id in new[] { "" }.Concat(Chat.Order.Select(c => c.Key))) { var q = id; m.Item(id == "" ? L.T("Dowolna") : Alerts.Label(id), () => { r.Source = q; Again(); }, r.Source == q); } m.Under(ap); }) { Left = true, Arrow = true }; Put(ap, U(32)); y += U(38);
                     Slide(L.T("Pokazuj przez"), 5, 120, r.Seconds, L.T(" s"), v => r.Seconds = v); break;
             }
             y += U(4); live = new Lbl("", 14) { Wrap = true }; Put(live, U(38)); y += U(46);

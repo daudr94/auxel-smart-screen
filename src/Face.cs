@@ -1,0 +1,209 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Microsoft.Web.WebView2.Core;
+
+namespace Auxel
+{
+    /// Jeden nieprzeczytany wątek. Id i Mark to skróty liczone na stronie: treść wiadomości nie trafia do programu.
+    public class FaceRow { public string Id, Mark, Name; }
+
+    /// Messenger w tle: strona Facebooka w silniku WebView2, który Windows 11 ma w sobie. Auxel czyta z niej tylko listę
+    /// nieprzeczytanych rozmów. Żadnej nie otwiera, więc nikomu nie pokazuje się "Wyświetlono". Hasła nie widzi.
+    public class Face : IDisposable
+    {
+        public enum Mode { Off, Missing, Login, Loading, Ok, Paused, Stopped, Failed }
+        const string List = "https://www.facebook.com/messages/new/", Enter = "https://www.facebook.com/login/", Site = "https://www.facebook.com/";
+        public static string Folder { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Auxel", "facebook"); } }
+
+        readonly App app; readonly System.Windows.Forms.Timer clock = new System.Windows.Forms.Timer { Interval = 1000 };
+        CoreWebView2Environment env; CoreWebView2Controller ctl; Form host; bool busy, dead, shown, light, asked; DateTime next = DateTime.MinValue, page; int fails; string report = "";
+        public Mode Now { get; private set; } public DateTime Last { get; private set; } public int Unread { get; private set; } public long Memory { get; private set; }
+
+        public Face(App a) { app = a; clock.Tick += (s, e) => Tick(); clock.Start(); }
+        /// Włączone w ustawieniach i Messenger jest na liście.
+        bool Wanted { get { return app.Cfg.FaceOn && Chat.On.Contains("messenger"); } }
+        public void Changed() { fails = 0; next = DateTime.MinValue; if (Now == Mode.Stopped || Now == Mode.Failed || Now == Mode.Login || Now == Mode.Missing) Now = Mode.Loading; }
+        public void Check() { asked = true; Changed(); }
+
+        public string Text
+        {
+            get
+            {
+                switch (Now)
+                {
+                    case Mode.Missing: return L.T("Brakuje składnika Windows: WebView2");
+                    case Mode.Login: return L.T("Zaloguj się, żeby połączyć");
+                    case Mode.Loading: return Last == DateTime.MinValue ? L.T("Łączę się…") : L.T("Sprawdzam…");
+                    case Mode.Ok: return L.T("Połączony, sprawdzony o ") + Last.ToString("HH:mm");
+                    case Mode.Paused: return L.T("Wstrzymany na czas gry");
+                    case Mode.Stopped: return L.T("Zatrzymany: Facebook otworzył rozmowę");
+                    case Mode.Failed: return L.T("Nie udało się odczytać strony");
+                    default: return L.T("Wyłączony");
+                }
+            }
+        }
+
+        async void Tick()
+        {
+            if (busy || dead) return;
+            if (!Wanted) { if (ctl != null) Drop(); if (Now != Mode.Off) { Now = Mode.Off; app.Data.Alerts.FaceOff(); } next = DateTime.MinValue; return; } if (!Known) { Now = Ready ? Mode.Login : Mode.Missing; return; }
+            if (app.Cfg.FaceGame && app.Data.Game && !asked) { if (ctl != null) Drop(); Now = Mode.Paused; next = DateTime.MinValue; return; }
+            if (Now == Mode.Stopped || Now == Mode.Missing || DateTime.UtcNow < next) return;
+            busy = true; try { await Round(); } catch (Exception e) { Log.Add("Messenger w tle: " + e.GetType().Name + ", " + e.Message); Fail(); } finally { busy = false; asked = false; }
+        }
+        void Fail() { Drop(); if (dead) return; Now = Mode.Failed; fails++; next = DateTime.UtcNow.AddMinutes(Math.Min(30, 1 << Math.Min(5, fails))); }
+
+        async Task Round()
+        {
+            bool stay = app.Cfg.FaceEvery == 0; if (ctl == null)
+            {
+                Now = Mode.Loading; if (!await Open(false)) return;
+                if (!await Inside()) { Drop(); Now = Mode.Login; next = DateTime.UtcNow.AddMinutes(10); return; }
+                await Wait(ctl.CoreWebView2, () => ctl.CoreWebView2.Navigate(List), 40);
+            }
+            string last = null; int same = 0; var began = DateTime.UtcNow; Dictionary<string, object> r = null;
+            while (true)
+            {
+                if (dead || ctl == null || !Wanted) { Drop(); return; }
+                string raw = await ctl.CoreWebView2.ExecuteScriptAsync(Script); r = Json.Parse(raw) as Dictionary<string, object>; if (r == null) throw new InvalidDataException("pusty odczyt");
+                Keep(r); if (On(r, "login")) { Drop(); Now = Mode.Login; next = DateTime.UtcNow.AddMinutes(10); return; }
+                if (On(r, "thread"))
+                {   // strona sama weszła w rozmowę: nie ryzykujemy, że ktoś zobaczy "Wyświetlono"
+                    Log.Add("Messenger w tle: strona otworzyła rozmowę, zatrzymuję"); Drop(); Now = Mode.Stopped; return;
+                }
+                int rows = (int)(double)r["rows"]; double t = (DateTime.UtcNow - began).TotalSeconds; same = rows > 0 && raw == last ? same + 1 : 0; last = raw;
+                if (stay && Now == Mode.Ok || same >= 1) break;
+                if (t > 20 && rows == 0 && !shown) { shown = true; Show(ctl); } // część stron nie rysuje się w ukrytym oknie: pokazujemy ją poza ekranem
+                if (t > 50) throw new TimeoutException("lista rozmów się nie pojawiła"); await Task.Delay(2000);
+            }
+            var list = ((IEnumerable<object>)r["list"]).Cast<Dictionary<string, object>>().Select(x => new FaceRow { Id = (string)x["id"], Mark = (string)x["mark"], Name = (string)x["name"] }).ToList();
+            Unread = list.Count; app.Data.Alerts.Feed(list, DateTime.UtcNow); Weigh(); Last = DateTime.Now; Now = Mode.Ok; fails = 0;
+            if (!stay) { Drop(); next = DateTime.UtcNow.AddMinutes(app.Cfg.FaceEvery); }
+            else { next = DateTime.UtcNow.AddSeconds(4); if ((DateTime.UtcNow - page).TotalHours > 3) Drop(); } // długo otwarta strona puchnie, więc co kilka godzin zaczyna od nowa
+        }
+        static bool On(Dictionary<string, object> r, string k) { object o; return r.TryGetValue(k, out o) && o is bool && (bool)o; }
+
+        // ---------- silnik ----------
+
+        public static bool Ready { get { try { Loader(); return !string.IsNullOrEmpty(CoreWebView2Environment.GetAvailableBrowserVersionString(null)); } catch { return false; } } }
+        static bool loaded;
+        static void Loader()
+        {
+            if (loaded) return; string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Auxel", "webview"), f = Path.Combine(dir, "WebView2Loader.dll"); Directory.CreateDirectory(dir);
+            using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("WebView2Loader.dll")) using (var m = new MemoryStream()) { s.CopyTo(m); var b = m.ToArray(); if (!File.Exists(f) || !File.ReadAllBytes(f).SequenceEqual(b)) File.WriteAllBytes(f, b); }
+            CoreWebView2Environment.SetLoaderDllFolderPath(dir); loaded = true;
+        }
+        async Task<bool> Open(bool login)
+        {
+            if (!Ready) { Now = Mode.Missing; return false; } if (File.Exists(Folder + ".usun")) { Wipe(); }
+            if (env == null) env = await CoreWebView2Environment.CreateAsync(null, Folder, new CoreWebView2EnvironmentOptions(null, L.Culture.Name));
+            host = new Den { FormBorderStyle = FormBorderStyle.None, ShowInTaskbar = false, StartPosition = FormStartPosition.Manual, Bounds = new Rectangle(-32000, -32000, 1100, 900) };
+            var c = await env.CreateCoreWebView2ControllerAsync(host.Handle); if (dead) { c.Close(); return false; } ctl = c; page = DateTime.UtcNow; light = true; Guard(c, () => light); c.Bounds = new Rectangle(0, 0, 1100, 900); c.IsVisible = false; c.CoreWebView2.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Low; if (shown) Show(c); return true;
+        }
+        void Show(CoreWebView2Controller c) { try { NoFocus.Show(host); c.IsVisible = true; } catch (Exception e) { Log.Add(e); } }
+        void Drop()
+        {
+            var c = ctl; ctl = null; if (c != null) try { c.Close(); } catch { } var h = host; host = null; if (h != null) h.Dispose(); env = null;
+        }
+        /// Wspólne zabezpieczenia strony: tylko Facebook, żadnych uprawnień, pobrań, zapamiętywania haseł ani narzędzi.
+        static void Guard(CoreWebView2Controller c, Func<bool> light)
+        {
+            var w = c.CoreWebView2; var s = w.Settings; s.AreDevToolsEnabled = false; s.AreHostObjectsAllowed = false; s.IsWebMessageEnabled = false; s.IsStatusBarEnabled = false; s.IsPasswordAutosaveEnabled = false; s.IsGeneralAutofillEnabled = false; c.AllowExternalDrop = false; w.IsMuted = true;
+            w.NavigationStarting += (o, e) => { if (Ours(e.Uri)) return; e.Cancel = true; if (!light() && e.IsUserInitiated) Out(e.Uri); };
+            w.NewWindowRequested += (o, e) => { e.Handled = true; if (Ours(e.Uri)) w.Navigate(e.Uri); else if (!light() && e.IsUserInitiated) Out(e.Uri); };
+            w.PermissionRequested += (o, e) => e.State = CoreWebView2PermissionState.Deny; w.DownloadStarting += (o, e) => e.Cancel = true;
+            foreach (var k in new[] { CoreWebView2WebResourceContext.Image, CoreWebView2WebResourceContext.Media, CoreWebView2WebResourceContext.Font }) w.AddWebResourceRequestedFilter("*", k);
+            w.WebResourceRequested += (o, e) => { if (light()) e.Response = w.Environment.CreateWebResourceResponse(null, 403, "Blocked", ""); }; // w tle bez obrazów i filmów
+        }
+        static bool Ours(string url)
+        {
+            Uri u; if (url == "about:blank") return true; if (!Uri.TryCreate(url, UriKind.Absolute, out u) || u.Scheme != "https") return false; string h = u.Host.ToLowerInvariant();
+            return new[] { "facebook.com", "messenger.com" }.Any(d => h == d || h.EndsWith("." + d));
+        }
+        static void Out(string url) { Uri u; if (Uri.TryCreate(url, UriKind.Absolute, out u) && (u.Scheme == "https" || u.Scheme == "http")) try { Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true }); } catch (Exception e) { Log.Add(e); } }
+        static async Task Wait(CoreWebView2 w, Action go, int seconds)
+        {
+            var done = new TaskCompletionSource<bool>(); EventHandler<CoreWebView2NavigationCompletedEventArgs> h = (o, e) => done.TrySetResult(e.IsSuccess); w.NavigationCompleted += h; go(); await Task.WhenAny(done.Task, Task.Delay(seconds * 1000)); w.NavigationCompleted -= h;
+        }
+        /// Czy ktoś jest zalogowany: liczy się sama obecność ciasteczka, jego wartości nie czytamy.
+        Task<bool> Inside() { return Inside(ctl.CoreWebView2); }
+        static async Task<bool> Inside(CoreWebView2 w) { return (await w.CookieManager.GetCookiesAsync(Site)).Any(c => c.Name == "c_user"); }
+        void Weigh()
+        {
+            long sum = 0; try { foreach (var p in ctl.CoreWebView2.Environment.GetProcessInfos()) try { using (var q = Process.GetProcessById(p.ProcessId)) sum += q.WorkingSet64; } catch { } } catch { } Memory = sum;
+        }
+
+        // ---------- logowanie i wylogowanie ----------
+
+        /// Okno logowania. Zwraca true, gdy na końcu ktoś jest zalogowany.
+        public bool SignIn(Form owner)
+        {
+            if (!Ready) { Now = Mode.Missing; return false; } while (busy) { Drop(); Application.DoEvents(); System.Threading.Thread.Sleep(20); } busy = true; Drop();
+            try { using (var f = new Door()) { f.ShowDialog(owner); if (f.In) { app.Cfg.FaceOn = true; Changed(); } return f.In; } } catch (Exception e) { Log.Add(e); return false; } finally { busy = false; }
+        }
+        class Door : Form
+        {
+            public bool In; CoreWebView2Controller c; readonly Panel box = new Panel { BackColor = Ui.Bg }; readonly Lbl address = new Lbl("", 14) { Tint = Ui.Ink }, tip; readonly Btn ok; readonly System.Windows.Forms.Timer t = new System.Windows.Forms.Timer { Interval = 700 }; static int U(int v) { return Ui.U(v); }
+            public Door()
+            {
+                Text = L.T("Logowanie do Facebooka"); Icon = App.AppIcon(); BackColor = Ui.Side; StartPosition = FormStartPosition.CenterParent; AutoScaleMode = AutoScaleMode.None; MinimizeBox = false; ShowInTaskbar = false; Ui.DarkTitle(this); var wa = Screen.FromPoint(Cursor.Position).WorkingArea; ClientSize = new Size(Math.Min(U(980), wa.Width - U(40)), Math.Min(U(760), wa.Height - U(80)));
+                tip = new Lbl(L.T("Zaloguj się jak zwykle. Hasło wpisujesz na stronie Facebooka, Auxel go nie odczytuje."), 14); ok = new Btn(L.T("Gotowe"), Close) { Primary = true, Enabled = false }; Controls.AddRange(new Control[] { address, tip, ok, box }); Put(); Resize += (s, e) => Put();
+                Shown += async (s, e) => { try { await Go(); } catch (Exception x) { Log.Add(x); tip.Text = L.T("Nie udało się otworzyć strony."); } }; t.Tick += async (s, e) => { if (c == null) return; address.Text = Host(c.CoreWebView2.Source); try { string p = new Uri(c.CoreWebView2.Source).AbsolutePath; In = await Inside(c.CoreWebView2) && !p.StartsWith("/checkpoint") && !p.StartsWith("/two_") && !p.StartsWith("/login"); } catch { } ok.Enabled = In; if (In) tip.Text = L.T("Zalogowano. Kliknij Gotowe."); };
+                FormClosed += (s, e) => { t.Dispose(); if (c != null) try { c.Close(); } catch { } c = null; };
+            }
+            static string Host(string u) { Uri x; return Uri.TryCreate(u, UriKind.Absolute, out x) ? x.Scheme + "://" + x.Host : u; }
+            void Put() { address.SetBounds(U(16), U(8), ClientSize.Width - U(180), U(22)); tip.SetBounds(U(16), U(30), ClientSize.Width - U(180), U(22)); ok.SetBounds(ClientSize.Width - U(146), U(13), U(130), U(34)); box.SetBounds(0, U(60), ClientSize.Width, ClientSize.Height - U(60)); if (c != null) c.Bounds = new Rectangle(0, 0, box.Width, box.Height); }
+            async Task Go()
+            {
+                if (File.Exists(Folder + ".usun")) Wipe(); var env = await CoreWebView2Environment.CreateAsync(null, Folder, new CoreWebView2EnvironmentOptions(null, L.Culture.Name)); var q = await env.CreateCoreWebView2ControllerAsync(box.Handle); if (IsDisposed) { q.Close(); return; }
+                c = q; Guard(c, () => false); Put(); c.IsVisible = true; c.CoreWebView2.Navigate(Face.Enter); t.Start();
+            }
+        }
+        /// Wylogowuje i usuwa wszystko, co strona zapisała na komputerze.
+        public async Task Forget()
+        {
+            app.Cfg.FaceOn = false; Store.Save(app.Cfg); app.Data.Alerts.FaceOff(); while (busy) await Task.Delay(50); busy = true;
+            try { Drop(); File.WriteAllText(Folder + ".usun", ""); for (int i = 0; i < 20 && File.Exists(Folder + ".usun"); i++) { await Task.Delay(300); Wipe(); } } catch (Exception e) { Log.Add(e); } finally { busy = false; Now = Mode.Off; Last = DateTime.MinValue; Unread = 0; report = ""; }
+        }
+        static void Wipe() { try { if (Directory.Exists(Folder)) Directory.Delete(Folder, true); File.Delete(Folder + ".usun"); } catch { } } // silnik jeszcze trzyma pliki: spróbujemy przy następnym otwarciu
+        public static bool Known { get { return Directory.Exists(Folder) && !File.Exists(Folder + ".usun"); } }
+
+        // ---------- odczyt strony ----------
+
+        /// Bez nazwisk i treści: tyle, ile trzeba, żeby poprawić odczyt, gdy Facebook zmieni stronę.
+        public string Report { get { return "Auxel " + Updater.Mine + ", WebView2 " + Version() + "\r\n" + Now + ", " + (shown ? "poza ekranem" : "ukryta") + ", co " + app.Cfg.FaceEvery + " min, pamięć " + Memory / 1048576 + " MB, nieprzeczytane " + Unread + "\r\n" + report; } }
+        static string Version() { try { Loader(); return CoreWebView2Environment.GetAvailableBrowserVersionString(null); } catch { return "brak"; } }
+        void Keep(Dictionary<string, object> r) { var b = new StringBuilder(); foreach (var k in r.Keys.Where(k => k != "list")) b.Append(k + "=" + Convert.ToString(r[k], System.Globalization.CultureInfo.InvariantCulture) + "  "); report = b.ToString(); }
+
+        /// Zwraca nieprzeczytane rozmowy z listy. Poznaje je po pogrubionym podglądzie albo po dopisku dla czytników ekranu.
+        public const string Script = @"(function(){
+var word=/^\s*(unread mess|unread chat|nieprzeczytan\S* wiadomo|ungelesene nachr|mensaje\S* (no le|sin leer)|\u672a\u8bfb|\u672a\u8b80|\u672a\u8aad)/i;
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}
+function leaves(a){var o=[];a.querySelectorAll('span,div').forEach(function(x){var t='';x.childNodes.forEach(function(n){if(n.nodeType===3)t+=n.nodeValue});t=t.trim();if(t)o.push({t:t,w:parseInt(getComputedStyle(x).fontWeight)||400})});return o}
+var p=location.pathname,r={path:p.replace(/[^\/]{12,}/g,'#').replace(/\d{4,}/g,'#'),state:document.readyState,vis:document.visibilityState,lang:document.documentElement.lang||'',
+login:!!document.querySelector('input[type=password],input[name=pass]'),thread:/\/messages\/(e2ee\/)?t\//.test(p),rows:0,links:0,bold:0,word:0,weights:'',list:[]},seen={},ws={};
+document.querySelectorAll('a[href*=""/t/""]').forEach(function(a){r.links++;var m=/\/t\/([^\/?#]+)/.exec(a.getAttribute('href')||'');if(!m||seen[m[1]])return;
+var l=leaves(a).filter(function(x){return /[^\s·.]/.test(x.t)});if(!l.length)return;seen[m[1]]=1;r.rows++;
+var said=l.filter(function(x){return word.test(x.t)&&x.t.length<40}),mark=said.length>0||[].some.call(a.querySelectorAll('[aria-label]'),function(x){return word.test(x.getAttribute('aria-label'))})||word.test(a.getAttribute('aria-label')||'');
+l=l.filter(function(x){return said.indexOf(x)<0});var full=a.querySelector('span[dir=auto]'),name=l.length?l[0].t:'';if(full&&name&&full.textContent.trim().indexOf(name)===0)name=full.textContent.trim();var rest=l.slice(1),text='',top=0;rest.forEach(function(x){if(x.t.length>text.length)text=x.t;if(x.t.length>2&&x.w>top)top=x.w});
+ws[(l.length?l[0].w:0)+'/'+top]=(ws[(l.length?l[0].w:0)+'/'+top]||0)+1;if(mark)r.word++;if(top>=600)r.bold++;
+if(mark||top>=600)r.list.push({id:hash(m[1]),mark:hash(text),name:name.slice(0,60)})});
+r.weights=Object.keys(ws).map(function(k){return k+':'+ws[k]}).join(' ');return r})()";
+
+        public void Dispose() { dead = true; clock.Dispose(); Drop(); }
+    }
+
+    /// Okno poza ekranem: nie bierze klawiatury i nie widać go pod Alt+Tab.
+    class Den : Form { protected override CreateParams CreateParams { get { var p = base.CreateParams; p.ExStyle |= 0x08000080; return p; } } protected override bool ShowWithoutActivation { get { return true; } } }
+
+    /// Pokazuje okno bez zabierania klawiatury innemu programowi.
+    static class NoFocus { [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int n); public static void Show(Form f) { ShowWindow(f.Handle, 4); } }
+}

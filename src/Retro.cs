@@ -85,7 +85,7 @@ namespace Auxel
 
         static Theme ToyMessages(bool tall)
         {
-            var t = Toy("piksele-wiadomosc", "Piksele: wiadomości", tall); var i = t.Items; string[] s = { "messenger", "discord", "slack" };
+            var t = Toy("piksele-wiadomosc", "Piksele: wiadomości", tall); var i = t.Items; string[] s = { "#1", "#2", "#3" };
             i.Add(At(tall, Pal("", 1, 1, 4, 4), 0, 0, 150, 128, 0, 0, 100, 320, 126, 0)); i.Add(At(tall, Box(X1), 152, 14, 316, 88, 0, 12, 10, 296, 84, 0)); foreach (int k in new[] { 0, 1 }) i.Add(At(tall, Box(X1, 0), 144 - k * 8, 60 + k * 8, 8 + k * 0, 16 - k * 8, 0, 172 + k * 8, 94 + k * 8, 16 - k * 8, 8, 0));
             i.Add(With(At(tall, Xv("time", XB, X4, 1), 160, 14, 300, 58, 64, 20, 10, 280, 54, 64), e => e.Digits = 1)); i.Add(At(tall, Xv("datelong", XN, X3, 1), 160, 70, 300, 26, 24, 20, 64, 280, 26, 24)); i.Add(At(tall, Box(X1, 0), 0, 128, 480, 192, 0, 0, 226, 320, 254, 0));
             for (int k = 0; k < 3; k++) i.Add(With(At(tall, Msg(s[k], 0, 0, 9, 9, X1, X4, XW, 8), 12 + k * 154, 138, 148, 172, 0, 10, 236 + k * 80, 300, 74, 0), e => { e.Font = XB; e.Style = tall ? 0 : 1; e.Stair = true; e.Pix = 4; })); return t;

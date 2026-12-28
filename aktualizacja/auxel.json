@@ -1,9 +1,9 @@
 {
-  "wersja": "3.11.2.0",
-  "plik": "Auxel-3.11.2.0.exe",
-  "sha256": "25976cfcfff36623f8603d4268d533a8cff3531a7514592c7b8d80e42272837e",
-  "rozmiar": 14146048,
-  "zmiany": "Nowe komunikatory na liście: WhatsApp, Telegram, WeChat, Signal, LINE i Teams. Auxel bierze ich ikony z Twojego komputera i lepiej rozpoznaje, że okno komunikatora jest otwarte. Stworek macha przy wiadomości z każdego z nich.",
-  "zmiany_en": "New messaging apps on the list: WhatsApp, Telegram, WeChat, Signal, LINE and Teams. Auxel takes their icons from your computer and is better at noticing that the app window is open. The creature waves at messages from all of them.",
-  "zmiany_zh": "列表新增通讯应用：WhatsApp、Telegram、微信、Signal、LINE 和 Teams。Auxel 使用您电脑上的应用图标，并能更准确地识别应用窗口是否已打开。小生物会对所有这些应用的消息挥手。"
+  "wersja": "3.12.0.0",
+  "plik": "Auxel-3.12.0.0.exe",
+  "sha256": "a99bb8e6bbad275f7af920a647e0c3f6f8398051551626face4e2fe922ec7a7c",
+  "rozmiar": 15054336,
+  "zmiany": "Nowa strona Wiadomości w Ustawieniach: wybierasz swoje komunikatory i przeciągasz je w dowolnej kolejności, a trzy pierwsze pokazują się we wszystkich motywach. Doszedł QQ. Wersja próbna: Messenger sprawdzany w tle, bez otwartej przeglądarki.",
+  "zmiany_en": "New Messages page in Settings: pick your messaging apps and drag them into any order; every theme shows the first three. QQ added. Trial feature: Messenger checked in the background, without an open browser.",
+  "zmiany_zh": "设置中新增“消息”页面：选择您的通讯应用并拖动排序，所有主题都会显示前三个。新增 QQ。试用功能：无需打开浏览器即可在后台检查 Messenger。"
 }

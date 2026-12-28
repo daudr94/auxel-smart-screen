@@ -21,7 +21,7 @@ namespace Auxel
         static readonly Dictionary<string, HashSet<int>> cover = new Dictionary<string, HashSet<int>>();
         static readonly Dictionary<Font, string> names = new Dictionary<Font, string>();
         public static string Id(Font f) { string n; return names.TryGetValue(f, out n) ? n : ""; }
-        public static bool Has(Font f, int cp) { HashSet<int> c; string id = Id(f); return cover.TryGetValue(id, out c) ? c.Contains(cp) : cp < 0x2190 || cp >= 0x2E80 && cp < 0xAC00 && id.StartsWith(Cjk); }
+        public static bool Has(Font f, int cp) { HashSet<int> c; string id = Id(f); return cover.TryGetValue(id, out c) ? c.Contains(cp) : cp < 0x2190 || cp >= 0x2E80 && cp < 0xAC00 && id.StartsWith("*"); }
         /// Czcionka Windows dla znaków, których nie ma wybrana (cyrylica, strzałki, pismo azjatyckie).
         public static Font Spare(Font f, string s)
         {
@@ -31,7 +31,7 @@ namespace Auxel
             return Get(s.Any(c => c >= 0x2010 && c < 0x2C00) ? "*Segoe UI Symbol" : "*Segoe UI", f.Size);
         }
         /// Pismo chińskie i japońskie; jest w każdym Windows 10 i 11.
-        public const string Cjk = "*Microsoft YaHei UI";
+        public static string Cjk { get { return L.Japanese ? "*Yu Gothic UI" : "*Microsoft YaHei UI"; } }
 
         static void Embedded(string name, string file)
         {
@@ -158,10 +158,11 @@ namespace Auxel
                 g.InterpolationMode = InterpolationMode.HighQualityBicubic;
                 g.PixelOffsetMode = PixelOffsetMode.Half;
                 Background(g, t, d);
+                var gaps = Editing ? null : Chat.Gaps(t);
                 foreach (var e in t.Items)
                 {
-                    if (e.W < 1 || e.H < 1) continue;
-                    var st = g.Save();
+                    Point? go = null; if (e.W < 1 || e.H < 1 || gaps != null && gaps.TryGetValue(e, out go) && go == null) continue;
+                    var st = g.Save(); if (go != null) g.TranslateTransform(go.Value.X, go.Value.Y);
                     try { Element1(g, t, e, d); }
                     catch (Exception x) { Log.Add(x); }
                     g.Restore(st);

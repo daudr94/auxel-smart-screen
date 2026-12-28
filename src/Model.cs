@@ -154,6 +154,8 @@ namespace Auxel
         public double CmdMs; public int LinkChunk, LinkBaud; public bool LinkRts = true; // wynik testu łącza
         public string ChipOwn = "", ChipFactory = ""; // ekran, który odpowiedział jak nasz program, i ekran z programem fabrycznym
         public List<string> AlertRules = new List<string>(); // powiadomienia wskazane ręcznie
+        public List<ChatPick> Chats = new List<ChatPick>(); public bool ChatReady, ChatSender = true; // komunikatory użytkownika; pusta lista = domyślne dla języka
+        public bool FaceOn, FaceGame = true; public int FaceEvery = 5; // Messenger w tle: co ile minut (0 = cały czas), przerwa podczas gry
         public bool AutoUpdate = true; public string SkipVersion = "";
         public bool CpuTemp; // włączona temperatura procesora = start jako administrator
         public bool TrayHintShown;
@@ -224,7 +226,7 @@ namespace Auxel
         public static Settings LoadSettings()
         {
             var s = Read<Settings>(SettingsFile) ?? Read<Settings>(SettingsFile + ".tmp") ?? new Settings();
-            if (Array.IndexOf(L.Codes, s.Lang) < 0) s.Lang = "pl"; return s;
+            if (Array.IndexOf(L.Codes, s.Lang) < 0) s.Lang = "pl"; if (!s.ChatReady) { s.ChatReady = true; if (s.Chats.Count == 0) foreach (var k in new[] { "messenger", "discord", "slack" }) s.Chats.Add(new ChatPick { Key = k }); } return s; // kto miał program wcześniej, zostaje przy tych, które już widział
         }
         /// Pierwsza rzecz po starcie. Nowy użytkownik dostaje angielski; kto miał Auxel przed wyborem języka, zostaje przy polskim.
         public static void ChooseLanguage()
@@ -232,7 +234,7 @@ namespace Auxel
             try
             {
                 if (!File.Exists(SettingsFile) && !File.Exists(SettingsFile + ".tmp") && !File.Exists(Log.File) && !Directory.Exists(ThemeDir))
-                    Save(new Settings { Lang = "en", City = "Warsaw", CityId = 756135 });
+                    Save(new Settings { ChatReady = true, Lang = "en", City = "Warsaw", CityId = 756135 });
             }
             catch (Exception e) { Log.Add(e); }
             L.Set(LoadSettings().Lang);

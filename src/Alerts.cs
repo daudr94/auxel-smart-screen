@@ -18,11 +18,12 @@ namespace Auxel
     {
         public class Toast { public long Id; public string App, AppId = ""; public DateTime At; public List<string> Texts = new List<string>(); }
         class State { public HashSet<long> Seen = new HashSet<long>(); public Dictionary<long, DateTime> Known = new Dictionary<long, DateTime>(); public int Kept; public int Title, Base; public bool Window, Ready; public DateTime Zero = DateTime.MaxValue; public Alert Out = new Alert(); public bool IconTried; public int Test; public DateTime Tested; }
+        public static volatile bool Sender = true; // czy wolno pokazać nadawcę na ekranie
         readonly Dictionary<string, State> all = new Dictionary<string, State>();
         public volatile string Problem; DateTime retry; readonly HashSet<string> logged = new HashSet<string>();
         static readonly string[] Browsers = { "chrome", "edge", "firefox", "opera", "brave", "vivaldi", "zen", "waterfox", "librewolf", "floorp" };
 
-        public static string Label(string key) { var c = Chat.Of(key); return c != null ? c.Shown : string.IsNullOrEmpty(key) ? L.T("Aplikacja") : key; }
+        public static string Label(string key) { var c = Chat.Of(key); return c != null ? c.Shown : string.IsNullOrEmpty(key) ? L.T("Aplikacja") : Chat.Slot(key) ? L.T("Puste miejsce") : key; }
         public static Color Tint(string key) { var c = Chat.Of(key); return c != null ? c.Tint : Color.FromArgb(0xC9, 0x7A, 0x3A); }
         static bool Has(string s, string x) { return s != null && s.IndexOf(x, StringComparison.OrdinalIgnoreCase) >= 0; }
 
@@ -86,6 +87,10 @@ namespace Auxel
                     if (open) { s.Seen.UnionWith(s.Known.Keys); s.Kept = 0; s.Base = s.Title; s.Test = 0; } // okno aplikacji jest na wierzchu = przeczytane
                     if (s.Test > 0 && (DateTime.UtcNow - s.Tested).TotalSeconds > 15) s.Test = 0; // próba sama znika z licznika
                     int count = Math.Max(s.Known.Keys.Count(id => !s.Seen.Contains(id)) + s.Kept, s.Title - s.Base) + s.Test;
+                    if (face && Chat.Real(key) == "messenger")
+                    {   // z tła, więc powiadomień przeglądarki nie liczymy drugi raz
+                        if (open) FaceSeen(); s.Out = new Alert { Count = faceNew.Count + s.Test, Last = s.Test > 0 && s.Tested > faceLast ? s.Tested : faceLast, From = s.Test > 0 ? s.Out.From : faceNew.Count == 0 ? "" : faceFrom, Icon = s.Out.Icon }; continue;
+                    }
                     s.Out = new Alert { Count = count, Last = isNew ? now : s.Out.Last, From = from ?? (count == 0 ? "" : s.Out.From), Icon = s.Out.Icon };
                 }
         }
@@ -105,6 +110,23 @@ namespace Auxel
             foreach (var e in Recent()) b.Append(e.At.ToString("HH:mm:ss") + "  app=[" + e.T.App + "] id=[" + e.T.AppId + "] site=[" + Site(e.T) + "] texts=" + e.T.Texts.Count + "\r\n");
             return b.ToString();
         }
+
+        // ---------- Messenger w tle ----------
+
+        bool face, faceBase; List<FaceRow> faceRows = new List<FaceRow>(); readonly Dictionary<string, string> faceOld = new Dictionary<string, string>(), faceNew = new Dictionary<string, string>(); DateTime faceLast = DateTime.MinValue; string faceFrom = "";
+        public void FaceOff() { lock (all) { face = faceBase = false; faceRows.Clear(); faceOld.Clear(); faceNew.Clear(); faceFrom = ""; } }
+        /// Nieprzeczytane rozmowy ze strony. Zaległe z pierwszego odczytu nie są nowe; nowa jest rozmowa, w której coś doszło.
+        public void Feed(List<FaceRow> rows, DateTime now)
+        {
+            lock (all)
+            {
+                face = true; faceRows = rows; if (!faceBase) { faceBase = true; foreach (var r in rows) faceOld[r.Id] = r.Mark; return; }
+                foreach (var d in new[] { faceOld, faceNew }) foreach (var id in d.Keys.Where(id => !rows.Any(r => r.Id == id)).ToList()) d.Remove(id); // przeczytane gdzie indziej
+                foreach (var r in rows) { string m; if (faceNew.TryGetValue(r.Id, out m) ? m == r.Mark : faceOld.TryGetValue(r.Id, out m) && m == r.Mark) continue; faceNew[r.Id] = r.Mark; faceLast = now; faceFrom = r.Name; }
+                if (!rows.Any(r => faceNew.ContainsKey(r.Id) && r.Name == faceFrom)) { var q = rows.FirstOrDefault(r => faceNew.ContainsKey(r.Id)); faceFrom = q == null ? "" : q.Name; }
+            }
+        }
+        void FaceSeen() { foreach (var r in faceRows) faceOld[r.Id] = r.Mark; faceNew.Clear(); }
 
         public Alert Get(string key) { lock (all) { State s; return all.TryGetValue(key ?? "", out s) ? s.Out : new Alert(); } }
         public void Test(string key)

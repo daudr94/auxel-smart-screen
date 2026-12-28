@@ -61,7 +61,7 @@ namespace Auxel
         static Theme NeonWiadomosc()
         {
             var t = City("neon-wiadomosc", "Neon: wiadomości", 1); var i = t.Items; string main = Palettes[0][0], sec = Palettes[0][1], bad = Palettes[0][2]; i.Add(Shine(Plate(12, 12, 456, 50, main, 16))); i.Add(Glitch(T(30, 19, 290, 36, "Wiadomości", NB, 29, NK))); i.Add(V(332, 19, 118, 36, "time", NB, 29, NK, 2));
-            string[] s = { "messenger", "discord", "slack" }; for (int k = 0; k < 3; k++) { i.Add(Msg(s[k], 12, 72 + k * 66, 456, 58, NI, NC, bad, 14, true)); i.Add(Edge(12, 72 + k * 66, 456, 58, NT, k == 1 ? main : sec, 14, 4200 + k * 900)); }
+            string[] s = { "#1", "#2", "#3" }; for (int k = 0; k < 3; k++) { i.Add(Msg(s[k], 12, 72 + k * 66, 456, 58, NI, NC, bad, 14, true)); i.Add(Edge(12, 72 + k * 66, 456, 58, NT, k == 1 ? main : sec, 14, 4200 + k * 900)); }
             i.Add(Hazard(12, 274, 456, 8, main)); i.Add(V(16, 288, 300, 24, "datelong", NF, 17, sec)); i.Add(V(384, 288, 82, 24, "weather.temp", NB, 20, NI, 2)); return Cards(t);
         }
         /// Spokojny, ciemny ekran na noc: bez zakłóceń, bez jasnych płaszczyzn i bez ciągłego ruchu.

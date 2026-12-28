@@ -71,7 +71,7 @@ namespace Auxel
                     case Kind.WeatherIcon: n.Add("weather.temp"); break;
                     case Kind.Spectrum: if (string.IsNullOrEmpty(e.Hear)) n.Add("music.title"); break; // trzeba wiedzieć, który program gra
                     case Kind.Cover: n.Add("music.cover"); break;
-                    case Kind.Notify: n.Add("alert." + e.Source); break;
+                    case Kind.Notify: if (Chat.Real(e.Source) != "") n.Add("alert." + Chat.Real(e.Source)); break;
                 } } }
             var x = extra; if (x != null) n.UnionWith(x); if (n.Any(q => q.StartsWith("fps."))) n.Add("gpu.load"); lock (gate) need = n;
             wakeFast.Set(); wakeSlow.Set();
@@ -122,7 +122,7 @@ namespace Auxel
         public override int CoverVersion { get { return coverVer; } }
 
         public readonly Alerts Alerts = new Alerts();
-        public override Alert AlertFor(string app) { return Alerts.Get(app); }
+        public override Alert AlertFor(string app) { var a = Alerts.Get(Chat.Real(app)); return Auxel.Alerts.Sender || a.From == "" ? a : new Alert { Count = a.Count, Last = a.Last, Icon = a.Icon }; }
         public void Put(string id, double v) { Set(id, v); }
         public void Put(string id, string v) { lock (gate) strs[id] = v; }
         public bool Wants(string prefix) { return Needs(prefix); }

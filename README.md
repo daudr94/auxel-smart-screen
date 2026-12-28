@@ -36,7 +36,7 @@
 
 ---
 
-*Auxiliary + pixel.* A Windows 11 app for the Turing Smart Screen 3.5" (USB). It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, WhatsApp, Telegram, WeChat, Signal, LINE, Teams, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, 中文, Polski.
+*Auxiliary + pixel.* A Windows 11 app for the Turing Smart Screen 3.5" (USB). It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, WhatsApp, Telegram, WeChat, QQ, Signal, LINE, Teams, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, 中文, Polski.
 
 ![Auxel window](obrazy/window.png)
 
@@ -70,6 +70,8 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 **Music, not videos.** YouTube Music and other players show up on the screen, while YouTube videos, Shorts and Twitch in the browser are ignored. You can change this in Settings and correct a wrong guess with one click. YouTube Music can report the wrong song time; Auxel corrects the position by itself. Looking up the song length in Apple's catalogue is optional and off by default, because it sends the title and artist.
 
+**Messages.** Pick your messaging apps in Settings and drag them into order; every theme shows the first three. Auxel reads Windows notifications and never shows or saves message text. For Messenger there is also a trial option that checks unread chats on Facebook in the background, using the WebView2 engine built into Windows 11. You sign in on Facebook's own page, Auxel does not read the password, and one button signs you out and deletes the data.
+
 **Make your own.** The theme wizard builds a theme from a style, an orientation and the things you want to show. The block library holds 127 ready-made parts taken from the built-in themes; a block takes on your theme's colours and is made of ordinary elements, so you can change every part. Save your own blocks and palettes, and share blocks as files. Every built-in theme has a landscape and a portrait layout, and both are kept separately.
 
 **Install:** download `Auxel-….exe` from the [aktualizacja](aktualizacja) folder (`Ekranik-….exe` is only a bridge from older versions), close the vendor's app, and run the file. Windows may warn about an unknown publisher because the app has no paid signature. Later versions are found by the app, which asks before installing them.
@@ -88,7 +90,7 @@ A welcome screen appears when Auxel starts and a goodbye screen when it exits or
 
 ## Po polsku
 
-Program na Windows 11 do ekranu Turing Smart Screen 3,5" (USB). Pokazuje obciążenie i temperatury podzespołów, zegar, pogodę, kalendarz, muzykę, zdjęcia oraz nowe wiadomości z Messengera, WhatsAppa, Telegrama, WeChata, Signala, LINE, Teams, Slacka i Discorda. Motywy układa się myszą w edytorze.
+Program na Windows 11 do ekranu Turing Smart Screen 3,5" (USB). Pokazuje obciążenie i temperatury podzespołów, zegar, pogodę, kalendarz, muzykę, zdjęcia oraz nowe wiadomości z Messengera, WhatsAppa, Telegrama, WeChata, QQ, Signala, LINE, Teams, Slacka i Discorda. Motywy układa się myszą w edytorze.
 
 ![Okno programu](obrazy/okno.png)
 
@@ -113,6 +115,8 @@ Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Z
 **Kosmos** sadza Cię w kokpicie wysłużonego frachtowca. Planeta za oknem obraca się z porą dnia i ma pogodę z Twojej okolicy, a gdy karta graficzna się przegrzewa, kadłub świeci na czerwono. W grze statek skacze szybciej niż światło, a gwiazdy wydłużają się wraz z obciążeniem karty. Muzyka gra na scenie w pustynnym barze, prognoza unosi się nad stołem z hologramem, a wiadomości pojawiają się jako hologramy.
 
 ![Kosmos](obrazy/kosmos.png)
+
+**Wiadomości.** W Ustawieniach wybierasz komunikatory i przeciągasz je w swojej kolejności, a trzy pierwsze pokazują się w każdym motywie. Auxel czyta powiadomienia Windows, nie pokazuje i nie zapisuje treści. Messenger ma też wersję próbną, która sprawdza nieprzeczytane rozmowy na Facebooku w tle, w silniku WebView2 wbudowanym w Windows 11. Logujesz się na stronie Facebooka, Auxel nie odczytuje hasła, a jeden przycisk wylogowuje i usuwa dane.
 
 ## Instalacja
 

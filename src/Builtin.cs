@@ -73,7 +73,7 @@ namespace Auxel
         public const string Plain = "#33FFFFFF"; // drugi kolor logo: ta wartość oznacza oryginalne barwy
         public static bool Inner(string p) { return p == Logo || p == Word; }
         /// Wbudowana ikona komunikatora albo null.
-        public static string AppIcon(string key) { return !string.IsNullOrEmpty(key) && AppIcons.Split(' ').Contains(key) ? "auxel:" + key + ".png" : null; }
+        public static string AppIcon(string key) { key = Chat.Real(key); return !string.IsNullOrEmpty(key) && AppIcons.Split(' ').Contains(key) ? "auxel:" + key + ".png" : null; }
         public const string Hello = "powitanie", Bye = "pozegnanie";
         static Theme Kokpit()
         {

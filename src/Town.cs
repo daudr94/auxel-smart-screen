@@ -82,7 +82,7 @@ namespace Auxel
 
         static Theme TownMessages(bool tall)
         {
-            var t = Block("miasto-wiadomosc", "Miasto: wiadomości", tall); var i = t.Items; string[] s = { "messenger", "discord", "slack" }, c = { "#C04DFF", "#6F7DFF", "#2FD6A5" };
+            var t = Block("miasto-wiadomosc", "Miasto: wiadomości", tall); var i = t.Items; string[] s = { "#1", "#2", "#3" }, c = { "#C04DFF", "#6F7DFF", "#2FD6A5" };
             i.Add(At(tall, Town(5, "", 0), 0, 0, 480, 320, 0, 0, 0, 320, 480, 0)); i.Add(With(At(tall, Uv("time", UB, "#FFFFFF"), 18, 18, 190, 62, 60, 18, 18, 190, 70, 68), e => e.Digits = 1)); i.Add(At(tall, Uv("datelong", UN, US, tall ? 0 : 2), 214, 38, 248, 30, 24, 20, 86, 280, 30, 24));
             for (int k = 0; k < 3; k++) i.Add(With(At(tall, Msg(s[k], 0, 0, 9, 9, "#FFFFFF", "#15121D", UW, 14), 8 + k * 156, 86, 152, 226, 0, 8, 124 + k * 116, 304, 114, 0), e => { e.Style = 2; e.Font = UN; e.Color3 = c[k]; })); return t;
         }

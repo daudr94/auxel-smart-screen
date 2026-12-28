@@ -52,7 +52,7 @@ namespace Auxel
         public static NewVersion Check()
         {
             var j = (Dictionary<string, object>)Json.Parse(Encoding.UTF8.GetString(Description()).TrimStart('\uFEFF'));
-            var v = new NewVersion { Number = Version.Parse((string)j["wersja"]), File = (string)j["plik"], Sha = ((string)j["sha256"]).ToLowerInvariant(), Size = (long)(double)j["rozmiar"], Notes = Text(j, "zmiany_" + L.Code) ?? Text(j, "zmiany") ?? "" };
+            var v = new NewVersion { Number = Version.Parse((string)j["wersja"]), File = (string)j["plik"], Sha = ((string)j["sha256"]).ToLowerInvariant(), Size = (long)(double)j["rozmiar"], Notes = Text(j, "zmiany_" + L.Code) ?? Text(j, L.Code == "pl" ? "zmiany" : "zmiany_en") ?? Text(j, "zmiany") ?? "" };
             if (!Regex.IsMatch(v.File, @"^[A-Za-z0-9][A-Za-z0-9._-]*\.exe$") || !Regex.IsMatch(v.Sha, "^[0-9a-f]{64}$") || v.Size < 1 || v.Size > 60000000) throw new InvalidDataException("Nieprawidłowy opis wersji");
             return v.Number > Mine ? v : null;
         }

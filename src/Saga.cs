@@ -81,7 +81,7 @@ namespace Auxel
 
         static Theme SagaMessages(bool tall)
         {
-            var t = Deck("kosmos-wiadomosc", "Kosmos: wiadomości", tall); var i = t.Items; string[] s = { "messenger", "discord", "slack" }; i.Add(At(tall, With(Orbit(4, "", 0), e => { e.Color2 = K(3); }), 0, 0, 480, 320, 0, 0, 0, 320, 480, 0));
+            var t = Deck("kosmos-wiadomosc", "Kosmos: wiadomości", tall); var i = t.Items; string[] s = { "#1", "#2", "#3" }; i.Add(At(tall, With(Orbit(4, "", 0), e => { e.Color2 = K(3); }), 0, 0, 480, 320, 0, 0, 0, 320, 480, 0));
             i.Add(With(At(tall, Kv("time", KB, KT), 20, 34, 180, 54, 48, 20, 48, 190, 60, 54), e => e.Digits = 1)); i.Add(At(tall, Kv("datelong", KN, KS, tall ? 0 : 2), 200, 50, 260, 28, 21, 22, 106, 280, 28, 21));
             for (int k = 0; k < 3; k++) i.Add(With(At(tall, Msg(s[k], 0, 0, 9, 9, KT, K(2), KW, 8), 10 + k * 155, 94, 150, 218, 0, 10, 142 + k * 110, 300, 106, 0), e => { e.Style = 3; e.Font = KN; e.Color3 = "#5CC8FF"; })); return t;
         }

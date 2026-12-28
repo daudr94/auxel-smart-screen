@@ -80,7 +80,7 @@ namespace Auxel
         public IEnumerable<string> Needs()
         {
             if (Kind == When.Music) yield return "music.title"; if (Kind == When.Game) yield return "gpu.load"; if (Kind == When.Load) yield return Source;
-            if (Kind == When.Message) foreach (var a in string.IsNullOrEmpty(Source) ? new[] { "messenger", "slack", "discord" } : new[] { Source }) yield return "alert." + a;
+            if (Kind == When.Message) foreach (var a in string.IsNullOrEmpty(Source) ? Chat.On.ToArray() : new[] { Source }) yield return "alert." + a;
         }
     }
 

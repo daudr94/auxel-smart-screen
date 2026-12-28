@@ -46,7 +46,7 @@ namespace Auxel
 
         class PetState { public double Way, Bob; public long At, WaveTo, Flip; public int Msgs = -1, Pose; public double Seen; public long Hop; public int High, Kind = 1, Till; public bool Peak; }
         readonly Dictionary<Element, PetState> pets = new Dictionary<Element, PetState>();
-        static readonly string[] Apps = Chat.All.Select(c => c.Key).ToArray();
+        static List<string> Apps { get { return Chat.On; } }
         /// Do czego stworek zagląda; Live zbiera te odczyty.
         public static IEnumerable<string> PetNeeds(Element e) { yield return e.Source ?? ""; if (e.Warn > 0) yield return e.Source2 ?? ""; if (e.Mood == 0 && (e.Does & 1) > 0) yield return "music.title"; if (e.Mood == 0 && (e.Does & 2) > 0) foreach (var a in Apps) yield return "alert." + a; if (e.Style == 2) yield return "weather.temp"; }
 

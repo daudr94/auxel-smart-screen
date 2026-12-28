@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.11.2.0")]
+[assembly: AssemblyVersion("3.12.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -148,7 +148,7 @@ namespace Auxel
         {
             var h = ui.Handle; away.Tick += (s, e) => Away();
             Cfg = Store.LoadSettings(); Themes = Store.LoadThemes(); Current = Themes.FirstOrDefault(t => t.Id == Cfg.ThemeId) ?? Themes[0];
-            Apply(); Alerts.Rules = Cfg.AlertRules.ToList(); Sets = Store.LoadSets(); Adopt(); Current = Themes.FirstOrDefault(t => t.Id == Cfg.ThemeId) ?? Current; /* motywy zestawów dochodzą dopiero teraz */ Data = new LiveData(Cfg); Media.First = Cfg.MusicFirst ?? ""; Media.Skip = new HashSet<string>(Cfg.MusicApps.Where(p => p.Off).Select(p => p.Id)); Feeds = new Feeds(Data); Apply(); Eyes = new Watch(Data); Needs(); View = Environment.GetEnvironmentVariable("AUXEL_DEMO") != null ? (DataView)Auxel.MainForm.Demo : Data; Link = new ScreenLink(View, Current, Cfg); SetFill(); Link.Tune(Cfg.LinkChunk, Cfg.LinkBaud, Cfg.LinkRts, Cfg.CmdMs);
+            Apply(); TellChats(); Alerts.Rules = Cfg.AlertRules.ToList(); Sets = Store.LoadSets(); Adopt(); Current = Themes.FirstOrDefault(t => t.Id == Cfg.ThemeId) ?? Current; /* motywy zestawów dochodzą dopiero teraz */ Data = new LiveData(Cfg); Media.First = Cfg.MusicFirst ?? ""; Media.Skip = new HashSet<string>(Cfg.MusicApps.Where(p => p.Off).Select(p => p.Id)); Feeds = new Feeds(Data); Apply(); Eyes = new Watch(Data); Needs(); View = Environment.GetEnvironmentVariable("AUXEL_DEMO") != null ? (DataView)Auxel.MainForm.Demo : Data; Link = new ScreenLink(View, Current, Cfg); SetFill(); Link.Tune(Cfg.LinkChunk, Cfg.LinkBaud, Cfg.LinkRts, Cfg.CmdMs);
             Link.IdSaved = () => { Cfg.ChipOwn = Link.OwnId; Cfg.ChipFactory = Link.FactoryId; Store.Save(Cfg); };
             Link.Habits(Cfg.ChipDim, Cfg.ChipLogo, Cfg.ChipFade); Link.TunePack(Cfg.PackSize, Cfg.PackMs); Link.PackSaved = (size, cost) => { Cfg.PackSize = size; Cfg.PackMs = cost; Store.Save(Cfg); };
             Link.TestSaved = (c, b, r, ms) => { Cfg.CmdMs = ms; Cfg.LinkChunk = c; Cfg.LinkBaud = b; Cfg.LinkRts = r; Store.Save(Cfg); };
@@ -163,7 +163,7 @@ namespace Auxel
             }
             catch (Exception e) { Log.Add(e); }
             if (!hidden) Open(); // najpierw okno, dopiero potem ekran i czujniki
-            Log.Add("Okno gotowe"); Data.Start(); Link.Unsure = !Store.TookClean(); if (!Cfg.GreetReady) { Cfg.GreetReady = true; Cfg.HelloAuto = Cfg.HelloId == Builtin.Hello; Cfg.ByeAuto = Cfg.ByeId == Builtin.Bye; Store.Save(Cfg); } var hi = Cfg.HelloOn ? Greeting(false) : null; if (hi != null) Link.Play(hi, GreetMs(hi, false)); Link.Start(); StartExtras(); again = show; ThreadPool.QueueUserWorkItem(_ => Refresh());
+            Log.Add("Okno gotowe"); Data.Start(); Link.Unsure = !Store.TookClean(); if (!Cfg.GreetReady) { Cfg.GreetReady = true; Cfg.HelloAuto = Cfg.HelloId == Builtin.Hello; Cfg.ByeAuto = Cfg.ByeId == Builtin.Bye; Store.Save(Cfg); } var hi = Cfg.HelloOn ? Greeting(false) : null; if (hi != null) Link.Play(hi, GreetMs(hi, false)); Link.Start(); StartExtras(); Face = new Face(this); again = show; ThreadPool.QueueUserWorkItem(_ => Refresh());
             var u = new System.Windows.Forms.Timer { Interval = 20000 }; int n = 0; u.Tick += (s, e) => { u.Interval = 60000; if (n == 1) Updater.CleanUp(); if (n++ % 720 == 0 && Cfg.AutoUpdate) CheckUpdate(false, null); }; u.Start(); // co 12 godzin
             Eyes.Seen = f => { try { ui.BeginInvoke((Action)(() => Decide(f))); } catch { } }; Application.AddMessageFilter(new Hands { Used = () => touched = clock.Elapsed.TotalSeconds });
             tray.BalloonTipClicked += (s, e) => { if (waiting != null) { var v = waiting; waiting = null; ShowUpdate(v); } };
@@ -324,7 +324,7 @@ namespace Auxel
         void Needs()
         {
             var a = Auto; var sets = new[] { a, inspected }.Where(s => s != null).Distinct().ToList(); var rules = sets.SelectMany(s => s.Cases).SelectMany(c => c.Rules).Where(r => !r.Off || inspected != null).ToList();
-            Eyes.WantRunning = rules.Any(r => (r.Kind == When.App || r.Kind == When.Game) && !r.Front); Eyes.WantGames = rules.Any(r => r.Kind == When.Game); Eyes.Games = Sets.Games; Eyes.NotGames = Sets.NotGames; Data.SetExtra(rules.SelectMany(r => r.Needs()).Concat(Cfg.HistOn ? Cfg.HistIds : new List<string>()));
+            Eyes.WantRunning = rules.Any(r => (r.Kind == When.App || r.Kind == When.Game) && !r.Front); Eyes.WantGames = rules.Any(r => r.Kind == When.Game); Eyes.Games = Sets.Games; Eyes.NotGames = Sets.NotGames; Data.SetExtra(rules.SelectMany(r => r.Needs()).Concat(ChatsOpen ? Chat.On.Select(k => "alert." + k) : new string[0]).Concat(Cfg.HistOn ? Cfg.HistIds : new List<string>()));
             // dane wszystkich motywów zestawu są gotowe, zanim motyw się pokaże
             Data.SetNeeds(new[] { Current }.Concat(a == null ? new Theme[0] : Themes.Where(t => a.Has(t.Id))).Distinct().ToArray()); bool fps = Data.Wants("fps."), wake = fps && !Eyes.On; Eyes.WantFps = fps; bool game = Cfg.MotionGame && Cfg.Motion > 0 || Cfg.IdleMin > 0 && Cfg.IdleBusy, show = new[] { Current }.Concat(a == null ? new Theme[0] : Themes.Where(t => a.Has(t.Id))).Any(t => t.Items.Any(e => e.Cond > 4)); if (show) Eyes.WantGames = true; Eyes.On = sets.Count > 0 || fps || game || show; if (!Eyes.On) { Motion.Saving = false; Data.Game = false; } if (wake) Eyes.Wake();
         }
@@ -434,13 +434,17 @@ namespace Auxel
         }
         public void SetFill() { Link.FillBlack = Cfg.FillOn && Cfg.FillBlack; Link.FillWhite = Cfg.FillOn && Cfg.FillWhite; Renderer.PureBlack = Link.FillBlack && Cfg.PureBlack; }
         public void Use(Theme t) { Current = t; isAway = false; Remember(); Store.Save(Cfg); Needs(); Link.SetTheme(t); if (win != null) win.ThemeChanged(); }
+        public Face Face; public bool ChatsOpen;
+        /// Lista komunikatorów z ustawień trafia do motywów.
+        public void TellChats() { Chat.Use(Cfg.Chats); Alerts.Sender = Cfg.ChatSender; }
+        public void ChatsChanged() { TellChats(); Store.Save(Cfg); if (win != null) win.Invalidate(true); Edited(); }
         public void Edited() { Needs(); Link.SetTheme(Current); }
         /// bye: z pożegnaniem na ekranie. session: Windows się zamyka i daje na wszystko około 5 s.
         public void Quit(bool bye = true, bool session = false)
         {
             if (quitting) return; quitting = true; var last = bye && Cfg.ByeOn ? Greeting(true) : null; bye = last != null; var sw = Stopwatch.StartNew();
             if (bye) Link.Leave(last, GreetMs(last, true), session ? 3800 : GreetMs(last, true) + 4000);
-            if (win != null) win.Close();
+            if (Face != null) Face.Dispose(); if (win != null) win.Close();
             tray.Visible = false; var end = new Thread(() => { try { Eyes.Dispose(); Feeds.Dispose(); Data.Dispose(); } catch (Exception e) { Log.Add(e); } }) { IsBackground = true };
             if (session) end.Start(); else Eyes.Dispose();
             // ponowne uruchomienie programu przerywa pożegnanie
@@ -656,7 +660,7 @@ namespace Auxel
             head = new Panel { BackColor = Ui.Side }; left = new Panel { BackColor = Ui.Side }; right = new Panel { BackColor = Ui.Side, AutoScroll = true }; list = new Panel { BackColor = Ui.Side, AutoScroll = true }; hat = new Panel { BackColor = Ui.Side }; mid = new Panel { BackColor = Ui.Bg };
             Ui.DarkScroll(right); Ui.DarkScroll(list);
             status = new Lbl("", 15) { Tint = Ui.Ink }; gear = new Btn(L.T("Ustawienia"), () => { using (var s = new SettingsForm(app)) s.ShowDialog(this); if (IsDisposed) return; bright.Value = app.Bright; bright.Invalidate(); brText.Text = L.T("Jasność ") + app.Bright + "%"; GreetingsChanged(); BuildProps(); }) { Quiet = true };
-            lang = new Btn(L.Name(L.Code), () => { var m = new DarkMenu(); foreach (var c in L.Codes) { var k = c; m.Item(L.Name(c), () => app.SetLang(k), c == L.Code); } m.Under(lang); }) { Quiet = true, Left = true, Arrow = true }; lang.Width += U(14);
+            lang = new Btn(L.Name(L.Code), () => { var m = new DarkMenu(); foreach (var c in L.Offered) { var k = c; m.Item(L.Name(c), () => app.SetLang(k), c == L.Code); } m.Under(lang); }) { Quiet = true, Left = true, Arrow = true }; lang.Width += U(14);
             head.Controls.AddRange(new Control[] { status, lang, gear });
             head.Paint += (s, e) => { lock (Renderer.Gdi) { Ui.Quality(e.Graphics); using (var b = new SolidBrush(statusCol)) e.Graphics.FillEllipse(b, U(20), head.Height / 2f - U(4), U(9), U(9)); } };
             newBtn = new Btn(L.T("Nowy motyw"), NewTheme); more = new Btn(L.T("Więcej"), ThemeMenu) { Arrow = false };
@@ -670,7 +674,7 @@ namespace Auxel
             Group(L.T("Czas i pogoda"), new[] { New(L.T("Zegar cyfrowy"), () => new Element { Kind = Kind.Value, Source = "time", W = 200, H = 70, Size = 76 }), New(L.T("Zegar ze wskazówkami"), () => new Element { Kind = Kind.Clock, W = 160, H = 160, Color2 = "#66FFFFFF" }), New(L.T("Data"), () => new Element { Kind = Kind.Value, Source = "datelong", W = 220, H = 30, Size = 22 }), New(L.T("Kalendarz"), () => new Element { Kind = Kind.Calendar, W = 210, H = 200, Size = 19, Color2 = "#99FFFFFF" }), New(L.T("Odliczanie"), () => new Element { Kind = Kind.Value, Source = "countdown", Until = DateTime.Now.Year + 1 + "-01-01 00:00", W = 200, H = 40, Size = 32 }), New(L.T("Ikona pogody"), () => new Element { Kind = Kind.WeatherIcon, Source = "0", W = 90, H = 90, Color2 = "#FFD166" }), New(L.T("Temperatura na dworze"), () => new Element { Kind = Kind.Value, Source = "weather.temp", W = 110, H = 50, Size = 48 }) });
             Group(L.T("Muzyka"), new[] { New(L.T("Tytuł"), () => new Element { Kind = Kind.Value, Source = "music.title", W = 240, H = 40, Size = 28 }), New(L.T("Wykonawca"), () => new Element { Kind = Kind.Value, Source = "music.artist", W = 240, H = 28, Size = 20 }), New(L.T("Postęp utworu"), () => new Element { Kind = Kind.Bar, Source = "music.progress", W = 220, H = 8, Radius = 4 }), New(L.T("Okładka"), () => new Element { Kind = Kind.Cover, W = 140, H = 140, Radius = 10 }), New(L.T("Widmo dźwięku"), () => new Element { Kind = Kind.Spectrum, W = 220, H = 80, Segments = 24, Color2 = "#22FFFFFF" }) });
             Group(L.T("Tekst i obraz"), new[] { New(L.T("Napis"), () => new Element { Kind = Kind.Text, Text = "Napis", W = 140, H = 34, Size = 26 }), New(L.T("Obraz lub GIF"), () => new Element { Kind = Kind.Picture, W = 200, H = 134 }), New(L.T("Logo Auxela"), () => new Element { Kind = Kind.Picture, W = 64, H = 64, Path = Builtin.Logo }), New(L.T("Stworek"), () => new Element { Kind = Kind.Pet, Source = "cpu.load", Source2 = "gpu.temp", Warn = 80, W = 160, H = 120, Style = 1, Align = 1, Pix = 4, Color = "#10261E", Color2 = "#2F6B4F", Color3 = "#7DC48E", Color4 = "#DDF5D0" }), New(L.T("Miasto"), () => new Element { Kind = Kind.City, Source = "cpu.load", W = 300, H = 180, Does = 14, Align = 1, Segments = 14, Color = "#FFD27A", Color2 = "#FF6F61", Color3 = "#140E26", Color4 = "#3B2470", WarnColor = "#FF4D4D" }), New(L.T("Kosmos"), () => new Element { Kind = Kind.Space, Source = "cpu.load", Source2 = "gpu.temp", Warn = 83, W = 300, H = 200, Does = 14, Align = 1, Segments = 12, Color = "#FFB13D", Color2 = "#D9703A", Color3 = "#3B3630", Color4 = "#2B5C9E", WarnColor = "#FF3B30" }), New(L.T("Konsola statku"), () => new Element { Kind = Kind.Panel, Style = 5, W = 160, H = 100, Thickness = 7, Radius = 8, Align = 1, Color = "#3B3630", Color2 = "#FFB13D" }), New(L.T("Napis Auxela"), () => new Element { Kind = Kind.Picture, W = 198, H = 30, Path = Builtin.Word }), New(L.T("Prostokąt"), () => new Element { Kind = Kind.Panel, W = 160, H = 90, Color = "#33FFFFFF", Radius = 10 }), New(L.T("Koło"), () => new Element { Kind = Kind.Panel, W = 110, H = 110, Color = "#33FFFFFF", Radius = 1000 }), New(L.T("Ramka"), () => new Element { Kind = Kind.Panel, W = 160, H = 90, Color = "#66FFFFFF", Radius = 10, Style = 1, Thickness = 2 }), New(L.T("Linia z zagięciem"), () => new Element { Kind = Kind.Panel, W = 200, H = 100, Bend = 50, Thickness = 6 }), New(L.T("Linia"), () => new Element { Kind = Kind.Panel, W = 200, H = 2, Color = "#66FFFFFF" }) });
-            tools.Controls.Add(new Btn(L.T("Wiadomości"), New("", () => new Element { Kind = Kind.Notify, Source = "messenger", W = 72, H = 72, Seconds = 6, Radius = 14, Color2 = "#F0262A30", WarnColor = "#E8372F" }).Value) { BackColor = Ui.Bg, Margin = new Padding(0, 0, U(6), U(6)) });
+            tools.Controls.Add(new Btn(L.T("Wiadomości"), New("", () => new Element { Kind = Kind.Notify, Source = "#1", W = 72, H = 72, Seconds = 6, Radius = 14, Color2 = "#F0262A30", WarnColor = "#E8372F" }).Value) { BackColor = Ui.Bg, Margin = new Padding(0, 0, U(6), U(6)) });
             undo = new Btn(L.T("Cofnij"), Undo) { BackColor = Ui.Bg, Quiet = true }; redo = new Btn(L.T("Ponów"), Redo) { BackColor = Ui.Bg, Quiet = true }; restore = new Btn(L.T("Przywróć oryginał"), Restore) { BackColor = Ui.Bg, Quiet = true };
             brText = new Lbl("", 15) { BackColor = Ui.Bg, Al = StringAlignment.Far };
             bright = new Slider(5, 100, app.Bright, v => { app.Bright = v; brText.Text = L.T("Jasność ") + v + "%"; }) { BackColor = Ui.Bg, Done = v => Store.Save(app.Cfg) };

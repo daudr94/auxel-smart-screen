@@ -111,7 +111,7 @@ namespace Auxel
         static Theme OwnMessages(bool tall)
         {
             var t = Own("auxel-wiadomosc", "Auxel: wiadomości", tall); var i = t.Items; string card = Families[Own5][0][3]; var g = tall ? new Gate(8, 312, 146, 470, 9, 9, 4, 8) : new Gate(10, 470, 108, 308, 9, 11, 4, 16); Arch(i, g, tall ? 78 : 88);
-            i.Add(At(tall, T0("Wiadomości", AR, AI, 1), 154, 103, 172, 32, 21, 84, 141, 152, 30, 20)); string[] s = { "messenger", "discord", "slack" };
+            i.Add(At(tall, T0("Wiadomości", AR, AI, 1), 154, 103, 172, 32, 21, 84, 141, 152, 30, 20)); string[] s = { "#1", "#2", "#3" };
             for (int k = 0; k < 3; k++) i.Add(With(At(tall, Msg(s[k], 0, 0, 9, 9, AI, card, AW, 8), 66 + k * 120, 144, 108, 162, 0, 56, 182 + k * 97, 208, 88, 0), e => { e.Font = AR; e.Style = tall ? 0 : 1; e.EnterDelay = 200 + k * 90; }));
             i.Add(With(At(tall, V0("time", AL, AI, 1), 90, 0, 300, 82, 76, 6, 8, 308, 98, 90), e => { e.Digits = 1; e.DigitMs = 600; })); i.Add(At(tall, V0("datelong", AR, AD, 1), 130, 80, 220, 24, 16, 10, 108, 300, 26, 17)); return t;
         }

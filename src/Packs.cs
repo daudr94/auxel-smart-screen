@@ -106,7 +106,7 @@ namespace Auxel
         }
         static Theme SzkloWiadomosc()
         {
-            var t = Glass("szklo-wiadomosc", "Szkło: wiadomości", 0); var i = t.Items; i.Add(T(26, 14, 260, 40, "Wiadomości", GL, 34, GI)); i.Add(V(330, 14, 124, 40, "time", GL, 34, GI, 2)); string[] s = { "messenger", "discord", "slack" };
+            var t = Glass("szklo-wiadomosc", "Szkło: wiadomości", 0); var i = t.Items; i.Add(T(26, 14, 260, 40, "Wiadomości", GL, 34, GI)); i.Add(V(330, 14, 124, 40, "time", GL, 34, GI, 2)); string[] s = { "#1", "#2", "#3" };
             for (int k = 0; k < 3; k++) { Pane(t, 14, 64 + k * 82, 452, 74, 20); i.Add(Msg(s[k], 18, 66 + k * 82, 444, 70, GI, "#00FFFFFF", "#FF4F6D", 18)); } return t;
         }
         static Theme SzkloNoc()
@@ -154,7 +154,7 @@ namespace Auxel
         }
         static Theme TermWiadomosc()
         {
-            var t = Tty("terminal-wiadomosc", "Terminal: wiadomości", "tail -f inbox"); var i = t.Items; string[] s = { "messenger", "discord", "slack" }; for (int k = 0; k < 3; k++) i.Add(With(Msg(s[k], 20, 54 + k * 76, 440, 68, Families[2][0][0], "#1A4CFF88", Families[2][0][3], 0), e => e.WarnColor = "#D8402F")); i.Add(Tv(20, 284, 440, 22, "datelong", 15, 0, 0, true)); return Scan(t);
+            var t = Tty("terminal-wiadomosc", "Terminal: wiadomości", "tail -f inbox"); var i = t.Items; string[] s = { "#1", "#2", "#3" }; for (int k = 0; k < 3; k++) i.Add(With(Msg(s[k], 20, 54 + k * 76, 440, 68, Families[2][0][0], "#1A4CFF88", Families[2][0][3], 0), e => e.WarnColor = "#D8402F")); i.Add(Tv(20, 284, 440, 22, "datelong", 15, 0, 0, true)); return Scan(t);
         }
         static Theme TermNoc()
         { var t = new Theme { Id = "terminal-noc", Name = "Terminal: noc", Back = "#000000", Enter = 1, EnterMs = 900 }; t.Items.Add(V(20, 90, 440, 120, "time", TF, 124, "#1C6A38", 1)); t.Items.Add(V(20, 222, 440, 26, "datelong", TF, 17, "#154A29", 1)); return t; }
@@ -197,7 +197,7 @@ namespace Auxel
         }
         static Theme FalaWiadomosc()
         {
-            var t = Wave("fala-wiadomosc", "Synthwave: wiadomości", 250, false); var i = t.Items; var p = Families[3][0]; i.Add(With(T(18, 10, 300, 44, "Wiadomości", SB, 34, p[0]), e => e.Fx = 1)); i.Add(V(340, 14, 124, 38, "time", SB, 32, SI, 2)); string[] s = { "messenger", "discord", "slack" };
+            var t = Wave("fala-wiadomosc", "Synthwave: wiadomości", 250, false); var i = t.Items; var p = Families[3][0]; i.Add(With(T(18, 10, 300, 44, "Wiadomości", SB, 34, p[0]), e => e.Fx = 1)); i.Add(V(340, 14, 124, 38, "time", SB, 32, SI, 2)); string[] s = { "#1", "#2", "#3" };
             for (int k = 0; k < 3; k++) { i.Add(Msg(s[k], 14, 64 + k * 74, 452, 66, SI, "#E8150828", "#FF3D6E", 16, true)); i.Add(Slab(14, 64 + k * 74, 452, 66, k == 1 ? p[1] : p[0], 16)); } i.Add(With(V(18, 288, 440, 24, "datelong", SB, 17, SI, 1), e => e.Shadow = 2)); return t;
         }
         static Theme FalaNoc()
@@ -238,7 +238,7 @@ namespace Auxel
         }
         static Theme ZegaryWiadomosc()
         {
-            var t = Dash("zegary-wiadomosc", "Zegary: wiadomości"); var i = t.Items; var p = Families[4][0]; i.Add(T(16, 12, 230, 50, "Wiadomości", ZB, 40, ZI)); i.Add(Tiles(300, 8, 168, 58, 44)); i.Add(P(16, 68, 60, 4, p[0], 2)); string[] s = { "messenger", "discord", "slack" }; for (int k = 0; k < 3; k++) { i.Add(Msg(s[k], 14, 84 + k * 76, 452, 68, ZI, p[3], "#E5372C", 12)); i.Add(P(14, 96 + k * 76, 4, 44, p[0], 2)); } return t;
+            var t = Dash("zegary-wiadomosc", "Zegary: wiadomości"); var i = t.Items; var p = Families[4][0]; i.Add(T(16, 12, 230, 50, "Wiadomości", ZB, 40, ZI)); i.Add(Tiles(300, 8, 168, 58, 44)); i.Add(P(16, 68, 60, 4, p[0], 2)); string[] s = { "#1", "#2", "#3" }; for (int k = 0; k < 3; k++) { i.Add(Msg(s[k], 14, 84 + k * 76, 452, 68, ZI, p[3], "#E5372C", 12)); i.Add(P(14, 96 + k * 76, 4, 44, p[0], 2)); } return t;
         }
         static Theme ZegaryNoc()
         { var t = new Theme { Id = "zegary-noc", Name = "Zegary: noc", Back = "#050505", Enter = 1, EnterMs = 900 }; t.Items.Add(With(V(10, 60, 460, 160, "time", ZB, 128, "#7E3A2C", 1), e => { e.Card = "#110C0B"; e.Radius = 8; e.Digits = 2; e.DigitMs = 600; })); t.Items.Add(V(20, 240, 440, 32, "datelong", ZN, 25, "#5C3A32", 1)); return t; }

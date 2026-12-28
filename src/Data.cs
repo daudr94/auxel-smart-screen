@@ -80,7 +80,7 @@ namespace Auxel
         public override DateTime Now { get { return new DateTime(2026, 12, 25, 21, 47, 8); } }
         public override double Num(string id) { if (id == "greet" || id == "greet.left") return id == "greet" ? GreetClock.Part : 100 - GreetClock.Part; var s = Sources.Get(id); return s == null ? 0 : s.Demo; }
         public override string Str(string id) { return TimeText(id) ?? Sources.Get(id).DemoText; }
-        public override Alert AlertFor(string app) { return new Alert { Count = app == "slack" ? 1 : app == "discord" ? 2 : 3, Last = DateTime.UtcNow, From = app == "slack" ? L.T("Anna w #projekt") : app == "discord" ? "Tomek" : "Kasia Nowak" }; }
+        public override Alert AlertFor(string app) { app = Chat.Real(app); int at = Array.IndexOf(Chat.Slots, app); return new Alert { Count = at == 2 ? 1 : at == 1 ? 2 : 3, Last = DateTime.UtcNow, From = !Alerts.Sender ? "" : app == "slack" ? L.T("Anna w #projekt") : at == 2 ? "Ola" : at == 1 ? "Tomek" : "Kasia Nowak" }; }
         public override double[] History(string id)
         {
             var s = Sources.Get(id); var h = new double[60];

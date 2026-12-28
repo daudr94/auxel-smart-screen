@@ -1498,3 +1498,58 @@ Możesz zamknąć okno WhatsAppa. Nie wybieraj tylko „Zakończ” przy zegarze
 W Telegramie włącz systemowe powiadomienia Windows: Ustawienia, Powiadomienia i dźwięki. Własnych dymków Telegrama Auxel nie widzi.	In Telegram, turn on Windows notifications: Settings, Notifications and Sounds. Auxel cannot see Telegram's own pop-ups.	请在 Telegram 中开启 Windows 系统通知：设置，通知和声音。Auxel 无法读取 Telegram 自带的弹窗。
 Nie sprawdziliśmy tej aplikacji na żywo. Jeśli wiadomości się nie liczą, kliknij „Nie działa? Sprawdź, co widzę”.	We have not tested this app live. If messages are not counted, click “Not working? See what I see”.	我们尚未实际测试此应用。如果消息没有计数，请点击“不起作用？查看检测情况”。
 Teams zgłasza też spotkania i reakcje, więc liczba może być większa niż liczba wiadomości.	Teams also reports meetings and reactions, so the count may be higher than the number of messages.	Teams 还会通知会议和表情回应，因此计数可能多于消息数量。
+Brakuje składnika Windows: WebView2	Missing Windows component: WebView2	缺少 Windows 组件：WebView2
+Zaloguj się, żeby połączyć	Sign in to connect	请登录以连接
+Łączę się…	Connecting…	正在连接…
+Połączony, sprawdzony o 	Connected, checked at 	已连接，检查时间 
+Wstrzymany na czas gry	Paused while you play	游戏期间已暂停
+Zatrzymany: Facebook otworzył rozmowę	Stopped: Facebook opened a chat	已停止：Facebook 打开了对话
+Nie udało się odczytać strony	Could not read the page	无法读取页面
+Wyłączony	Off	已关闭
+Logowanie do Facebooka	Sign in to Facebook	登录 Facebook
+Zaloguj się jak zwykle. Hasło wpisujesz na stronie Facebooka, Auxel go nie odczytuje.	Sign in as usual. You type the password on Facebook's page; Auxel does not read it.	请照常登录。密码在 Facebook 页面上输入，Auxel 不会读取。
+Nie udało się otworzyć strony.	The page could not be opened.	无法打开页面。
+Zalogowano. Kliknij Gotowe.	Signed in. Click Done.	已登录。请点击“完成”。
+Z mojej listy: 	From my list: 	来自我的列表：
+To miejsce zajmuje komunikator z Twojej listy.	This spot shows an app from your list.	此位置显示您列表中的应用。
+Zmień listę	Change the list	更改列表
+Puste miejsce	Empty spot	空位
+niżej: liczone, ale poza motywami	below: counted, but not shown in themes	以下：计数，但不在主题中显示
+Zaloguj	Sign in	登录
+Połącz	Connect	连接
+Brak dostępu do powiadomień Windows	No access to Windows notifications	无法访问 Windows 通知
+Działa, ostatnia wiadomość o 	Works, last message at 	正常，上一条消息 
+Włącz w nim powiadomienia Windows	Turn on Windows notifications in it	请在其中开启 Windows 通知
+Czeka na pierwszą wiadomość	Waiting for the first message	等待第一条消息
+Pokaż jak	Show how	查看方法
+Dostęp do powiadomień Windows działa	Access to Windows notifications works	可以访问 Windows 通知
+Twoje komunikatory	Your messaging apps	您的通讯应用
+Lista jest pusta, więc motywy nie pokażą wiadomości.	The list is empty, so themes will not show messages.	列表为空，主题不会显示消息。
+Motywy pokazują trzy pierwsze. Przeciągnij, żeby zmienić kolejność.	Themes show the first three. Drag to change the order.	主题显示前三个。拖动可更改顺序。
+Dodaj komunikator	Add an app	添加应用
+Domyślne dla języka	Defaults for this language	此语言的默认设置
+Nie ma Twojej aplikacji? Dodaj w edytorze element Wiadomości, wybierz „Inna aplikacja” i wpisz jej nazwę.	Your app is not here? Add a Messages element in the editor, choose “Another app” and type its name.	没有您的应用？在编辑器中添加“消息”元素，选择“其他应用”并输入名称。
+Prywatność	Privacy	隐私
+Pokazuj nadawcę na ekranie	Show the sender on the screen	在屏幕上显示发件人
+Treści wiadomości Auxel nie pokazuje i nie zapisuje.	Auxel does not show or save message text.	Auxel 不显示也不保存消息内容。
+Połączenie z Messengerem	Connection to Messenger	Messenger 连接
+Skąd brać wiadomości	Where to get messages from	消息来源
+Powiadomienia przeglądarki	Browser notifications	浏览器通知
+Facebook w tle	Facebook in the background	后台 Facebook
+Działa, gdy w przeglądarce otwarta jest karta Facebooka i strona ma zgodę na powiadomienia. Bez logowania w Auxelu.	Works when a Facebook tab is open in the browser and the site may show notifications. No sign-in in Auxel.	需要在浏览器中打开 Facebook 标签页并允许通知。无需在 Auxel 中登录。
+Działa bez otwartej przeglądarki. Auxel odczytuje tylko nieprzeczytane rozmowy i nadawców, żadnej rozmowy nie otwiera.	Works without an open browser. Auxel reads only unread chats and senders and does not open any chat.	无需打开浏览器。Auxel 只读取未读对话和发件人，不会打开任何对话。
+To wersja próbna. Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	This is a trial version. Friends may see you as active, and Facebook may ask you to confirm the sign-in.	这是试用版。好友可能会看到您在线，Facebook 也可能要求确认登录。
+Konto	Account	账户
+Usuwam dane…	Deleting data…	正在删除数据…
+Pobierz z Microsoft	Get it from Microsoft	从 Microsoft 获取
+Zaloguj się	Sign in	登录
+Wyloguj i usuń dane	Sign out and delete data	退出并删除数据
+Hasło wpisujesz na stronie Facebooka. Auxel go nie odczytuje i nie zapisuje.	You type the password on Facebook's page. Auxel does not read or save it.	密码在 Facebook 页面上输入。Auxel 不会读取或保存。
+Strona sama weszła w rozmowę, więc Auxel przerwał, żeby nikt nie zobaczył „Wyświetlono”. Skopiuj raport i prześlij go autorowi.	The page opened a chat by itself, so Auxel stopped to avoid showing “Seen” to anyone. Copy the report and send it to the author.	页面自行打开了对话，因此 Auxel 已停止，以免他人看到“已读”。请复制报告并发送给作者。
+Jak często sprawdzać	How often to check	检查频率
+Cały czas	All the time	持续
+Co 5 minut	Every 5 minutes	每 5 分钟
+Co 15 minut	Every 15 minutes	每 15 分钟
+Strona zajmuje podczas sprawdzania: 	Memory used by the page while checking: 	检查时页面占用内存：
+Rzadziej = pamięć zajęta tylko na chwilę.	Less often = memory is used only for a moment.	频率越低，占用内存的时间越短。
+Wstrzymaj podczas gry	Pause while you play	游戏时暂停
