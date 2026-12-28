@@ -691,7 +691,7 @@ namespace Auxel
                     at.SetColorMatrix(new ColorMatrix { Matrix33 = dim }); float k = Math.Min(ic.Width / img.Width, ic.Height / img.Height), w = img.Width * k, h = img.Height * k; if (e.Pix > 0) { var o = e.Copy(); o.Pix = Math.Min(e.Pix, Math.Max(1, (int)(w / 12))); Mosaic(g, img, Rectangle.Round(new RectangleF(ic.X + (ic.Width - w) / 2, ic.Y + (ic.Height - h) / 2, w, h)), o, dim); goto drawn; }
                     g.DrawImage(img, Rectangle.Round(new RectangleF(ic.X + (ic.Width - w) / 2, ic.Y + (ic.Height - h) / 2, w, h)), 0, 0, img.Width, img.Height, GraphicsUnit.Pixel, at);
                 }
-            else Bubble(g, ic, Alerts.Label(e.Source), F(e.Source == "slack" ? Color.FromArgb(0x2F, 0x9E, 0x7A) : e.Source == "messenger" ? Color.FromArgb(0x5B, 0x6C, 0xFF) : e.Source == "discord" ? Color.FromArgb(0x9A, 0x55, 0xC8) : Color.FromArgb(0xC9, 0x7A, 0x3A)), F(Color.White));
+            else Bubble(g, ic, Alerts.Label(e.Source), F(Alerts.Tint(e.Source)), F(Color.White));
             drawn:
             if (count > 0)
             {

@@ -36,7 +36,7 @@
 
 ---
 
-*Auxiliary + pixel.* A Windows 11 app for the Turing Smart Screen 3.5" (USB). It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, 中文, Polski.
+*Auxiliary + pixel.* A Windows 11 app for the Turing Smart Screen 3.5" (USB). It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, WhatsApp, Telegram, WeChat, Signal, LINE, Teams, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, 中文, Polski.
 
 ![Auxel window](obrazy/window.png)
 
@@ -88,7 +88,7 @@ A welcome screen appears when Auxel starts and a goodbye screen when it exits or
 
 ## Po polsku
 
-Program na Windows 11 do ekranu Turing Smart Screen 3,5" (USB). Pokazuje obciążenie i temperatury podzespołów, zegar, pogodę, kalendarz, muzykę, zdjęcia oraz nowe wiadomości z Messengera, Slacka i Discorda. Motywy układa się myszą w edytorze.
+Program na Windows 11 do ekranu Turing Smart Screen 3,5" (USB). Pokazuje obciążenie i temperatury podzespołów, zegar, pogodę, kalendarz, muzykę, zdjęcia oraz nowe wiadomości z Messengera, WhatsAppa, Telegrama, WeChata, Signala, LINE, Teams, Slacka i Discorda. Motywy układa się myszą w edytorze.
 
 ![Okno programu](obrazy/okno.png)
 

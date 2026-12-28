@@ -1,9 +1,9 @@
 {
-  "wersja": "3.11.1.0",
-  "plik": "Auxel-3.11.1.0.exe",
-  "sha256": "5882820ed6bddf74fb1b10e404422957638181abecdb35d1c2fc238c419c7eb6",
-  "rozmiar": 14139904,
-  "zmiany": "Kosmos: odczyty świecą teraz na ekranach konsol statku, a planeta nie wchodzi na datę. Nowy kształt Konsola statku do własnych motywów. Miasto: auta na autostradzie mają prawdziwe sylwetki i różne kolory, jeżdżą też furgonetki.",
-  "zmiany_en": "Space: readings now glow on ship console screens, and the planet no longer covers the date. New Ship console shape for your own themes. City: cars on the motorway have real silhouettes and different colours, and there are vans too.",
-  "zmiany_zh": "太空：读数现在显示在飞船控制台的屏幕上，行星不再遮挡日期。新增“飞船控制台”形状，可用于您自己的主题。城市：高速公路上的汽车有了真实的轮廓和不同的颜色，还新增了厢式货车。"
+  "wersja": "3.11.2.0",
+  "plik": "Auxel-3.11.2.0.exe",
+  "sha256": "25976cfcfff36623f8603d4268d533a8cff3531a7514592c7b8d80e42272837e",
+  "rozmiar": 14146048,
+  "zmiany": "Nowe komunikatory na liście: WhatsApp, Telegram, WeChat, Signal, LINE i Teams. Auxel bierze ich ikony z Twojego komputera i lepiej rozpoznaje, że okno komunikatora jest otwarte. Stworek macha przy wiadomości z każdego z nich.",
+  "zmiany_en": "New messaging apps on the list: WhatsApp, Telegram, WeChat, Signal, LINE and Teams. Auxel takes their icons from your computer and is better at noticing that the app window is open. The creature waves at messages from all of them.",
+  "zmiany_zh": "列表新增通讯应用：WhatsApp、Telegram、微信、Signal、LINE 和 Teams。Auxel 使用您电脑上的应用图标，并能更准确地识别应用窗口是否已打开。小生物会对所有这些应用的消息挥手。"
 }

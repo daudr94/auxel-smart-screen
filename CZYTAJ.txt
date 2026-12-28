@@ -29,6 +29,7 @@ EDYTOR
 - Kosmos: element z listy Tekst i obraz, z widokami takimi jak kokpit, skok w nadświetlną, scena w barze i stół z hologramem. W zakładce Treść wybierasz odczyt, porę dnia na planecie, pogodę, przelatujące statki i temperaturę, od której włącza się czerwony alarm.
 - Konsola statku: kształt z listy Tekst i obraz, obudowa ze starym monitorem. Połóż na niej dowolne odczyty. W zakładce Wygląd ustawisz grubość obudowy, skręcenie, linie na ekranie i kolory.
 - Hologram: układ elementu Wiadomości, w którym ikona unosi się nad projektorem.
+- Komunikatory: Messenger, WhatsApp, Telegram, WeChat, Signal, LINE, Teams, Discord i Slack są na liście elementu Wiadomości. Auxel czyta powiadomienia Windows, więc muszą być włączone. W Telegramie wybierz powiadomienia systemowe Windows. Inną aplikację dodasz, wpisując jej nazwę.
 - Neonowy szyld: układ elementu Wiadomości. Gaśnie, gdy nie ma nic nowego, i mruga, gdy coś przyjdzie.
 - Duże piksele: okładkę, zdjęcie, ikonę pogody i ikonę wiadomości zamienisz na obraz jak ze starej konsoli w zakładce Wygląd, w dziale Piksele. Okładkę i zdjęcie także w czterech kolorach motywu.
 - Auxel: wzór to gotowy, domyślny zestaw, który jest zawsze na liście. Pod nim są kolejne: Neon, Piksele, Miasto, Kosmos, Szkło, Terminal, Synthwave i Zegary. Otwórz go i kliknij Pokaz, żeby zobaczyć wszystkie motywy po kolei.

@@ -206,7 +206,6 @@ Alt przy przeciąganiu kropki zachowuje proporcje. Ctrl i kliknięcie zaznacza k
 Cała grupa	Whole group	整个组
 Wyjmij z grupy	Leave group	移出组
 Inna aplikacja	Another app	其他应用
-Nazwa z powiadomień, np. WhatsApp	Name in notifications, e.g. WhatsApp	通知中的名称，例如 WhatsApp
 Zawsze	Always	始终
 Gdy są nieprzeczytane	When there are unread ones	有未读消息时
 Tylko przez chwilę	Only for a moment	仅短暂显示
@@ -224,7 +223,6 @@ Pokaż próbną wiadomość	Show a test message	显示测试消息
 Nie działa? Sprawdź, co widzę	Not working? See what I see	不起作用？查看检测情况
  Włącz dostęp aplikacji do powiadomień.	 Allow apps to access notifications.	请允许应用访问通知。
 Otwórz ustawienia Windows	Open Windows settings	打开 Windows 设置
-Messenger działa dziś przez przeglądarkę, więc włącz powiadomienia dla messenger.com albo facebook.com, nie dla obu naraz.	Messenger works through the browser, so turn on notifications for messenger.com or facebook.com, not both.	Messenger 通过浏览器运行，请只为 messenger.com 或 facebook.com 其中之一开启通知。
 Co widzi Auxel	What Auxel sees	Auxel 检测到的通知
 Poproś kogoś o wiadomość i patrz na listę. Jeśli się pojawi, ale nie jest liczona jako 	Ask someone to message you and watch the list. If the message appears but isn't counted as 	请让别人给您发一条消息并查看列表。如果消息出现了但没有计入 
 , kliknij przycisk obok niej.	, click the button next to it.	，请点击旁边的按钮。
@@ -1494,3 +1492,9 @@ Linie na ekranie	Screen lines	屏幕扫描线
 Obudowa	Case	外壳
 Poświata ekranu	Screen glow	屏幕辉光
 Przyciski na pulpicie	Dashboard buttons	仪表板按钮
+Nazwa z powiadomień, np. Viber	Name from notifications, e.g. Viber	通知中的名称，例如 Viber
+Messenger działa dziś przez przeglądarkę, więc włącz w niej powiadomienia dla facebook.com.	Messenger now runs in the browser, so turn on notifications for facebook.com there.	Messenger 现在通过浏览器运行，请在浏览器中为 facebook.com 开启通知。
+Możesz zamknąć okno WhatsAppa. Nie wybieraj tylko „Zakończ” przy zegarze, bo wtedy wiadomości nie dochodzą.	You can close the WhatsApp window. Just do not choose “Exit” next to the clock, because messages then stop arriving.	可以关闭 WhatsApp 窗口，但不要在时钟旁选择“退出”，否则将收不到消息。
+W Telegramie włącz systemowe powiadomienia Windows: Ustawienia, Powiadomienia i dźwięki. Własnych dymków Telegrama Auxel nie widzi.	In Telegram, turn on Windows notifications: Settings, Notifications and Sounds. Auxel cannot see Telegram's own pop-ups.	请在 Telegram 中开启 Windows 系统通知：设置，通知和声音。Auxel 无法读取 Telegram 自带的弹窗。
+Nie sprawdziliśmy tej aplikacji na żywo. Jeśli wiadomości się nie liczą, kliknij „Nie działa? Sprawdź, co widzę”.	We have not tested this app live. If messages are not counted, click “Not working? See what I see”.	我们尚未实际测试此应用。如果消息没有计数，请点击“不起作用？查看检测情况”。
+Teams zgłasza też spotkania i reakcje, więc liczba może być większa niż liczba wiadomości.	Teams also reports meetings and reactions, so the count may be higher than the number of messages.	Teams 还会通知会议和表情回应，因此计数可能多于消息数量。

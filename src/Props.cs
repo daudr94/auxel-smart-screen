@@ -509,20 +509,20 @@ namespace Auxel
 
         void NotifyProps(Element e)
         {
-            bool other = e.Source != "messenger" && e.Source != "slack" && e.Source != "discord"; Part_(L.T("Aplikacja"));
-            Row(U(32), Drop(other ? L.T("Inna aplikacja") : Alerts.Label(e.Source), m => { foreach (var v in new[] { "messenger", "slack", "discord", "" }) { var x = v; m.Item(x == "" ? L.T("Inna aplikacja") : Alerts.Label(x), () => { Set(null, () => e.Source = x); BuildProps(); }, x == "" ? other : e.Source == x); } }));
-            if (other) { Label(L.T("Nazwa z powiadomień, np. WhatsApp")); Row(U(32), new Field(e.Source, s => Set("app", () => e.Source = s.Trim()))); }
+            var chat = Chat.Of(e.Source); bool other = chat == null; Part_(L.T("Aplikacja"));
+            Row(U(32), Drop(other ? L.T("Inna aplikacja") : Alerts.Label(e.Source), m => { foreach (var v in Chat.All.Select(c => c.Key).Concat(new[] { "" })) { var x = v; m.Item(x == "" ? L.T("Inna aplikacja") : Alerts.Label(x), () => { Set(null, () => e.Source = x); BuildProps(); }, x == "" ? other : chat != null && chat.Key == x); } }));
+            if (other) { Label(L.T("Nazwa z powiadomień, np. Viber")); Row(U(32), new Field(e.Source, s => Set("app", () => e.Source = s.Trim()))); }
             var how = new[] { L.T("Zawsze"), L.T("Gdy są nieprzeczytane"), L.T("Tylko przez chwilę") }; Part_(L.T("Kiedy pokazywać"));
             Row(U(32), Drop(how[Math.Max(0, Math.Min(2, e.Show))], m => { for (int i = 0; i < 3; i++) { int v = i; m.Item(how[i], () => { Set(null, () => e.Show = v); BuildProps(); }, e.Show == v); } }));
             if (e.Show == 2) SlideRow(L.T("Znika po"), 2, 30, e.Seconds, L.T(" s"), v => e.Seconds = v);
             Row(U(30), new Toggle(L.T("Pokaż nadawcę"), e.Sender, v => { Set(null, () => { e.Sender = v; if (v && e.W < e.H * 2) { e.W = Math.Min(T.Width, e.H * 7 / 2); e.X = Math.Max(0, Math.Min(e.X, T.Width - e.W)); } else if (!v) e.W = e.H; }); BuildProps(); }));
-            if (e.Sender) { Part_(L.T("Układ")); Pick(null, new[] { L.T("Napisy obok ikony"), L.T("Napisy pod ikoną"), L.T("Neonowy szyld"), L.T("Hologram") }, e.Style, v => { if (v == 3 && e.Style != 3) { Roles.SetLink(e, "Color3", -1); e.Color3 = "#5CC8FF"; } if (v == 2 && e.Style != 2) { Roles.SetLink(e, "Color3", -1); e.Color3 = e.Source == "messenger" ? "#C04DFF" : e.Source == "discord" ? "#6F7DFF" : "#2FD6A5"; } e.Style = v; }); }
+            if (e.Sender) { Part_(L.T("Układ")); Pick(null, new[] { L.T("Napisy obok ikony"), L.T("Napisy pod ikoną"), L.T("Neonowy szyld"), L.T("Hologram") }, e.Style, v => { if (v == 3 && e.Style != 3) { Roles.SetLink(e, "Color3", -1); e.Color3 = "#5CC8FF"; } if (v == 2 && e.Style != 2) { Roles.SetLink(e, "Color3", -1); e.Color3 = e.Source == "messenger" ? "#C04DFF" : e.Source == "discord" ? "#6F7DFF" : chat != null && e.Source != "slack" ? Col.Hex(Col.Mix(chat.Tint, Color.White, .2)) : "#2FD6A5"; } e.Style = v; }); }
             Part_(L.T("Ikona")); Row(U(32), new Btn(e.Path == "" ? L.T("Własny obrazek") : Path.GetFileName(e.Path), () => PickImage(p => { Set(null, () => e.Path = p); BuildProps(); }, false)), new Btn(L.T("Domyślna"), () => { Set(null, () => e.Path = ""); BuildProps(); }) { Enabled = e.Path != "" });
             Note(L.T("Liczy wiadomości, które przyszły, odkąd ostatnio otwierałeś aplikację."));
             Row(U(32), new Btn(L.T("Pokaż próbną wiadomość"), () => { app.Data.Alerts.Test(e.Source); app.Edited(); canvas.Invalidate(); }));
             Row(U(32), new Btn(L.T("Nie działa? Sprawdź, co widzę"), () => { using (var f = new AlertsForm(app, e.Source)) f.ShowDialog(this); }));
             if (app.Data.Alerts.Problem != null) { Note(L.T(app.Data.Alerts.Problem) + L.T(" Włącz dostęp aplikacji do powiadomień.")); Row(U(32), new Btn(L.T("Otwórz ustawienia Windows"), () => { try { Process.Start("ms-settings:privacy-notifications"); } catch (Exception x) { Log.Add(x); } })); }
-            if (e.Source == "messenger") Note(L.T("Messenger działa dziś przez przeglądarkę, więc włącz powiadomienia dla messenger.com albo facebook.com, nie dla obu naraz."));
+            if (chat != null && chat.Hint != "") Note(L.T(chat.Hint));
         }
     }
 }

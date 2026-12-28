@@ -22,7 +22,8 @@ namespace Auxel
         public volatile string Problem; DateTime retry; readonly HashSet<string> logged = new HashSet<string>();
         static readonly string[] Browsers = { "chrome", "edge", "firefox", "opera", "brave", "vivaldi", "zen", "waterfox", "librewolf", "floorp" };
 
-        public static string Label(string key) { return key == "messenger" ? "Messenger" : key == "slack" ? "Slack" : key == "discord" ? "Discord" : string.IsNullOrEmpty(key) ? L.T("Aplikacja") : key; }
+        public static string Label(string key) { var c = Chat.Of(key); return c != null ? c.Shown : string.IsNullOrEmpty(key) ? L.T("Aplikacja") : key; }
+        public static Color Tint(string key) { var c = Chat.Of(key); return c != null ? c.Tint : Color.FromArgb(0xC9, 0x7A, 0x3A); }
         static bool Has(string s, string x) { return s != null && s.IndexOf(x, StringComparison.OrdinalIgnoreCase) >= 0; }
 
         /// Adres strony, którym przeglądarka podpisuje powiadomienie ("www.messenger.com", "via facebook.com").
@@ -43,32 +44,22 @@ namespace Auxel
         public static bool Matches(string key, Toast t)
         {
             if (Rules.Contains(Rule(key, t))) return true;
-            string site = Site(t); Func<string, bool> on = d => site == d || site.EndsWith("." + d);
-            if (key == "messenger") return Has(t.App, "messenger") || Has(t.App, "facebook") || on("facebook.com") || on("messenger.com") || on("fb.com");
-            if (key == "slack") return Has(t.App, "slack") || on("slack.com");
-            if (key == "discord") return Has(t.App, "discord") || on("discord.com");
-            return !string.IsNullOrEmpty(key) && (Has(t.App, key) || (key.Contains(".") && on(key.ToLowerInvariant())));
+            string site = Site(t); var c = Chat.Of(key); if (c != null) return c.Matches(t, site);
+            return !string.IsNullOrEmpty(key) && (Has(t.App, key) || (key.Contains(".") && (site == key.ToLowerInvariant() || site.EndsWith("." + key.ToLowerInvariant()))));
         }
         /// Liczba nieprzeczytanych, którą część programów wpisuje w tytuł okna.
-        public static int FromTitle(string key, string title)
-        {
-            Match m = null;
-            if (key == "slack" && Has(title, "slack")) m = Regex.Match(title, @"(\d+) (new item|nowe|nowych|nowa)", RegexOptions.IgnoreCase);
-            else if ((key == "messenger" || key == "discord") && Has(title, key)) m = Regex.Match(title, @"^\((\d+)\)");
-            int n; return m != null && m.Success && int.TryParse(m.Groups[1].Value, out n) ? Math.Min(n, 999) : 0;
-        }
-        static bool IsOpen(string key, string title)
-        { return key == "messenger" ? Has(title, "messenger") || Regex.IsMatch(title, @"^(\(\d+\) )?Facebook\b") : !string.IsNullOrEmpty(key) && Has(title, key); }
+        public static int FromTitle(string key, string title) { var c = Chat.Of(key); return c != null ? c.Count(title) : 0; }
+        static bool IsOpen(string key, string title, string exe = "") { var c = Chat.Of(key); return c != null ? c.Window(title) || c.Program(exe) : !string.IsNullOrEmpty(key) && Has(title, key); }
 
         /// Jeden krok: osobno od Windows, żeby dało się go sprawdzić testem. Liczy tylko to, co przyszło po starcie
         /// programu i po ostatnim otwarciu aplikacji. toasts == null: Windows nie odpowiedział, nic nie zgadujemy.
-        public void Step(IEnumerable<string> keys, List<Toast> toasts, List<string> titles, string front, DateTime now)
+        public void Step(IEnumerable<string> keys, List<Toast> toasts, List<string> titles, string front, DateTime now, string exe = "")
         {
             lock (all)
                 foreach (var key in keys)
                 {
                     State s; if (!all.TryGetValue(key, out s)) all[key] = s = new State();
-                    bool open = IsOpen(key, front ?? ""), isNew = false; string from = null;
+                    bool open = IsOpen(key, front ?? "", exe), isNew = false; string from = null;
                     if (toasts != null)
                     {
                         var mine = toasts.Where(t => Matches(key, t)).ToList(); var fresh = mine.Where(t => !s.Known.ContainsKey(t.Id)).ToList();
@@ -130,23 +121,25 @@ namespace Auxel
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern uint PrivateExtractIcons(string f, int i, int w, int h, IntPtr[] icons, uint[] ids, uint n, uint flags);
         [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr h);
+        [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+        static string ExeOf(IntPtr h) { uint pid; GetWindowThreadProcessId(h, out pid); if (pid == 0) return ""; try { using (var p = Process.GetProcessById((int)pid)) return p.ProcessName; } catch { return ""; } }
         static string TitleOf(IntPtr h) { var s = new StringBuilder(300); GetWindowText(h, s, 300); return s.ToString(); }
 
         public void Poll(List<string> keys)
         {
-            List<Toast> toasts = null; var titles = new List<string>(); string front = "";
+            List<Toast> toasts = null; var titles = new List<string>(); string front = "", exe = "";
             if (DateTime.UtcNow > retry)
                 try { toasts = Read(); if (toasts != null) Remember(toasts); }
                 catch (Exception e) { Log.Add("Powiadomienia: " + (e.InnerException ?? e).Message); Problem = "Windows nie udostępnił powiadomień."; retry = DateTime.UtcNow.AddSeconds(30); }
             try
             {
-                Front = front = TitleOf(GetForegroundWindow()); GCHandle hold; EnumProc f = (h, p) => { if (IsWindowVisible(h)) { var t = TitleOf(h); if (t != "") titles.Add(t); } return true; };
+                var top = GetForegroundWindow(); Front = front = TitleOf(top); exe = ExeOf(top); GCHandle hold; EnumProc f = (h, p) => { if (IsWindowVisible(h)) { var t = TitleOf(h); if (t != "") titles.Add(t); } return true; };
                 hold = GCHandle.Alloc(f); try { EnumWindows(f, IntPtr.Zero); } finally { hold.Free(); }
             }
             catch (Exception e) { Log.Add("Okna: " + e.Message); }
             if (toasts == null && Environment.GetEnvironmentVariable("AUXEL_POWIADOMIENIA") != null) // test wyglądu bez Windows
             { Problem = null; toasts = new List<Toast> { new Toast { Id = 1, At = DateTime.Today.AddHours(14), App = "Zen", Texts = { "Kasia", "hej", "www.messenger.com" } }, new Toast { Id = 2, At = DateTime.Today.AddHours(13), App = "", AppId = "F0DC299D809B9700", Texts = { "Tomek", "co tam" } }, new Toast { Id = 3, At = DateTime.Today.AddHours(12), App = "Discord", Texts = { "Ola" } } }; Remember(toasts); }
-            Step(keys, toasts, titles, front, DateTime.UtcNow);
+            Step(keys, toasts, titles, front, DateTime.UtcNow, exe);
             foreach (var k in keys) Icon(k);
         }
 
@@ -206,11 +199,11 @@ namespace Auxel
         }
         static Bitmap FromProcess(string key)
         {
-            if (key == "messenger" || key.Contains(".")) return null;
+            if (key == "messenger" || key.Contains(".")) return null; var c = Chat.Of(key);
             foreach (var p in Process.GetProcesses())
                 using (p)
                 {
-                    if (!string.Equals(p.ProcessName, key, StringComparison.OrdinalIgnoreCase)) continue;
+                    if (c != null ? !c.Program(p.ProcessName) : !string.Equals(p.ProcessName, key, StringComparison.OrdinalIgnoreCase)) continue;
                     string f; try { f = p.MainModule.FileName; } catch { continue; }
                     var h = new IntPtr[1]; if (PrivateExtractIcons(f, 0, 128, 128, h, new uint[1], 1, 0) < 1 || h[0] == IntPtr.Zero) continue;
                     try { lock (Renderer.Gdi) using (var i = System.Drawing.Icon.FromHandle(h[0])) return i.ToBitmap(); } finally { DestroyIcon(h[0]); }
