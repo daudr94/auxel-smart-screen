@@ -86,7 +86,7 @@ namespace Auxel
     /// Prawy panel okna. U góry zawsze widać, co jest zaznaczone, niżej cztery zakładki, a w nich krótkie, podpisane działy.
     public partial class MainForm
     {
-        int py; static int PW { get { return U(284); } } static int tabTheme, tabOne, tabMany;
+        int py; static int PW { get { return pw == 0 ? U(284) : pw; } } static int tabTheme, tabOne, tabMany;
         void Row(int h, params Control[] cs) { int n = cs.Length, gap = U(8), w = (PW - gap * (n - 1)) / n; for (int i = 0; i < n; i++) { cs[i].SetBounds(U(16) + i * (w + gap), py, w, h); right.Controls.Add(cs[i]); } py += h + U(8); }
         /// Dział z nagłówkiem i cienką linią nad nim.
         void Part_(string s) { if (py > U(20)) { py += U(8); right.Controls.Add(new Ctl { BackColor = Ui.Line, Bounds = new Rectangle(U(16), py, PW, 1) }); py += U(12); } Row(U(24), new Lbl(s, 16, true) { Tint = Ui.Ink }); }
@@ -208,7 +208,7 @@ namespace Auxel
             {
                 case Kind.Text: return "„" + e.Shown + "”"; case Kind.Value: return n; case Kind.Bar: return L.T("Pasek: ") + n; case Kind.Ring: return L.T("Pierścień: ") + n; case Kind.Chart: return L.T("Wykres: ") + n; case Kind.Gauge: return L.T("Wskaźnik: ") + n; case Kind.Spectrum: return L.T("Widmo dźwięku");
                 case Kind.Notify: return L.T("Wiadomości: ") + Alerts.Label(e.Source); case Kind.Clock: return L.T("Tarcza zegara"); case Kind.WeatherIcon: return L.T("Ikona pogody"); case Kind.Calendar: return L.T("Kalendarz"); case Kind.Cover: return L.T("Okładka albumu"); case Kind.Picture: return L.T("Obraz");
-                case Kind.Pet: return L.T("Stworek"); case Kind.Space: return L.T(SpaceNames[Math.Max(0, Math.Min(SpaceNames.Length - 1, e.Style))]); case Kind.City: return L.T(CityNames[Math.Max(0, Math.Min(CityNames.Length - 1, e.Style))]); default: return e.Style == 6 ? L.T("Własna figura") : e.Style == 5 ? L.T("Konsola statku") : e.Style == 1 ? L.T("Ramka") : e.Style == 2 ? L.T("Pasy ostrzegawcze") : e.Style == 3 ? L.T("Linie") : e.Style == 4 ? L.T("Siatka w perspektywie") : e.W <= 3 || e.H <= 3 ? L.T("Linia") : Math.Abs(e.W - e.H) < 3 && e.Radius * 2 >= e.W - 2 ? L.T("Koło") : L.T("Prostokąt");
+                case Kind.Pet: return L.T("Stworek"); case Kind.Space: return L.T(SpaceNames[Math.Max(0, Math.Min(SpaceNames.Length - 1, e.Style))]); case Kind.City: return L.T(CityNames[Math.Max(0, Math.Min(CityNames.Length - 1, e.Style))]); default: return e.Style == 6 ? L.T("Własna figura") : e.Bent ? L.T("Ścieżka") : e.Style == 5 ? L.T("Konsola statku") : e.Style == 1 ? L.T("Ramka") : e.Style == 2 ? L.T("Pasy ostrzegawcze") : e.Style == 3 ? L.T("Linie") : e.Style == 4 ? L.T("Siatka w perspektywie") : e.W <= 3 || e.H <= 3 ? L.T("Linia") : Math.Abs(e.W - e.H) < 3 && e.Radius * 2 >= e.W - 2 ? L.T("Koło") : L.T("Prostokąt");
             }
         }
         static string KindTitle(Element e) { switch (e.Kind) { case Kind.Text: return L.T("Napis"); case Kind.Value: return e.Source == "time" ? L.T("Zegar") : L.T("Wartość"); case Kind.Bar: return L.T("Pasek"); case Kind.Ring: return L.T("Pierścień"); case Kind.Chart: return L.T("Wykres"); case Kind.Gauge: return L.T("Wskaźnik"); case Kind.Notify: return L.T("Wiadomości"); case Kind.Panel: return L.T("Kształt"); case Kind.City: return L.T("Miasto"); case Kind.Space: return L.T("Kosmos"); default: return KindName(new Element { Kind = e.Kind }); } }
@@ -217,15 +217,15 @@ namespace Auxel
         {
             right.SuspendLayout(); right.AutoScrollPosition = Point.Empty; var old = right.Controls.Cast<Control>().Concat(hat.Controls.Cast<Control>()).ToArray(); right.Controls.Clear(); hat.Controls.Clear(); foreach (var o in old) { var q = o; BeginInvokeSafe(q.Dispose); }
             py = U(14); nx = ny = nw = nh = null; Roles.Ready(T); var e = canvas.Sel; bool many = canvas.Sels.Count > 1;
-            string big = many ? CanGroup ? L.T("Zaznaczono: ") + canvas.Sels.Count : L.T("Klocek") : e == null ? T.Title : KindTitle(e), small = many ? CanGroup ? L.T("Zmiany dotyczą wszystkich naraz") : L.T("Elementów: ") + canvas.Sels.Count : e == null ? L.T("Cały motyw") : KindName(e);
+            string big = many ? CanGroup ? L.T("Zaznaczono: ") + canvas.Sels.Count : BlockName(Picks) : e == null ? T.Title : KindTitle(e), small = many ? CanGroup ? L.T("Zmiany dotyczą wszystkich naraz") : L.T("Elementów: ") + canvas.Sels.Count : e == null ? L.T("Cały motyw") : Figure.Is(e) ? FigName(e) : KindName(e);
             hat.Controls.Add(new Lbl(big, 20, true) { Tint = Ui.Ink, Bounds = new Rectangle(U(16), U(10), PW - U(88), U(28)) }); hat.Controls.Add(new Lbl(small, 14) { Bounds = new Rectangle(U(16), U(38), PW - U(4), U(20)) });
             if (many || e != null) hat.Controls.Add(new Btn(L.T("Motyw"), () => { canvas.Sel = null; BuildProps(); canvas.Invalidate(); }) { Bounds = new Rectangle(U(16) + PW - U(84), U(10), U(84), U(28)) });
-            var names = many ? new[] { L.T("Wygląd"), L.T("Odczyty"), L.T("Ruch"), L.T("Układ") } : e == null ? new[] { L.T("Motyw"), L.T("Kolory"), L.T("Ruch"), L.T("Elementy") } : new[] { L.T("Treść"), L.T("Wygląd"), L.T("Ruch"), L.T("Układ") }; int at = many ? tabMany : e == null ? tabTheme : tabOne;
+            var names = many ? new[] { L.T("Wygląd"), L.T("Odczyty"), L.T("Ruch"), L.T("Układ") } : e == null ? new[] { L.T("Motyw"), L.T("Kolory"), L.T("Ruch") } : new[] { L.T("Treść"), L.T("Wygląd"), L.T("Ruch"), L.T("Układ") }; int at = many ? tabMany : e == null ? tabTheme : tabOne;
             hat.Controls.Add(new Tabs(names, at, v => { if (many) tabMany = v; else if (e == null) tabTheme = v; else tabOne = v; BeginInvokeSafe(BuildProps); }) { Bounds = new Rectangle(U(8), U(64), PW + U(16), U(36)) });
             if (many) { if (at == 0) ManyLook(); else if (at == 1) ManySource(); else if (at == 2) ManyMotion(); else ManyPlace(); }
-            else if (e == null) { if (at == 0) ThemeMain(); else if (at == 1) ThemeColours(); else if (at == 2) ThemeMotion(); else ThemeLayers(); }
+            else if (e == null) { if (at == 0) ThemeMain(); else if (at == 1) ThemeColours(); else ThemeMotion(); }
             else { if (at == 0) OneContent(e); else if (at == 1) OneLook(e); else if (at == 2) OneMotion(e); else OnePlace(e); }
-            right.Controls.Add(new Ctl { Bounds = new Rectangle(0, py, 1, U(12)) }); right.ResumeLayout();
+            right.Controls.Add(new Ctl { Bounds = new Rectangle(0, py, 1, U(12)) }); right.ResumeLayout(); LookLayers(false);
         }
 
         // ---------- cały motyw ----------
@@ -264,13 +264,6 @@ namespace Auxel
             Note(L.T("Zagra po każdej zmianie motywu. Pojedynczy element może mieć własne wejście.")); var floor = T.Items.Where(x => x.Kind == Kind.Panel && x.Style == 4).ToList(); if (floor.Count == 0) return;
             Part_(L.T("Tło")); Flip(L.T("Płynąca siatka w tle"), floor.Any(x => x.Move == 1), v => { foreach (var x in floor) x.Move = v ? 1 : 0; }, false); string home = App.FolderOf(T); if (!string.IsNullOrEmpty(home) && home != App.GreetFolder) Row(U(32), new Btn(L.T("Tak samo w całym zestawie"), () => app.FloorInSet(T))); Note(L.T("Siatka zajmuje dużo łącza. Bez jej ruchu widmo dźwięku jest płynniejsze."));
         }
-        void ThemeLayers()
-        {
-            Part_(L.T("Elementy motywu")); Note(L.T("Kliknij nazwę, żeby zaznaczyć. Oko ukrywa element na ekranie, kłódka chroni przed przesunięciem. Wyżej na liście znaczy bliżej wierzchu.")); int drawn = 0;
-            for (int i = T.Items.Count - 1; i >= 0; i--) { var x = T.Items[i]; Row(U(28), new Layer(x, LayerName(x), () => { canvas.Sels.Clear(); canvas.Sels.Add(x); BuildProps(); canvas.Invalidate(); canvas.Focus(); }, () => Set(null, () => x.Hidden = !x.Hidden), () => Set(null, () => x.Locked = !x.Locked))); py -= U(7); drawn++; }
-            if (drawn == 0) Note(L.T("Motyw jest pusty. Dodaj element albo gotowy klocek przyciskami pod podglądem.")); else py += U(8);
-        }
-
         // ---------- jeden element ----------
 
         void OneContent(Element e)

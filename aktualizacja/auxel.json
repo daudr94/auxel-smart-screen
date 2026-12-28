@@ -1,9 +1,9 @@
 {
-  "wersja": "3.14.0.0",
-  "plik": "Auxel-3.14.0.0.exe",
-  "sha256": "90d32dd705db89a5bac869262736a45feedaf3f3fc087070f66ec13d30c6d63b",
-  "rozmiar": 15440384,
-  "zmiany": "Maski: schowaj element w figurze, wytnij z niego kształt albo zostaw część wspólną. Kilka masek można łączyć. Figura może też działać jak gumka i kasować wszystko pod spodem. Znajdziesz je w zakładce Wygląd i pod prawym przyciskiem.",
-  "zmiany_en": "Masks: put an element inside a shape, cut a shape out of it or keep the overlap. Several masks can be combined. A shape can also act as an eraser that removes everything below. Find them on the Style tab and in the right-click menu.",
-  "zmiany_zh": "蒙版：将元素放入图形内、从中剪去形状或只保留重叠部分，可组合多个蒙版。图形还可用作橡皮擦，清除下方所有内容。请在“样式”选项卡和右键菜单中查找。"
+  "wersja": "3.15.0.0",
+  "plik": "Auxel-3.15.0.0.exe",
+  "sha256": "ece533f66c9751047c668c4a48553d934e9be66044d11d2386dee784a8777cb0",
+  "rozmiar": 15472640,
+  "zmiany": "Warstwy: nowa zakładka po lewej, z miniaturami, rozwijanymi klockami i maskami pod elementami. Przeciąganie zmienia kolejność, grupy i maski, a dwuklik nazwę. Lewą i prawą kolumnę można teraz rozciągać.",
+  "zmiany_en": "Layers: a new tab on the left with previews, expandable blocks and masks shown under their elements. Drag to change order, groups and masks; double-click to rename. The left and right columns can now be resized.",
+  "zmiany_zh": "图层：左侧新增选项卡，带预览、可展开的组件，蒙版显示在所属元素下方。拖动可更改顺序、分组和蒙版，双击可重命名。左右两栏现在可以调整宽度。"
 }

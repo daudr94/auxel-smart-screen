@@ -19,6 +19,7 @@ namespace Auxel
         readonly Renderer rend = new Renderer { Editing = true }; Bitmap frame; int mode = -1; Point start, last; Rectangle orig; bool moved, scaled, altHeld;
         // ---------- punkty figury ----------
 
+        List<Element> hint; public void Hint(List<Element> l) { if (l == null && hint == null) return; hint = l; Invalidate(); }
         Element pointed; const int Knot = 30; List<Peg> held; public int Node = -1, Side = -1; PointF? ghost;
         /// Edycja punktów zaznaczonej figury. Kończy się sama, gdy zaznaczenie się zmieni.
         public bool Points { get { return pointed != null && pointed == Sel && Figure.Is(pointed); } set { pointed = value && Figure.Is(Sel) ? Sel : null; Node = Side = -1; ghost = null; } }
@@ -148,6 +149,7 @@ namespace Auxel
                 var q = new RectangleF(band.X, band.Y, band.Width, band.Height);
                 using (var b = new SolidBrush(Color.FromArgb(36, Ui.Acc))) g.FillRectangle(b, q); using (var p = new Pen(Ui.Acc, 1)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height);
             }
+            if (hint != null) using (var p = new Pen(Color.FromArgb(230, Ui.Ink), 1.5f) { DashStyle = DashStyle.Dash }) foreach (var i in hint) if (Theme.Items.Contains(i)) { var q = Scr(i.Rect); g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); }
             if (Sels.Count == 0) return; if (Points) { DrawKnots(g); return; }
             g.SmoothingMode = SmoothingMode.None;
             if (Sels.Count > 1) foreach (var i in Sels) { var q = Scr(i.Rect); using (var p = new Pen(Color.FromArgb(150, 0, 0, 0), 3)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); using (var p = new Pen(Color.FromArgb(190, Ui.Acc), 1)) g.DrawRectangle(p, q.X, q.Y, q.Width, q.Height); }

@@ -37,6 +37,7 @@ namespace Auxel
         [XmlAttribute] public bool Cut;              // rogi ścięte zamiast zaokrąglonych, segmenty paska pochylone
         [XmlAttribute] public int Style;             // prostokąt: 0 pełny, 1 ramka, 2 pasy ostrzegawcze, 3 linie
         [XmlAttribute] public string Dots = "";      // własna figura: punkty "x,y,zaokrąglenie" w tysięcznych ramki
+        [XmlAttribute] public string Block = "";     // własna nazwa klocka, ta sama u wszystkich jego elementów
         [XmlAttribute] public int Key;               // figura używana jako maska: jej numer; 0 = nie jest maską
         [XmlAttribute] public string Masks = "";     // maski elementu po kolei: numer figury i działanie, patrz Mask
         [XmlAttribute] public bool Erase;            // figura kasuje wszystko pod spodem aż do tła
@@ -163,7 +164,7 @@ namespace Auxel
         public bool FaceOn, FaceGame = true; public int FaceEvery = 5; // Messenger w tle: co ile minut (0 = cały czas), przerwa podczas gry
         public bool AutoUpdate = true; public string SkipVersion = "";
         public bool CpuTemp; // włączona temperatura procesora = start jako administrator
-        public bool TrayHintShown;
+        public bool TrayHintShown; public int LeftW, RightW; // szerokość kolumn okna; 0 = domyślna
         public int Motion = 2, MotionFps = 20; public bool MotionGame = true; // animacje: 0 wyłączone, 1 oszczędne, 2 pełne; limit klatek; oszczędzanie w grze
         public List<SavedPalette> Palettes = new List<SavedPalette>();
         public bool NightOn; public string NightFrom = "22:00", NightTo = "07:00"; public int NightBright = 20;

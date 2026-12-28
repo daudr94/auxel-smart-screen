@@ -14,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
 [assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.14.0.0")]
+[assembly: AssemblyVersion("3.15.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -658,7 +658,7 @@ namespace Auxel
         public static readonly DemoData Demo = new DemoData();
         readonly App app; readonly Canvas canvas; readonly Panel left, right, list, mid, head, hat; readonly FlowLayoutPanel tools;
         readonly Lbl status, brText; readonly Slider bright; readonly Btn undo, redo, restore, gear, lang, newBtn, more;
-        readonly System.Windows.Forms.Timer tick = new System.Windows.Forms.Timer(), save = new System.Windows.Forms.Timer();
+        readonly System.Windows.Forms.Timer tick = new System.Windows.Forms.Timer(), save = new System.Windows.Forms.Timer(), propWait = new System.Windows.Forms.Timer { Interval = 90 };
         readonly Stack<Theme> back = new Stack<Theme>(), fwd = new Stack<Theme>(); NumField nx, ny, nw, nh; bool dirty; string lastEdit; DateTime lastEditAt; Color statusCol = Ui.Dim;
         Theme T { get { return app.Current; } }
         static int U(int v) { return Ui.U(v); }
@@ -675,9 +675,9 @@ namespace Auxel
             head.Controls.AddRange(new Control[] { status, lang, gear });
             head.Paint += (s, e) => { lock (Renderer.Gdi) { Ui.Quality(e.Graphics); using (var b = new SolidBrush(statusCol)) e.Graphics.FillEllipse(b, U(20), head.Height / 2f - U(4), U(9), U(9)); } };
             newBtn = new Btn(L.T("Nowy motyw"), NewTheme); more = new Btn(L.T("Więcej"), ThemeMenu) { Arrow = false };
-            left.Controls.AddRange(new Control[] { list, newBtn, more });
+            left.Controls.AddRange(new Control[] { list, newBtn, more }); MakeLayers();
 
-            canvas = new Canvas { Data = app.View, Theme = T, Picked = BuildProps, Before = () => Snapshot(null), Moved = () => { ShowPos(); app.Edited(); Mark(); }, Commit = () => { }, Context = ElementMenu };
+            canvas = new Canvas { Data = app.View, Theme = T, Picked = BuildProps, Before = () => Snapshot(null), Moved = () => { ShowPos(); app.Edited(); Mark(); layerWait.Stop(); layerWait.Start(); }, Commit = () => { }, Context = ElementMenu };
             tools = new FlowLayoutPanel { BackColor = Ui.Bg, WrapContents = true };
             tools.Controls.Add(new Lbl(L.T("Dodaj:"), 15) { Tint = Ui.Dim, BackColor = Ui.Bg, Width = Math.Max(U(48), Ui.TextW(L.T("Dodaj:"), Ui.F(15)) + U(6)), Height = U(32), Margin = new Padding(0, 0, U(4), U(6)) });
             tools.Controls.Add(new Btn(L.T("Gotowe klocki…"), AddPart) { BackColor = Ui.Bg, Primary = true, Margin = new Padding(0, 0, U(6), U(6)) });
@@ -694,8 +694,8 @@ namespace Auxel
             Controls.AddRange(new Control[] { head, left, hat, right, mid });
 
             tick.Interval = 1000; tick.Tick += (s, e) => { if (WindowState != FormWindowState.Minimized) { canvas.Invalidate(); ShowStatus(); } }; tick.Start();
-            save.Interval = 700; save.Tick += (s, e) => Flush();
-            Resize += (s, e) => Place(); BuildList(); BuildProps(); ShowStatus(); Place(); Sync();
+            propWait.Tick += (s, e) => { propWait.Stop(); BuildProps(); }; save.Interval = 700; save.Tick += (s, e) => Flush();
+            Resize += (s, e) => Place(); Place(); BuildList(); BuildProps(); ShowStatus(); Place(); Sync();
         }
         protected override void OnShown(EventArgs e) { base.OnShown(e); canvas.Focus(); }
         /// Przejmuje miejsce i stan poprzedniego okna.
@@ -707,7 +707,7 @@ namespace Auxel
         protected override void OnActivated(EventArgs e) { base.OnActivated(e); app.Focused(true); }
         protected override void OnDeactivate(EventArgs e) { base.OnDeactivate(e); app.Focused(false); }
         protected override void OnFormClosing(FormClosingEventArgs e) { Flush(); tick.Stop(); save.Stop(); base.OnFormClosing(e); }
-        protected override void Dispose(bool d) { if (d) { tick.Dispose(); save.Dispose(); } base.Dispose(d); }
+        protected override void Dispose(bool d) { if (d) { tick.Dispose(); save.Dispose(); propWait.Dispose(); layerWait.Dispose(); } base.Dispose(d); }
 
         /// Nowy element od razu w kolorach motywu: napisy, odczyty i kształty biorą kolor z palety.
         KeyValuePair<string, Action> New(string name, Func<Element> make)
@@ -725,10 +725,12 @@ namespace Auxel
 
         void Place()
         {
-            int W = ClientSize.Width, H = ClientSize.Height, hh = U(50), lw = U(212), rw = U(322);
+            int W = ClientSize.Width, H = ClientSize.Height, hh = U(50), gw = U(7), rw = Between(U(app.Cfg.RightW == 0 ? RightDef : app.Cfg.RightW), U(300), Math.Min(U(620), W - U(200) - U(380))), lw = Between(U(app.Cfg.LeftW == 0 ? LeftDef : app.Cfg.LeftW), U(200), Math.Min(U(620), W - rw - U(380)));
+            int was = pw; pw = rw - U(38); if (was != pw && was != 0 && IsHandleCreated && right.Controls.Count > 0) { propWait.Stop(); propWait.Start(); }
             head.SetBounds(0, 0, W, hh); gear.SetBounds(W - gear.Width - U(12), U(9), gear.Width, U(32)); lang.SetBounds(gear.Location.X - lang.Width - U(4), U(9), lang.Width, U(32)); status.SetBounds(U(38), 0, lang.Location.X - U(48), hh);
-            left.SetBounds(0, hh + 1, lw, H - hh - 1); newBtn.SetBounds(U(14), left.Height - U(44), U(112), U(32)); more.SetBounds(U(132), left.Height - U(44), U(66), U(32)); list.SetBounds(0, 0, lw, left.Height - U(54));
-            hat.SetBounds(W - rw, hh + 1, rw, U(101)); right.SetBounds(W - rw, hh + 1 + U(101), rw, H - hh - 1 - U(101)); mid.SetBounds(lw, hh + 1, W - lw - rw, H - hh - 1);
+            left.SetBounds(0, hh + 1, lw, H - hh - 1); gripL.SetBounds(lw, hh + 1, gw, H - hh - 1); gripR.SetBounds(W - rw - gw, hh + 1, gw, H - hh - 1); int top = U(42), foot = left.Height - U(44); bool th_ = tabLeft == 0; leftTabs.SetBounds(0, 0, lw, top); newBtn.SetBounds(U(14), foot, lw - U(36) - more.Width, U(32)); more.SetBounds(lw - U(14) - more.Width, foot, more.Width, U(32)); list.SetBounds(0, top, lw, left.Height - U(54) - top); layerBox.SetBounds(0, top, lw, left.Height - U(54) - top); FitLayers(layers.Rows.Count);
+            newBtn.Visible = more.Visible = list.Visible = th_; var lb = new[] { joinBtn, maskBtn, copyBtn, dropBtn }; int bx = U(10), bg = U(6), at = bx; var lt = new[] { Math.Max(Ui.TextW(L.T("W klocek"), Ui.F(15)), Ui.TextW(L.T("Rozdziel"), Ui.F(15))), Ui.TextW(maskBtn.Text, Ui.F(15)), Ui.TextW(copyBtn.Text, Ui.F(15)), Ui.TextW(dropBtn.Text, Ui.F(15)) }; int spare = (lw - 2 * bx - 3 * bg - lt.Sum()) / 4; for (int i = 0; i < 4; i++) { lb[i].SetBounds(at, foot, lt[i] + spare, U(32)); at += lt[i] + spare + bg; lb[i].Visible = !th_; } layerBox.Visible = !th_;
+            hat.SetBounds(W - rw, hh + 1, rw, U(101)); right.SetBounds(W - rw, hh + 1 + U(101), rw, H - hh - 1 - U(101)); mid.SetBounds(lw + gw, hh + 1, W - lw - rw - 2 * gw, H - hh - 1);
             int mw = mid.Width, mh = mid.Height, p = U(18); tools.Width = mw - 2 * p; int th = tools.GetPreferredSize(new Size(tools.Width, 0)).Height;
             int bar = mh - U(46); undo.SetBounds(p, bar, undo.Width, U(32)); redo.SetBounds(undo.Right + U(4), bar, redo.Width, U(32)); restore.SetBounds(redo.Right + U(4), bar, restore.Width, U(32));
             int sw = U(150); bright.SetBounds(mw - p - sw, bar + U(3), sw, U(26)); brText.SetBounds(bright.Left - U(112), bar, U(104), U(32));
@@ -754,18 +756,19 @@ namespace Auxel
         void BuildList()
         {
             list.SuspendLayout(); list.AutoScrollPosition = Point.Empty; var old = list.Controls.Cast<Control>().ToArray(); list.Controls.Clear(); foreach (var o in old) o.Dispose();
-            int w = U(176), y = U(14);
+            int free = left.Width > U(150) ? left.Width - U(36) : U(LeftDef - 36), cols = Math.Max(1, (free + U(8)) / U(180)), w = free, cw = (free - (cols - 1) * U(8)) / cols, y = U(14);
             Action<ThemeSet, string, string, bool, Action<bool>> folder = (set, id, name, closed, keep) =>
             {
                 var ts = app.InFolder(id); if (set == null && ts.Count == 0) return; Action fold = () => { keep(!closed); app.SetsChanged(); };
                 var h = new SetHead(app, set, name, ts.Count, closed, w, set == null ? null : (Action)(() => EditSet(set)), fold) { Location = new Point(U(14), y) }; if (set != null) h.MouseUp += (s, e) => { if (e.Button == MouseButtons.Right) SetMenu(set); };
                 list.Controls.Add(h); y += h.Height + U(8);
-                if (!closed) foreach (var t in ts)
+                int col = 0; if (!closed) foreach (var t in ts)
                     {
-                        var c = new ThemeCard(t, w) { Active = t == T, Mark = MarkOf(t), Location = new Point(U(14), y) }; var tt = t;
+                        var c = new ThemeCard(t, cw) { Active = t == T, Mark = MarkOf(t), Location = new Point(U(14) + col * (cw + U(8)), y) }; var tt = t;
                         c.MouseClick += (s, e) => { if (tt != T) { Flush(); app.Pick(tt); } if (e.Button == MouseButtons.Right) ThemeMenu(); };
-                        list.Controls.Add(c); y += c.Height + U(8);
+                        list.Controls.Add(c); if (++col == cols) { col = 0; y += c.Height + U(8); }
                     }
+                if (col > 0) y += cw * 2 / 3 + U(38);
                 y += U(4);
             };
             foreach (var s in app.Sets.Sets) { var q = s; folder(q, q.Id, q.Title, q.Closed, v => q.Closed = v); }
@@ -862,7 +865,7 @@ namespace Auxel
         void Undo() { if (back.Count == 0) return; fwd.Push(T.Copy()); Apply(back.Pop()); Sync(); }
         void Redo() { if (fwd.Count == 0) return; back.Push(T.Copy()); Apply(fwd.Pop()); Sync(); }
         void Mark() { dirty = true; save.Stop(); save.Start(); }
-        void Changed() { app.Edited(); Mark(); canvas.Invalidate(); Sync(); }
+        void Changed() { app.Edited(); Mark(); canvas.Invalidate(); Sync(); layerWait.Stop(); layerWait.Start(); }
         void Flush()
         {
             save.Stop(); if (!dirty) return; dirty = false; var t = canvas.Theme; Store.Save(t);
@@ -896,7 +899,7 @@ namespace Auxel
             while (c.Any(x => T.Items.Any(q => q.Kind == x.Kind && q.X == x.X && q.Y == x.Y))) foreach (var x in c) { x.X += 12; x.Y += 12; if (x.X > T.Width) x.X = 0; if (x.Y > T.Height) x.Y = 0; }
             foreach (var x in c) { x.X = Math.Min(x.X, T.Width - 20); x.Y = Math.Min(x.Y, T.Height - 10); x.Locked = false; } T.Items.AddRange(c); Cutout.Rekey(c, T.Items); canvas.Sels.Clear(); canvas.Sels.AddRange(c); Changed(); BuildProps();
         }
-        static readonly string[] Body = { "Kind", "X", "Y", "W", "H", "Source", "Source2", "Source3", "Text", "Path", "Group", "Own", "Until", "Name", "Hidden", "Cond", "CondSource", "CondValue", "Locked", "H12", "Key", "Masks", "Erase", "Feather" };
+        static readonly string[] Body = { "Kind", "X", "Y", "W", "H", "Source", "Source2", "Source3", "Text", "Path", "Group", "Block", "Own", "Until", "Name", "Hidden", "Cond", "CondSource", "CondValue", "Locked", "H12", "Key", "Masks", "Erase", "Feather" };
         void CopyLook() { if (canvas.Sel != null) look = canvas.Sel.Copy(); }
         void PasteLook()
         {

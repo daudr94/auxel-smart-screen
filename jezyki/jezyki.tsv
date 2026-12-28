@@ -1603,8 +1603,6 @@ Maski	Masks	蒙版
 Wytnij kształt	Cut out shape	剪去形状
 Część wspólna	Intersection	交集
 Pokaż wnętrze	Show inside	显示内部
-z maską	masked	带蒙版
-gumka	eraser	橡皮擦
 Zdejmij maskę	Remove mask	移除蒙版
 Zmień kształt	Edit shape	编辑形状
 Dodaj maskę	Add mask	添加蒙版
@@ -1624,3 +1622,14 @@ Wytnij kształt figury	Cut the shape out	剪去图形形状
 Zostaw część wspólną z figurą	Keep the overlap with the shape	保留与图形的重叠部分
 Zaznaczona figura stanie się maską dla pozostałych elementów.	The selected shape will become a mask for the other elements.	所选图形将成为其他元素的蒙版。
 Przesuń wyżej	Move up	上移
+Motywy	Themes	主题
+Warstwy	Layers	图层
+Rozdziel	Ungroup	拆分
+Maska	Mask	蒙版
+Maska: 	Mask: 	蒙版：
+Gumka	Eraser	橡皮擦
+Tło motywu	Theme background	主题背景
+Ustawienia całego motywu	Settings of the whole theme	整个主题的设置
+Przeciągnij wiersz, żeby zmienić kolejność albo włożyć go do klocka. Dwuklik zmienia nazwę.	Drag a row to change the order or put it into a block. Double-click to rename.	拖动行可调整顺序或放入组件。双击可重命名。
+Zaznacz jeden element albo figurę razem z elementami	Select one element, or a shape together with elements	请选择一个元素，或同时选择图形和元素
+W klocek	Group	组合

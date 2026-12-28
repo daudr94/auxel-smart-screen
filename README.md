@@ -72,6 +72,10 @@ Four more ready-made sets, each with six themes and four colour variants: Glass,
 
 ![Masks](obrazy/maski.png)
 
+**Layers**: a real layer list with previews. Expand blocks, drag rows to reorder or regroup them, drop a shape on an element to mask it, and double-click to rename. Both side columns can be resized:
+
+![Layers](obrazy/layers.png)
+
 **Motion and style.** Every element has its own settings: smooth values, rolling or flip digits, pulsing warnings, running light, glint, breathing, typewriter and decrypt text, gradients, shadow, outline, colours from the album cover, theme entrance and conditions for when it is visible. There is also a gauge with a needle, charts with up to three lines and an audio spectrum. Settings let you limit or turn off animations, dim the screen at night, blank it when you are away, add your own readings from a file or URL, save history to CSV and make a backup.
 
 **Screen care.** Match the screen colours to your monitor step by step, for example when red looks pink. A panel refresh and a slow pixel shift help against traces of earlier images. Both work with the factory firmware.
@@ -131,6 +135,10 @@ Oprócz niego jest zestaw Neon i cztery kolejne: Szkło, Terminal, Synthwave i Z
 **Maski**: schowaj dowolny element w figurze, wytnij z niego kształt albo zostaw samą część wspólną. Na jednym elemencie połączysz kilka masek, figura-gumka kasuje wszystko pod spodem, a krawędź może być miękka.
 
 ![Maski](obrazy/maski.png)
+
+**Warstwy**: prawdziwa lista warstw z miniaturami. Rozwijasz klocki, przeciągasz wiersze, żeby zmienić kolejność lub grupę, upuszczasz figurę na element, żeby go zmaskować, a dwuklikiem zmieniasz nazwę. Obie boczne kolumny można rozciągać.
+
+![Warstwy](obrazy/warstwy.png)
 
 **Wiadomości.** W Ustawieniach wybierasz komunikatory i przeciągasz je w swojej kolejności, a trzy pierwsze pokazują się w każdym motywie. Auxel czyta powiadomienia Windows, nie pokazuje i nie zapisuje treści. Messenger ma też wersję próbną, która sprawdza nieprzeczytane rozmowy na Facebooku w tle, w silniku WebView2 wbudowanym w Windows 11. Logujesz się na stronie Facebooka, Auxel nie odczytuje hasła, a jeden przycisk wylogowuje i usuwa dane.
 
