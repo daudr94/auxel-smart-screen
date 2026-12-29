@@ -42,7 +42,7 @@
 
 ![Auxel themes on wide, tall and round screens](obrazy/ekrany.png)
 
-**Supported screens.** Auxel recognizes the screen by itself, and themes adapt to its proportions. If it does not, choose the model or enter its size in Settings, on the Screen page. The screen keeps its factory firmware.
+**Supported screens.** Auxel recognizes the screen by itself, and themes adapt to its proportions. Built-in themes have dedicated layouts for wide, tall and round screens. If it does not, choose the model or enter its size in Settings, on the Screen page. The screen keeps its factory firmware.
 
 | Screen | Sizes | Status |
 |---|---|---|
