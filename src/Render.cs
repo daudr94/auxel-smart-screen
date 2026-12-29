@@ -523,7 +523,7 @@ namespace Auxel
                 float size = e.Size, gap, wn, wu; Font u;
                 while (true)
                 {
-                    f = Fonts.Get(e.Font, size); u = degree ? f : Dots(e.Font) > 0 ? Fonts.Get("Pixel", Math.Max(16, (float)Math.Round(size * .5f / 8) * 8)) : Fonts.Get(e.Font, Math.Max(Math.Min(13, size * .8f), size * .46f));
+                    f = Fonts.Get(e.Font, size); u = degree ? f : Dots(e.Font) > 0 ? Fonts.Get("Pixel", Math.Max(size < 15 ? 8 : 16, (float)Math.Round(size * .5f / 8) * 8)) : Fonts.Get(e.Font, Math.Max(Math.Min(13, size * .8f), size * .46f));
                     gap = degree ? 0 : Math.Max(3, size * .09f); wn = Measure(g, clock ? "00:00" : Zeros(s), f); wu = clock ? Math.Max(Measure(g, "AM", u), Measure(g, "PM", u)) : Measure(g, unit, u);
                     if (wn + gap + wu <= e.W + 1 || size <= 12) break; // np. 100 °C zmniejsza się, zamiast wyjść poza pole
                     size = Math.Max(12, Grid(e.Font, (float)Math.Floor(Math.Min(size - 1, size * e.W / (wn + gap + wu))), 12, 12));

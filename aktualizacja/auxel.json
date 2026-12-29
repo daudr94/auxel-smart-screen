@@ -1,12 +1,12 @@
 {
-  "wersja": "3.21.0.0",
-  "plik": "Auxel-3.21.0.0.exe",
-  "sha256": "488768c11a9e4a4a726d061a864a230a08627984dab7639b4ec1149fd9bb5ed2",
-  "rozmiar": 16066048,
-  "zmiany": "Auxel obsługuje teraz także inne ekrany na programie producenta: Turing od 1,6 do 12,3 cala, XuanFang, Kipye, WeAct i UsbPCMonitor. To wersja robocza, sprawdzona na symulowanych ekranach. Ekran rozpoznaje się sam, a gdy się nie uda, wybierzesz model albo wymiary w Ustawieniach, na stronie Ekran. Motywy układają się pod proporcje ekranu.",
-  "zmiany_en": "Auxel now also works with other screens on their factory firmware: Turing from 1.6 to 12.3 inches, XuanFang, Kipye, WeAct and UsbPCMonitor. This is a working version, tested on simulated screens. The screen is recognized automatically; if that fails, choose the model or size in Settings, on the Screen page. Themes adapt to the screen's proportions.",
-  "zmiany_zh": "Auxel 现在也支持使用厂商固件的其他屏幕：1.6 至 12.3 英寸的 Turing、XuanFang、Kipye、WeAct 和 UsbPCMonitor。这是仅在模拟屏幕上测试过的初步版本。屏幕会自动识别；如果失败，可在“设置”的“屏幕”页面选择型号或尺寸。主题会适应屏幕比例。",
-  "zmiany_de": "Auxel unterstützt jetzt auch andere Bildschirme mit Herstellerfirmware: Turing von 1,6 bis 12,3 Zoll, XuanFang, Kipye, WeAct und UsbPCMonitor. Das ist eine Arbeitsversion, getestet an simulierten Bildschirmen. Der Bildschirm wird automatisch erkannt; falls nicht, wähle Modell oder Maße in den Einstellungen auf der Seite Bildschirm. Die Designs passen sich den Proportionen an.",
-  "zmiany_es": "Auxel ahora también funciona con otras pantallas con el firmware del fabricante: Turing de 1,6 a 12,3 pulgadas, XuanFang, Kipye, WeAct y UsbPCMonitor. Es una versión de trabajo, probada en pantallas simuladas. La pantalla se reconoce sola; si falla, elige el modelo o las medidas en Ajustes, en la página Pantalla. Los temas se adaptan a sus proporciones.",
-  "zmiany_ja": "メーカーのファームウェアで動くほかの画面にも対応しました：1.6～12.3インチのTuring、XuanFang、Kipye、WeAct、UsbPCMonitor。シミュレーションのみで確認した暫定版です。画面は自動で認識され、できない場合は設定の「画面」ページで機種やサイズを選べます。テーマは画面の比率に合わせて配置されます。"
+  "wersja": "3.21.1.0",
+  "plik": "Auxel-3.21.1.0.exe",
+  "sha256": "b951550e73e352f257949484f98560d8b632cf84c3ecb0cbe27fa69c0745a891",
+  "rozmiar": 16071680,
+  "zmiany": "Lepsze ułożenie motywów na ekranach innych niż 3,5 cala: w pionie podpisy trzymają się swoich wartości, logo nie jest przycięte, a odczyty zostają na tarczach zegarów.",
+  "zmiany_en": "Better theme layouts on screens other than 3.5 inches: in portrait, labels stay with their values, the logo is no longer cropped, and readings stay on their gauges.",
+  "zmiany_zh": "改进了 3.5 英寸以外屏幕上的主题布局：竖屏时标签与数值保持在一起，徽标不再被裁切，读数保持在表盘上。",
+  "zmiany_de": "Bessere Anordnung der Designs auf anderen Bildschirmen als 3,5 Zoll: Im Hochformat bleiben Beschriftungen bei ihren Werten, das Logo wird nicht mehr beschnitten, und Messwerte bleiben auf ihren Anzeigen.",
+  "zmiany_es": "Mejor distribución de los temas en pantallas distintas de 3,5 pulgadas: en vertical, las etiquetas quedan junto a sus valores, el logotipo ya no se recorta y las lecturas permanecen en sus indicadores.",
+  "zmiany_ja": "3.5インチ以外の画面でのテーマ配置を改善：縦向きでラベルと値が離れず、ロゴが切れず、数値がメーター上に収まります。"
 }
