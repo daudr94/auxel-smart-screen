@@ -180,11 +180,11 @@ namespace Auxel
             if (key != backKey || back == null)
             {
                 if (back != null) back.Dispose();
-                back = new Bitmap(t.Width, t.Height, PixelFormat.Format32bppPArgb);
-                using (var b = Graphics.FromImage(back)) { b.InterpolationMode = InterpolationMode.HighQualityBicubic; b.PixelOffsetMode = PixelOffsetMode.Half; Fill(b, t); }
+                back = new Bitmap(PxW(t), PxH(t), PixelFormat.Format32bppPArgb);
+                using (var b = Sheet(back)) { b.InterpolationMode = InterpolationMode.HighQualityBicubic; b.PixelOffsetMode = PixelOffsetMode.Half; Fill(b, t); }
                 backKey = key;
             }
-            g.DrawImage(back, new Rectangle(0, 0, t.Width, t.Height), 0, 0, t.Width, t.Height, GraphicsUnit.Pixel);
+            g.DrawImage(back, new Rectangle(0, 0, t.Width, t.Height), 0, 0, back.Width, back.Height, GraphicsUnit.Pixel);
         }
 
         /// Bardzo ciemne, jednolite tło rysowane jako czysta czerń: wtedy ekran maluje je sam.
@@ -293,9 +293,9 @@ namespace Auxel
         {
             string key = file + "|" + r.Width + "," + r.Height + "|" + e.Zoom + "," + e.CropX + "," + e.CropY + "|" + WashKey(e); Bitmap b; if (!shots.TryGetValue(key, out b))
             {
-                if (shots.Count > 14) { foreach (var o in shots.Values) o.Dispose(); shots.Clear(); } b = new Bitmap(r.Width, r.Height, PixelFormat.Format32bppPArgb); using (var q = Graphics.FromImage(b)) { q.InterpolationMode = InterpolationMode.HighQualityBicubic; q.PixelOffsetMode = PixelOffsetMode.Half; Crop(q, img, new Rectangle(0, 0, r.Width, r.Height), e); } shots[key] = b;
+                if (shots.Count > 14) { foreach (var o in shots.Values) o.Dispose(); shots.Clear(); } b = new Bitmap(Px(r.Width), Px(r.Height), PixelFormat.Format32bppPArgb); using (var q = Sheet(b)) { q.InterpolationMode = InterpolationMode.HighQualityBicubic; q.PixelOffsetMode = PixelOffsetMode.Half; Crop(q, img, new Rectangle(0, 0, r.Width, r.Height), e); } shots[key] = b;
             }
-            g.DrawImage(b, r, 0, 0, r.Width, r.Height, GraphicsUnit.Pixel);
+            g.DrawImage(b, r, 0, 0, b.Width, b.Height, GraphicsUnit.Pixel);
         }
         public Size SizeOf(Element e) { lock (Gdi) { string f = Pick(e.Path, e.Seconds); var p = string.IsNullOrEmpty(f) ? null : Load(f); return p == null ? Size.Empty : p.Img.Size; } }
         static void Crop(Graphics g, Image img, Rectangle r)
@@ -409,7 +409,14 @@ namespace Auxel
         }
 
         void Typed2(Element e, string s, Action a) { if (e.Fx == 4 || e.Fx == 5) Typed(e, s, a); else a(); }
-        public bool Paced; public List<Burst> Play;
+        public bool Paced;
+        /// Ile pikseli ekranu przypada na jednostkę kanwy. Obrazy robocze powstają w tej gęstości, więc na większych ekranach nic nie jest rozmyte.
+        public float K { get { return dense; } set { if (Math.Abs(dense - value) < .001f) return; dense = value; lock (Gdi) { if (back != null) back.Dispose(); back = null; backKey = null; if (layer != null) layer.Dispose(); layer = null; if (veil != null) veil.Dispose(); veil = null; covers.Clear(); foreach (var o in shots.Values) o.Dispose(); shots.Clear(); foreach (var o in tones.Values) o.Dispose(); tones.Clear(); DropDrops(); CityForget(); } } } float dense = 1;
+        int Px(int v) { return Math.Max(1, (int)Math.Round(v * dense)); } int PxW(Theme t) { return Px(t.Width); } int PxH(Theme t) { return Px(t.Height); }
+        RectangleF Px(RectangleF r) { return new RectangleF(r.X * dense, r.Y * dense, r.Width * dense, r.Height * dense); }
+        Graphics Sheet(Bitmap b) { var g = Graphics.FromImage(b); if (dense != 1) g.ScaleTransform(dense, dense); return g; }
+        void Stay(Graphics g, Element e, Bitmap b) { if (dense == 1) g.DrawImageUnscaled(b, 0, 0); else g.DrawImage(b, new Rectangle(0, 0, e.W, e.H), 0, 0, b.Width, b.Height, GraphicsUnit.Pixel); }
+        public List<Burst> Play;
         /// Jedna seria zakłóceń. Wszystkie klatki ruszają te same wiersze, więc nie trzeba osobno naprawiać miejsc po poprzedniej.
         public class Burst
         {
@@ -516,7 +523,7 @@ namespace Auxel
                 float size = e.Size, gap, wn, wu; Font u;
                 while (true)
                 {
-                    f = Fonts.Get(e.Font, size); u = degree ? f : Dots(e.Font) > 0 ? Fonts.Get("Pixel", Math.Max(16, (float)Math.Round(size * .5f / 8) * 8)) : Fonts.Get(e.Font, Math.Max(13, size * .46f));
+                    f = Fonts.Get(e.Font, size); u = degree ? f : Dots(e.Font) > 0 ? Fonts.Get("Pixel", Math.Max(16, (float)Math.Round(size * .5f / 8) * 8)) : Fonts.Get(e.Font, Math.Max(Math.Min(13, size * .8f), size * .46f));
                     gap = degree ? 0 : Math.Max(3, size * .09f); wn = Measure(g, clock ? "00:00" : Zeros(s), f); wu = clock ? Math.Max(Measure(g, "AM", u), Measure(g, "PM", u)) : Measure(g, unit, u);
                     if (wn + gap + wu <= e.W + 1 || size <= 12) break; // np. 100 °C zmniejsza się, zamiast wyjść poza pole
                     size = Math.Max(12, Grid(e.Font, (float)Math.Floor(Math.Min(size - 1, size * e.W / (wn + gap + wu))), 12, 12));

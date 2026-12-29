@@ -80,12 +80,12 @@ namespace Auxel
         void Cockpit(Graphics g, Element e, DataView d, CityState s, bool alarm, long now, bool decor, bool quiet)
         {
             int w = e.W, h = e.H; bool hull = (e.Does & SpaceHull) > 0; int hw = hull ? (int)(h * .6) : h, code = 1; if ((e.Does & SpaceWeather) > 0) { bool nn; code = Math.Max(0, d.WeatherCode(0, out nn)); } var t = d.Now; double hour = e.Mood == 1 ? 7.2 : e.Mood == 2 ? 12 : e.Mood == 3 ? 23 : t.Hour + t.Minute / 10 / 6.0, sun = (hour - 12) / 12 * Math.PI; if (Math.Abs(sun) > 2.3) sun = 2.3 * Math.Sign(sun == 0 ? 1 : sun); Color lamp = Col.Parse(e.Color), pl = Col.Parse(e.Color2), sky = Col.Parse(e.Color4), red = Col.Parse(e.WarnColor);
-            g.DrawImageUnscaled(Cached(s, e, sun.ToString("0.00") + "|" + code + "|" + e.Mood, k =>
+            Stay(g, e, Cached(s, e, sun.ToString("0.00") + "|" + code + "|" + e.Mood, k =>
             {
                 using (var b = new LinearGradientBrush(new Rectangle(0, -1, w, h + 2), Col.Mix(sky, Color.Black, .72), Col.Mix(sky, Color.Black, .35), 60f)) k.FillRectangle(b, 0, 0, w, h); Glow(k, w * .28f, hw * .75f, w * .42f, hw * .55f, Color.FromArgb(70, Col.Mix(sky, pl, .4))); Glow(k, w * .55f, hw * .15f, w * .3f, hw * .4f, Color.FromArgb(46, pl)); Stars(k, w, h, w * hw / 620, 300, 1);
                 int r = Math.Max(12, (int)(Math.Min(w, hw) * (w < h ? .3 : .4))); float cx = w * (w < h ? .72f : .76f), cy = hw * (w < h ? .76f : .62f); Glow(k, cx, cy, r * 1.35f, r * 1.35f, Color.FromArgb((int)(70 + 60 * Math.Max(0, Math.Cos(sun))), Col.Mix(pl, Color.White, .3))); using (var p = Planet(r, pl, Col.Mix(sky, pl, .25), lamp, sun, code)) k.DrawImage(p, cx - r, cy - r, r * 2 + 1, r * 2 + 1);
                 int mr = Math.Max(4, r / 7); using (var p = Planet(mr, Color.FromArgb(190, 186, 180), Color.FromArgb(120, 118, 116), lamp, sun, 0)) k.DrawImage(p, cx - r * 1.42f, cy + r * .62f, mr * 2 + 1, mr * 2 + 1); if (hull) Hull(k, e, w, h, hw);
-            }), 0, 0);
+            }));
             if (decor && (e.Does & SpaceTraffic) > 0) { long q = now % 23000; if (q < 9000) { var st = g.Save(); if (hull) using (var p = new GraphicsPath()) { foreach (var z in Panes(w, hw)) p.AddPolygon(z); g.SetClip(p, CombineMode.Intersect); } float f = q / 9000f, x = w * (1.05f - f * 1.1f), y = hw * (.72f - f * .4f); using (var b = new LinearGradientBrush(new RectangleF(x - 1, y - 2, 42, 14), Color.FromArgb(200, lamp), Color.FromArgb(0, lamp), 0f)) using (var p = new Pen(b, 1.6f)) g.DrawLine(p, x, y, x + 38, y + 38 * .4f * hw / w); using (var b = new SolidBrush(Color.White)) g.FillEllipse(b, x - 1.5f, y - 1.5f, 3, 3); g.Restore(st); Next(110); } else Next(Math.Min(1000, 23000 - q)); }
             if (hull) { bool blink = quiet || now % 700 < 380; Lamps(g, w, hw + 7, s.V[0], lamp, red, alarm, blink, h - hw >= 4 ? Bow(h, hw) : 0); if (alarm && !quiet) Next(Math.Max(20, now % 700 < 380 ? 380 - now % 700 : 700 - now % 700)); } if (alarm) { Alarm(g, w, hw, red, quiet ? 550 : now); if (!quiet) Next(120); }
         }
@@ -107,14 +107,14 @@ namespace Auxel
         void Stage(Graphics g, Element e, DataView d, CityState s, long now, bool quiet)
         {
             int w = e.W, h = e.H, fl = (int)(h * .8), n = Math.Max(4, Math.Min(32, e.Segments > 0 ? e.Segments : 12)); Color lamp = Col.Parse(e.Color), pl = Col.Parse(e.Color2), wall = Col.Parse(e.Color3), sky = Col.Parse(e.Color4); var v = d.Spectrum(n, e.Hear);
-            g.DrawImageUnscaled(Cached(s, e, "scena", k =>
+            Stay(g, e, Cached(s, e, "scena", k =>
             {
                 Color c = Col.Mix(wall, pl, .1); using (var b = new LinearGradientBrush(new Rectangle(0, -1, w, h + 2), Col.Mix(c, Color.Black, .35), Col.Mix(c, Color.White, .07), 90f)) k.FillRectangle(b, 0, 0, w, h); int arcs = Math.Max(2, w / 150); float aw = w / (float)arcs, ow = aw * .66f, top = h * .3f, sill = h * .62f; for (int i = 0; i < arcs; i++)
                 {   // okna w łukach, za nimi pustynia o zmierzchu
                     float x = i * aw + (aw - ow) / 2; using (var p = new GraphicsPath()) { p.AddArc(x, top, ow, ow, 180, 180); p.AddLine(x + ow, sill, x, sill); p.CloseFigure(); var st = k.Save(); k.SetClip(p, CombineMode.Intersect); using (var b = new LinearGradientBrush(new RectangleF(x, top - 1, ow, sill - top + 2), Col.Mix(sky, Color.Black, .35), Col.Mix(pl, lamp, .45), 90f)) k.FillRectangle(b, x, top, ow, sill - top); if (i == arcs / 2) { Glow(k, x + ow * .6f, sill - 16, 34, 34, Color.FromArgb(150, lamp)); using (var b = new SolidBrush(Col.Mix(lamp, Color.White, .5))) k.FillEllipse(b, x + ow * .6f - 10, sill - 26, 20, 20); } using (var b = new SolidBrush(Col.Mix(pl, wall, .55))) k.FillClosedCurve(b, Pts(x - 20, sill + 20, x - 20, sill - 8, x + ow * .3f, sill - 15 - 5 * (i % 2), x + ow * .7f, sill - 6, x + ow + 20, sill - 14, x + ow + 20, sill + 20)); k.Restore(st); using (var pen = new Pen(Col.Mix(c, Color.White, .16), 5)) k.DrawPath(pen, p); using (var pen = new Pen(Color.FromArgb(150, 0, 0, 0), 1.5f)) k.DrawPath(pen, p); }
                 }
                 using (var b = new LinearGradientBrush(new Rectangle(0, fl - 1, w, h - fl + 2), Col.Mix(c, lamp, .16), Col.Mix(c, Color.Black, .5), 90f)) k.FillRectangle(b, 0, fl, w, h - fl); using (var pen = new Pen(Color.FromArgb(120, lamp), 1.5f)) k.DrawLine(pen, 0, fl, w, fl);
-            }), 0, 0);
+            }));
             float step = w / (float)n; for (int i = 0; i < n; i++)
             {   // słupy światła ze sceny
                 double q = v == null || i >= v.Length || !d.Playing ? .05 : Clamp01(v[i] * (e.Gain > 0 ? e.Gain / 100.0 : 1)); float x = (i + .5f) * step, bh = Math.Max(5, (float)(q * fl * .86)), a = step * .2f, b2 = step * (.26f + .1f * (float)q); Color c = Col.Mix(i % 2 == 0 ? lamp : pl, Color.White, .12);
@@ -135,13 +135,13 @@ namespace Auxel
         void Holo(Graphics g, Element e, DataView d, CityState s, long now, bool decor)
         {
             int w = e.W, h = e.H, code = 1; if ((e.Does & SpaceWeather) > 0) { bool nn; code = Math.Max(0, d.WeatherCode(0, out nn)); } Color lamp = Col.Parse(e.Color), c = Col.Parse(e.Color2), wall = Col.Parse(e.Color3), sky = Col.Parse(e.Color4); float cx = w * (e.Align == 0 ? .27f : e.Align == 2 ? .73f : .5f), ty = h * .83f, tr = Math.Min(w * .3f, h * .42f), r = Math.Min(w * .24f, h * .27f), cy = h * .4f;
-            g.DrawImageUnscaled(Cached(s, e, "stol", k =>
+            Stay(g, e, Cached(s, e, "stol", k =>
             {
                 using (var b = new LinearGradientBrush(new Rectangle(0, -1, w, h + 2), Col.Mix(wall, Color.Black, .55), Col.Mix(wall, Color.Black, .1), 90f)) k.FillRectangle(b, 0, 0, w, h); int n = Math.Max(3, w / 90); for (int i = 0; i < n; i++) using (var p = new Pen(Color.FromArgb(60, 0, 0, 0), 3)) k.DrawLine(p, i * w / (float)n, 0, i * w / (float)n + (i - n / 2f) * 7, h); Glow(k, cx, h * .5f, w * .5f, h * .6f, Color.FromArgb(56, c));
                 using (var b = new SolidBrush(Color.FromArgb(110, 0, 0, 0))) k.FillEllipse(b, cx - tr * 1.1f, ty - tr * .12f, tr * 2.2f, tr * .7f); using (var b = new LinearGradientBrush(new RectangleF(cx - tr, ty - tr * .26f, tr * 2, tr * .8f), Col.Mix(wall, Color.White, .2), Col.Mix(wall, Color.Black, .45), 90f)) { k.FillEllipse(b, cx - tr, ty - tr * .1f, tr * 2, tr * .56f); k.FillEllipse(b, cx - tr, ty - tr * .28f, tr * 2, tr * .56f); }
                 using (var p = new Pen(Col.Mix(c, Color.White, .2), 2)) k.DrawEllipse(p, cx - tr * .74f, ty - tr * .21f, tr * 1.48f, tr * .42f); Glow(k, cx, ty, tr * .8f, tr * .24f, Color.FromArgb(190, c)); for (int i = 0; i < 14; i++) { double a = Math.PI * (i + .5) / 14; Lamp(k, cx + (float)Math.Cos(a) * tr * .96f - 2, ty + (float)Math.Sin(a) * tr * .27f + 5, 4, 3, lamp, i % 3 != 1); }
                 using (var b = new LinearGradientBrush(new RectangleF(cx - r * 1.6f, cy - r * 1.2f, r * 3.2f, ty - cy + r * 1.2f), Color.FromArgb(0, c), Color.FromArgb(96, c), 90f)) k.FillPolygon(b, Pts(cx - tr * .3f, ty, cx + tr * .3f, ty, cx + r * 1.35f, cy - r * 1.15f, cx - r * 1.35f, cy - r * 1.15f));
-            }), 0, 0);
+            }));
             long tt = decor ? now / 120 * 120 : 2400; double rot = tt / 5200.0; Color li = Col.Mix(c, Color.White, .35); using (var b = new SolidBrush(Color.FromArgb(40, c))) g.FillEllipse(b, cx - r, cy - r, r * 2, r * 2); Glow(g, cx, cy, r, r, Color.FromArgb(70, li));
             for (int i = 0; i < 6; i++) { double a = rot + i * Math.PI / 6; float rx = (float)Math.Abs(Math.Cos(a)) * r; using (var p = new Pen(Color.FromArgb(120, li), 1)) g.DrawEllipse(p, cx - rx, cy - r, rx * 2, r * 2); } foreach (double la in new[] { -.95, -.5, 0, .5, .95 }) { float rx = (float)Math.Cos(la) * r, y = cy + (float)Math.Sin(la) * r; using (var p = new Pen(Color.FromArgb(la == 0 ? 190 : 110, li), 1)) g.DrawEllipse(p, cx - rx, y - rx * .13f, rx * 2, rx * .26f); }
             using (var p = new Pen(Color.FromArgb(230, li), 1.6f)) g.DrawEllipse(p, cx - r, cy - r, r * 2, r * 2); using (var p = new Pen(Color.FromArgb(110, lamp), 1) { DashPattern = new[] { 4f, 4 } }) g.DrawEllipse(p, cx - r * 1.42f, cy - r * .36f, r * 2.84f, r * .72f);
@@ -153,23 +153,23 @@ namespace Auxel
 
         void Bulkhead(Graphics g, Element e, CityState s)
         {
-            int w = e.W, h = e.H; Color c = Col.Parse(e.Color3), lamp = Col.Parse(e.Color), pl = Col.Parse(e.Color2); g.DrawImageUnscaled(Cached(s, e, "", k =>
+            int w = e.W, h = e.H; Color c = Col.Parse(e.Color3), lamp = Col.Parse(e.Color), pl = Col.Parse(e.Color2); Stay(g, e, Cached(s, e, "", k =>
             {
                 int rows = Math.Max(2, h / 105), cols = Math.Max(2, w / 125); for (int j = 0; j < rows; j++) for (int i = 0; i <= cols; i++) { float cw = w / (float)cols, x = i * cw - (j % 2) * cw / 2; Plate(k, new RectangleF(x, j * h / (float)rows, cw, h / (float)rows), Col.Mix(c, i % 2 == 0 ? Color.White : Color.Black, .03 + .06 * Rnd(i + j * 9)), 60 + i * 70 + j * 333); }
                 foreach (float y in new[] { h * .035f, h * .075f }) { using (var p = new Pen(Color.FromArgb(150, 0, 0, 0), 7)) k.DrawLine(p, 0, y + 2, w, y + 2); using (var p = new Pen(Col.Mix(c, Color.White, .22), 5)) k.DrawLine(p, 0, y, w, y); for (int i = 0; i < w / 120 + 1; i++) using (var b = new SolidBrush(Col.Mix(c, Color.Black, .3))) k.FillRectangle(b, i * 120 + 30, y - 4, 9, 8); }
                 Glow(k, w / 2f, h, w * .75f, h * .75f, Color.FromArgb(74, pl)); Glow(k, w / 2f, 0, w * .6f, h * .4f, Color.FromArgb(36, lamp)); using (var b = new LinearGradientBrush(new Rectangle(0, h / 2, w, h / 2 + 1), Color.FromArgb(0, 0, 0, 0), Color.FromArgb(120, 0, 0, 0), 90f)) k.FillRectangle(b, 0, h / 2 + 1, w, h / 2);
-            }), 0, 0);
+            }));
         }
 
         /// Start i lądowanie: 0 = statek stoi na płycie, 1 = zniknął wśród gwiazd.
         void Launch(Graphics g, Element e, CityState s, long now, bool quiet)
         {
             int w = e.W, h = e.H; double v = Clamp01(s.V[0]), heat = Clamp01(v / .28), up = Clamp01((v - .22) / .66); up = up * up * (3 - 2 * up); Color lamp = Col.Parse(e.Color), pl = Col.Parse(e.Color2), c = Col.Parse(e.Color3), sky = Col.Parse(e.Color4); int gr = (int)(h * .8);
-            g.DrawImageUnscaled(Cached(s, e, "plyta", k =>
+            Stay(g, e, Cached(s, e, "plyta", k =>
             {
                 using (var b = new LinearGradientBrush(new Rectangle(0, -1, w, gr + 2), Color.Black, Color.Black, 90f)) { b.InterpolationColors = new ColorBlend { Colors = new[] { Col.Mix(sky, Color.Black, .75), Col.Mix(sky, Color.Black, .2), Col.Mix(pl, lamp, .35) }, Positions = new[] { 0, .55f, 1 } }; k.FillRectangle(b, 0, 0, w, gr); } Stars(k, w, (int)(gr * .7), w * h / 900, 800, .9); int r = Math.Min(w, h) / 9; using (var p = Planet(r, Col.Mix(pl, Color.White, .2), Col.Mix(sky, pl, .4), lamp, -.9, 1)) k.DrawImage(p, w * .8f - r, gr * (w < h ? .42f : .28f) - r, r * 2 + 1, r * 2 + 1);
                 using (var b = new SolidBrush(Col.Mix(pl, c, .6))) k.FillClosedCurve(b, Pts(-20, h, -20, gr - h * .06f, w * .2f, gr - h * .1f, w * .42f, gr - h * .03f, w * .68f, gr - h * .08f, w + 20, gr - h * .05f, w + 20, h)); using (var b = new LinearGradientBrush(new Rectangle(0, gr - 1, w, h - gr + 2), Col.Mix(c, pl, .22), Col.Mix(c, Color.Black, .4), 90f)) k.FillRectangle(b, 0, gr, w, h - gr); using (var p = new Pen(Color.FromArgb(150, lamp), 2)) k.DrawEllipse(p, w * .5f - w * .24f, gr + (h - gr) * .28f, w * .48f, (h - gr) * .5f); for (int i = 0; i < 9; i++) Lamp(k, w * (.06f + i * .11f), gr + 3, 5, 3, lamp, true);
-            }), 0, 0);
+            }));
             float z = (float)(1 - .9 * up), cx = w * .5f + -(float)(up * up) * w * .33f, base0 = gr + (h - gr) * .5f, cy = base0 - (float)up * h * .72f - 20 * z, u = Math.Min(w, h) / 320f * z * 1.25f; if (!quiet && heat > .3 && up < .3) cx += (float)(Rnd((int)(now / 50)) - .5) * 2;
             if (heat > 0 && up < .6) { Glow(g, w * .5f, base0 + 2, w * .3f, (h - gr) * .5f, Color.FromArgb((int)(170 * heat * (1 - up / .6)), Col.Mix(lamp, Color.White, .3))); for (int i = 0; i < 9; i++) { double q = (Rnd(i + 3) + (quiet ? 0 : now / 1400.0)) % 1; float x = w * .5f + (float)((i % 2 == 0 ? -1 : 1) * (.05 + q * .3)) * w; Glow(g, x, base0 + 4 - (float)q * 14, 16 + (float)q * 26, 9 + (float)q * 13, Color.FromArgb((int)(95 * heat * (1 - q) * (1 - up / .6)), Color.FromArgb(230, 220, 210))); } }
             if (v < .985) Ship(g, cx, cy, u, c, lamp, heat); else if (!quiet) { using (var p = new Pen(Color.White, 1.6f)) { g.DrawLine(p, cx - 16, cy, cx + 16, cy); g.DrawLine(p, cx, cy - 16, cx, cy + 16); } Glow(g, cx, cy, 26, 26, Color.FromArgb(210, 255, 255, 255)); }

@@ -1,4 +1,4 @@
-﻿AUXEL - program do ekranu Turing Smart Screen 3.5"
+﻿AUXEL - program do ekranów Turing Smart Screen i podobnych
 
 PIERWSZE URUCHOMIENIE
 0. Żeby Windows nie ostrzegał: kliknij pobrany plik zip prawym przyciskiem > Właściwości,
@@ -11,6 +11,12 @@ PIERWSZE URUCHOMIENIE
    płatnego podpisu cyfrowego. Kliknij "Więcej informacji", potem "Uruchom mimo to".
 4. U góry okna powinno pojawić się "Ekran połączony". Wybierz motyw po lewej.
 5. Kliknij "Ustawienia", podaj miasto do pogody i włącz uruchamianie razem z Windows.
+
+INNE EKRANY
+- Auxel sam rozpoznaje ekrany Turing od 1,6 do 12,3 cala, XuanFang, Kipye, WeAct i UsbPCMonitor, a motywy układają się pod ich proporcje. Poza Turingiem 3,5 cala to wersja robocza, sprawdzona na symulowanych ekranach.
+- Gdy ekran się nie rozpozna: Ustawienia > Ekran i lista przy słowie Ekran. Na jej końcu są Własne wymiary.
+- Gdy ekran jest połączony, ale czarny: włącz Zaawansowane i na tej samej stronie zmień Wysyłanie obrazu z PNG na JPEG albo odwrotnie.
+- Układ każdego motywu dla zwykłego ekranu 3,5 cala zostaje zachowany.
 
 EDYTOR
 - Kliknij element na podglądzie, żeby go zaznaczyć. Przeciągnij, żeby przesunąć.

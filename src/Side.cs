@@ -58,14 +58,14 @@ namespace Auxel
             if (any) hat.Controls.Add(new Btn(L.T("Motyw"), () => { canvas.Sel = null; BuildProps(); canvas.Invalidate(); }) { Bounds = new Rectangle(U(16) + PW - U(84), U(10), U(84), U(28)) }); py = U(66);
             if (e != null && !many)
             {
-                nx = new NumField("X", e.X, -480, 480, v => Set("x", () => e.X = v)); ny = new NumField("Y", e.Y, -480, 480, v => Set("y", () => e.Y = v)); nw = new NumField(L.T("Szer."), e.W, 1, 960, v => Set("w", () => e.W = v)); nh = new NumField(L.T("Wys."), e.H, 1, 960, v => Set("h", () => e.H = v)); tips.SetToolTip(nw, L.T("Szerokość")); tips.SetToolTip(nh, L.T("Wysokość"));
+                nx = new NumField("X", e.X, -T.Width, T.Width, v => Set("x", () => e.X = v)); ny = new NumField("Y", e.Y, -T.Height, T.Height, v => Set("y", () => e.Y = v)); nw = new NumField(L.T("Szer."), e.W, 1, Math.Max(960, 2 * T.Width), v => Set("w", () => e.W = v)); nh = new NumField(L.T("Wys."), e.H, 1, Math.Max(960, 2 * T.Height), v => Set("h", () => e.H = v)); tips.SetToolTip(nw, L.T("Szerokość")); tips.SetToolTip(nh, L.T("Wysokość"));
                 na = new NumField(L.T("Obrót"), e.Angle, -180, 180, v => Set("a", () => e.Angle = v)); tips.SetToolTip(na, L.T("Obrót w stopniach"));
                 if (PW >= U(470)) Row(U(30), nx, ny, na, nw, nh); else { Row(U(30), nx, ny, na); py -= U(2); Row(U(30), nw, nh); }
             }
             if (many)
             {   // klocek albo kilka elementów: położenie całości
                 var b = canvas.Bounds2; Action<int, int> go2 = (x, y) => Set("xy", () => { var n = canvas.Bounds2; foreach (var q in canvas.Sels) { q.X += x == int.MinValue ? 0 : x - n.X; q.Y += y == int.MinValue ? 0 : y - n.Y; } });
-                nx = new NumField("X", b.X, -480, 480, v => go2(v, int.MinValue)); ny = new NumField("Y", b.Y, -480, 480, v => go2(int.MinValue, v)); Row(U(30), nx, ny);
+                nx = new NumField("X", b.X, -T.Width, T.Width, v => go2(v, int.MinValue)); ny = new NumField("Y", b.Y, -T.Height, T.Height, v => go2(int.MinValue, v)); Row(U(30), nx, ny);
             }
             if (any)
             {

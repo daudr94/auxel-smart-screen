@@ -82,7 +82,7 @@ namespace Auxel
         /// Wstawia klocek: kolory z palety motywu, wielkość dopasowana do ekranu, pierwsze wolne miejsce.
         public List<Element> Into(Theme t)
         {
-            var l = Make(); if (l.Count == 0) return l; Roles.Adopt(t, l); if (Scenery) { if (t.Portrait) foreach (var e in l) Arrange.Move(e, new RectangleF(0, 0, 480, 320), new RectangleF(0, 0, 320, 480)); t.Items.InsertRange(0, l.Where(e => !(e.Kind == Kind.Panel && e.Style == 3))); t.Items.AddRange(l.Where(e => e.Kind == Kind.Panel && e.Style == 3)); return l; }
+            var l = Make(); if (l.Count == 0) return l; Roles.Adopt(t, l); if (Scenery) { if (t.Width != 480 || t.Height != 320) foreach (var e in l) Arrange.Move(e, new RectangleF(0, 0, 480, 320), new RectangleF(0, 0, t.Width, t.Height)); t.Items.InsertRange(0, l.Where(e => !(e.Kind == Kind.Panel && e.Style == 3))); t.Items.AddRange(l.Where(e => e.Kind == Kind.Panel && e.Style == 3)); return l; }
             var b = Arrange.Around(l); double k = Math.Min(1, Math.Min((t.Width - 16.0) / b.Width, (t.Height - 16.0) / b.Height)); if (k < 1) { var to = new RectangleF(0, 0, (float)(b.Width * k), (float)(b.Height * k)); foreach (var e in l) Arrange.Move(e, b, to); b = Arrange.Around(l); }
             var taken = t.Items.Where(e => !e.Locked && e.W * e.H < t.Width * t.Height * .55).Select(e => e.Rect).ToList(); Point? at = null; for (int y = 8; y + b.Height <= t.Height - 4 && at == null; y += 6) for (int x = 8; x + b.Width <= t.Width - 4; x += 6) { var r = new Rectangle(x - 4, y - 4, b.Width + 8, b.Height + 8); if (!taken.Any(q => q.IntersectsWith(r))) { at = new Point(x, y); break; } }
             var p = at ?? new Point((t.Width - b.Width) / 2, (t.Height - b.Height) / 2); int g = l.Count > 1 ? t.Items.Select(e => e.Group).DefaultIfEmpty(0).Max() + 1 : 0; foreach (var e in l) { e.X += p.X; e.Y += p.Y; e.Group = g; } t.Items.AddRange(l); Cutout.Rekey(l, t.Items); return l;
@@ -90,10 +90,10 @@ namespace Auxel
         /// Kreator: motyw w wybranym stylu z wybranych rzeczy. Układa je ten sam algorytm, co zmianę orientacji.
         public static Theme Build(int style, bool tall, IEnumerable<string> what)
         {
-            var src = Builtin.Find(StyleTheme[style]); var t = new Theme { Id = Store.NewId(), Name = L.T("Mój motyw"), Portrait = tall, Back = src.Back, Back2 = src.Back2, Ink = src.Ink, Palette = src.Palette, Family = src.Family, Enter = src.Enter, EnterMs = src.EnterMs, EnterGap = src.EnterGap, EnterOrder = src.EnterOrder };
+            var src = Builtin.Find(StyleTheme[style]); var t = new Theme { Id = Store.NewId(), Name = L.T("Mój motyw"), Wide = Screens.Wide == 480 ? 0 : Screens.Wide, Portrait = tall, Back = src.Back, Back2 = src.Back2, Ink = src.Ink, Palette = src.Palette, Family = src.Family, Enter = src.Enter, EnterMs = src.EnterMs, EnterGap = src.EnterGap, EnterOrder = src.EnterOrder };
             var bs = new List<Arrange.Block>(); int g = 0; foreach (var n in what) { var p = For(style, n); if (p == null) continue; var l = p.Make(); Roles.Adopt(t, l); g++; foreach (var e in l) e.Group = l.Count > 1 ? g : 0; if (l.Count > 0) bs.Add(new Arrange.Block { Items = l }); }
-            foreach (var e in src.Items.Where(e => e.Locked && !(style == 3 && e.Style != 4 && e.H > 3))) { var c = e.Copy(); if (tall) Arrange.Move(c, new RectangleF(0, 0, 480, 320), new RectangleF(0, 0, 320, 480)); t.Items.Add(c); }
-            int m = style == 2 ? 18 : 12; Arrange.Justify(bs, t.Width, t.Height, m, style == 2 ? 10 : 8); var top = t.Items.Where(e => e.Kind == Kind.Panel && e.Style == 3).ToList(); t.Items.RemoveAll(top.Contains); foreach (var b in bs) t.Items.AddRange(b.Items); t.Items.AddRange(top); return t;
+            foreach (var e in src.Items.Where(e => e.Locked && !(style == 3 && e.Style != 4 && e.H > 3))) { var c = e.Copy(); if (t.Width != 480 || t.Height != 320) Arrange.Move(c, new RectangleF(0, 0, 480, 320), new RectangleF(0, 0, t.Width, t.Height)); t.Items.Add(c); }
+            int m = Screens.Round ? 44 : style == 2 ? 18 : 12; Arrange.Justify(bs, t.Width, t.Height, m, style == 2 ? 10 : 8); var top = t.Items.Where(e => e.Kind == Kind.Panel && e.Style == 3).ToList(); t.Items.RemoveAll(top.Contains); foreach (var b in bs) t.Items.AddRange(b.Items); t.Items.AddRange(top); return t;
         }
     }
 
@@ -106,7 +106,7 @@ namespace Auxel
             lock (Auxel.Renderer.Gdi) using (var b = new Bitmap(t.Width, t.Height))
             {
                 using (var r = new Renderer { Still = true }) using (var g = Graphics.FromImage(b)) r.Draw(g, t, MainForm.Demo); double k = Math.Min(w / (double)t.Width, h / (double)t.Height); var n = new Bitmap(Math.Max(1, (int)(t.Width * k)), Math.Max(1, (int)(t.Height * k)));
-                using (var g = Graphics.FromImage(n)) { g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.Half; g.DrawImage(b, new Rectangle(0, 0, n.Width, n.Height)); } return n;
+                using (var g = Graphics.FromImage(n)) { g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.Half; g.DrawImage(b, new Rectangle(0, 0, n.Width, n.Height)); ThemeCard.Bezel(g, t, new RectangleF(0, 0, n.Width, n.Height), Ui.Field); } return n;
             }
         }
         protected override void OnKeyDown(KeyEventArgs e) { if (e.KeyCode == Keys.Space || e.KeyCode == Keys.Enter) OnClick(e); base.OnKeyDown(e); }

@@ -54,12 +54,12 @@ namespace Auxel
         byte[] Coverage(Theme t, Element f, Point at, DataView d, out string key)
         {
             int soft = (f.Does & Cutout.Only) > 0 || f.Erase ? f.Opacity : 100; bool there = Shown(f, d); key = !there ? "0" : f.Dots + "|" + f.X + "," + f.Y + "," + f.W + "," + f.H + "|" + f.Angle + "|" + at.X + "," + at.Y + "|" + f.Feather + "|" + soft;
-            string k = t.Width + ":" + key; Cover2 c; if (covers.TryGetValue(k, out c)) return c.A; var a = new byte[t.Width * t.Height];
-            if (there) using (var b = new Bitmap(t.Width, t.Height, PixelFormat.Format32bppPArgb))
+            string k = t.Width + ":" + key; Cover2 c; if (covers.TryGetValue(k, out c)) return c.A; int tw = PxW(t), th = PxH(t), soften = f.Feather > 0 ? Px(f.Feather) : 0; var a = new byte[tw * th];
+            if (there) using (var b = new Bitmap(tw, th, PixelFormat.Format32bppPArgb))
             {
-                using (var g = Graphics.FromImage(b)) using (var p = Outline(f, at)) { g.SmoothingMode = SmoothingMode.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.Half; g.FillPath(Brushes.White, p); }
-                var bits = b.LockBits(new Rectangle(0, 0, t.Width, t.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb); var row = new int[t.Width]; for (int y = 0; y < t.Height; y++) { Marshal.Copy(IntPtr.Add(bits.Scan0, y * bits.Stride), row, 0, t.Width); for (int x = 0; x < t.Width; x++) a[y * t.Width + x] = (byte)(row[x] >> 24); } b.UnlockBits(bits);
-                if (f.Feather > 0) for (int i = 0; i < 2; i++) { Blur(a, t.Width, t.Height, 1, t.Width, f.Feather); Blur(a, t.Height, t.Width, t.Width, 1, f.Feather); }
+                using (var g = Sheet(b)) using (var p = Outline(f, at)) { g.SmoothingMode = SmoothingMode.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.Half; g.FillPath(Brushes.White, p); }
+                var bits = b.LockBits(new Rectangle(0, 0, tw, th), ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb); var row = new int[tw]; for (int y = 0; y < th; y++) { Marshal.Copy(IntPtr.Add(bits.Scan0, y * bits.Stride), row, 0, tw); for (int x = 0; x < tw; x++) a[y * tw + x] = (byte)(row[x] >> 24); } b.UnlockBits(bits);
+                if (soften > 0) for (int i = 0; i < 2; i++) { Blur(a, tw, th, 1, tw, soften); Blur(a, th, tw, tw, 1, soften); }
                 if (soft < 100) for (int i = 0; i < a.Length; i++) a[i] = (byte)(a[i] * soft / 100);
             }
             if (covers.Count > 40) covers.Clear(); covers[k] = new Cover2 { A = a }; return a;
@@ -81,9 +81,9 @@ namespace Auxel
         Cover2 Mixed(Theme t, List<Cutout.Use> l, Func<Element, Point> at, DataView d)
         {
             string key = t.Width + "#"; var parts = new List<byte[]>(); foreach (var u in l) { var f = Cutout.Find(t, u.Key); string k; parts.Add(Coverage(t, f, at(f), d, out k)); key += u.Op + k + "/"; }
-            Cover2 c; if (covers.TryGetValue(key, out c)) return c; var a = new byte[t.Width * t.Height]; bool cut = l[0].Op == '-'; if (cut) for (int i = 0; i < a.Length; i++) a[i] = 255; else Buffer.BlockCopy(parts[0], 0, a, 0, a.Length);
+            Cover2 c; if (covers.TryGetValue(key, out c)) return c; var a = new byte[PxW(t) * PxH(t)]; bool cut = l[0].Op == '-'; if (cut) for (int i = 0; i < a.Length; i++) a[i] = 255; else Buffer.BlockCopy(parts[0], 0, a, 0, a.Length);
             for (int n = cut ? 0 : 1; n < l.Count; n++) { var m = parts[n]; char op = l[n].Op; for (int i = 0; i < a.Length; i++) { int v = a[i], w = m[i]; a[i] = (byte)(op == '-' ? v * (255 - w) / 255 : op == '*' ? v * w / 255 : v + w - v * w / 255); } }
-            return covers[key] = new Cover2 { A = a, Box = Around(a, t.Width, t.Height) };
+            return covers[key] = new Cover2 { A = a, Box = Around(a, PxW(t), PxH(t)) };
         }
         static Rectangle Around(byte[] a, int w, int h)
         {
@@ -92,27 +92,27 @@ namespace Auxel
         /// Rysuje na osobnej kartce, przycina ją maską i nakłada.
         void Veiled(Graphics g, Theme t, Cover2 c, Action<Graphics> draw, Element cast = null, string mask = "")
         {
-            var r = c.Box; if (r.Width < 1 || r.Height < 1) return; if (veil == null || veil.Width != t.Width || veil.Height != t.Height) { if (veil != null) veil.Dispose(); veil = new Bitmap(t.Width, t.Height, PixelFormat.Format32bppPArgb); }
-            using (var l = Graphics.FromImage(veil)) { l.Clear(Color.Transparent); l.SmoothingMode = SmoothingMode.AntiAlias; l.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias; l.InterpolationMode = InterpolationMode.HighQualityBicubic; l.PixelOffsetMode = PixelOffsetMode.Half; draw(l); }
-            if (line.Length < r.Width) line = new int[t.Width]; var bits = veil.LockBits(new Rectangle(0, 0, t.Width, t.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppPArgb);
+            var r = c.Box; if (r.Width < 1 || r.Height < 1) return; int tw = PxW(t), th = PxH(t); if (veil == null || veil.Width != tw || veil.Height != th) { if (veil != null) veil.Dispose(); veil = new Bitmap(tw, th, PixelFormat.Format32bppPArgb); }
+            using (var l = Sheet(veil)) { l.Clear(Color.Transparent); l.SmoothingMode = SmoothingMode.AntiAlias; l.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias; l.InterpolationMode = InterpolationMode.HighQualityBicubic; l.PixelOffsetMode = PixelOffsetMode.Half; draw(l); }
+            if (line.Length < r.Width) line = new int[tw]; var bits = veil.LockBits(new Rectangle(0, 0, tw, th), ImageLockMode.ReadWrite, PixelFormat.Format32bppPArgb);
             try
             {
                 for (int y = 0; y < r.Height; y++)
                 {
-                    var p = IntPtr.Add(bits.Scan0, (y + r.Y) * bits.Stride + r.X * 4); Marshal.Copy(p, line, 0, r.Width); int o = (y + r.Y) * t.Width + r.X;
+                    var p = IntPtr.Add(bits.Scan0, (y + r.Y) * bits.Stride + r.X * 4); Marshal.Copy(p, line, 0, r.Width); int o = (y + r.Y) * tw + r.X;
                     for (int x = 0; x < r.Width; x++) { int m = c.A[o + x]; if (m == 255 || line[x] == 0) continue; if (m == 0) { line[x] = 0; continue; } uint v = (uint)line[x], n = (uint)m; line[x] = (int)(((v >> 24) * n / 255) << 24 | ((v >> 16 & 255) * n / 255) << 16 | ((v >> 8 & 255) * n / 255) << 8 | (v & 255) * n / 255); }
                     Marshal.Copy(line, 0, p, r.Width);
                 }
             }
             finally { veil.UnlockBits(bits); }
-            if (cast != null) CastVeil(g, t, cast, mask, r); var old = g.InterpolationMode; g.InterpolationMode = InterpolationMode.NearestNeighbor; g.DrawImage(veil, r, r.X, r.Y, r.Width, r.Height, GraphicsUnit.Pixel); g.InterpolationMode = old;
+            if (cast != null) CastVeil(g, t, cast, mask, r); var old = g.InterpolationMode; g.InterpolationMode = InterpolationMode.NearestNeighbor; if (dense == 1) g.DrawImage(veil, r, r.X, r.Y, r.Width, r.Height, GraphicsUnit.Pixel); else g.DrawImage(veil, new RectangleF(r.X / dense, r.Y / dense, r.Width / dense, r.Height / dense), r, GraphicsUnit.Pixel); g.InterpolationMode = old;
         }
 
         /// Jeden element z maskami, gumką i obrysem figury nad jej zawartością. last: figury użyte jako maski i miejsce ostatniego elementu z ich zawartości.
         void Item1(Graphics g, Theme t, int i, DataView d, Dictionary<Element, int> last, Func<Element, Point> at)
         {
             var e = t.Items[i]; bool fig = Figure.Is(e), used = fig && last != null && last.ContainsKey(e), only = used && (e.Does & Cutout.Only) > 0;
-            if (fig && e.Erase && Shown(e, d) && !e.Hidden) { string k; var a = Coverage(t, e, at(e), d, out k); string ek = "E" + t.Width + k; Cover2 c; if (!covers.TryGetValue(ek, out c)) covers[ek] = c = new Cover2 { A = a, Box = Around(a, t.Width, t.Height) }; Veiled(g, t, c, l => Background(l, t, d)); }
+            if (fig && e.Erase && Shown(e, d) && !e.Hidden) { string k; var a = Coverage(t, e, at(e), d, out k); string ek = "E" + t.Width + k; Cover2 c; if (!covers.TryGetValue(ek, out c)) covers[ek] = c = new Cover2 { A = a, Box = Around(a, PxW(t), PxH(t)) }; Veiled(g, t, c, l => Background(l, t, d)); }
             if (Editing && fig && (only || e.Erase)) { var o = at(e); using (var p = Outline(e, o)) using (var q = new Pen(Color.FromArgb(130, 150, 150, 160), 1) { DashStyle = DashStyle.Dash }) g.DrawPath(q, p); }
             if (!only && !(fig && e.Erase && (e.Does & Figure.Line) == 0))
             {

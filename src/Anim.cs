@@ -104,9 +104,9 @@ namespace Auxel
         /// Element rysowany osobno i nakładany z kryciem jako całość, więc nakładające się części nie prześwitują.
         void Layered(Graphics g, Theme t, Element e, DataView d, Look k)
         {
-            if (layer == null || layer.Width != t.Width || layer.Height != t.Height) { if (layer != null) layer.Dispose(); layer = new Bitmap(t.Width, t.Height, PixelFormat.Format32bppPArgb); }
+            if (layer == null || layer.Width != PxW(t) || layer.Height != PxH(t)) { if (layer != null) layer.Dispose(); layer = new Bitmap(PxW(t), PxH(t), PixelFormat.Format32bppPArgb); }
             int m = 8 + e.Shadow + 2 * e.Glow + e.Outline + (e.Move == 2 ? 6 : 0); var r = e.Rect; r.Inflate(m, m + e.Size / 2); r.Intersect(new Rectangle(0, 0, t.Width, t.Height)); if (r.Width < 1 || r.Height < 1) return;
-            using (var l = Graphics.FromImage(layer))
+            using (var l = Sheet(layer))
             {
                 l.CompositingMode = CompositingMode.SourceCopy; using (var b = new SolidBrush(Color.Transparent)) l.FillRectangle(b, r); l.CompositingMode = CompositingMode.SourceOver;
                 l.SmoothingMode = SmoothingMode.AntiAlias; l.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias; l.InterpolationMode = InterpolationMode.HighQualityBicubic; l.PixelOffsetMode = PixelOffsetMode.Half;
@@ -118,7 +118,7 @@ namespace Auxel
                 if (k.Part < 1 && !e.Bent) { q.Width = Math.Max(1, (int)(r.Width * k.Part)); r.Width = q.Width; }
                 q.Offset((int)Math.Round(k.X), (int)Math.Round(k.Y));
                 if (k.Scale != 1) { int w = Math.Max(1, (int)(q.Width * k.Scale)), h = Math.Max(1, (int)(q.Height * k.Scale)); q = new Rectangle(q.X + (q.Width - w) / 2, q.Y + (q.Height - h) / 2, w, h); g.InterpolationMode = InterpolationMode.Bilinear; } else g.InterpolationMode = e.Angle != 0 ? InterpolationMode.HighQualityBicubic : InterpolationMode.NearestNeighbor;
-                g.DrawImage(layer, q, r.X, r.Y, r.Width, r.Height, GraphicsUnit.Pixel, a);
+                var z = Px(r); g.DrawImage(layer, q, z.X, z.Y, z.Width, z.Height, GraphicsUnit.Pixel, a);
             }
         }
 

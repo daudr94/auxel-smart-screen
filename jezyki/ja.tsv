@@ -1761,3 +1761,34 @@ Każdy zestaw ma ekran na co dzień, do gry, muzyki, pogody, wiadomości i na no
 Zmieniaj ekran sam: przy grze, muzyce, wiadomościach i w nocy	自動で切り替え: ゲーム、音楽、メッセージ、夜
 W edytorze przycisk ? pokazuje skróty i gesty. Te kroki powtórzysz w Ustawieniach, na stronie O aplikacji.	エディターの「?」ボタンでショートカットと操作を確認できます。この手順は、設定の「アプリについて」からやり直せます。
 Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	友達にオンラインと表示されたり、Facebookからサインインの確認を求められたりすることがあります。
+Ekran jest w trybie aktualizacji. Odłącz go od prądu i podłącz ponownie.	画面が更新モードになっています。いったん抜いて接続し直してください。
+Widzę ekran USB, ale nie znam tego modelu (	USB画面が見つかりましたが、未知の機種です（
+). Wybierz rozmiar w Ustawieniach, na stronie Ekran.	）。設定の「画面」ページでサイズを選んでください。
+Ekran używa innego sterownika niż WinUSB (	画面がWinUSB以外のドライバーを使っています（
+), więc Auxel nie może się z nim połączyć.	）。そのためAuxelは接続できません。
+Windows nie dobrał sterownika do ekranu. Odłącz go i podłącz ponownie.	画面のドライバーが見つかりません。いったん抜いて接続し直してください。
+Ekran działa teraz jako dodatkowy monitor Windows. Przełącz go na zwykły tryb w programie producenta.	画面はWindowsの追加モニターとして動作中です。メーカーのアプリで通常モードに切り替えてください。
+Widzę urządzenie, które może być ekranem (	画面かもしれないデバイスがあります（
+). Wybierz jego model w Ustawieniach, na stronie Ekran.	）。設定の「画面」ページで機種を選んでください。
+Nie widzę ekranu 	画面が見つかりません: 
+. Podłącz go albo wybierz inny w Ustawieniach.	。接続するか、設定で別の画面を選んでください。
+Ekran się budzi, to potrwa kilka sekund…	画面を起動しています。数秒かかります…
+Ekran zajmuje inny program. Zamknij program producenta ekranu (także przy zegarze).	別のアプリが画面を使用中です。メーカーのアプリを終了してください（時計の横のアイコンも）。
+Auxel zna ekrany Turing od 1,6 do 12,3 cala, XuanFang, Kipye, WeAct i UsbPCMonitor. Gdy nie rozpozna Twojego, wybierz go poniżej.	Auxelは1.6～12.3インチのTuring、XuanFang、Kipye、WeAct、UsbPCMonitorに対応しています。認識されない場合は下で選んでください。
+Ekran: wykrywaj sam	画面: 自動検出
+Ekran: 	画面: 
+Ekran nie odpowiada. Odłącz go i podłącz ponownie.	画面が応答しません。いったん抜いて接続し直してください。
+Połącz ponownie	再接続
+Własne wymiary	カスタムサイズ
+Dłuższy bok	長辺
+Krótszy bok	短辺
+Wymiary w pikselach znajdziesz w opisie ekranu. Gdy obraz jest poszatkowany, zmień wymiary, a gdy nie pojawia się wcale, zmień rodzaj.	ピクセル数は画面の説明に記載されています。画像が乱れるときはサイズを、何も表示されないときは種類を変えてください。
+Gdy Auxel nie rozpozna ekranu sam, wybierz go z listy. Motywy ułożą się pod jego proporcje.	自動で認識されない場合は一覧から選んでください。テーマは画面の比率に合わせて配置されます。
+Motywy są już ułożone pod ten ekran. Możesz je przygotować, zanim go podłączysz.	テーマはこの画面用に配置済みです。接続する前に準備できます。
+Wysyłanie obrazu	画像の送信方式
+Wybierz sam	自動
+Gdy ekran jest połączony, ale zostaje czarny albo rozmazany, wybierz ten drugi sposób.	接続済みなのに黒いまま、または乱れるときは、もう一方の方式を選んでください。
+Nowsze ekrany Turing (bez portu COM)	新しいTuring画面（COMポートなし）
+Starsze duże ekrany Turing (port COM)	旧型の大型Turing画面（COMポート）
+Własny program Auxela jest na razie tylko dla ekranu Turing 3,5 cala. Ten ekran działa na programie producenta i Auxel nic w nim nie zmienia.	Auxel独自のファームウェアは今のところTuring 3.5インチ専用です。この画面はメーカーのファームウェアで動作し、Auxelは何も変更しません。
+Obrazów na sekundę	1秒あたりの画像数

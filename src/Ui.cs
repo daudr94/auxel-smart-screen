@@ -222,13 +222,18 @@ namespace Auxel
             lock (Auxel.Renderer.Gdi) Make();
             Invalidate();
         }
+        /// Zasłania rogi, których na okrągłym ekranie nie widać.
+        public static void Bezel(Graphics g, Theme t, RectangleF r, Color c)
+        {
+            if (!Screens.Round || t.Width != t.Height) return; using (var p = new System.Drawing.Drawing2D.GraphicsPath()) using (var b = new SolidBrush(c)) { g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; p.AddRectangle(RectangleF.Inflate(r, 1, 1)); p.AddEllipse(r); g.FillPath(b, p); }
+        }
         void Make()
         {
             var b = new Bitmap(Theme.Width, Theme.Height);
             using (var r = new Renderer { Still = true }) using (var g = Graphics.FromImage(b)) r.Draw(g, Theme, MainForm.Demo);
-            int h = Width * 2 / 3 - Ui.U(8), w = h * Theme.Width / Theme.Height;
+            int h = Width * 2 / 3 - Ui.U(8), w = h * Theme.Width / Theme.Height; if (w > Width - Ui.U(8)) { w = Width - Ui.U(8); h = Math.Max(1, w * Theme.Height / Theme.Width); }
             var n = new Bitmap(w, h);
-            lock (Renderer.Gdi) using (var g = Graphics.FromImage(n)) { g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.Half; g.DrawImage(b, new Rectangle(0, 0, w, h)); }
+            lock (Renderer.Gdi) using (var g = Graphics.FromImage(n)) { g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.Half; g.DrawImage(b, new Rectangle(0, 0, w, h)); Bezel(g, Theme, new RectangleF(0, 0, w, h), Ui.Field); }
             b.Dispose(); Tuple<string, Bitmap> old; if (Kept.TryGetValue(Theme.Id ?? "", out old)) old.Item2.Dispose(); thumb = n; Kept[Theme.Id ?? ""] = Tuple.Create(Print(), n);
         }
         protected override void OnPaint(PaintEventArgs e)

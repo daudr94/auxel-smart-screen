@@ -1761,3 +1761,34 @@ Każdy zestaw ma ekran na co dzień, do gry, muzyki, pogody, wiadomości i na no
 Zmieniaj ekran sam: przy grze, muzyce, wiadomościach i w nocy	Cambiar solo: con juegos, música, mensajes y de noche
 W edytorze przycisk ? pokazuje skróty i gesty. Te kroki powtórzysz w Ustawieniach, na stronie O aplikacji.	En el editor, el botón ? muestra atajos y gestos. Puedes repetir estos pasos en Ajustes, página Acerca de.
 Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	Tus amigos pueden verte activo y Facebook puede pedir que confirmes el inicio de sesión.
+Ekran jest w trybie aktualizacji. Odłącz go od prądu i podłącz ponownie.	La pantalla está en modo de actualización. Desconéctala y vuelve a conectarla.
+Widzę ekran USB, ale nie znam tego modelu (	Veo una pantalla USB, pero no conozco este modelo (
+). Wybierz rozmiar w Ustawieniach, na stronie Ekran.	). Elige el tamaño en Ajustes, en la página Pantalla.
+Ekran używa innego sterownika niż WinUSB (	La pantalla usa un controlador distinto de WinUSB (
+), więc Auxel nie może się z nim połączyć.	), así que Auxel no puede conectarse.
+Windows nie dobrał sterownika do ekranu. Odłącz go i podłącz ponownie.	Windows no encontró un controlador para la pantalla. Desconéctala y vuelve a conectarla.
+Ekran działa teraz jako dodatkowy monitor Windows. Przełącz go na zwykły tryb w programie producenta.	La pantalla funciona ahora como monitor adicional de Windows. Cámbiala al modo normal en el programa del fabricante.
+Widzę urządzenie, które może być ekranem (	Veo un dispositivo que podría ser una pantalla (
+). Wybierz jego model w Ustawieniach, na stronie Ekran.	). Elige su modelo en Ajustes, en la página Pantalla.
+Nie widzę ekranu 	No veo la pantalla 
+. Podłącz go albo wybierz inny w Ustawieniach.	. Conéctala o elige otra en Ajustes.
+Ekran się budzi, to potrwa kilka sekund…	La pantalla se está activando, tardará unos segundos…
+Ekran zajmuje inny program. Zamknij program producenta ekranu (także przy zegarze).	Otro programa está usando la pantalla. Cierra el programa del fabricante (también junto al reloj).
+Auxel zna ekrany Turing od 1,6 do 12,3 cala, XuanFang, Kipye, WeAct i UsbPCMonitor. Gdy nie rozpozna Twojego, wybierz go poniżej.	Auxel conoce las pantallas Turing de 1,6 a 12,3 pulgadas, XuanFang, Kipye, WeAct y UsbPCMonitor. Si no reconoce la tuya, elígela abajo.
+Ekran: wykrywaj sam	Pantalla: detectar automáticamente
+Ekran: 	Pantalla: 
+Ekran nie odpowiada. Odłącz go i podłącz ponownie.	La pantalla no responde. Desconéctala y vuelve a conectarla.
+Połącz ponownie	Volver a conectar
+Własne wymiary	Medidas propias
+Dłuższy bok	Lado largo
+Krótszy bok	Lado corto
+Wymiary w pikselach znajdziesz w opisie ekranu. Gdy obraz jest poszatkowany, zmień wymiary, a gdy nie pojawia się wcale, zmień rodzaj.	Las medidas en píxeles están en la descripción de la pantalla. Si la imagen sale troceada, cambia las medidas; si no aparece nada, cambia el tipo.
+Gdy Auxel nie rozpozna ekranu sam, wybierz go z listy. Motywy ułożą się pod jego proporcje.	Si Auxel no reconoce la pantalla, elígela en la lista. Los temas se adaptarán a sus proporciones.
+Motywy są już ułożone pod ten ekran. Możesz je przygotować, zanim go podłączysz.	Los temas ya están adaptados a esta pantalla. Puedes prepararlos antes de conectarla.
+Wysyłanie obrazu	Envío de la imagen
+Wybierz sam	Automático
+Gdy ekran jest połączony, ale zostaje czarny albo rozmazany, wybierz ten drugi sposób.	Si la pantalla está conectada pero sigue en negro o borrosa, elige el otro modo.
+Nowsze ekrany Turing (bez portu COM)	Pantallas Turing nuevas (sin puerto COM)
+Starsze duże ekrany Turing (port COM)	Pantallas Turing grandes antiguas (puerto COM)
+Własny program Auxela jest na razie tylko dla ekranu Turing 3,5 cala. Ten ekran działa na programie producenta i Auxel nic w nim nie zmienia.	El firmware propio de Auxel es por ahora solo para la Turing de 3,5 pulgadas. Esta pantalla usa el firmware del fabricante y Auxel no cambia nada en ella.
+Obrazów na sekundę	Imágenes por segundo

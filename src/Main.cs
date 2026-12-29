@@ -13,8 +13,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Auxel")]
 [assembly: AssemblyProduct("Auxel")]
 [assembly: AssemblyCompany("Auxel")]
-[assembly: AssemblyDescription("App for the Turing Smart Screen 3.5\"")]
-[assembly: AssemblyVersion("3.20.0.0")]
+[assembly: AssemblyDescription("App for Turing Smart Screen and similar USB screens")]
+[assembly: AssemblyVersion("3.21.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace Auxel
@@ -141,15 +141,15 @@ namespace Auxel
     /// Program działający przy zegarze: okno można zamknąć, ekran działa dalej.
     public partial class App : ApplicationContext
     {
-        public Settings Cfg; public List<Theme> Themes; public Theme Current; public LiveData Data; public DataView View; public ScreenLink Link;
+        public Settings Cfg; public ThemeList Themes; public Theme Current; public LiveData Data; public DataView View; public ScreenLink Link;
         readonly NotifyIcon tray; MainForm win; readonly Control ui = new Control(); volatile bool quitting; string themeSaved;
 
         public App(bool hidden, EventWaitHandle show)
         {
             var h = ui.Handle; away.Tick += (s, e) => Away();
-            Cfg = Store.LoadSettings(); Themes = Store.LoadThemes(); Current = Themes.FirstOrDefault(t => t.Id == Cfg.ThemeId) ?? Themes[0];
+            Cfg = Store.LoadSettings(); Screens.Use(Screens.Now(Cfg)); Themes = new ThemeList(Store.LoadThemes()); Current = Themes.FirstOrDefault(t => t.Id == Cfg.ThemeId) ?? Themes[0];
             Apply(); TellChats(); Alerts.Rules = Cfg.AlertRules.ToList(); Sets = Store.LoadSets(); Adopt(); Current = Themes.FirstOrDefault(t => t.Id == Cfg.ThemeId) ?? Current; /* motywy zestawów dochodzą dopiero teraz */ Data = new LiveData(Cfg); Media.First = Cfg.MusicFirst ?? ""; Media.Skip = new HashSet<string>(Cfg.MusicApps.Where(p => p.Off).Select(p => p.Id)); Feeds = new Feeds(Data); Apply(); Eyes = new Watch(Data); Needs(); View = Environment.GetEnvironmentVariable("AUXEL_DEMO") != null ? (DataView)Auxel.MainForm.Demo : Data; Link = new ScreenLink(View, Current, Cfg); SetFill(); Link.Tune(Cfg.LinkChunk, Cfg.LinkBaud, Cfg.LinkRts, Cfg.CmdMs);
-            Link.IdSaved = () => { Cfg.ChipOwn = Link.OwnId; Cfg.ChipFactory = Link.FactoryId; Store.Save(Cfg); };
+            Link.Met = x => { try { ui.BeginInvoke((Action)(() => Met(x))); } catch { } }; Link.IdSaved = () => { Cfg.ChipOwn = Link.OwnId; Cfg.ChipFactory = Link.FactoryId; Store.Save(Cfg); };
             Link.Habits(Cfg.ChipDim, Cfg.ChipLogo, Cfg.ChipFade); Link.TunePack(Cfg.PackSize, Cfg.PackMs); Link.PackSaved = (size, cost) => { Cfg.PackSize = size; Cfg.PackMs = cost; Store.Save(Cfg); };
             Link.TestSaved = (c, b, r, ms) => { Cfg.CmdMs = ms; Cfg.LinkChunk = c; Cfg.LinkBaud = b; Cfg.LinkRts = r; Store.Save(Cfg); };
             tray = new NotifyIcon { Icon = AppIcon(), Text = "Auxel", Visible = true };
@@ -666,7 +666,7 @@ namespace Auxel
 
         public MainForm(App a)
         {
-            app = a; Text = "Auxel"; Icon = App.AppIcon((int)Math.Round(24 * Ui.S)); /* tyle pikseli ma ikona na pasku zadań; małą na belkę okna Windows Forms dobiera z tego samego pliku */ BackColor = Ui.Bg; ForeColor = Ui.Ink; Font = new Font("Segoe UI", 9); AutoScaleMode = AutoScaleMode.None; KeyPreview = true; Ui.DarkTitle(this);
+            app = a; ScreenText(); Icon = App.AppIcon((int)Math.Round(24 * Ui.S)); /* tyle pikseli ma ikona na pasku zadań; małą na belkę okna Windows Forms dobiera z tego samego pliku */ BackColor = Ui.Bg; ForeColor = Ui.Ink; Font = new Font("Segoe UI", 9); AutoScaleMode = AutoScaleMode.None; KeyPreview = true; Ui.DarkTitle(this);
             var wa = Screen.FromPoint(Cursor.Position).WorkingArea; Size = new Size(Math.Min(wa.Width - 20, U(1240)), Math.Min(wa.Height - 20, U(800))); MinimumSize = new Size(Math.Min(U(960), wa.Width - 20), Math.Min(U(580), wa.Height - 20)); StartPosition = FormStartPosition.CenterScreen;
 
             head = new Panel { BackColor = Ui.Side }; left = new Panel { BackColor = Ui.Side }; right = new Panel { BackColor = Ui.Side, AutoScroll = true }; list = new Panel { BackColor = Ui.Side, AutoScroll = true }; hat = new Panel { BackColor = Ui.Side }; mid = new Panel { BackColor = Ui.Bg };
@@ -790,6 +790,11 @@ namespace Auxel
 
         /// Motyw na podglądzie został usunięty, więc nie ma czego zapisywać.
         public void Forget() { dirty = false; save.Stop(); }
+        /// Motywy dostały układ dla innego ekranu: kroki cofania dotyczą poprzedniego, więc znikają.
+        public void Reshaping() { Flush(); }
+        public void Reshaped() { back.Clear(); fwd.Clear(); canvas.Sels.Clear(); ThemeChanged(); SetsChanged(); }
+        /// Podpis okna mówi, dla jakiego ekranu układamy motywy.
+        public void ScreenText() { var m = Screens.Now(app.Cfg); Text = m == Screens.Usual ? "Auxel" : "Auxel  ·  " + m.Title; }
         public void Data(DataView d) { canvas.Data = d; canvas.Invalidate(); }
         public bool Busy { get { return canvas.Sels.Count > 0; } }
         public void SetsChanged() { if (!IsHandleCreated) return; BeginInvoke((Action)(() => { if (IsDisposed) return; int at = -list.AutoScrollPosition.Y; BuildList(); list.AutoScrollPosition = new Point(0, at); })); }
@@ -846,7 +851,7 @@ namespace Auxel
         void Say(string s) { MessageBox.Show(this, s, "Auxel"); }
         void Restore()
         {
-            var o = Builtin.Find(T.BuiltIn ? T.Id : T.Stock); if (o == null) return;
+            var o = Builtin.Find(T.BuiltIn ? T.Id : T.Stock); if (o == null) return; Arrange.Fit(o, Screens.Wide);
             Snapshot(null); Apply(o); T.Touched = false; Flush(); if (T.BuiltIn) { Store.Delete(T); T.Modified = false; } Sync();
         }
 
@@ -861,7 +866,7 @@ namespace Auxel
         void Apply(Theme o)
         {
             var at = canvas.Sels.Select(x => T.Items.IndexOf(x)).ToList(); bool points = canvas.Points; int node = canvas.Node, side = canvas.Side; var c = o.Copy();
-            T.Name = c.Name; T.Portrait = c.Portrait; T.Back = c.Back; T.Back2 = c.Back2; T.BackImage = c.BackImage; T.Dim = c.Dim; T.Palette = c.Palette; T.Family = c.Family; T.Enter = c.Enter; T.EnterMs = c.EnterMs; T.EnterGap = c.EnterGap; T.EnterOrder = c.EnterOrder; T.CoverBack = c.CoverBack; T.Ink = c.Ink; T.Alt = c.Alt; T.Items = c.Items;
+            T.Name = c.Name; T.Portrait = c.Portrait; T.Back = c.Back; T.Back2 = c.Back2; T.BackImage = c.BackImage; T.Dim = c.Dim; T.Palette = c.Palette; T.Family = c.Family; T.Enter = c.Enter; T.EnterMs = c.EnterMs; T.EnterGap = c.EnterGap; T.EnterOrder = c.EnterOrder; T.CoverBack = c.CoverBack; T.Ink = c.Ink; T.Alt = c.Alt; T.Wide = c.Wide; T.Forms = c.Forms; T.Items = c.Items;
             canvas.Sels.Clear(); canvas.Sels.AddRange(at.Where(i => i >= 0 && i < T.Items.Count).Select(i => T.Items[i])); if (points) { canvas.Points = true; canvas.Node = node; canvas.Side = side; } lastEdit = null; Changed(); BuildProps(); Place();
         }
         void Undo() { if (back.Count == 0) return; fwd.Push(T.Copy()); Apply(back.Pop()); Sync(); }

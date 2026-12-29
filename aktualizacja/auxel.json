@@ -1,12 +1,12 @@
 {
-  "wersja": "3.20.0.0",
-  "plik": "Auxel-3.20.0.0.exe",
-  "sha256": "057d68d07146a4dd86090183df0386f78d3ceda2a04bc1d88d44af1d0727eb67",
-  "rozmiar": 15957504,
-  "zmiany": "Pierwsze kroki dla nowych użytkowników: język dobrany z Windows, miasto, pomoc przy podłączaniu ekranu i wybór wyglądu. Powtórzysz je w Ustawieniach, na stronie O aplikacji. Messenger w tle nie jest już wersją próbną.",
-  "zmiany_en": "First steps for new users: language taken from Windows, city, help with connecting the screen and a choice of look. Repeat them in Settings, on the About page. Messenger in the background is no longer a trial version.",
-  "zmiany_zh": "新用户初次设置：自动采用 Windows 语言，选择城市，协助连接屏幕并挑选外观。可在“设置”的“关于”页面重新进行。后台 Messenger 不再是试用版。",
-  "zmiany_de": "Erste Schritte für neue Nutzer: Sprache nach Windows, Stadt, Hilfe beim Anschließen und Wahl des Aussehens. Wiederholen kannst du sie in den Einstellungen unter Über Auxel. Messenger im Hintergrund ist keine Testversion mehr.",
-  "zmiany_es": "Primeros pasos para nuevos usuarios: idioma según Windows, ciudad, ayuda para conectar la pantalla y elección del aspecto. Puedes repetirlos en Ajustes, página Acerca de. Messenger en segundo plano ya no es una versión de prueba.",
-  "zmiany_ja": "はじめての方向けの設定ガイドを追加しました。言語はWindowsに合わせ、都市、画面の接続、見た目を選べます。設定の「アプリについて」からやり直せます。バックグラウンドのMessengerは試験版ではなくなりました。"
+  "wersja": "3.21.0.0",
+  "plik": "Auxel-3.21.0.0.exe",
+  "sha256": "488768c11a9e4a4a726d061a864a230a08627984dab7639b4ec1149fd9bb5ed2",
+  "rozmiar": 16066048,
+  "zmiany": "Auxel obsługuje teraz także inne ekrany na programie producenta: Turing od 1,6 do 12,3 cala, XuanFang, Kipye, WeAct i UsbPCMonitor. To wersja robocza, sprawdzona na symulowanych ekranach. Ekran rozpoznaje się sam, a gdy się nie uda, wybierzesz model albo wymiary w Ustawieniach, na stronie Ekran. Motywy układają się pod proporcje ekranu.",
+  "zmiany_en": "Auxel now also works with other screens on their factory firmware: Turing from 1.6 to 12.3 inches, XuanFang, Kipye, WeAct and UsbPCMonitor. This is a working version, tested on simulated screens. The screen is recognized automatically; if that fails, choose the model or size in Settings, on the Screen page. Themes adapt to the screen's proportions.",
+  "zmiany_zh": "Auxel 现在也支持使用厂商固件的其他屏幕：1.6 至 12.3 英寸的 Turing、XuanFang、Kipye、WeAct 和 UsbPCMonitor。这是仅在模拟屏幕上测试过的初步版本。屏幕会自动识别；如果失败，可在“设置”的“屏幕”页面选择型号或尺寸。主题会适应屏幕比例。",
+  "zmiany_de": "Auxel unterstützt jetzt auch andere Bildschirme mit Herstellerfirmware: Turing von 1,6 bis 12,3 Zoll, XuanFang, Kipye, WeAct und UsbPCMonitor. Das ist eine Arbeitsversion, getestet an simulierten Bildschirmen. Der Bildschirm wird automatisch erkannt; falls nicht, wähle Modell oder Maße in den Einstellungen auf der Seite Bildschirm. Die Designs passen sich den Proportionen an.",
+  "zmiany_es": "Auxel ahora también funciona con otras pantallas con el firmware del fabricante: Turing de 1,6 a 12,3 pulgadas, XuanFang, Kipye, WeAct y UsbPCMonitor. Es una versión de trabajo, probada en pantallas simuladas. La pantalla se reconoce sola; si falla, elige el modelo o las medidas en Ajustes, en la página Pantalla. Los temas se adaptan a sus proporciones.",
+  "zmiany_ja": "メーカーのファームウェアで動くほかの画面にも対応しました：1.6～12.3インチのTuring、XuanFang、Kipye、WeAct、UsbPCMonitor。シミュレーションのみで確認した暫定版です。画面は自動で認識され、できない場合は設定の「画面」ページで機種やサイズを選べます。テーマは画面の比率に合わせて配置されます。"
 }

@@ -33,8 +33,8 @@ namespace Auxel
             int w = Math.Max(1, (int)Math.Ceiling(r.Width)), h = Math.Max(1, (int)Math.Ceiling(r.Height)), s = Math.Max(2, e.ToneSize); string key = w + "," + h + "," + e.Tone + "," + s + "," + e.ToneFill + "," + e.ToneFade + "," + c.ToArgb(); Bitmap b;
             if (!tones.TryGetValue(key, out b))
             {
-                if (tones.Count > 24) { foreach (var o in tones.Values) o.Dispose(); tones.Clear(); } b = new Bitmap(w, h, PixelFormat.Format32bppPArgb); double fill = Math.Max(3, Math.Min(97, e.ToneFill)) / 100.0; Func<double, double, double> k = (x, y) => { double t = e.ToneFade == 1 ? 1 - x / w : e.ToneFade == 2 ? x / w : e.ToneFade == 3 ? 1 - y / h : e.ToneFade == 4 ? y / h : 1; return Math.Max(0, Math.Min(1, t)); };
-                using (var g = Graphics.FromImage(b)) using (var q = new SolidBrush(c))
+                if (tones.Count > 24) { foreach (var o in tones.Values) o.Dispose(); tones.Clear(); } b = new Bitmap(Px(w), Px(h), PixelFormat.Format32bppPArgb); double fill = Math.Max(3, Math.Min(97, e.ToneFill)) / 100.0; Func<double, double, double> k = (x, y) => { double t = e.ToneFade == 1 ? 1 - x / w : e.ToneFade == 2 ? x / w : e.ToneFade == 3 ? 1 - y / h : e.ToneFade == 4 ? y / h : 1; return Math.Max(0, Math.Min(1, t)); };
+                using (var g = Sheet(b)) using (var q = new SolidBrush(c))
                 {
                     g.SmoothingMode = SmoothingMode.AntiAlias; g.PixelOffsetMode = PixelOffsetMode.Half;
                     if (e.Tone == 1) { double big = s * Math.Sqrt(fill / (2 * Math.PI)) * 1.05; int row = 0; for (double y = 0; y <= h + s; y += s / 2.0, row++) for (double x = row % 2 == 0 ? 0 : s / 2.0; x <= w + s; x += s) { double d = big * Math.Sqrt(k(x, y)); if (d > .25) g.FillEllipse(q, (float)(x - d), (float)(y - d), (float)(2 * d), (float)(2 * d)); } }
@@ -56,7 +56,7 @@ namespace Auxel
                 }
                 tones[key] = b;
             }
-            var br = new TextureBrush(b, WrapMode.Clamp); br.TranslateTransform(r.X, r.Y); return br;
+            var br = new TextureBrush(b, WrapMode.Clamp); br.TranslateTransform(r.X, r.Y); if (dense != 1) br.ScaleTransform(1 / dense, 1 / dense); return br;
         }
     }
 

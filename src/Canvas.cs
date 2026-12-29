@@ -141,7 +141,7 @@ namespace Auxel
             using (var f = Graphics.FromImage(frame)) rend.Draw(f, Theme, Data);
             Ui.Quality(g); var r = Scr(new Rectangle(0, 0, Theme.Width, Theme.Height)); float m = Ui.U(9);
             Ui.Box(g, new RectangleF(r.X - m, r.Y - m, r.Width + 2 * m, r.Height + 2 * m), Ui.U(9), Color.FromArgb(9, 10, 11));
-            g.InterpolationMode = zoom > 2.5f ? InterpolationMode.NearestNeighbor : InterpolationMode.HighQualityBicubic; g.DrawImage(frame, r); if (pen != null) { DrawPen(g); return; }
+            g.InterpolationMode = zoom > 2.5f ? InterpolationMode.NearestNeighbor : InterpolationMode.HighQualityBicubic; g.DrawImage(frame, r); ThemeCard.Bezel(g, Theme, r, Color.FromArgb(225, Ui.Hover)); if (pen != null) { DrawPen(g); return; }
             DrawAids(g); if (gx.Count + gy.Count > 0)
                 using (var p = new Pen(Ui.Acc, 1)) { foreach (int x in gx) g.DrawLine(p, O.X + x * Z, r.Y, O.X + x * Z, r.Bottom); foreach (int y in gy) g.DrawLine(p, r.X, O.Y + y * Z, r.Right, O.Y + y * Z); }
             if (mode == Band && moved)

@@ -28,7 +28,7 @@ namespace Auxel
         /// Element dostaje kolor z palety i od tej pory za nią podąża.
         public static void Use(Theme t, Element e, string field, int role) { var c = Of(t); var f = F(field); SetLink(e, field, role); if (role >= 0) f.SetValue(e, With((string)f.GetValue(e), c[role])); }
 
-        static IEnumerable<Element> All(Theme t) { return t.Alt == null ? t.Items : t.Items.Concat(t.Alt); }
+        static IEnumerable<Element> All(Theme t) { return t.Every; }
         public static void Set(Theme t, int role, string rgb) { var c = Of(t); if (c == null) { Ready(t); c = Of(t); } c[role] = Rgb(rgb); Apply(t, c); }
         public static void Apply(Theme t, string[] c)
         {

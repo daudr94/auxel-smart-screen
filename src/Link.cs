@@ -73,7 +73,7 @@ namespace Auxel
         public ScreenLink(DataView d, Theme t, Settings s)
         {
             OwnId = s.ChipOwn ?? ""; FactoryId = s.ChipFactory ?? ""; data = d; theme = t.Copy(); bright = s.Brightness; flip = s.Flip; portCfg = s.Port; themeNew = true;
-            thread = new Thread(Loop) { IsBackground = true, Name = "ekran", Priority = ThreadPriority.BelowNormal };
+            Know(s); thread = new Thread(Run) { IsBackground = true, Name = "ekran", Priority = ThreadPriority.BelowNormal };
         }
         public void Start() { thread.Start(); }
         public void SetTheme(Theme t) { lock (gate) { theme = t.Copy(); themeNew = true; } wake.Set(); }
@@ -155,7 +155,7 @@ namespace Auxel
             Renderer rend = null; Bitmap bmp = null; Graphics g = null;
             int sentBright = -1, sentOri = -1; bool sentAsleep = false; ushort[] frame = null; Theme t = null; bool animated = false;
             var sw = Stopwatch.StartNew(); long nextTry = 0, beat = 0; string lastId = null; bool jump = true, wipe = false; int lastPhase = 0; long wipeFrom = -1, actFrom = 0, actEnd = 0; int actMs = 0;
-            while (!stop)
+            while (!stop && !hopping)
             {
                 bool fresh, doReset, deep, fl; int br; string cfg; long clock = sw.ElapsedMilliseconds;
                 lock (gate)
@@ -182,7 +182,7 @@ namespace Auxel
                     if (port == null)
                     {
                         if (sw.ElapsedMilliseconds < nextTry || hush != 0 && hush - Environment.TickCount > 0 && SerialGone()) { wake.WaitOne(400); continue; }
-                        nextTry = sw.ElapsedMilliseconds + 3000;
+                        nextTry = sw.ElapsedMilliseconds + 3000; if (Elsewhere(cfg)) { Hop(); break; }
                         if (!Open(cfg)) { wake.WaitOne(1000); continue; }
                         shown = null; sentBright = sentOri = -1; sentAsleep = false;
                         Meet(); if (port == null) continue; Motion.Slow = !Fast; if (Own) Unsure = false; // nasz program sam wychodzi z urwanego obrazu
@@ -356,15 +356,15 @@ namespace Auxel
             string name = cfg == "auto" ? FindPort(out other) : cfg;
             if (name == null)
             {
-                State = other ? LinkState.Error : LinkState.Searching;
-                Detail = other ? L.T("To ekran XuanFang (rev. B). Ten program obsługuje ekrany Turing 3.5\".") : Isp.Waiting() ? L.T("Ekran czeka na program. Otwórz Ustawienia, żeby dokończyć wgrywanie.") : L.T("Nie widzę ekranu. Podłącz go kablem USB.");
+                State = wrong != "" ? LinkState.Error : LinkState.Searching;
+                Detail = wrong != "" ? wrong : Isp.Waiting() ? L.T("Ekran czeka na program. Otwórz Ustawienia, żeby dokończyć wgrywanie.") : L.T("Nie widzę ekranu. Podłącz go kablem USB.");
                 return false;
             }
             var p = new SerialPort(name, baud) { WriteTimeout = 3000, ReadTimeout = 1000, WriteBufferSize = 16384 };
             try
             {
                 if (name.StartsWith("/")) sim = new System.IO.FileStream(name, System.IO.FileMode.Open, System.IO.FileAccess.Write, System.IO.FileShare.ReadWrite, 1); // symulator w testach
-                else { p.Handshake = rts ? Handshake.RequestToSend : Handshake.None; if (!rts) p.RtsEnable = true; p.DtrEnable = true; p.Open(); GC.SuppressFinalize(p.BaseStream); } // znany błąd .NET: odłączenie kabla zamykało cały program
+                else { p.Handshake = rts ? Handshake.RequestToSend : Handshake.None; if (!rts) p.RtsEnable = true; p.DtrEnable = true; p.Open(); GC.SuppressFinalize(p.BaseStream); } if (model != Screens.Usual || !met) { model = Screens.Usual; met = true; seen = ""; if (Met != null) Met(model); } // znany błąd .NET: odłączenie kabla zamykało cały program
             }
             catch (UnauthorizedAccessException)
             {

@@ -1761,3 +1761,34 @@ Każdy zestaw ma ekran na co dzień, do gry, muzyki, pogody, wiadomości i na no
 Zmieniaj ekran sam: przy grze, muzyce, wiadomościach i w nocy	Selbst wechseln: bei Spielen, Musik, Nachrichten und nachts
 W edytorze przycisk ? pokazuje skróty i gesty. Te kroki powtórzysz w Ustawieniach, na stronie O aplikacji.	Im Editor zeigt die Schaltfläche ? Kürzel und Gesten. Diese Schritte wiederholst du in den Einstellungen unter Über Auxel.
 Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	Freunde können dich als aktiv sehen, und Facebook kann eine Bestätigung der Anmeldung verlangen.
+Ekran jest w trybie aktualizacji. Odłącz go od prądu i podłącz ponownie.	Der Bildschirm ist im Update-Modus. Zieh ihn ab und schließ ihn wieder an.
+Widzę ekran USB, ale nie znam tego modelu (	Ich sehe einen USB-Bildschirm, kenne dieses Modell aber nicht (
+). Wybierz rozmiar w Ustawieniach, na stronie Ekran.	). Wähle die Größe in den Einstellungen auf der Seite Bildschirm.
+Ekran używa innego sterownika niż WinUSB (	Der Bildschirm nutzt einen anderen Treiber als WinUSB (
+), więc Auxel nie może się z nim połączyć.	), deshalb kann Auxel sich nicht verbinden.
+Windows nie dobrał sterownika do ekranu. Odłącz go i podłącz ponownie.	Windows hat keinen Treiber für den Bildschirm gefunden. Zieh ihn ab und schließ ihn wieder an.
+Ekran działa teraz jako dodatkowy monitor Windows. Przełącz go na zwykły tryb w programie producenta.	Der Bildschirm läuft gerade als zusätzlicher Windows-Monitor. Stell ihn im Herstellerprogramm auf den normalen Modus um.
+Widzę urządzenie, które może być ekranem (	Ich sehe ein Gerät, das ein Bildschirm sein könnte (
+). Wybierz jego model w Ustawieniach, na stronie Ekran.	). Wähle das Modell in den Einstellungen auf der Seite Bildschirm.
+Nie widzę ekranu 	Bildschirm nicht gefunden: 
+. Podłącz go albo wybierz inny w Ustawieniach.	. Schließ ihn an oder wähle in den Einstellungen einen anderen.
+Ekran się budzi, to potrwa kilka sekund…	Der Bildschirm wacht auf, das dauert ein paar Sekunden…
+Ekran zajmuje inny program. Zamknij program producenta ekranu (także przy zegarze).	Ein anderes Programm nutzt den Bildschirm. Schließ das Herstellerprogramm (auch neben der Uhr).
+Auxel zna ekrany Turing od 1,6 do 12,3 cala, XuanFang, Kipye, WeAct i UsbPCMonitor. Gdy nie rozpozna Twojego, wybierz go poniżej.	Auxel kennt Turing-Bildschirme von 1,6 bis 12,3 Zoll, XuanFang, Kipye, WeAct und UsbPCMonitor. Wird deiner nicht erkannt, wähle ihn unten aus.
+Ekran: wykrywaj sam	Bildschirm: automatisch erkennen
+Ekran: 	Bildschirm: 
+Ekran nie odpowiada. Odłącz go i podłącz ponownie.	Der Bildschirm antwortet nicht. Zieh ihn ab und schließ ihn wieder an.
+Połącz ponownie	Neu verbinden
+Własne wymiary	Eigene Maße
+Dłuższy bok	Lange Seite
+Krótszy bok	Kurze Seite
+Wymiary w pikselach znajdziesz w opisie ekranu. Gdy obraz jest poszatkowany, zmień wymiary, a gdy nie pojawia się wcale, zmień rodzaj.	Die Maße in Pixeln stehen in der Beschreibung des Bildschirms. Ist das Bild zerstückelt, ändere die Maße, erscheint nichts, ändere die Art.
+Gdy Auxel nie rozpozna ekranu sam, wybierz go z listy. Motywy ułożą się pod jego proporcje.	Erkennt Auxel den Bildschirm nicht, wähle ihn aus der Liste. Die Designs passen sich seinen Proportionen an.
+Motywy są już ułożone pod ten ekran. Możesz je przygotować, zanim go podłączysz.	Die Designs sind schon für diesen Bildschirm angeordnet. Du kannst sie vorbereiten, bevor du ihn anschließt.
+Wysyłanie obrazu	Bildübertragung
+Wybierz sam	Automatisch
+Gdy ekran jest połączony, ale zostaje czarny albo rozmazany, wybierz ten drugi sposób.	Ist der Bildschirm verbunden, bleibt aber schwarz oder verschmiert, wähle die andere Art.
+Nowsze ekrany Turing (bez portu COM)	Neuere Turing-Bildschirme (ohne COM-Port)
+Starsze duże ekrany Turing (port COM)	Ältere große Turing-Bildschirme (COM-Port)
+Własny program Auxela jest na razie tylko dla ekranu Turing 3,5 cala. Ten ekran działa na programie producenta i Auxel nic w nim nie zmienia.	Die eigene Firmware von Auxel gibt es vorerst nur für den Turing 3,5 Zoll. Dieser Bildschirm läuft mit der Herstellerfirmware, und Auxel ändert daran nichts.
+Obrazów na sekundę	Bilder pro Sekunde

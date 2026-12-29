@@ -130,6 +130,11 @@ namespace Auxel
         public List<Element> Items = new List<Element>();
         public List<Element> Alt;                    // ten sam motyw ułożony w drugiej orientacji
         public bool ShouldSerializeAlt() { return Alt != null && Alt.Count > 0; }
+        [XmlAttribute] public int Wide;              // długość kanwy, gdy krótszy bok to 320; 0 = 480, czyli zwykły ekran 3:2
+        public List<Form0> Forms;                    // układy dla ekranów o innych proporcjach
+        public bool ShouldSerializeForms() { return Forms != null && Forms.Count > 0; } public bool ShouldSerializeWide() { return Wide != 0; }
+        /// Elementy wszystkich układów, także tych odłożonych.
+        [XmlIgnore] public IEnumerable<Element> Every { get { foreach (var e in Items) yield return e; if (Alt != null) foreach (var e in Alt) yield return e; if (Forms != null) foreach (var f in Forms) { foreach (var e in f.Items) yield return e; if (f.Alt != null) foreach (var e in f.Alt) yield return e; } } }
         public List<Blob> Pics; // tylko w pliku do przekazania komuś
         public bool ShouldSerializePics() { return Pics != null && Pics.Count > 0; }
         [XmlIgnore] public bool BuiltIn, Modified;
@@ -137,8 +142,8 @@ namespace Auxel
         [XmlIgnore] public bool Greeting { get { return BuiltIn ? Builtin.IsGreet(Id) : Folder == App.GreetFolder; } }
         [XmlIgnore] public string Title { get { return BuiltIn || Stock != "" ? L.T(Name) : Name; } }
 
-        [XmlIgnore] public int Width { get { return Portrait ? 320 : 480; } }
-        [XmlIgnore] public int Height { get { return Portrait ? 480 : 320; } }
+        [XmlIgnore] public int Width { get { return Portrait ? 320 : Wide == 0 ? 480 : Wide; } }
+        [XmlIgnore] public int Height { get { return Portrait ? Wide == 0 ? 480 : Wide : 320; } }
 
         [XmlIgnore] public List<Element> Glitchy { get { return Items.Where(i => i.Fx == 3 && (i.Kind == Kind.Text || i.Kind == Kind.Value)).ToList(); } }
 
@@ -147,7 +152,7 @@ namespace Auxel
         public Theme Copy()
         {
             var t = (Theme)MemberwiseClone();
-            t.Items = Items.Select(i => i.Copy()).ToList(); if (Alt != null) t.Alt = Alt.Select(i => i.Copy()).ToList();
+            t.Items = Items.Select(i => i.Copy()).ToList(); if (Alt != null) t.Alt = Alt.Select(i => i.Copy()).ToList(); if (Forms != null) t.Forms = Forms.Select(f => f.Copy()).ToList();
             return t;
         }
     }
@@ -158,7 +163,7 @@ namespace Auxel
         public string ThemeId = "wzor-auxel";
         public int Brightness = 70;
         public bool Flip;
-        public string Port = "auto";
+        public string Port = "auto"; public string Screen = "auto", ScreenSeen = ""; public int ScreenSend; // wybrany model ekranu, ostatnio rozpoznany, sposób wysyłania obrazu przez USB: 0 sam, 1 PNG, 2 JPEG
         public string City = "Warszawa";
         public double Lat = 52.2298, Lon = 21.0118; public int CityId; // numer miasta w Open-Meteo, żeby znać jego nazwę w innym języku
         public List<string> Recent = new List<string>(); // ostatnio wybrane kolory
@@ -313,7 +318,7 @@ namespace Auxel
         public static void PackPics(Theme t)
         {
             t.Pics = new List<Blob>(); Func<string, string> add = p => { if (string.IsNullOrEmpty(p) || Builtin.Inner(p) || !System.IO.File.Exists(p) || new FileInfo(p).Length > 20 << 20) return p; string n = "plik:" + System.IO.Path.GetFileName(p); if (!t.Pics.Any(x => x.Name == n)) t.Pics.Add(new Blob { Name = n, Data = System.IO.File.ReadAllBytes(p) }); return n; };
-            t.BackImage = add(t.BackImage); foreach (var e in t.Items) e.Path = add(e.Path);
+            t.BackImage = add(t.BackImage); foreach (var e in t.Every) e.Path = add(e.Path);
         }
         /// Zachowuje kopię obrazka u siebie, więc motyw nie straci go po przeniesieniu oryginału.
         public static string Keep(byte[] b, string ext)
@@ -329,7 +334,7 @@ namespace Auxel
                 string x = System.IO.Path.GetExtension(b.Name ?? "").ToLowerInvariant(); if (Array.IndexOf(PicExt, x) < 0 || b.Data == null) continue; string h; using (var sha = System.Security.Cryptography.SHA256.Create()) h = BitConverter.ToString(sha.ComputeHash(b.Data)).Replace("-", "").Substring(0, 16).ToLowerInvariant();
                 Directory.CreateDirectory(PicDir); string f = System.IO.Path.Combine(PicDir, h + x); if (!System.IO.File.Exists(f)) System.IO.File.WriteAllBytes(f, b.Data); map[b.Name] = f; // własna nazwa, więc plik z motywu nie trafi poza ten folder
             }
-            Func<string, string> put = p => { string f; return p != null && map.TryGetValue(p, out f) ? f : p != null && p.StartsWith("plik:") ? "" : p; }; t.BackImage = put(t.BackImage); foreach (var e in t.Items) e.Path = put(e.Path); t.Pics = null;
+            Func<string, string> put = p => { string f; return p != null && map.TryGetValue(p, out f) ? f : p != null && p.StartsWith("plik:") ? "" : p; }; t.BackImage = put(t.BackImage); foreach (var e in t.Every) e.Path = put(e.Path); t.Pics = null;
         }
         public static Theme Import(string file)
         {

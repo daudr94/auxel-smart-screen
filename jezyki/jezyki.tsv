@@ -1761,3 +1761,34 @@ Każdy zestaw ma ekran na co dzień, do gry, muzyki, pogody, wiadomości i na no
 Zmieniaj ekran sam: przy grze, muzyce, wiadomościach i w nocy	Switch by itself: for games, music, messages and at night	自动切换画面：游戏、音乐、消息和夜间
 W edytorze przycisk ? pokazuje skróty i gesty. Te kroki powtórzysz w Ustawieniach, na stronie O aplikacji.	In the editor, the ? button shows shortcuts and gestures. You can repeat these steps in Settings, on the About page.	编辑器中的 ? 按钮会显示快捷键和手势。您可以在“设置”的“关于”页面重复这些步骤。
 Znajomi mogą widzieć Cię jako aktywnego, a Facebook może poprosić o potwierdzenie logowania.	Friends may see you as active, and Facebook may ask you to confirm the sign-in.	好友可能会看到您在线，Facebook 也可能要求您确认登录。
+Ekran jest w trybie aktualizacji. Odłącz go od prądu i podłącz ponownie.	The screen is in update mode. Unplug it and plug it in again.	屏幕处于更新模式。请拔下后重新插入。
+Widzę ekran USB, ale nie znam tego modelu (	I can see a USB screen, but I do not know this model (	检测到 USB 屏幕，但不认识该型号（
+). Wybierz rozmiar w Ustawieniach, na stronie Ekran.	). Choose the size in Settings, on the Screen page.	）。请在“设置”的“屏幕”页面选择尺寸。
+Ekran używa innego sterownika niż WinUSB (	The screen uses a driver other than WinUSB (	屏幕使用的驱动不是 WinUSB（
+), więc Auxel nie może się z nim połączyć.	), so Auxel cannot connect to it.	），因此 Auxel 无法连接。
+Windows nie dobrał sterownika do ekranu. Odłącz go i podłącz ponownie.	Windows found no driver for the screen. Unplug it and plug it in again.	Windows 未找到屏幕驱动。请拔下后重新插入。
+Ekran działa teraz jako dodatkowy monitor Windows. Przełącz go na zwykły tryb w programie producenta.	The screen is now working as an extra Windows monitor. Switch it to normal mode in the vendor's app.	屏幕目前作为 Windows 扩展显示器工作。请在厂商程序中切换到普通模式。
+Widzę urządzenie, które może być ekranem (	I can see a device that may be a screen (	检测到可能是屏幕的设备（
+). Wybierz jego model w Ustawieniach, na stronie Ekran.	). Choose its model in Settings, on the Screen page.	）。请在“设置”的“屏幕”页面选择型号。
+Nie widzę ekranu 	I cannot see the screen 	未找到屏幕 
+. Podłącz go albo wybierz inny w Ustawieniach.	. Plug it in or choose another one in Settings.	。请插入屏幕，或在“设置”中选择其他型号。
+Ekran się budzi, to potrwa kilka sekund…	The screen is waking up, this takes a few seconds…	屏幕正在唤醒，需要几秒钟…
+Ekran zajmuje inny program. Zamknij program producenta ekranu (także przy zegarze).	Another program is using the screen. Close the vendor's app (also near the clock).	屏幕被其他程序占用。请关闭厂商程序（包括时钟旁的图标）。
+Auxel zna ekrany Turing od 1,6 do 12,3 cala, XuanFang, Kipye, WeAct i UsbPCMonitor. Gdy nie rozpozna Twojego, wybierz go poniżej.	Auxel knows Turing screens from 1.6 to 12.3 inches, XuanFang, Kipye, WeAct and UsbPCMonitor. If it does not recognize yours, choose it below.	Auxel 支持 1.6 至 12.3 英寸的 Turing 屏幕，以及 XuanFang、Kipye、WeAct 和 UsbPCMonitor。如果未能识别，请在下方选择。
+Ekran: wykrywaj sam	Screen: detect automatically	屏幕：自动检测
+Ekran: 	Screen: 	屏幕：
+Ekran nie odpowiada. Odłącz go i podłącz ponownie.	The screen is not responding. Unplug it and plug it in again.	屏幕没有响应。请拔下后重新插入。
+Połącz ponownie	Reconnect	重新连接
+Własne wymiary	Custom size	自定义尺寸
+Dłuższy bok	Long side	长边
+Krótszy bok	Short side	短边
+Wymiary w pikselach znajdziesz w opisie ekranu. Gdy obraz jest poszatkowany, zmień wymiary, a gdy nie pojawia się wcale, zmień rodzaj.	The size in pixels is in the screen's description. If the image is scrambled, change the size; if nothing appears, change the type.	像素尺寸可在屏幕说明中找到。画面错乱时请更改尺寸，完全不显示时请更改类型。
+Gdy Auxel nie rozpozna ekranu sam, wybierz go z listy. Motywy ułożą się pod jego proporcje.	If Auxel does not recognize the screen, choose it from the list. Themes will adapt to its proportions.	如果 Auxel 未能识别屏幕，请从列表中选择。主题会适应其比例。
+Motywy są już ułożone pod ten ekran. Możesz je przygotować, zanim go podłączysz.	Themes are already laid out for this screen. You can prepare them before you plug it in.	主题已按此屏幕排列。您可以在连接之前先准备好。
+Wysyłanie obrazu	Sending the image	图像发送方式
+Wybierz sam	Automatic	自动
+Gdy ekran jest połączony, ale zostaje czarny albo rozmazany, wybierz ten drugi sposób.	If the screen is connected but stays black or smeared, choose the other way.	如果屏幕已连接但一直黑屏或模糊，请选择另一种方式。
+Nowsze ekrany Turing (bez portu COM)	Newer Turing screens (no COM port)	较新的 Turing 屏幕（无 COM 端口）
+Starsze duże ekrany Turing (port COM)	Older large Turing screens (COM port)	较旧的大尺寸 Turing 屏幕（COM 端口）
+Własny program Auxela jest na razie tylko dla ekranu Turing 3,5 cala. Ten ekran działa na programie producenta i Auxel nic w nim nie zmienia.	Auxel's own firmware is only for the Turing 3.5 inch screen for now. This screen runs the vendor's firmware and Auxel changes nothing in it.	Auxel 自制固件目前仅适用于 Turing 3.5 英寸屏幕。此屏幕使用厂商固件，Auxel 不会对其做任何更改。
+Obrazów na sekundę	Images per second	每秒图像数

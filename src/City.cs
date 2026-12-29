@@ -102,7 +102,7 @@ namespace Auxel
         Bitmap Cached(CityState s, Element e, string more, Action<Graphics> draw)
         {
             string key = e.Style + "|" + e.W + "x" + e.H + "|" + e.Color + e.Color2 + e.Color3 + e.Color4 + "|" + e.Does + "|" + e.Align + "|" + more; if (s.Key == key && s.Back != null) return s.Back; if (s.Back != null) s.Back.Dispose();
-            s.Back = new Bitmap(Math.Max(1, e.W), Math.Max(1, e.H), PixelFormat.Format32bppPArgb); s.Key = key; using (var k = Graphics.FromImage(s.Back)) { k.SmoothingMode = SmoothingMode.AntiAlias; k.PixelOffsetMode = PixelOffsetMode.Half; draw(k); } return s.Back;
+            s.Back = new Bitmap(Px(e.W), Px(e.H), PixelFormat.Format32bppPArgb); s.Key = key; using (var k = Sheet(s.Back)) { k.SmoothingMode = SmoothingMode.AntiAlias; k.PixelOffsetMode = PixelOffsetMode.Half; draw(k); } return s.Back;
         }
         void Plan(CityState s, int w, int near, int mid) { string k = w + "/" + near + "/" + mid; if (s.TKey == k) return; s.TKey = k; int z = Math.Max(16, Math.Min(44, near / 3)); s.Near = Build(w, near, z * 2 / 3, z + 6, .3, 11, true); s.Mid = Build(w, mid, z * 2 / 3, z, .5, 57, true); }
 
@@ -110,7 +110,7 @@ namespace Auxel
         {
             int w = e.W, h = e.H, code = CityCode(e, d); bool water = (e.Does & CityWater) > 0, decor = !quiet && Motion.Decor; int gr = water ? (int)(h * .74) : h; var sk = SkyOf(e, d.Now, code); int near = (int)(gr * .52), mid = (int)(gr * .66); Plan(s, w, near, mid);
             Color lit = Col.Parse(e.Color), glow = Col.Parse(e.Color2), wm = Col.Mix(sk.Wall, sk.Low, .3), wf = Col.Mix(sk.Wall, sk.Low, .55); bool fog = code == 45 || code == 48;
-            g.DrawImageUnscaled(Cached(s, e, sk.Top.ToArgb() + "|" + sk.Low.ToArgb() + "|" + code, k =>
+            Stay(g, e, Cached(s, e, sk.Top.ToArgb() + "|" + sk.Low.ToArgb() + "|" + code, k =>
             {
                 SkyFill(k, new Rectangle(0, 0, w, gr), sk); if (sk.Day < .2 && code < 3) using (var b = new SolidBrush(Color.FromArgb((int)(150 * (1 - sk.Glow * .7)), 255, 255, 255))) for (int i = 0; i < w / 9; i++) { float q = Rnd(i * 3 + 9) < .15 ? 1.8f : 1; k.FillEllipse(b, (float)(Rnd(i * 3 + 7) * w), (float)(Rnd(i * 3 + 8) * gr * .45), q, q); }
                 Glow(k, w * .5f, gr, w * .62f, gr * .62f, Color.FromArgb(code >= 3 ? 70 : (int)(110 + 60 * sk.Glow), Col.Mix(glow, Color.White, .12)));
@@ -119,10 +119,10 @@ namespace Auxel
                 using (var b = new LinearGradientBrush(new Rectangle(0, gr - near - 1, w, near + 2), Color.FromArgb(0, sk.Low), Color.FromArgb(fog ? 190 : 70, sk.Low), 90f)) k.FillRectangle(b, 0, gr - near, w, near);
                 foreach (var t in s.Near) Body(k, t, gr, sk.Wall, Color.FromArgb(34, 255, 255, 255)); var off = new[] { new List<Rectangle>() }; Windows(s.Near, gr, 8, (t, x, q) => true, off, (t, q) => 0); Fill(k, off[0], Color.FromArgb(16, 255, 255, 255)); if (fog) using (var b = new LinearGradientBrush(new Rectangle(0, gr - near - 1, w, near + 2), Color.FromArgb(20, sk.Low), Color.FromArgb(130, sk.Low), 90f)) k.FillRectangle(b, 0, gr - near, w, near);
                 if (!water) return;
-                using (var top = new Bitmap(w, gr, PixelFormat.Format32bppPArgb)) { using (var q = Graphics.FromImage(top)) q.DrawImageUnscaled(s.Back, 0, 0); top.RotateFlip(RotateFlipType.RotateNoneFlipY); k.DrawImage(top, new Rectangle(0, gr, w, h - gr), 0, 0, w, (h - gr) * 1.7f, GraphicsUnit.Pixel); }
+                using (var top = new Bitmap(w, gr, PixelFormat.Format32bppPArgb)) { using (var q = Graphics.FromImage(top)) q.DrawImage(s.Back, new Rectangle(0, 0, w, h), 0, 0, s.Back.Width, s.Back.Height, GraphicsUnit.Pixel); top.RotateFlip(RotateFlipType.RotateNoneFlipY); k.DrawImage(top, new Rectangle(0, gr, w, h - gr), 0, 0, w, (h - gr) * 1.7f, GraphicsUnit.Pixel); }
                 using (var b = new LinearGradientBrush(new Rectangle(0, gr - 1, w, h - gr + 2), Color.FromArgb(120, sk.Wall), Color.FromArgb(225, Col.Mix(sk.Wall, Color.Black, .35)), 90f)) k.FillRectangle(b, 0, gr, w, h - gr);
                 using (var b = new SolidBrush(Col.Mix(sk.Wall, Color.Black, .4))) k.FillRectangle(b, 0, gr - 3, w, 4); for (int i = 0; i < w / 14; i++) using (var b = new SolidBrush(Color.FromArgb(14 + (int)(Rnd(i + 900) * 18), sk.Low))) k.FillRectangle(b, (float)(Rnd(i + 500) * w), gr + 5 + (float)(Rnd(i + 700) * (h - gr - 6)), 12 + (float)Rnd(i + 800) * 34, 1);
-            }), 0, 0);
+            }));
 
             // światła w oknach: trzy dzielnice, każda ze swoim odczytem
             bool sweep = (e.Does & CitySweep) > 0; Func<Tower, int, double, bool> on = (t, x, q) => { double v = s.V[t.Part]; if (sweep) return q < .72 && x < (v * 1.25 - q * .22) * w; return q < .03 + .95 * v; };
@@ -159,14 +159,14 @@ namespace Auxel
         {
             int w = e.W, h = e.H, code = CityCode(e, d), hz = (int)(h * .42); float vx = w * (e.Align == 0 ? .3f : e.Align == 2 ? .7f : .5f), half = w * .72f; var sk = SkyOf(e, d.Now, code); Color lit = Col.Parse(e.Color), glow = Col.Parse(e.Color2), red = Col.Parse(e.WarnColor), road = Col.Mix(sk.Wall, Color.Black, .25); int near = (int)(hz * .4); Plan(s, w, near, near); double v = s.V[0]; bool decor = !quiet && Motion.Decor;
             Func<double, float> Y = p => hz + (float)((h - hz) * p); Func<double, double, float> X = (lane, p) => vx + (float)(lane * half * p);
-            g.DrawImageUnscaled(Cached(s, e, sk.Top.ToArgb() + "|" + sk.Low.ToArgb(), k =>
+            Stay(g, e, Cached(s, e, sk.Top.ToArgb() + "|" + sk.Low.ToArgb(), k =>
             {
                 SkyFill(k, new Rectangle(0, 0, w, hz), sk); if (sk.Day < .2 && code < 3) using (var b = new SolidBrush(Color.FromArgb(130, 255, 255, 255))) for (int i = 0; i < w / 12; i++) k.FillEllipse(b, (float)(Rnd(i * 3 + 7) * w), (float)(Rnd(i * 3 + 8) * hz * .5), 1, 1); Glow(k, vx, hz, w * .5f, hz * .8f, Color.FromArgb(150, Col.Mix(glow, Color.White, .1)));
                 foreach (var t in s.Mid) Body(k, new Tower { X = t.X + 9, W = t.W, H = t.H, Top = t.Top }, hz, Col.Mix(sk.Wall, sk.Low, .35), Color.Transparent); foreach (var t in s.Near) Body(k, t, hz, sk.Wall, Color.FromArgb(30, 255, 255, 255));
                 using (var b = new LinearGradientBrush(new Rectangle(0, hz - 1, w, h - hz + 2), Col.Mix(sk.Wall, glow, .16), Col.Mix(sk.Wall, Color.Black, .3), 90f)) k.FillRectangle(b, 0, hz, w, h - hz);
                 using (var b = new LinearGradientBrush(new Rectangle(0, hz - 1, w, h - hz + 2), Col.Mix(road, glow, .3), road, 90f)) k.FillPolygon(b, new[] { new PointF(vx - 2, hz), new PointF(vx + 2, hz), new PointF(X(1, 1), h), new PointF(X(-1, 1), h) });
                 using (var p = new Pen(Color.FromArgb(190, Col.Mix(glow, Color.White, .2)), 2)) { k.DrawLine(p, vx, hz, X(1, 1), h); k.DrawLine(p, vx, hz, X(-1, 1), h); } using (var b = new SolidBrush(Col.Mix(road, Color.White, .2))) k.FillPolygon(b, new[] { new PointF(vx, hz), new PointF(X(.035, 1), h), new PointF(X(-.035, 1), h) });
-            }), 0, 0);
+            }));
             var a = new[] { new List<Rectangle>(), new List<Rectangle>() }; Windows(s.Near, hz, 3, (t, x, q) => q < .1 + .85 * v, a, (t, q) => q < .7 ? 0 : 1); Fill(g, a[0], Color.FromArgb(220, lit)); Fill(g, a[1], Color.FromArgb(200, Col.Mix(lit, Color.White, .45)));
 
             double pace = .1 + .5 * v; if (Motion.Slow || !Motion.Decor) pace *= .6; int beat = Motion.Slow ? 350 : Motion.Saving ? 160 : 80; s.Wait += dt; if (s.Wait * 1000 >= beat - 5) { s.Road += pace * s.Wait; s.Wait = 0; } double t0 = quiet ? 3.1 : s.Road;
@@ -203,7 +203,7 @@ namespace Auxel
         void Aerial(Graphics g, Element e, DataView d, CityState s, long now, bool quiet)
         {
             int w = e.W, h = e.H, code = CityCode(e, d); bool decor = !quiet && Motion.Decor; var sk = SkyOf(e, d.Now, code); Color lit = Col.Parse(e.Color), glow = Col.Parse(e.Color2), red = Col.Parse(e.WarnColor); const int C = 72, S = 18; int level = (int)(s.V[0] * 24); double v = level / 24.0; bool snow = code >= 71 && code <= 77 || code == 85 || code == 86;
-            g.DrawImageUnscaled(Cached(s, e, sk.Wall.ToArgb() + "|" + sk.Low.ToArgb() + "|" + level + snow, k =>
+            Stay(g, e, Cached(s, e, sk.Wall.ToArgb() + "|" + sk.Low.ToArgb() + "|" + level + snow, k =>
             {
                 using (var b = new SolidBrush(Col.Mix(Col.Mix(sk.Wall, Color.Black, .35), glow, .1 + .1 * sk.Day))) k.FillRectangle(b, 0, 0, w, h); for (int x = -C / 2; x < w + C; x += C) for (int y = -C / 2; y < h + C; y += C) Glow(k, x + C - S / 2f, y + C - S / 2f, 34, 34, Color.FromArgb(105, Col.Mix(lit, glow, .4)));
                 using (var p = new Pen(Color.FromArgb(70, 255, 255, 255), 1) { DashPattern = new[] { 5f, 6 } }) { for (int x = -C / 2 + C - S / 2; x < w; x += C) k.DrawLine(p, x, 0, x, h); for (int y = -C / 2 + C - S / 2; y < h; y += C) k.DrawLine(p, 0, y, w, y); }
@@ -214,7 +214,7 @@ namespace Auxel
                     for (int i = 0; i < 4; i++) { int j = (i + 1) % 4; using (var b = new SolidBrush(Col.Mix(sk.Wall, i % 2 == 0 ? glow : Color.White, .1))) k.FillPolygon(b, new[] { a[i], a[j], t[j], t[i] }); bool face = i == 0 ? r.Y > h / 2 : i == 1 ? r.Right < w / 2 : i == 2 ? r.Bottom < h / 2 : r.X > w / 2; if (face) for (int f = 1; f < 4; f++) for (int c = 0; c < 6; c++) if (Rnd(id * 3 + i * 100 + f * 10 + c) < .1 + .8 * v) { float q = (c + .5f) / 6, m = f / 4f; float ax = a[i].X + (a[j].X - a[i].X) * q, ay = a[i].Y + (a[j].Y - a[i].Y) * q, bx = t[i].X + (t[j].X - t[i].X) * q, by = t[i].Y + (t[j].Y - t[i].Y) * q; using (var b = new SolidBrush(Color.FromArgb(230, lit))) k.FillRectangle(b, ax + (bx - ax) * m - 1, ay + (by - ay) * m - 1, 2, 2); } }
                     Color roof = snow ? Color.FromArgb(0xC9, 0xD4, 0xE2) : Col.Mix(sk.Wall, Color.White, .07 + .09 * Rnd(id + 9)); using (var b = new SolidBrush(roof)) k.FillPolygon(b, t); using (var p = new Pen(Color.FromArgb(46, 255, 255, 255), 1)) k.DrawPolygon(p, t); using (var b = new SolidBrush(Color.FromArgb(70, 0, 0, 0))) k.FillRectangle(b, t[0].X + (t[1].X - t[0].X) * .2f, t[0].Y + (t[3].Y - t[0].Y) * .25f, 8, 6);
                 }
-            }), 0, 0);
+            }));
             if ((e.Does & CityTraffic) > 0) { long q = decor ? now : 0; int n = 0; for (int x = -C / 2 + C - S / 2; x < w; x += C) for (int i = 0; i < 2 + v * 3; i++, n++) Car(g, x, h, true, n, q, red); for (int y = -C / 2 + C - S / 2; y < h; y += C) for (int i = 0; i < 2 + v * 4; i++, n++) Car(g, y, w, false, n, q, red); if (decor) Next(Math.Max(Motion.Frame, 90)); }
             Falling(g, w, h, code, decor ? now : 0, decor, sk.Day);
         }
@@ -235,11 +235,11 @@ namespace Auxel
         /// Ściana kamienicy: cegły, gzyms i światło ulicy od dołu.
         void Facade(Graphics g, Element e, CityState s)
         {
-            int w = e.W, h = e.H; Color wall = Col.Parse(e.Color3), glow = Col.Parse(e.Color2), sky = Col.Parse(e.Color4); g.DrawImageUnscaled(Cached(s, e, "", k =>
+            int w = e.W, h = e.H; Color wall = Col.Parse(e.Color3), glow = Col.Parse(e.Color2), sky = Col.Parse(e.Color4); Stay(g, e, Cached(s, e, "", k =>
             {
                 Color c = Col.Mix(wall, sky, .42); using (var b = new SolidBrush(c)) k.FillRectangle(b, 0, 0, w, h); int n = 0; for (int y = 14, row = 0; y < h; y += 9, row++) for (int x = row % 2 * -10; x < w; x += 20) { double q = Rnd(n++ + 1300); using (var b = new SolidBrush(q < .5 ? Color.FromArgb((int)(34 * (1 - q * 2)), 0, 0, 0) : Color.FromArgb((int)(16 * (q * 2 - 1)), 255, 255, 255))) k.FillRectangle(b, x + 1, y + 1, 18, 7); }
                 Glow(k, w / 2f, h, w * .7f, h * .7f, Color.FromArgb(80, glow)); using (var b = new SolidBrush(Col.Mix(c, Color.Black, .35))) k.FillRectangle(b, 0, 10, w, 4); using (var b = new SolidBrush(Col.Mix(c, Color.White, .12))) k.FillRectangle(b, 0, 0, w, 10); using (var b = new LinearGradientBrush(new Rectangle(0, 13, w, 16), Color.FromArgb(110, 0, 0, 0), Color.FromArgb(0, 0, 0, 0), 90f)) k.FillRectangle(b, 0, 14, w, 14);
-            }), 0, 0);
+            }));
         }
 
         /// Powiadomienie jako neonowy szyld: gaśnie bez wiadomości, przy nowej mruga jak rozgrzewająca się rura.

@@ -86,7 +86,7 @@ namespace Auxel
         public static void Turn(Theme t, bool tall)
         {
             if (t.Portrait == tall) return; var now = t.Items; int w = t.Width, h = t.Height; t.Portrait = tall; List<Element> next = t.Alt != null && t.Alt.Count > 0 ? t.Alt : null;
-string stock = t.BuiltIn ? t.Id : t.Stock ?? "";
+string stock = t.BuiltIn ? t.Id : t.Stock ?? ""; if (next == null && t.Wide != 0) { next = TurnedFrom(t, now, tall) ?? Turned(now, w, h, t.Width, t.Height); }
             if (next == null)
             {   // zestaw Auxel i powitanie Neon mają oba układy w projekcie; kolory, napisy i ruch zostają z obecnego
                 var p = Builtin.Brand(stock, !tall) ?? Builtin.Retro(stock, !tall) ?? Builtin.Metro(stock, !tall) ?? Builtin.Voyage(stock, !tall); if (p != null)

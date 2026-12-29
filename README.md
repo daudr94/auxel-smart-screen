@@ -36,9 +36,23 @@
 
 ---
 
-*Auxiliary + pixel.* A Windows 11 app for the Turing Smart Screen 3.5" (USB). It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, WhatsApp, Telegram, WeChat, QQ, Signal, LINE, Teams, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, Deutsch, Español, 日本語, 中文, Polski.
+*Auxiliary + pixel.* A Windows 11 app for Turing Smart Screen and similar small USB screens. It shows hardware load and temperatures, clock, weather, calendar, music, photos and new messages from Messenger, WhatsApp, Telegram, WeChat, QQ, Signal, LINE, Teams, Slack and Discord. Themes are arranged with the mouse in a built-in editor. Languages: English, Deutsch, Español, 日本語, 中文, Polski.
 
 ![Auxel window](obrazy/window.png)
+
+![Auxel on an 8.8", an 8" and a round screen](obrazy/ekrany.png)
+
+**Supported screens.** Auxel recognizes the screen by itself, and themes adapt to its proportions. If it does not, choose the model or enter its size in Settings, on the Screen page. The screen keeps its factory firmware.
+
+| Screen | Sizes | Status |
+|---|---|---|
+| Turing Smart Screen 3.5" | 480×320 | tested on a real screen |
+| Newer Turing / TURZX (USB, no COM port) | 1.6", 2.1", 2.8", 4.6", 5.2", 8", 8.8", 9.2", 12.3" | working version |
+| Older large Turing (COM port) | 2.1", 5", 8", 8.8" | working version |
+| XuanFang 3.5", Kipye Qiye 3.5", WeAct FS V1 3.5" | 480×320 | working version |
+| UsbPCMonitor | 5", 7" | working version |
+
+"Working version" means it was tested only on simulated screens. [Tell us](https://github.com/daudr94/auxel-smart-screen/issues) how yours works and paste the report from Settings, Diagnostics. Auxel's own firmware is only for the 3.5" Turing: **do not flash it to any other screen**.
 
 The default Auxel set turns the logo into the gauge: its three parallel paths carry the readings and frame the content. Six themes switch by game, message, music, time of day and rotation. Open the set and press Demo to see them all:
 
@@ -106,23 +120,37 @@ A welcome screen appears when Auxel starts and a goodbye screen when it exits or
 
 ## Deutsch
 
-Auxel ist ein Programm für Windows 11 und den Turing Smart Screen 3,5" (USB). Es zeigt Auslastung und Temperaturen, Uhr, Wetter, Kalender, Musik, Fotos und neue Nachrichten. Designs gestaltest du mit der Maus im eingebauten Editor. Lade `Auxel-….exe` mit der höchsten Nummer aus dem Ordner `aktualizacja`, starte es und wähle oben rechts neben „Settings“ die Sprache Deutsch.
+Auxel ist ein Programm für Windows 11 und Turing Smart Screens von 1,6 bis 12,3 Zoll sowie ähnliche USB-Bildschirme. Es zeigt Auslastung und Temperaturen, Uhr, Wetter, Kalender, Musik, Fotos und neue Nachrichten. Designs gestaltest du mit der Maus im eingebauten Editor. Lade `Auxel-….exe` mit der höchsten Nummer aus dem Ordner `aktualizacja`, starte es und wähle oben rechts neben „Settings“ die Sprache Deutsch.
 
 ## Español
 
-Auxel es un programa para Windows 11 y la pantalla Turing Smart Screen de 3,5" (USB). Muestra la carga y las temperaturas, la hora, el tiempo, el calendario, la música, las fotos y los mensajes nuevos. Los temas se diseñan con el ratón en el editor incluido. Descarga `Auxel-….exe` con el número más alto de la carpeta `aktualizacja`, ábrelo y elige Español arriba a la derecha, junto a «Settings».
+Auxel es un programa para Windows 11 y las pantallas Turing Smart Screen de 1,6 a 12,3 pulgadas y otras pantallas USB parecidas. Muestra la carga y las temperaturas, la hora, el tiempo, el calendario, la música, las fotos y los mensajes nuevos. Los temas se diseñan con el ratón en el editor incluido. Descarga `Auxel-….exe` con el número más alto de la carpeta `aktualizacja`, ábrelo y elige Español arriba a la derecha, junto a «Settings».
 
 ## 日本語
 
-Auxelは、Turing Smart Screen 3.5インチ（USB）用のWindows 11アプリです。負荷と温度、時計、天気、カレンダー、音楽、写真、新着メッセージを表示します。テーマは内蔵エディターでマウスを使って作れます。`aktualizacja` フォルダーから番号が最も大きい `Auxel-….exe` をダウンロードして起動し、右上の「Settings」の横で日本語を選んでください。
+Auxelは、1.6～12.3インチのTuring Smart Screenと類似のUSB画面用のWindows 11アプリです。負荷と温度、時計、天気、カレンダー、音楽、写真、新着メッセージを表示します。テーマは内蔵エディターでマウスを使って作れます。`aktualizacja` フォルダーから番号が最も大きい `Auxel-….exe` をダウンロードして起動し、右上の「Settings」の横で日本語を選んでください。
 
 ## Po polsku
 
-Program na Windows 11 do ekranu Turing Smart Screen 3,5" (USB). Pokazuje obciążenie i temperatury podzespołów, zegar, pogodę, kalendarz, muzykę, zdjęcia oraz nowe wiadomości z Messengera, WhatsAppa, Telegrama, WeChata, QQ, Signala, LINE, Teams, Slacka i Discorda. Motywy układa się myszą w edytorze.
+Program na Windows 11 do ekranów Turing Smart Screen i podobnych małych ekranów USB. Pokazuje obciążenie i temperatury podzespołów, zegar, pogodę, kalendarz, muzykę, zdjęcia oraz nowe wiadomości z Messengera, WhatsAppa, Telegrama, WeChata, QQ, Signala, LINE, Teams, Slacka i Discorda. Motywy układa się myszą w edytorze.
 
 ![Okno programu](obrazy/okno.png)
 
 ![Motywy](obrazy/motywy.png)
+
+![Auxel na ekranie 8,8", 8" i okrągłym](obrazy/ekrany.png)
+
+**Obsługiwane ekrany.** Auxel sam rozpoznaje ekran, a motywy układają się pod jego proporcje. Gdy go nie rozpozna, wybierz model albo podaj wymiary w Ustawieniach, na stronie Ekran. Ekran działa dalej na programie producenta.
+
+| Ekran | Rozmiary | Stan |
+|---|---|---|
+| Turing Smart Screen 3,5" | 480×320 | sprawdzony na prawdziwym ekranie |
+| Nowsze Turing / TURZX (USB, bez portu COM) | 1,6", 2,1", 2,8", 4,6", 5,2", 8", 8,8", 9,2", 12,3" | wersja robocza |
+| Starsze duże Turing (port COM) | 2,1", 5", 8", 8,8" | wersja robocza |
+| XuanFang 3,5", Kipye Qiye 3,5", WeAct FS V1 3,5" | 480×320 | wersja robocza |
+| UsbPCMonitor | 5", 7" | wersja robocza |
+
+„Wersja robocza” znaczy, że sprawdziliśmy ją tylko na symulowanych ekranach. [Napisz](https://github.com/daudr94/auxel-smart-screen/issues), jak działa u Ciebie, i wklej raport z Ustawień, ze strony Diagnostyka. Nasz program ekranu jest tylko dla Turinga 3,5": **nie wgrywaj go do żadnego innego ekranu**.
 
 Domyślny zestaw Auxel używa znaku programu jako wskaźnika: trzy równoległe ścieżki pokazują odczyty i otaczają treść. Taką ścieżkę wstawisz też do własnego motywu.
 
@@ -194,4 +222,4 @@ Do wersji 1.29 program nazywał się Ekranik. Od 2.0 ustawienia, motywy i start 
 
 ## Licencje
 
-Kod: GPL-3.0 (plik `LICENSE`). Biblioteki, czcionki, emoji i sterownik mają własne licencje, opisane w `LICENCJE.txt`. Emoji: Twemoji, CC BY 4.0.
+Kod: GPL-3.0 (plik `LICENSE`). Biblioteki, czcionki, emoji i sterownik mają własne licencje, opisane w `LICENCJE.txt`. Protokoły ekranów innych niż Turing 3,5" pochodzą z projektów [turing-smart-screen-python](https://github.com/mathoudebine/turing-smart-screen-python) i [libre-panel](https://github.com/syntensa/libre-panel) (oba GPL-3.0). Emoji: Twemoji, CC BY 4.0.

@@ -155,24 +155,25 @@ namespace Auxel
         static string Num(double v, string f) { return v.ToString(f, L.Culture); }
         void Firmware() { using (var f = new ChipForm(app)) f.ShowDialog(this); Again(); }
         bool Older { get { return app.Link.Own && app.Link.ChipVer > 0 && app.Link.ChipVer < ChipForm.Newest; } }
-        string StateText { get { var k = app.Link; return k.State == LinkState.Connected ? L.T("Połączony") : k.Detail != "" ? k.Detail : L.T("Szukam ekranu…"); } }
-        string ChipName { get { return app.Link.ChipText == "" ? L.T("jeszcze nieznany") : app.Link.Own ? "Auxel " + app.Link.ChipVer : L.T("fabryczny"); } }
+        string StateText { get { var k = app.Link; return k.State == LinkState.Connected ? L.T("Połączony") + (k.Other ? ": " + k.Model.Title : "") : k.Detail != "" ? k.Detail : L.T("Szukam ekranu…"); } }
+        string ChipName { get { return app.Link.Other ? L.T("fabryczny") + (app.Link.Says == "" ? "" : ", " + app.Link.Says) : app.Link.ChipText == "" ? L.T("jeszcze nieznany") : app.Link.Own ? "Auxel " + app.Link.ChipVer : L.T("fabryczny"); } }
 
         // ---------- strony podstawowe ----------
 
         void ScreenPage()
         {
-            var k = app.Link; bool waiting = !k.Own && k.State != LinkState.Connected && Isp.Waiting(); Watch(() => (k.State == LinkState.Connected) + " " + k.Own + k.Fast + k.ChipVer);
+            var k = app.Link; bool waiting = !k.Own && k.State != LinkState.Connected && Isp.Waiting(); Watch(() => (k.State == LinkState.Connected) + " " + k.Own + k.Fast + k.ChipVer + k.Other + k.Model.Id);
             var dot = new Dot(); dot.SetBounds(U(32), y + U(7), U(10), U(10)); body.Controls.Add(dot); var st = new Lbl("", 15) { Tint = Ui.Ink, Wrap = true }; int sh = StateText.Length > 60 ? 48 : 28; Put(st, U(sh), U(18), U(Inner - 18)); y += U(sh + 6);
             live.Add(() => { string t = StateText; if (st.Text != t) st.Text = t; dot.Set(k.State == LinkState.Connected ? Ui.Good : k.State == LinkState.Searching ? Ui.Dim : Ui.Bad); });
+            ModelRow();
             if (waiting) { Note(L.T("Ekran czeka na wgranie programu.")); Btns(new Btn(L.T("Dokończ wgrywanie…"), Firmware) { Primary = true }); }
             else if (k.Own && !k.Fast && k.State != LinkState.Connected && k.ChipVer > 0) { Note(L.T("Program w ekranie działa, ale nie rozpoznał wyświetlacza.")); Btns(new Btn(L.T("Rozpoznaj wyświetlacz"), () => k.Relearn()) { Primary = true }); }
             else if (Older) { Note(L.T("Jest nowsza wersja programu ekranu. Obudowy nie trzeba otwierać.")); Btns(new Btn(L.T("Zobacz, co zrobić…"), Firmware) { Primary = true }); }
             var num = new Lbl(app.Bright + "%", 15) { Tint = Ui.Ink, Al = StringAlignment.Far }; Put(new Lbl(app.Night ? L.T("Jasność nocą") : L.T("Jasność"), 15) { Tint = Ui.Ink }, U(34), 0, U(120)); Put(num, U(34), U(Inner - 52), U(52));
             var bar = new Slider(5, 100, app.Bright, v => { app.Bright = v; num.Text = v + "%"; }) { Done = v => Store.Save(app.Cfg) }; Put(bar, U(34), U(130), U(Inner - 190)); y += U(40);
             Switch(L.T("Obróć o 180°"), app.Cfg.Flip, v => { app.Cfg.Flip = v; Store.Save(app.Cfg); k.SetFlip(v); });
-            Head(L.T("Gdy obraz jest przesunięty albo pocięty")); Btns(new Btn(L.T("Zrestartuj ekran"), () => k.Reset()));
-            if (!k.Own)
+            Head(L.T("Gdy obraz jest przesunięty albo pocięty")); Btns(new Btn(k.Other ? L.T("Połącz ponownie") : L.T("Zrestartuj ekran"), () => k.Reset()));
+            if (!k.Own && !k.Other)
             {
                 Head(L.T("Szybka zmiana motywu"));
                 if (app.Cfg.FillBlack || app.Cfg.FillWhite)
@@ -184,6 +185,32 @@ namespace Auxel
                 else { Note(L.T("Ekran zamaluje się na chwilę na czarno i na biało, a program zapyta, czy to widać.")); Btns(new Btn(L.T("Włącz szybką zmianę motywu"), FillTest) { Primary = true }); }
             }
         }
+
+        /// Wybór ekranu: zwykle sam się rozpoznaje, a gdy nie, można wskazać model albo podać wymiary.
+        void ModelRow()
+        {
+            var c = app.Cfg; var own = Screens.Own(c.Screen); var now = Screens.Now(c); Put(new Lbl(L.T("Ekran"), 15) { Tint = Ui.Ink }, U(34), 0, U(120)); Btn pick = null;
+            pick = new Btn(c.Screen == "auto" ? L.T("Wykrywaj sam") + "  ·  " + now.Title : own != null ? L.T("Własne wymiary") : now.Title, () =>
+            {
+                var m = new DarkMenu(); Action<string> set = id => { app.ChooseScreen(id); Again(); }; m.Item(L.T("Wykrywaj sam"), () => set("auto"), c.Screen == "auto"); m.Items.Add(new ToolStripSeparator());
+                foreach (var s in Screens.All.OrderBy(Inches)) { var q = s; m.Item(s.Title, () => set(q.Id), c.Screen == q.Id); } m.Items.Add(new ToolStripSeparator()); m.Item(L.T("Własne wymiary"), () => set("own:" + now.P + ":" + now.L + "x" + now.S), own != null); m.Under(pick);
+            }) { Left = true, Arrow = true }; Put(pick, U(34), U(130), U(Inner - 130)); y += U(42);
+            if (own != null)
+            {
+                int l = own.L, s = own.S; Proto p = own.P; var hold = new System.Windows.Forms.Timer { Interval = 900 }; Action keep = () => app.ChooseScreen("own:" + p + ":" + l + "x" + s); hold.Tick += (a, b) => { hold.Stop(); if (!IsDisposed) keep(); }; pick.Disposed += (a, b) => hold.Dispose(); /* dopiero po skończonym wpisywaniu */ Action soon = () => { hold.Stop(); hold.Start(); }; Put(new NumField(L.T("Dłuższy bok"), l, 120, 2560, v => { l = v; soon(); }), U(32), U(130), U(170)); Put(new NumField(L.T("Krótszy bok"), s, 120, 2560, v => { s = v; soon(); }), U(32), U(308), U(170)); y += U(40);
+                Btn how = null; how = new Btn(Way(p), () => { var m = new DarkMenu(); foreach (Proto x in new[] { Proto.Usb, Proto.C, Proto.A, Proto.B, Proto.D, Proto.W }) { var q = x; m.Item(Way(q), () => { p = q; keep(); Again(); }, p == q); } m.Under(how); }) { Left = true, Arrow = true };
+                Put(new Lbl(L.T("Rodzaj"), 15) { Tint = Ui.Ink }, U(34), 0, U(120)); Put(how, U(34), U(130), U(Inner - 130)); y += U(42); Note(L.T("Wymiary w pikselach znajdziesz w opisie ekranu. Gdy obraz jest poszatkowany, zmień wymiary, a gdy nie pojawia się wcale, zmień rodzaj."));
+            }
+            else if (c.Screen == "auto") { if (app.Link.State != LinkState.Connected) Note(L.T("Gdy Auxel nie rozpozna ekranu sam, wybierz go z listy. Motywy ułożą się pod jego proporcje.")); }
+            else if (app.Link.State != LinkState.Connected) Note(L.T("Motywy są już ułożone pod ten ekran. Możesz je przygotować, zanim go podłączysz."));
+            if (now.P == Proto.Usb && c.Advanced)
+            {
+                Put(new Lbl(L.T("Wysyłanie obrazu"), 15) { Tint = Ui.Ink }, U(34), 0, U(210)); string[] n = { L.T("Wybierz sam"), "PNG", "JPEG" }; int x = U(216), w = (U(Inner) - x - 2 * U(8)) / 3; for (int i = 0; i < 3; i++) { int k = i; Put(new Btn(n[i], () => { c.ScreenSend = k; Store.Save(c); app.Link.SetScreen(Screens.Chosen(c), k); Again(); }) { Primary = c.ScreenSend == i }, U(34), x, w); x += w + U(8); } y += U(40);
+                Note(L.T("Gdy ekran jest połączony, ale zostaje czarny albo rozmazany, wybierz ten drugi sposób."));
+            }
+        }
+        public static double Inches(ScreenModel m) { var x = System.Text.RegularExpressions.Regex.Match(m.Name, "([0-9,]+)\""); double v; return x.Success && double.TryParse(x.Groups[1].Value.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) ? v : 99; }
+        static string Way(Proto p) { return p == Proto.Usb ? L.T("Nowsze ekrany Turing (bez portu COM)") : p == Proto.C ? L.T("Starsze duże ekrany Turing (port COM)") : p == Proto.A ? "Turing 3,5\", UsbPCMonitor" : p == Proto.B ? "XuanFang" : p == Proto.D ? "Kipye Qiye" : "WeAct Studio"; }
 
         /// Wiersz z suwakiem: nazwa, suwak, wartość.
         void Slide(string name, int min, int max, int v, Func<int, string> say, Action<int> set)
@@ -356,7 +383,7 @@ namespace Auxel
 
         void ChipPage()
         {
-            var k = app.Link; Watch(() => k.Own + " " + k.Fast + k.ChipVer + (k.Tone > 0) + (k.ChipText == ""));
+            var k = app.Link; Watch(() => k.Own + " " + k.Fast + k.ChipVer + (k.Tone > 0) + (k.ChipText == "") + k.Other); if (k.Other) { Fact(L.T("W ekranie działa"), () => ChipName); y += U(8); Note(L.T("Własny program Auxela jest na razie tylko dla ekranu Turing 3,5 cala. Ten ekran działa na programie producenta i Auxel nic w nim nie zmienia.")); return; }
             Fact(L.T("W ekranie działa"), () => ChipName + (Older ? L.T(", jest nowszy: ") + ChipForm.Newest : "")); y += U(8);
             if (!k.Own) Note(L.T("Fabryczny program możesz zastąpić naszym. Jest dużo szybszy, ale zmiana jest nieodwracalna i robisz ją na własne ryzyko. Najpierw przeczytaj opis."));
             Btns(new Btn(L.T("Własny program ekranu…"), Firmware) { Primary = Older }, k.Own ? new Btn(L.T("Rozpoznaj wyświetlacz"), () => k.Relearn()) : new Btn(L.T("Sprawdź program"), () => k.Check()));
@@ -388,7 +415,7 @@ namespace Auxel
         List<KeyValuePair<string, Func<string>>> Facts()
         {
             var k = app.Link; var r = new List<KeyValuePair<string, Func<string>>>(); Action<string, Func<string>> add = (n, v) => r.Add(new KeyValuePair<string, Func<string>>(n, v));
-            add(L.T("Stan"), () => StateText); add(L.T("Program ekranu"), () => ChipName + (k.Own && k.Cause != "" ? ", " + L.T("start: ") + L.T(k.Cause) : ""));
+            add(L.T("Stan"), () => StateText); if (k.Other) { add(L.T("Ekran"), () => k.Model.Title); add(L.T("Obrazów na sekundę"), () => k.Fps > 0 ? Num(k.Fps, "0.0") : ""); } add(L.T("Program ekranu"), () => ChipName + (k.Own && k.Cause != "" ? ", " + L.T("start: ") + L.T(k.Cause) : ""));
             add(L.T("Gniazdo USB"), () => k.State == LinkState.Connected ? (k.PortName + " " + ScreenLink.Place).Trim() : "");
             add(L.T("Szybkość łącza"), () => k.State == LinkState.Connected ? L.T("około ") + Num(k.Rate / 1024, "0") + " KB/s" : ""); add(L.T("Ostatnia zmiana motywu"), () => k.LastWipe > 0 ? Num(k.LastWipe, "0.00") + " s" : "");
             add(L.T("Połączony od"), () => k.State == LinkState.Connected ? Ago(DateTime.UtcNow - k.Since) : ""); add(L.T("Połączeń w tej sesji"), () => k.Opens.ToString()); add(L.T("Zacięcia w środku obrazu"), () => k.Stalls == 0 ? L.T("brak") : L.T("naprawione: ") + k.Stalls); add(L.T("Wysłano"), () => Num(Interlocked.Read(ref k.Sent) / 1048576.0, "0.0") + " MB");

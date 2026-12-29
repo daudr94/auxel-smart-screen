@@ -92,19 +92,19 @@ namespace Auxel
         {
             int m = 2 * e.Glow + 2, w = e.W + 2 * m, h = e.H + 2 * m; string key = CastKey(e); Bitmap b; if (!drops.TryGetValue(key, out b))
             {
-                b = new Bitmap(w, h, PixelFormat.Format32bppPArgb); int part = figPart; figPart = 0; noCast = true;
-                try { using (var q = Graphics.FromImage(b)) { Fine(q); q.TranslateTransform(m - e.X, m - e.Y); One(q, e, d); } } finally { figPart = part; noCast = false; } Soften(b, e); if (drops.Count > 24) DropDrops(); drops[key] = b;
+                b = new Bitmap(Px(w), Px(h), PixelFormat.Format32bppPArgb); int part = figPart; figPart = 0; noCast = true;
+                try { using (var q = Sheet(b)) { Fine(q); q.TranslateTransform(m - e.X, m - e.Y); One(q, e, d); } } finally { figPart = part; noCast = false; } Soften(b, e); if (drops.Count > 24) DropDrops(); drops[key] = b;
             }
             var v = Tilt.Spin(new PointF(e.Shadow, e.Shadow), PointF.Empty, -e.Angle); /* światło pada zawsze z tej samej strony, także na obrócony element */ g.DrawImage(b, e.X - m + v.X, e.Y - m + v.Y, w, h);
         }
         static void Fine(Graphics q) { q.SmoothingMode = SmoothingMode.AntiAlias; q.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias; q.InterpolationMode = InterpolationMode.HighQualityBicubic; q.PixelOffsetMode = PixelOffsetMode.Half; }
-        static void Soften(Bitmap b, Element e)
+        void Soften(Bitmap b, Element e)
         {
             int w = b.Width, h = b.Height; var c = Col.Parse(e.ShadowColor); var a = new byte[w * h]; var row = new int[w]; var bits = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadWrite, PixelFormat.Format32bppPArgb);
             try
             {
                 for (int y = 0; y < h; y++) { Marshal.Copy(IntPtr.Add(bits.Scan0, y * bits.Stride), row, 0, w); for (int x = 0; x < w; x++) a[y * w + x] = (byte)(row[x] >> 24); }
-                if (e.Glow > 0) for (int i = 0; i < 2; i++) { Blur(a, w, h, 1, w, e.Glow * 2); Blur(a, h, w, w, 1, e.Glow * 2); }
+                if (e.Glow > 0) for (int i = 0; i < 2; i++) { Blur(a, w, h, 1, w, Px(e.Glow * 2)); Blur(a, h, w, w, 1, Px(e.Glow * 2)); }
                 for (int y = 0; y < h; y++) { for (int x = 0; x < w; x++) { int n = a[y * w + x] * c.A / 255; row[x] = n << 24 | c.R * n / 255 << 16 | c.G * n / 255 << 8 | c.B * n / 255; } Marshal.Copy(row, 0, IntPtr.Add(bits.Scan0, y * bits.Stride), w); }
             }
             finally { b.UnlockBits(bits); }
@@ -112,8 +112,8 @@ namespace Auxel
         /// Cień elementu z maską: z tego, co po masce zostało.
         void CastVeil(Graphics g, Theme t, Element e, string mask, Rectangle box)
         {
-            string key = t.Width + "#" + e.X + "," + e.Y + "," + e.Angle + "#" + mask + "#" + CastKey(e); Bitmap b; if (!drops.TryGetValue(key, out b)) { b = new Bitmap(t.Width, t.Height, PixelFormat.Format32bppPArgb); using (var q = Graphics.FromImage(b)) q.DrawImage(veil, box, box.X, box.Y, box.Width, box.Height, GraphicsUnit.Pixel); Soften(b, e); if (drops.Count > 24) DropDrops(); drops[key] = b; }
-            g.DrawImage(b, new Rectangle(e.Shadow, e.Shadow, t.Width, t.Height), 0, 0, t.Width, t.Height, GraphicsUnit.Pixel);
+            string key = t.Width + "#" + e.X + "," + e.Y + "," + e.Angle + "#" + mask + "#" + CastKey(e); Bitmap b; if (!drops.TryGetValue(key, out b)) { b = new Bitmap(PxW(t), PxH(t), PixelFormat.Format32bppPArgb); using (var q = Graphics.FromImage(b)) q.DrawImage(veil, box, box.X, box.Y, box.Width, box.Height, GraphicsUnit.Pixel); Soften(b, e); if (drops.Count > 24) DropDrops(); drops[key] = b; }
+            g.DrawImage(b, new Rectangle(e.Shadow, e.Shadow, t.Width, t.Height), 0, 0, b.Width, b.Height, GraphicsUnit.Pixel);
         }
 
         // ---------- kolory obrazu ----------
