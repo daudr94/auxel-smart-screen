@@ -1,12 +1,12 @@
 {
-  "wersja": "3.21.1.0",
-  "plik": "Auxel-3.21.1.0.exe",
-  "sha256": "b951550e73e352f257949484f98560d8b632cf84c3ecb0cbe27fa69c0745a891",
-  "rozmiar": 16071680,
-  "zmiany": "Lepsze ułożenie motywów na ekranach innych niż 3,5 cala: w pionie podpisy trzymają się swoich wartości, logo nie jest przycięte, a odczyty zostają na tarczach zegarów.",
-  "zmiany_en": "Better theme layouts on screens other than 3.5 inches: in portrait, labels stay with their values, the logo is no longer cropped, and readings stay on their gauges.",
-  "zmiany_zh": "改进了 3.5 英寸以外屏幕上的主题布局：竖屏时标签与数值保持在一起，徽标不再被裁切，读数保持在表盘上。",
-  "zmiany_de": "Bessere Anordnung der Designs auf anderen Bildschirmen als 3,5 Zoll: Im Hochformat bleiben Beschriftungen bei ihren Werten, das Logo wird nicht mehr beschnitten, und Messwerte bleiben auf ihren Anzeigen.",
-  "zmiany_es": "Mejor distribución de los temas en pantallas distintas de 3,5 pulgadas: en vertical, las etiquetas quedan junto a sus valores, el logotipo ya no se recorta y las lecturas permanecen en sus indicadores.",
-  "zmiany_ja": "3.5インチ以外の画面でのテーマ配置を改善：縦向きでラベルと値が離れず、ロゴが切れず、数値がメーター上に収まります。"
+  "wersja": "3.22.0.0",
+  "plik": "Auxel-3.22.0.0.exe",
+  "sha256": "d9819fe7fe8fe72188ce2310eda474d22ac48ed452826a80723f732566c0eb8a",
+  "rozmiar": 16180736,
+  "zmiany": "Gotowe motywy mają teraz osobne układy dla ekranów szerokich, wysokich i okrągłych. Zestaw Auxel dostał na nich nowy wygląd.",
+  "zmiany_en": "Built-in themes now have dedicated layouts for wide, tall and round screens. The Auxel set has a new look on them.",
+  "zmiany_zh": "内置主题现在为宽屏、竖屏和圆形屏幕提供专门布局，Auxel 套装在这些屏幕上有了新外观。",
+  "zmiany_de": "Die mitgelieferten Designs haben jetzt eigene Layouts für breite, hohe und runde Bildschirme. Das Auxel-Set sieht dort neu aus.",
+  "zmiany_es": "Los temas incluidos tienen ahora diseños propios para pantallas anchas, altas y redondas. El conjunto Auxel estrena aspecto en ellas.",
+  "zmiany_ja": "内蔵テーマに、横長・縦長・円形の画面専用レイアウトを追加しました。Auxelセットはこれらの画面で新しい見た目になります。"
 }

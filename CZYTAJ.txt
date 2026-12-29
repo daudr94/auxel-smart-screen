@@ -16,6 +16,7 @@ INNE EKRANY
 - Auxel sam rozpoznaje ekrany Turing od 1,6 do 12,3 cala, XuanFang, Kipye, WeAct i UsbPCMonitor, a motywy układają się pod ich proporcje. Poza Turingiem 3,5 cala to wersja robocza, sprawdzona na symulowanych ekranach.
 - Gdy ekran się nie rozpozna: Ustawienia > Ekran i lista przy słowie Ekran. Na jej końcu są Własne wymiary.
 - Gdy ekran jest połączony, ale czarny: włącz Zaawansowane i na tej samej stronie zmień Wysyłanie obrazu z PNG na JPEG albo odwrotnie.
+- Gotowe motywy mają osobno zaprojektowane układy dla ekranów szerokich (4:1), wysokich i okrągłych. Własne motywy układają się same.
 - Układ każdego motywu dla zwykłego ekranu 3,5 cala zostaje zachowany.
 
 EDYTOR

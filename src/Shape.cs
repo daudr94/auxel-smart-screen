@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Xml.Serialization;
 
@@ -46,6 +47,7 @@ namespace Auxel
             {   // układ 3:2 jest tym, który ktoś projektował, więc to z niego powstają pozostałe
                 var from = l.FirstOrDefault(f => f.Wide == 0) ?? l.Last(); var a = With(t, from.Wide, from.Portrait); var b = With(t, wide, from.Portrait); t.Portrait = from.Portrait; t.Items = Shaped(from.Items, a.Width, a.Height, b.Width, b.Height);
                 a = With(t, from.Wide, !from.Portrait); b = With(t, wide, !from.Portrait); t.Alt = from.Alt == null || from.Alt.Count == 0 ? null : Shaped(from.Alt, a.Width, a.Height, b.Width, b.Height);
+                if (from.Wide == 0) { var flat = Drawn(t, from, wide, false); var tall = Drawn(t, from, wide, true); if (from.Portrait) { t.Items = tall ?? t.Items; t.Alt = flat ?? t.Alt; } else { t.Items = flat ?? t.Items; t.Alt = tall ?? t.Alt; } }
             }
             t.Wide = wide; t.Forms = l;
         }
@@ -55,6 +57,38 @@ namespace Auxel
             var f = t.Forms == null ? null : t.Forms.FirstOrDefault(x => x.Wide == 0); if (f == null || f.Portrait == tall) return null; var a = With(t, 0, f.Portrait); var b = With(t, t.Wide, f.Portrait); var same = Shaped(f.Items, a.Width, a.Height, b.Width, b.Height);
             if (same.Count != now.Count || same.Where((e, i) => e.Rect != now[i].Rect).Any()) return null; a.Items = now.Select((e, i) => { var c = e.Copy(); var o = f.Items[i]; c.X = o.X; c.Y = o.Y; c.W = o.W; c.H = o.H; c.Size = o.Size; c.Thickness = o.Thickness; c.Radius = o.Radius; return c; }).ToList();
             Turn(a, tall); b = With(t, t.Wide, tall); return Shaped(a.Items, a.Width, a.Height, b.Width, b.Height);
+        }
+
+        static Dictionary<string, Theme> stock;
+        /// Gotowy motyw w układzie narysowanym ręcznie dla tego kształtu ekranu; null, gdy takiego nie ma albo ktoś przestawił w motywie elementy.
+        static List<Element> Drawn(Theme t, Form0 from, int wide, bool tall)
+        {
+            string id = t.BuiltIn ? t.Id : t.Stock ?? "", key = id + (wide == 320 ? ":R" : tall ? ":T" : ":W"), table; if (id == "" || wide > 320 && wide < 800) return null; bool own = Builtin.Shaped(id); if (!own && (!Shapes.TryGetValue(key, out table) || wide > 320 && wide < (tall ? 800 : 1200))) return null;
+            if (stock == null) stock = Builtin.All().Concat(Builtin.More()).ToDictionary(x => x.Id); Theme s; if (!stock.TryGetValue(id, out s)) return null; var flat = from.Portrait == s.Portrait ? from.Items : from.Alt; if (flat == null || s.Items.Count != flat.Count || s.Items.Where((e, i) => e.Kind != flat[i].Kind || e.Rect != flat[i].Rect).Any()) return null;
+            if (own) { var d = Builtin.Shape(id, wide, tall); if (d == null) return null; Roles.Ready(d); Roles.Apply(d, Roles.Of(t)); return d.Items; } return ByShape(flat, Shapes[key], wide, tall, s.Portrait);
+        }
+        class Rule0 { public bool Lock, Mid, Tile, Row, Same, Gone; public RectangleF From, To; public double Size; public List<Element> Got = new List<Element>(); }
+        /// Reguły opisuje uklady/uklady.py.
+        static List<Element> ByShape(List<Element> flat, string table, int wide, bool tall, bool up)
+        {
+            var c = CultureInfo.InvariantCulture; float f = tall ? Math.Min(1, wide / 1280f) : 1, sx = wide == 320 || tall ? 1 : wide / 1280f, sy = wide == 320 || !tall ? 1 : wide / 1280f; int W = tall ? 320 : wide, H = tall ? wide : 320; bool bare = false; int w0 = up ? 320 : 480, h0 = up ? 480 : 320; var rules = new List<Rule0>();
+            foreach (var x in table.Split(';'))
+            {
+                if (x == "D-") { bare = true; continue; } var r = new Rule0(); var q = x.Split('>'); r.Lock = q[0][0] == 'L'; var a = q[0].TrimStart('L').Split(',').Select(v => float.Parse(v, c)).ToArray(); r.From = new RectangleF(a[0], a[1], a[2], a[3]); string to = q[1]; if (to == "-") { r.Gone = true; rules.Add(r); continue; }
+                for (; ; ) { char z = to[to.Length - 1]; if (z == '^') r.Mid = true; else if (z == '!') r.Tile = true; else if (z == '_') r.Row = true; else if (z == '#') r.Same = true; else break; to = to.Substring(0, to.Length - 1); } var p = to.Split('*'); if (p.Length > 1) r.Size = double.Parse(p[1], c);
+                var b = p[0].Split(',').Select(v => float.Parse(v, c)).ToArray(); r.To = b.Length == 3 ? new RectangleF(b[0] * sx + (a[3] * b[2] > 60 ? a[2] * b[2] * (1 - f) / 2 : 0), b[1] * sy, a[2] * b[2] * f, a[3] * b[2] * f) : new RectangleF(b[0] * sx, b[1] * sy, b[2] * sx, b[3] * sy); rules.Add(r);
+            }
+            var l = flat.Select(e => e.Copy()).ToList(); foreach (var e in l.ToList())
+            {
+                var m = new PointF(e.X + e.W / 2f, e.Y + e.H / 2f); var r = rules.FirstOrDefault(q => q.Lock == e.Locked && q.From.Contains(m) && RectangleF.Inflate(q.From, 14, 14).Contains(e.Rect) && (!q.Same || e.Rect == Rectangle.Round(q.From))); if (r != null && r.Gone) { l.Remove(e); continue; } if (r != null) { r.Got.Add(e); continue; }
+                if ((e.Locked || Decor(e, w0, h0)) && !(bare && Decor(e, w0, h0))) Move(e, new RectangleF(0, 0, w0, h0), new RectangleF(0, 0, W, H)); else l.Remove(e);
+            }
+            foreach (var r in rules.Where(x => !x.Gone))
+            {
+                var size = r.Got.Select(e => e.Size).ToList(); double kx = r.To.Width / r.From.Width, k = Math.Min(kx, r.To.Height / r.From.Height); Dials(r.Got, r.From, r.To, false);
+                for (int i = 0; i < r.Got.Count; i++) { var e = r.Got[i]; if (r.Size > 0) e.Size = Math.Max(9, (int)Math.Round(size[i] * r.Size * Math.Min(1, f * 1.15))); if (r.Mid && (e.Kind == Kind.Text || e.Kind == Kind.Value || e.Kind == Kind.Space)) e.Align = 1; if (r.Tile) e.Style = 1; if (r.Row) e.Style = 0; if (e.Kind == Kind.Spectrum && e.Segments > 0) e.Segments = (int)Math.Max(12, Math.Min(64, e.Segments * kx / k)); }
+            }
+            return l;
         }
 
         /// Klocek, który ma własne tło albo ramkę na całość.

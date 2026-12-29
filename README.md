@@ -40,7 +40,7 @@
 
 ![Auxel window](obrazy/window.png)
 
-![Auxel on an 8.8", an 8" and a round screen](obrazy/ekrany.png)
+![Auxel themes on wide, tall and round screens](obrazy/ekrany.png)
 
 **Supported screens.** Auxel recognizes the screen by itself, and themes adapt to its proportions. If it does not, choose the model or enter its size in Settings, on the Screen page. The screen keeps its factory firmware.
 
@@ -138,9 +138,9 @@ Program na Windows 11 do ekranów Turing Smart Screen i podobnych małych ekran�
 
 ![Motywy](obrazy/motywy.png)
 
-![Auxel na ekranie 8,8", 8" i okrągłym](obrazy/ekrany.png)
+![Motywy Auxela na ekranach szerokich, wysokich i okrągłych](obrazy/ekrany.png)
 
-**Obsługiwane ekrany.** Auxel sam rozpoznaje ekran, a motywy układają się pod jego proporcje. Gdy go nie rozpozna, wybierz model albo podaj wymiary w Ustawieniach, na stronie Ekran. Ekran działa dalej na programie producenta.
+**Obsługiwane ekrany.** Auxel sam rozpoznaje ekran, a motywy układają się pod jego proporcje. Gotowe motywy mają osobne układy dla ekranów szerokich, wysokich i okrągłych. Gdy go nie rozpozna, wybierz model albo podaj wymiary w Ustawieniach, na stronie Ekran. Ekran działa dalej na programie producenta.
 
 | Ekran | Rozmiary | Stan |
 |---|---|---|
